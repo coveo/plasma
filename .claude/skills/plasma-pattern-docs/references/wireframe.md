@@ -36,7 +36,8 @@ wrapper too; `Button.Secondary` reads `--coveo-color-text-primary`.
 To stay light, `WireframeTheme` sets the theme's light-mode variables (from `plasmaCSSVariablesResolver`) on the
 wrapper, with `data-mantine-color-scheme="light"` and `color-scheme: light`. This works for the components used here
 (`Header`, `Tabs`, `Button`, `Text`, `InfoToken`) because their colors come from theme variables. If you add another
-component, check it with the docs in dark mode: a component with dark-only CSS rules may need its variables set too.
+component, check it with the docs in dark mode: a component with dark-only CSS rules may need its color set directly.
+`CloseButton` is one: see the modal section below.
 
 ## Building blocks
 
@@ -164,7 +165,14 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
             bg="var(--mantine-color-body)"
             maw={560}
             mx="auto"
-            style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden', aspectRatio: '4 / 3'}}
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
         >
             {withSideBar && <SchematicSideBar />}
             <Stack gap={0} style={{flex: 1, minWidth: 0}}>
@@ -208,5 +216,47 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
 ```
 
 Hide the sidebar (`withSideBar={false}`) for screens the product shows without navigation, such as a full-page
-form. For a modal, draw the page underneath with bars and put the real `Modal` content in an absolutely positioned
-box over a dimmed overlay inside the frame, rather than opening a real portal-based `Modal`.
+form.
+
+## A modal in the wireframe
+
+Use the real Plasma `Modal`. The frame's `transform: 'translateZ(0)'` makes it the containing block of fixed elements,
+so with `withinPortal={false}` the modal and its overlay stay inside the drawing:
+
+```jsx
+// Built from its parts so the title isn't a heading in the docs page's table of contents.
+<Modal.Root
+    opened={opened}
+    onClose={() => setOpened(false)}
+    size={280}
+    centered
+    withinPortal={false}
+    trapFocus={false}
+    returnFocus={false}
+    lockScroll={false}
+    closeOnEscape={false}
+    transitionProps={{duration: 0}}
+>
+    <Modal.Overlay />
+    <Modal.Content>
+        <Modal.Header>
+            <Text fw={500}>Title</Text>
+            {/* CloseButton has a dark-only color rule, so set its light color here. */}
+            <Modal.CloseButton c="var(--mantine-color-gray-7)" />
+        </Modal.Header>
+        <Modal.Body>
+            {/* placeholder content */}
+            <Modal.Footer>
+                <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                <Button.Primary size="xs">Save</Button.Primary>
+            </Modal.Footer>
+        </Modal.Body>
+    </Modal.Content>
+</Modal.Root>
+```
+
+- `trapFocus`, `returnFocus` and `lockScroll` are off so a modal that starts open doesn't move focus or scroll the docs
+  page on load.
+- Don't use the `title` prop: it renders an `h2`, which shows up in the docs page's table of contents.
+- Cancel is always `Button.Tertiary`.
+- Let the user reopen it: wire a button on the page underneath (for example **Action**) to `setOpened(true)`.
