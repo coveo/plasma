@@ -7,7 +7,7 @@ description: How to open a modal over a page with its own address, so it can be 
 
 ## Summary
 
-A modal that opens over a page and has its own address, so it can be linked to and the page stays visible behind it. It is an interaction pattern, not a page template: it has no page layout of its own and always belongs to the page it opens from.
+A modal that opens over a page and has its own address, so it can be linked to and the page stays visible behind it.
 
 ## When to use
 
