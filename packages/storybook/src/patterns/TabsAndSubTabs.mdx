@@ -7,6 +7,7 @@ import {
     InfoToken,
     MantineTable,
     MantineThemeProvider,
+    plasmaCSSVariablesResolver,
     Stack,
     Tabs,
     Text,
@@ -14,17 +15,24 @@ import {
 } from '@coveord/plasma-mantine';
 
 export const WireframeTheme = ({children}) => {
-    // The wireframe uses the `new` theme color, which is the accent teal of @coveord/plasma-tokens, at shade 6.
-    const theme = useMantineTheme();
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
     return (
-        <MantineThemeProvider theme={{...theme, primaryColor: 'new', primaryShade: 6}}>
+        <MantineThemeProvider theme={theme}>
             <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
                 style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
                     '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
-                    '--coveo-color-text-primary': 'light-dark(var(--mantine-color-new-6), var(--mantine-color-new-4))',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
                 }}
             >
                 {children}
@@ -114,6 +122,7 @@ export const LayersDemo = () => (
     <Box
         my="md"
         p="lg"
+        bg="var(--mantine-color-gray-0)"
         style={{
             border: `1px solid ${line}`,
             borderRadius: 8,
