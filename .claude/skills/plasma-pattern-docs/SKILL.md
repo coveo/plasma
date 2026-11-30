@@ -1,0 +1,67 @@
+---
+name: plasma-pattern-docs
+description: Add or update a Plasma pattern (an interaction pattern, a page template, or an experience) in both the LLM docs and Storybook, including its schematic wireframe demo. Use when the user says "add the <name> pattern", "document this pattern", "publish a pattern from the artifact", "add a wireframe to a pattern page", or when editing files in packages/llms/src/patterns/ or packages/storybook/src/patterns/.
+---
+
+# Plasma pattern docs
+
+A pattern describes how Plasma components work together to solve a recurring need. Each pattern ships as two files
+that say the same thing for two audiences, plus a sidebar entry and a changeset:
+
+| Audience                      | File                                               | Notes                                                     |
+| ----------------------------- | -------------------------------------------------- | --------------------------------------------------------- |
+| Agents (LLM docs, MCP server) | `packages/llms/src/patterns/<PascalName>.md`       | Picked up by the llms build and the MCP `*_pattern` tools |
+| UX designers and developers   | `packages/storybook/src/patterns/<PascalName>.mdx` | Title `Patterns/<Name>`, id `patterns-<kebab-name>`       |
+| Storybook sidebar order       | `packages/storybook/.storybook/preview.tsx`        | Add the name to the `'Patterns'` list                     |
+| Release notes                 | `.changeset/*.md`                                  | `@coveord/plasma-llms`: `minor` (use `changesets-author`) |
+
+The existing `NavigateWithLinks.md` / `NavigateWithLinks.mdx` pair is the reference for structure and tone.
+
+## Rules of the workflow
+
+- **One pattern per PR.** Do not bundle several patterns, or a pattern and unrelated build changes.
+- **Only agreed content.** When the source is a design artifact, take only what the team marked as agreed (for
+  example a "Milestone 1" view). Do not import evidence, page counts, open questions or "In the product" content.
+- **Links only to what exists.** A pattern, page template or experience that is not in the repo yet is written as
+  plain text, not a link. Link it when it lands.
+- **Folders.** The llms build reads only the top level of `packages/llms/src/patterns/`. Interaction patterns live
+  there. Page templates and experiences need subfolder support in `packages/llms/src/build.ts` first; add it in the
+  first PR that needs it, not before.
+
+## The agent spec (`.md`)
+
+Front matter has `name` (sentence case, as shown to users) and `description` (one sentence agents use to decide
+relevance). Then, in this order, keeping the sections that apply:
+
+1. `# <Name>`, then `## Summary`: one short paragraph.
+2. Pattern-specific sections from the source, such as `## The three layers`.
+3. `## When to use` and `## When not to use`: bullets; "when not" points to the alternative.
+4. `## Rules`: each rule worded with RFC 2119 keywords (MUST, MUST NOT, SHOULD) without changing its meaning.
+5. `## Common anti-patterns`: restate rules as concrete mistakes. Do not add new rules here.
+6. `## Examples`: one `tsx` block importing only from `@coveord/plasma-mantine` and `@coveord/plasma-react-icons`.
+7. `## Related`: components, then other patterns.
+8. Footer: `[Full Plasma documentation]({{BASE_URL}}/?path=/docs/patterns-<kebab-name>--docs)`.
+
+## The Storybook page (`.mdx`)
+
+- `<Meta title="Patterns/<Name>" id="patterns-<kebab-name>" />`, then a `Header` with `p={0}` and a one-line
+  `description`.
+- Same sections as the spec, in plain language: rules are bold lead-ins (**Sub-tabs only appear inside a tab.**)
+  rather than MUST/SHOULD, and contractions are fine ("don't").
+- Tables use `MantineTable` from `@coveord/plasma-mantine` inside `<Unstyled>`. Storybook MDX here has no GFM, so
+  markdown pipe tables do not render.
+- Add a schematic wireframe when the pattern has a visible shape. Follow
+  [references/wireframe.md](references/wireframe.md) exactly: it encodes the agreed look (schematic, small, 4:3,
+  token colors).
+- Do not put `{/* … */}` comments between the imports and the exports. oxfmt rewrites them and the Storybook
+  indexer then fails with "Could not parse expression with acorn". Use `//` comments inside components.
+
+## Validate before committing
+
+1. `pnpm exec oxfmt <changed files>`, then `pnpm changeset:validate`.
+2. `cd packages/llms && pnpm build`: the output lists one more pattern and `dist/llms.txt` contains it.
+3. `pnpm turbo run test --filter=@coveord/plasma-llms --filter=@coveord/plasma-mcp-server`.
+4. `pnpm lint` (set `OXLINT_TSGOLINT_DANGEROUSLY_SUPPRESS_PROGRAM_DIAGNOSTICS=true` if it reports an invalid tsconfig).
+5. Open the page in Storybook (`/iframe.html?viewMode=docs&id=patterns-<kebab-name>--docs`) and check it in **light
+   and dark** mode. The docs theme is stored in `localStorage['mantine-color-scheme-value']`; put it back afterwards.
+   Click every tab or control in the wireframe.
