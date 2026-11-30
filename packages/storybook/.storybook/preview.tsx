@@ -70,7 +70,7 @@ const preview: Preview = {
                         'Overlays',
                     ],
                     'Patterns',
-                    ['Overview', 'Navigate with links'],
+                    ['Overview', 'Navigate with links', 'Modal with its own URL'],
                     'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
                     '*',
