@@ -28,6 +28,7 @@
         "react-hook-form": "7.91.0"
     },
     "devDependencies": {
+        "@coveord/plasma-llms": "workspace:*",
         "@storybook/addon-docs": "10.6.4",
         "@storybook/react-vite": "10.6.4",
         "@types/react": "19.3.0",

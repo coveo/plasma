@@ -1,34 +1,50 @@
 ---
 name: Card
-description: Container that groups related content into a visually distinct surface, optionally interactive with hover and selection states.
+description: Container that groups related content in a distinct surface and can represent an interactive item.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Card` lets users scan a collection of related items at a glance — each card summarises one subject and gives enough information to identify it without reading everything. It also works as a static container when content needs visual separation from the rest of the page.
+`Card` gives one subject a clear visual boundary so users can scan related items or focus on a self-contained section. Each card summarizes one subject and gives enough information to identify it without reading everything.
 
-## When to use it
+The default card is a static container. The hover variant signals that the entire surface is interactive.
 
-- Showing a collection of related items users need to browse and compare — results, resources, options, or feature summaries.
-- Building a grid or list of selectable tiles where the user clicks to choose one.
-- Wrapping a self-contained block of content — like an onboarding step or a settings panel — that should feel visually distinct from surrounding content.
+## When to use
 
-## When not to use it
+- Group related content about one subject in a distinct surface.
+- Present a collection of independent items, such as results, resources, options, or feature summaries, that users need to browse or compare.
+- Build a grid or list of tiles that users click to choose one, with the hover variant.
+- Set apart a self-contained block of content, such as an onboarding step or a settings panel, from the surrounding content.
 
-- When the content is part of a large structured dataset — use `Table` instead; cards don't scale to many rows of comparable data.
-- When the content is an in-page message or notification — use `Alert` instead; cards group content, they do not convey alerts or status messages.
-- When selection carries form semantics — use `RadioCard` or `Checkbox`, which have the correct native behaviour.
-- When the content is meant to be read sequentially as continuous text — cards imply independent, scannable units.
-- When the content does not need visual grouping — use layout primitives like `Stack`, `Flex`, or `Grid` without a card shell.
+## When not to use
 
-## Decision-making guidance
+- For large structured datasets, use a `Table`. Cards don't scale to many rows of comparable data.
+- For alerts or status messages, use an `Alert`.
+- For selection with form semantics, use a `RadioCard` or `Checkbox`, which have the correct native behavior.
+- For content meant to be read sequentially as continuous text, use plain text. Cards imply independent, scannable units.
+- When content does not need a visual boundary, use layout primitives such as `Stack`, `Flex`, or `Grid`.
 
-- Use the default variant for static, non-interactive content containers.
-- Use `variant="hover"` only when the entire card is a clickable target — for example, a results tile that navigates or toggles a selection.
-- When `variant="hover"` is combined with `mod={{selected: true}}`, the card gains a primary-colour border indicating the active selection. Manage this state externally via `mod`.
-- When `variant="hover"` is combined with `mod={{disabled: true}}`, `pointer-events` are suppressed and the card becomes non-interactive.
+## Best practices
+
+- Use the default variant for static content and `variant="hover"` only when the entire card is a clickable target, such as a results tile that navigates or toggles a selection.
+- Never use `variant="hover"` without an `onClick` handler. The pointer cursor implies an interaction that isn't there.
+- Manage the selected and disabled states yourself and pass them through `mod`, such as `mod={{selected: true}}`. Never pass `selected` or `disabled` as top-level props.
+- Give interactive cards keyboard support so users can activate them with Enter or Space. Add `tabIndex={0}` and an `onKeyDown` handler alongside `onClick` if needed.
+- Give selectable cards an appropriate role, such as `role="radio"` within a `role="radiogroup"` or `role="option"`, and `aria-selected` so assistive technology announces their state.
+- Communicate a disabled state with `aria-disabled="true"`, not only with visual styling.
+- Avoid nested interactive controls, such as buttons or links, in a hover card. Clicks on inner elements also trigger the card's `onClick` unless you manage the events carefully.
+- Never nest a `Card` inside another `Card`. Flatten the hierarchy or use layout primitives instead.
+
+## Content guidelines
+
+- Keep each card focused on one subject, and never mix unrelated content in one card.
+- Use the same content structure across cards in a collection, with the same types of information in the same positions.
+- Keep content concise enough to identify the item at a glance.
+- Limit each card to one or two actions. If you need more, reconsider the layout.
+
+# API reference
 
 ## Variants
 
@@ -43,32 +59,6 @@ Relevant to `variant="hover"` only:
 - **Hover** — elevated box-shadow signals interactivity.
 - **Selected** — primary-colour border communicates active selection.
 - **Disabled** — pointer events removed; visually inert.
-
-## Interaction notes
-
-When `variant="hover"`, attach an `onClick` handler to toggle selection. Plasma does not manage the selected state internally — pass the current value through `mod={{selected: boolean}}`.
-
-## Accessibility expectations
-
-- When `variant="hover"` is used as a selectable tile, the `Card` SHOULD carry an appropriate ARIA role (e.g. `role="radio"` within a `role="radiogroup"`, or `role="option"`) and `aria-selected` so that its state is communicated to assistive technology.
-- Keyboard users MUST be able to activate the card with the Enter or Space key when it is interactive; add `tabIndex={0}` and a `onKeyDown` handler if needed alongside `onClick`.
-- Disabled cards SHOULD communicate their state via `aria-disabled="true"` rather than relying solely on visual styling.
-
-## Content guidance
-
-- Each card should represent a single subject — avoid mixing unrelated content in one card.
-- Keep card content concise; users should be able to identify the item at a glance without reading everything.
-- Cards within the same collection SHOULD follow a consistent content structure — the same types of information in the same positions.
-- Avoid more than one or two actions per card; if more are needed, reconsider the layout.
-
-## Common anti-patterns
-
-- Using `variant="hover"` without an `onClick` handler — the pointer cursor implies interactivity that is not present.
-- Passing `selected` and `disabled` as top-level props — these are not direct `CardProps`; they MUST be passed through the `mod` prop as `mod={{selected: true, disabled: true}}`.
-- Nesting interactive elements (buttons, links) inside a `variant="hover"` card without careful event management — clicks on inner elements will also trigger the card's `onClick`.
-- Nesting a `Card` inside another `Card` — flatten the hierarchy or use layout primitives instead.
-
-# API reference
 
 ## Props
 

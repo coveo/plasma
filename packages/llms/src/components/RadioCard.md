@@ -1,38 +1,44 @@
 ---
 name: RadioCard
-description: Selectable card control that presents a radio option with a label, supporting text, and validation feedback.
+description: Selectable card for a single-choice option that needs supporting context or a larger target.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `RadioCard` lets users choose one option from a set when each option needs more visual weight or supporting explanation than a standard radio label.
+`RadioCard` gives an option more visual weight than a standard radio and leaves room to explain its impact.
 
-## When to use it
+It preserves radio semantics while making the full card available for selection. It shows a label, supporting text, and validation feedback.
 
-Use `RadioCard` when:
+## When to use
 
-- users must choose one option from a small set
-- each option benefits from a description or larger clickable area
-- the choice has meaningful consequences that should be explained
-- options should feel like selectable cards while preserving radio semantics
+- Users choose one option from a small set.
+- Each option benefits from a description or a larger selection target.
+- The consequences or eligibility of each choice need explanation.
 
-## When not to use it
+## When not to use
 
-Do not use `RadioCard` when:
+- Use `Checkbox` when users can choose multiple options.
+- Use `Radio` or `Select` for short, simple choices, and `Select` for a compact choice from a larger list.
+- Avoid cards when a long option set would become difficult to scan.
+- Do not use selectable cards for passive information or metadata.
 
-- users can choose multiple options
-- choices are short and simple enough for standard radios or a `Select`
-- the option set is long enough to make cards hard to scan
-- the options are passive metadata rather than choices
+## Best practices
 
-## Decision-making guidance
+- Present related radio cards as one clearly labeled single-choice group.
+- Keep descriptions comparable in length and level of detail, so the comparison is fair.
+- Use `disabledTooltip` to explain why a disabled option is unavailable. Never disable an option without explaining why.
+- Show validation feedback close to the affected card or group.
 
-- Use `RadioCard` for single-choice decisions with explanatory option content.
-- Use `Select` for compact single choice from a larger list.
-- Use `Checkbox` for multiple selection.
-- Use `disabledTooltip` when an option is visible but unavailable for a specific reason.
+## Content guidelines
+
+- Name each option directly in its label.
+- Explain impact, eligibility, or key differences in the description.
+- Keep descriptions about the option. Never mix in unrelated marketing copy.
+- Tell users what needs attention and how to fix it in error messages.
+
+# API reference
 
 ## States
 
@@ -43,21 +49,6 @@ Important states include:
 - disabled with optional tooltip
 - read-only
 - error, with validation feedback below the card and an error outline when unselected
-
-## Content guidance
-
-- Labels SHOULD name the option directly.
-- Descriptions SHOULD explain impact, eligibility, or key differences.
-- Keep descriptions parallel across cards so comparison is fair.
-- Error messages SHOULD explain what needs attention and how to resolve it.
-
-## Common anti-patterns
-
-- Using radio cards for many options.
-- Mixing option descriptions with unrelated marketing copy.
-- Disabling an option without explaining why.
-
-# API reference
 
 ## Props
 

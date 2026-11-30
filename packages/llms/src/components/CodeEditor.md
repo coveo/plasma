@@ -1,52 +1,40 @@
 ---
 name: CodeEditor
-description: Monaco-based code editor that supports syntax highlighting, validation, search, and copy actions.
+description: Monaco-based editor for entering and reviewing structured, syntax-sensitive content.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `CodeEditor` gives users a structured editing surface for code-like, syntax-sensitive, or multi-line technical content.
+`CodeEditor` gives technical content a dedicated editing surface with syntax highlighting, search, copy, and validation behavior.
 
-It is useful when plain text entry is not enough because users need syntax highlighting, code formatting expectations, search, copy, or editor-level behavior.
+Use it when structure matters and a standard text field would make the content difficult to understand or edit.
 
-## When to use it
+## When to use
 
-Use `CodeEditor` when:
+- Users edit JSON, XML, Python, Markdown, or other code-like content.
+- Syntax highlighting helps users understand or validate a value.
+- Multi-line technical content benefits from search or copy actions.
 
-- users edit JSON, XML, Python, Markdown, or other code-like content
-- syntax highlighting helps users understand or validate the value
-- the content is multi-line and technical
-- search or copy actions are useful inside the editor
+## When not to use
 
-## When not to use it
+- Use `TextInput` for short, single-line values.
+- Use `Textarea` for comments, descriptions, or other prose.
+- Avoid editor complexity when syntax support does not help the task.
 
-Do not use `CodeEditor` when:
+## Best practices
 
-- users enter ordinary short text; use `TextInput`
-- users enter long prose; use `Textarea`
-- syntax support would add complexity without helping the task
+- Match the language to the expected syntax.
+- Give the editor enough height to understand and edit the content. Never set a very small height for multi-line technical content.
+- Use `readOnly` when content remains available for review and copy, and `disabled` when the editor is unavailable.
+- Provide examples and useful validation for large structured values.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `CodeEditor` for technical text where structure matters.
-- Use `Textarea` for freeform prose or comments.
-- Use `TextInput` for short single-line values.
-- Use `readOnly` when the editor content should remain readable but not editable.
-- Use `disabled` when the editor is unavailable.
-
-## Accessibility expectations
-
-- Labels and descriptions SHOULD explain what kind of content is expected.
-- Validation feedback SHOULD identify the problem and location when possible.
-- The editor height SHOULD leave enough room for users to understand the content.
-
-## Common anti-patterns
-
-- Using a code editor for ordinary text fields.
-- Making users edit large structured payloads without examples or validation.
-- Setting a very small height for multi-line technical content.
+- Label the kind of content users need to enter.
+- Describe required structure or formatting before users start editing.
+- Make validation messages identify the problem and its location when possible.
 
 # API reference
 

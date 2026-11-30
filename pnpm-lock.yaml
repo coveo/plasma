@@ -563,6 +563,9 @@ importers:
         specifier: 7.91.0
         version: 7.91.0(@types/react@19.3.0)(react@19.3.1)
     devDependencies:
+      '@coveord/plasma-llms':
+        specifier: workspace:*
+        version: link:../llms
       '@storybook/addon-docs':
         specifier: 10.6.4
         version: 10.6.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.4(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.1))

@@ -3,35 +3,36 @@ name: Pagination
 description: Page navigation control that lets users move through a multi-page dataset with numbered pages, ellipsis, and optional first/last shortcuts.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Pagination` gives users explicit control over which page of a large dataset they are viewing. It renders a row of numbered page buttons with smart ellipsis truncation so the control stays compact even for datasets with hundreds of pages.
+The `Pagination` shows the current page and lets users move to another numbered page without displaying every page at once.
 
-## When to use it
+It truncates long page ranges with an ellipsis, so the control stays compact even for datasets with hundreds of pages.
 
-Use `Pagination` when:
+## When to use
 
-- a list, table, or grid is split across multiple pages and the user needs to navigate between them
-- the total number of pages is known at render time
-- the user benefits from being able to jump to an arbitrary page number (not just previous/next)
+- A list, table, or grid spans multiple pages.
+- The total number of pages is known.
+- Users benefit from jumping directly to a numbered page, not only to the previous or next one.
 
-## When not to use it
+## When not to use
 
-Do not use `Pagination` when:
+- For one page of results or a dataset that fits comfortably on one page, show the full list.
+- When the experience uses infinite scrolling or a load-more pattern, use that pattern instead.
+- Inside a dropdown or menu, show a scrollable list or a load-more pattern. Pagination there forces extra clicks.
 
-- infinite scroll or "load more" is the intended pattern — pagination implies discrete pages
-- there is only one page of results
-- the dataset is small enough to display in full without scrolling
-- the list lives inside a dropdown or menu — paginating there forces extra clicks; show a scrollable list or a "load more" pattern instead
+## Best practices
 
-## Decision-making guidance
+- Keep the active page in application state with `value` and `onChange`, and update it after selection, so it stays in sync with the data.
+- Show edge controls with `withEdges` when users often jump to the first or last page.
+- Increase `siblings` only when users need to jump across nearby pages. Keep `siblings` and `boundaries` low enough that the control fits on small screens.
+- Disable controls while new page data loads, to prevent conflicting requests.
+- Hide pagination when no results or only one page exists. Never leave it permanently disabled.
+- Move focus to the top of the updated content after the page changes, so keyboard and screen reader users know the page has updated.
 
-- Pagination always needs to know what page the user is on — manage that in your component's state and update it when the user clicks a page.
-- If users often need to jump several pages at once, show more page numbers around the current page.
-- If users commonly need to jump to the very first or last page, show first/last buttons at the edges.
-- Disable the pagination controls while data is loading to prevent the user from triggering conflicting requests.
+# API reference
 
 ## States
 
@@ -41,22 +42,9 @@ Do not use `Pagination` when:
 
 ## Interaction notes
 
-Clicking a page number updates the active page and SHOULD trigger a new data fetch. The current page button is visually distinguished from neighbours. Ellipsis (`…`) appears when there are more pages than can fit within `siblings` and `boundaries`.
+Clicking a page number updates the active page and SHOULD trigger a new data fetch. The current page button is visually distinguished from neighbours and gets `aria-current="page"`. Ellipsis (`…`) appears when there are more pages than can fit within `siblings` and `boundaries`.
 
-## Accessibility expectations
-
-- `Pagination` renders `<button>` elements with appropriate labels. Do not wrap the component in another `<nav>` without removing Mantine's built-in landmark to avoid nesting.
-- When the page changes, focus SHOULD move to the top of the newly loaded content so keyboard and screen-reader users know the page has updated.
-- MUST NOT disable `Pagination` permanently — if no results exist, hide it instead.
-
-## Common anti-patterns
-
-- Using `Pagination` with an uncontrolled pattern (no `value`/`onChange`) and losing sync with server state.
-- Rendering `Pagination` when `total` is `0` or `1`.
-- Keeping `Pagination` enabled while new data is loading, causing duplicate or race-condition requests.
-- Setting `siblings` or `boundaries` so high that the control spans the full width on small screens.
-
-# API reference
+`Pagination` renders a plain `div` root with `<button>` elements; it adds no navigation landmark. The previous, next, first and last controls are icon-only and have no accessible name unless one is passed through `getControlProps`.
 
 ## Props
 

@@ -1,50 +1,39 @@
 ---
 name: LastUpdated
-description: Component that displays a human-readable last-updated timestamp with default or custom formatting.
+description: Timestamp that tells users when visible data was last refreshed or synchronized.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `LastUpdated` component tells users how fresh the displayed information is.
+The `LastUpdated` helps users judge the freshness of information in dashboards, tables, monitoring views, and other async surfaces where recency affects trust.
 
-It is useful in dashboards, tables, monitoring views, and async data surfaces where recency affects trust.
+It provides a consistent label and time format that you can customize when the context requires it.
 
-## When to use it
+## When to use
 
-Use `LastUpdated` when:
+- Users need to know when visible data was last refreshed.
+- A view updates through polling or another background process.
+- Data freshness can affect a user's decision or how they read the data.
+- The freshness timestamp needs to look the same across views.
 
-- users need to know when data was last refreshed
-- the view depends on background polling or asynchronous updates
-- stale data could change user interpretation
-- the timestamp should be shown consistently across views
+## When not to use
 
-## When not to use it
+- For a business event such as creation or modification time, use regular text, a table column, or a metadata field. Those are content timestamps, not freshness indicators.
+- For static data where recency doesn't affect decisions, leave the timestamp out.
+- For a detailed history, use an audit trail.
 
-Do not use `LastUpdated` when:
+## Best practices
 
-- the timestamp refers to a business event, not UI data freshness
-- the data is static or recency does not affect decisions
-- the timestamp needs a richer audit trail
-- the value belongs in a table column or metadata field instead
+- Make sure the timestamp reflects the data currently on screen.
+- Keep the default label and format unless the context needs different wording or precision.
+- Avoid precision that doesn't help users judge freshness.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use this component specifically to show when data was last refreshed or synced — for example, in a live dashboard or a view that updates in the background.
-- For timestamps that describe a business event — like when a record was created or who last edited it — use regular text or a table column instead. Those are content timestamps, not freshness indicators.
-- The default label and date format work for most cases. Only change them if they don't fit the specific context.
-
-## Content guidance
-
-- Labels SHOULD clarify what was updated.
-- Timestamp format SHOULD match the precision users need.
-
-## Common anti-patterns
-
-- Showing last updated timestamps that do not actually reflect the visible data.
-- Using overly precise timestamps when relative freshness is enough.
-- Confusing data freshness with object modification history.
+- Name what was updated when the surrounding context isn't clear.
+- Match the timestamp precision to the decisions users need to make.
 
 # API reference
 

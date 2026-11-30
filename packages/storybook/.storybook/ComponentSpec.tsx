@@ -45,6 +45,20 @@ const splitSections = (markdown: string, level: number): Map<string, string> => 
     return sections;
 };
 
+/** Moves every heading down one level (`###` becomes `####`), ignoring code fences. */
+const demoteHeadings = (markdown: string): string => {
+    let inFence = false;
+    return markdown
+        .split('\n')
+        .map((line) => {
+            if (line.trimStart().startsWith('```')) {
+                inFence = !inFence;
+            }
+            return !inFence && /^#{1,5} /.test(line) ? `#${line}` : line;
+        })
+        .join('\n');
+};
+
 const parseSpec = (name: string): ParsedSpec => {
     const raw = specs[`../../llms/src/components/${name}.md`];
     if (raw === undefined) {
@@ -64,7 +78,9 @@ const parseSpec = (name: string): ParsedSpec => {
 
     // The page's H1 is the component name and `## Usage` holds the demo, so the spec's
     // `## When to use`, `## Best practices`… sit one level down, under `## Guidelines`.
-    const guidelines = [...subsections].map(([title, content]) => `### ${title}\n\n${content.trim()}`).join('\n\n');
+    const guidelines = [...subsections]
+        .map(([title, content]) => `### ${title}\n\n${demoteHeadings(content.trim())}`)
+        .join('\n\n');
 
     return {description, overview, guidelines};
 };

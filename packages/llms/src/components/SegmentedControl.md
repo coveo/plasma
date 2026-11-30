@@ -1,36 +1,43 @@
 ---
 name: SegmentedControl
-description: Compact toggle bar for switching between a small, fixed set of mutually exclusive views or modes.
+description: Compact control for switching immediately between a small set of mutually exclusive views or modes.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`SegmentedControl` presents a small set of mutually exclusive options in a compact pill-style bar, making it easy to switch between modes, views, or filters without a dropdown or full page navigation.
+The `SegmentedControl` keeps every option visible in a compact bar and always maintains one active selection.
 
-## When to use it
+It works best for quick view, mode, or filter changes that don't require a separate submit action or a dropdown.
 
-Use `SegmentedControl` when:
+## When to use
 
-- the user switches between 2–5 mutually exclusive views or modes (e.g. List / Grid, Day / Week / Month)
-- every option should always be visible and one is always active
-- the selection takes effect immediately without a separate submit step
+- Users switch between two to five views, modes, or filters, such as **List** and **Grid**, or **Day**, **Week**, and **Month**.
+- Every option stays visible and one is always active.
+- A selection takes effect immediately.
 
-## When not to use it
+## When not to use
 
-Do not use `SegmentedControl` when:
+- When each option reveals its own content panel, use `Tabs`. A `SegmentedControl` changes a mode or setting; `Tabs` navigate between content areas.
+- For a value submitted as part of a form or saved as data, use `Radio.Group`.
+- When no selection is a valid state, use another pattern. A `SegmentedControl` always has an active segment.
+- Avoid more than five options or labels that need to wrap. The bar becomes too wide and each segment too small.
 
-- switching between options reveals different content panels below — use `Tabs` instead. `SegmentedControl` changes a mode or setting; `Tabs` navigates between content areas.
-- the control represents a form input that is submitted as part of a form; use `Radio.Group` instead
-- there are more than ~5 options; the bar becomes too wide and individual segments too small
-- a null/empty state (no selection) is a valid choice; `SegmentedControl` always has an active segment
+## Best practices
 
-## Decision-making guidance
+- Use the control for mode changes, not navigation between content sections.
+- Keep the option set stable so users can build familiarity.
+- Disable an individual segment when its mode is temporarily unavailable, instead of removing it from view.
+- Give the control an accessible name when surrounding context doesn't provide one.
 
-- `SegmentedControl` is a view/mode switcher, not a form field. If the chosen value is being saved as data, reconsider whether `Radio.Group` is more semantically appropriate.
-- Keep labels short — single words or very short phrases — to avoid wrapping.
-- Individual options can be `disabled` to indicate unavailability without removing them from view.
+## Content guidelines
+
+- Keep labels short, such as single words or very short phrases, so they don't wrap.
+- Make each label meaningful on its own, without depending on surrounding context, so screen reader users understand it in isolation.
+- Use parallel labels with the same grammatical form, such as all nouns or all verbs.
+
+# API reference
 
 ## States
 
@@ -38,24 +45,9 @@ Do not use `SegmentedControl` when:
 - individual segment disabled
 - whole control disabled
 
-## Accessibility expectations
+## Interaction notes
 
 - `SegmentedControl` renders with `role="radiogroup"` semantics internally; individual segments behave as radio buttons.
-- The `data` labels MUST be descriptive enough to be meaningful in isolation for screen-reader users.
-
-## Content guidance
-
-- Labels SHOULD be short, parallel, and consistent in grammatical form (all nouns or all verbs, not mixed).
-- Avoid labels that depend on surrounding context to be understood.
-
-## Common anti-patterns
-
-- Using `SegmentedControl` in place of `Tabs` when the options correspond to distinct content panels — `Tabs` is the right pattern when each option has its own section of content beneath it.
-- Using `SegmentedControl` inside a form where the selected value is submitted; use `Radio.Group` for that.
-- More than 5 segments — the visual metaphor breaks down and usability drops.
-- Long labels that cause the bar to overflow or wrap awkwardly.
-
-# API reference
 
 ## Props
 

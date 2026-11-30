@@ -3,29 +3,42 @@ name: YearPickerInput
 description: Form input that opens a year-grid popover for selecting one year, multiple years, or a year range.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`YearPickerInput` lets users pick a year (or span of years) from a structured grid rather than typing a number, preventing out-of-range entries and reducing the cognitive overhead of remembering valid year values in a given context.
+The `YearPickerInput` collects year-level values without asking users for unnecessary month or day details.
 
-## When to use it
+It provides a structured grid for report years, milestones, and comparison periods, which prevents out-of-range entries and spares users from remembering which years are valid.
 
-- Filtering or scoping data to a fiscal or calendar year (e.g. "Show results from 2023").
-- Collecting a graduation year, a founding year, or any other single year value.
-- Defining a year range for a report or comparison (e.g. "Compare 2020–2024") — use `type="range"`.
+## When to use
 
-## When not to use it
+- Users need a fiscal, calendar, graduation, or founding year, for example to filter or scope data.
+- Users need a continuous span of years for reporting or comparison.
+- A year grid is easier to scan than typing an unconstrained value.
 
-- When the user needs a specific date, not just a year — use `DatePickerInput` instead.
-- When the year is always the current year or is derived from another field — remove the field and compute the value programmatically.
-- When the set of valid years is small and well-known (e.g. four specific years) — a `Select` is simpler and does not introduce a popover interaction.
+## When not to use
 
-## Decision-making guidance
+- For a specific date, or when users must also specify a month or day, use a `DatePickerInput`.
+- When the year is always the current year or is derived from other data, calculate it instead of asking users.
+- For a small fixed set of years, use a `Select`. It is simpler and doesn't add a popover interaction.
 
-- Use `type="default"` for a single year selection and `type="range"` for a contiguous year span.
-- Enable `clearable` whenever the year is optional so users can remove a previously selected value without workarounds.
-- Provide `minDate` and `maxDate` (Mantine props) to bound the selectable range and prevent logically invalid values (e.g. a birth year in the future).
+## Best practices
+
+- Use `default` for one year and `range` for a continuous span.
+- Use `multiple` only for nonconsecutive years.
+- Set `minDate` and `maxDate` when the domain limits valid years, such as no birth year in the future or no fiscal year before the company was founded.
+- Always enable `clearable` for optional fields, so users can remove a selection.
+- Always provide a visible label, with `label` or an element connected through `aria-labelledby`.
+- Use `description` for supplementary guidance and `error` for validation feedback.
+
+## Content guidelines
+
+- Use a short noun phrase for the label, such as **Report year** or **Founding year**, not an instruction.
+- Match the placeholder to the mode, such as **Pick a year** or **Pick a year range**.
+- Explain the valid year or order in validation feedback, such as **End year must be after start year**, not a generic message such as **Invalid selection**.
+
+# API reference
 
 ## Variants
 
@@ -41,26 +54,7 @@ description: Form input that opens a year-grid popover for selecting one year, m
 - In `type="range"` mode, the first click sets the start year and the second click sets the end year. Hovering previews the potential range.
 - The clear button (when `clearable` is enabled) appears inside the input once a value is selected.
 - Keyboard navigation within the popover uses arrow keys; Enter confirms, Escape closes.
-
-## Accessibility expectations
-
-- The field MUST have a visible label via `label` or an external element connected with `aria-labelledby`.
-- `description` and `error` SHOULD be used for supplementary guidance and validation feedback respectively.
 - `required` adds a visual indicator and the `aria-required` attribute.
-
-## Content guidance
-
-- Use a `placeholder` that reflects the selection mode (e.g. `"Pick a year"` or `"Pick a year range"`).
-- Labels SHOULD be noun phrases ("Report year", "Founding year") rather than instructions.
-- Error messages SHOULD be specific (e.g. "End year must be after start year") rather than generic ("Invalid selection").
-
-## Common anti-patterns
-
-- Using `YearPickerInput` when `DatePickerInput` is needed — if users must also specify month or day, `YearPickerInput` is the wrong component.
-- Omitting `clearable` on an optional year field, leaving users unable to remove a selection.
-- Leaving the year range unbounded when the domain clearly constrains it (e.g. no fiscal years before the company was founded) — always set `minDate`/`maxDate` to enforce valid ranges.
-
-# API reference
 
 ## Props
 

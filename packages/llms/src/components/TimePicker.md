@@ -3,29 +3,44 @@ name: TimePicker
 description: Form input for selecting a specific time of day in 12-hour or 24-hour format, with optional seconds.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`TimePicker` provides a structured, keyboard-friendly way to enter a time value, removing the ambiguity and format errors that come from a plain text field (e.g. "2pm", "14:00", "2:00 PM") while keeping the interaction lightweight compared to a full clock widget.
+The `TimePicker` separates a time into editable segments and provides a dropdown for selecting valid values. It removes the ambiguity and format errors of a plain text field, where users might type **2pm**, **14:00**, or **2:00 PM**.
 
-## When to use it
+It keeps time entry consistent while supporting keyboard input, constrained time ranges, and minute or second precision.
 
-- Collecting a specific time from the user (e.g. meeting start time, scheduled job time, alarm time).
-- Forms where a `DatePickerInput` captures the date portion separately and `TimePicker` captures the time portion.
-- Cases where the user likely knows the exact time they want to enter rather than needing to browse a visual representation.
+## When to use
 
-## When not to use it
+- Users know the specific time they want to enter, such as a meeting start time or a scheduled job time.
+- A form collects date and time in separate fields.
+- The workflow needs a consistent time format or bounded time range.
 
-- When the user needs to select a time range — compose two `TimePicker` instances (start/end) and validate that start precedes end.
-- When precision below the minute level is never required in practice — hide seconds to reduce cognitive load.
-- When a relative time expression ("in 2 hours", "tomorrow morning") is more useful than an absolute time — use a `Select` with predefined options instead.
+## When not to use
 
-## Decision-making guidance
+- For a time range, use two labeled `TimePicker` fields and validate that the start comes before the end.
+- For broad relative periods such as morning or evening, or relative times such as **in 2 hours**, use a `Select` with predefined options.
+- When seconds have no practical meaning, leave them out to reduce cognitive load.
 
-- Choose `format="12h"` (the default) for consumer-facing products and locales that use 12-hour time; choose `format="24h"` for technical, scientific, or international contexts.
-- Enable `withSeconds` only when seconds are actually meaningful to the use case (e.g. scheduling a precise cron job, recording a timestamp) — the additional segment adds cognitive overhead for everyday time selection.
-- Enable `clearable` whenever the time field is optional so users can remove a previously set value without reloading.
+## Best practices
+
+- Use the Plasma default 12-hour format when it matches the product context, such as consumer-facing products and locales that use 12-hour time.
+- Use 24-hour format for technical, scientific, or international contexts that require it.
+- Add seconds with `withSeconds` only when the workflow needs that precision, such as a precise cron schedule or a recorded timestamp.
+- Set `min` and `max` when only part of the day is valid.
+- Enable `clearable` for optional fields, so users can remove a value they set.
+- Always provide a visible label, with `label` or an element connected through `aria-labelledby`.
+- Show validation messages with `error`, so screen readers announce them in context.
+- When you collect both date and time, place the `DatePickerInput` before the `TimePicker` and group them under a common fieldset label.
+
+## Content guidelines
+
+- Use a short noun phrase for the label, such as **Start time** or **Scheduled time**, not an instruction such as **Choose a start time**.
+- Use the description to clarify format, time zone, or constraints when the surrounding context does not.
+- State the valid time range in validation feedback.
+
+# API reference
 
 ## States
 
@@ -39,19 +54,6 @@ description: Form input for selecting a specific time of day in 12-hour or 24-ho
 - The input uses segmented editing: clicking or tabbing into the field places the cursor in the hours, minutes, AM/PM, or seconds segment. Typing a number advances through segments automatically.
 - Arrow keys increment or decrement the value of the focused segment.
 - The clear button (when `clearable` is enabled) appears inside the input whenever a value is present.
-
-## Accessibility expectations
-
-- The field MUST have a visible label via `label` or an external element connected with `aria-labelledby`.
-- `description` SHOULD be used to communicate the expected time format if it is not obvious from context.
-- `error` SHOULD be used for validation messages so they are announced by screen readers in context.
-
-## Content guidance
-
-- Labels SHOULD be noun phrases ("Start time", "Scheduled time") rather than instructions ("Choose a start time").
-- If both date and time are collected, place `DatePickerInput` before `TimePicker` and group them under a common fieldset label to make the relationship clear.
-
-# API reference
 
 ## Props
 
