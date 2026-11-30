@@ -57,6 +57,10 @@ jobs:
             # Before the build, which regenerates the plugin skill and would hide drift
             - name: Check Claude Code plugin skill is in sync
               run: pnpm claude-plugin:check
+            - name: Type-check repository scripts
+              run: pnpm scripts:type-check
+            - name: Check component docs have a single source
+              run: pnpm component-docs:check
             - uses: ./.github/actions/build
             - name: Lint
               run: pnpm lint
