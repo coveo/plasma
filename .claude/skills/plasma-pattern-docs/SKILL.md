@@ -8,14 +8,25 @@ description: Add or update a Plasma pattern (an interaction pattern, a page temp
 A pattern describes how Plasma components work together to solve a recurring need. Each pattern ships as two files
 that say the same thing for two audiences, plus a sidebar entry and a changeset:
 
-| Audience                      | File                                               | Notes                                                     |
-| ----------------------------- | -------------------------------------------------- | --------------------------------------------------------- |
-| Agents (LLM docs, MCP server) | `packages/llms/src/patterns/<PascalName>.md`       | Picked up by the llms build and the MCP `*_pattern` tools |
-| UX designers and developers   | `packages/storybook/src/patterns/<PascalName>.mdx` | Title `Patterns/<Name>`, id `patterns-<kebab-name>`       |
-| Storybook sidebar order       | `packages/storybook/.storybook/preview.tsx`        | Add the name to the `'Patterns'` list                     |
-| Release notes                 | `.changeset/*.md`                                  | `@coveord/plasma-llms`: `minor` (use `changesets-author`) |
+| Audience                      | File                                                              | Notes                                                                                 |
+| ----------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Audience                      | File                                                              | Notes                                                                                 |
+| ---                           | ---                                                               | ---                                                                                   |
+| Agents (LLM docs, MCP server) | `packages/llms/src/patterns/<PascalName>.md`                      | Flat folder for every kind. Picked up by the llms build and the MCP `*_pattern` tools |
+| UX designers and developers   | `packages/storybook/src/patterns/<group-folder>/<PascalName>.mdx` | Title `Patterns/<Group>/<Name>`, id `patterns-<kebab-name>`                           |
+| Storybook sidebar order       | `packages/storybook/.storybook/preview.tsx`                       | Add the name to its group's list under `'Patterns'`                                   |
+| Release notes                 | `.changeset/*.md`                                                 | `@coveord/plasma-llms`: `minor` (use `changesets-author`)                             |
 
-The existing `NavigateWithLinks.md` / `NavigateWithLinks.mdx` pair is the reference for structure and tone.
+Storybook groups patterns by kind, in this order:
+
+| Kind                | `<Group>` in the title | `<group-folder>`        |
+| ------------------- | ---------------------- | ----------------------- |
+| Experience          | `Experiences`          | `experiences/`          |
+| Page template       | `Page templates`       | `page-templates/`       |
+| Interaction pattern | `Interaction patterns` | `interaction-patterns/` |
+
+A group shows in the sidebar once it has a page. The existing `NavigateWithLinks.md` /
+`interaction-patterns/NavigateWithLinks.mdx` pair is the reference for structure and tone.
 
 ## Rules of the workflow
 
@@ -24,9 +35,8 @@ The existing `NavigateWithLinks.md` / `NavigateWithLinks.mdx` pair is the refere
   example a "Milestone 1" view). Do not import evidence, page counts, open questions or "In the product" content.
 - **Links only to what exists.** A pattern, page template or experience that is not in the repo yet is written as
   plain text, not a link. Link it when it lands.
-- **Folders.** The llms build reads only the top level of `packages/llms/src/patterns/`. Interaction patterns live
-  there. Page templates and experiences need subfolder support in `packages/llms/src/build.ts` first; add it in the
-  first PR that needs it, not before.
+- **Folders.** Storybook pages go in their group's folder. The LLM specs stay flat in `packages/llms/src/patterns/`:
+  the llms build reads only that folder's top level, and agents find patterns by name, so no build change is needed.
 
 ## The agent spec (`.md`)
 
@@ -44,7 +54,7 @@ relevance). Then, in this order, keeping the sections that apply:
 
 ## The Storybook page (`.mdx`)
 
-- `<Meta title="Patterns/<Name>" id="patterns-<kebab-name>" />`, then a `Header` with `p={0}` and a one-line
+- `<Meta title="Patterns/<Group>/<Name>" id="patterns-<kebab-name>" />`, then a `Header` with `p={0}` and a one-line
   `description`.
 - Same sections as the spec, in plain language: rules are bold lead-ins (**Sub-tabs only appear inside a tab.**)
   rather than MUST/SHOULD, and contractions are fine ("don't").
