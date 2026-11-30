@@ -122,10 +122,11 @@ export const LayersDemo = () => (
     <Box
         my="md"
         p="lg"
-        bg="var(--mantine-color-gray-0)"
         style={{
             border: `1px solid ${line}`,
             borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
             backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
             backgroundSize: '18px 18px',
         }}
