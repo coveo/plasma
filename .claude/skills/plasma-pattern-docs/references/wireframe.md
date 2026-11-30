@@ -148,10 +148,11 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
     <Box
         my="md"
         p="lg"
-        bg="var(--mantine-color-gray-0)"
         style={{
             border: `1px solid ${line}`,
             borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
             backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
             backgroundSize: '18px 18px',
         }}
@@ -236,6 +237,11 @@ so with `withinPortal={false}` the modal and its overlay stay inside the drawing
     lockScroll={false}
     closeOnEscape={false}
     transitionProps={{duration: 0}}
+    xOffset={16}
+    yOffset={16}
+    // The inner layer is fixed with no `left`, so without this it starts where the modal sits in the page flow, after
+    // the sidebar, and the modal isn't centered in the frame.
+    styles={{inner: {left: 0, right: 0}}}
 >
     <Modal.Overlay />
     <Modal.Content>
@@ -260,3 +266,5 @@ so with `withinPortal={false}` the modal and its overlay stay inside the drawing
 - Don't use the `title` prop: it renders an `h2`, which shows up in the docs page's table of contents.
 - Cancel is always `Button.Tertiary`.
 - Let the user reopen it: wire a button on the page underneath (for example **Action**) to `setOpened(true)`.
+- Check that the modal is centered in the frame at the docs' real width (inside the Storybook shell, not only the
+  iframe URL): the frame is narrower there.
