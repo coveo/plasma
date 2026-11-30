@@ -70,7 +70,15 @@ const preview: Preview = {
                         'Overlays',
                     ],
                     'Patterns',
-                    ['Overview', 'Navigate with links', 'Tabs and sub-tabs'],
+                    [
+                        'Overview',
+                        // Same order as the pattern artifact: experiences use page templates, which use interaction
+                        // patterns. A group shows up once it has a page.
+                        'Experiences',
+                        'Page templates',
+                        'Interaction patterns',
+                        ['Navigate with links', 'Tabs and sub-tabs'],
+                    ],
                     'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
                     '*',
