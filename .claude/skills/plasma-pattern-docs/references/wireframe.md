@@ -14,7 +14,8 @@ Administration Console screen, not a realistic one.
 | Size       | Frame `maw={560}`, `aspectRatio: '4 / 3'`, centered on a dotted background.                                                      |
 | Type       | Small and quiet: `Header variant="secondary"`, `Tabs.Tab fz="xs"`, `Button size="xs"`, section titles `Text size="xs" fw={500}`. |
 | Actions    | The page's primary action, in the `Header`, is `Button.Primary`. Actions deeper in the content are `Button.Secondary`.           |
-| Colors     | Tokens, not the Storybook primary (blue): wrap the demo in `WireframeTheme`. Use theme variables so it works in light and dark.  |
+| Colors     | Tokens, not the Storybook primary (blue): wrap the demo in `WireframeTheme`.                                                     |
+| Theme      | Always light. The products have no dark mode, so the wireframe stays light when the docs switch to dark.                         |
 | A11y       | The frame has `role="img"` and an `aria-label` that describes the drawing in one sentence.                                       |
 
 ## Color tokens
@@ -32,24 +33,36 @@ blue, so `WireframeTheme` switches the primary color to `new` at shade 6 for the
 `--mantine-primary-color-filled` and `--coveo-color-text-primary` at the page root, so they are overridden on the
 wrapper too; `Button.Secondary` reads `--coveo-color-text-primary`.
 
+To stay light, `WireframeTheme` sets the theme's light-mode variables (from `plasmaCSSVariablesResolver`) on the
+wrapper, with `data-mantine-color-scheme="light"` and `color-scheme: light`. This works for the components used here
+(`Header`, `Tabs`, `Button`, `Text`, `InfoToken`) because their colors come from theme variables. If you add another
+component, check it with the docs in dark mode: a component with dark-only CSS rules may need its variables set too.
+
 ## Building blocks
 
-Copy these exports into the `.mdx` file, after the imports. Import `Box`, `Group`, `Stack`, `MantineThemeProvider`
-and `useMantineTheme` from `@coveord/plasma-mantine`.
+Copy these exports into the `.mdx` file, after the imports. Import `Box`, `Group`, `Stack`, `MantineThemeProvider`,
+`plasmaCSSVariablesResolver` and `useMantineTheme` from `@coveord/plasma-mantine`.
 
 ```jsx
 export const WireframeTheme = ({children}) => {
-    // The wireframe uses the `new` theme color, which is the accent teal of @coveord/plasma-tokens, at shade 6.
-    const theme = useMantineTheme();
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
     return (
-        <MantineThemeProvider theme={{...theme, primaryColor: 'new', primaryShade: 6}}>
+        <MantineThemeProvider theme={theme}>
             <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
                 style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
                     '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
-                    '--coveo-color-text-primary': 'light-dark(var(--mantine-color-new-6), var(--mantine-color-new-4))',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
                 }}
             >
                 {children}
@@ -134,6 +147,7 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
     <Box
         my="md"
         p="lg"
+        bg="var(--mantine-color-gray-0)"
         style={{
             border: `1px solid ${line}`,
             borderRadius: 8,

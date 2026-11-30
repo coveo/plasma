@@ -63,5 +63,6 @@ relevance). Then, in this order, keeping the sections that apply:
 3. `pnpm turbo run test --filter=@coveord/plasma-llms --filter=@coveord/plasma-mcp-server`.
 4. `pnpm lint` (set `OXLINT_TSGOLINT_DANGEROUSLY_SUPPRESS_PROGRAM_DIAGNOSTICS=true` if it reports an invalid tsconfig).
 5. Open the page in Storybook (`/iframe.html?viewMode=docs&id=patterns-<kebab-name>--docs`) and check it in **light
-   and dark** mode. The docs theme is stored in `localStorage['mantine-color-scheme-value']`; put it back afterwards.
-   Click every tab or control in the wireframe.
+   and dark** mode: the page text follows the docs theme, but the wireframe must stay light in both. The docs theme is
+   stored in `localStorage['mantine-color-scheme-value']`; put it back afterwards. Click every tab or control in the
+   wireframe.
