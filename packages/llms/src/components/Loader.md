@@ -50,7 +50,7 @@ Key props relevant to Plasma usage patterns:
 
 **`color`** `string` · optional — Mantine color key or CSS color value; defaults to the theme's primary color.
 
-**`type`** `'oval' | 'bars' | 'dots'` · optional · default: `'oval'` — Visual style of the spinner.
+**`type`** `'circle' | 'oval' | 'bars' | 'dots'` · optional · default: `'circle'` — Visual style of the spinner.
 
 ## Usage
 

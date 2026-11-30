@@ -83,7 +83,7 @@ function Example() {
                 label="Private access"
                 description="Only you can use this configuration."
                 disabled
-                disabledTooltip="You MUST upgrade your plan to use private access."
+                disabledTooltip="Upgrade your plan to use private access."
             />
         </Radio.Group>
     );

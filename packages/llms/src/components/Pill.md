@@ -29,7 +29,6 @@ It is the building block for tag inputs, multiselect fields, and filter chips in
 - Prefer `MultiSelect` over a hand-built `PillsInput` when users choose values from a known list.
 - Show the remove button only when users can remove the value. Never show it in read-only or display-only contexts.
 - Always connect `onRemove` when `withRemoveButton` is enabled, so the button isn't a no-op.
-- Give each remove button a label that identifies its value, such as **Remove Python**, through `removeButtonProps`.
 - Keep pills inside an input keyboard reachable. The parent `PillsInput` usually handles focus.
 
 ## Content guidelines

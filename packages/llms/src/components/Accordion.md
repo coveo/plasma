@@ -90,9 +90,11 @@ function Example() {
                 <Accordion.Panel>Configure the project name, description, and visibility settings.</Accordion.Panel>
             </Accordion.Item>
 
-            <Accordion.Item value="readonly">
-                <Accordion.ControlDisabled>Always visible section</Accordion.ControlDisabled>
-                <Accordion.Panel>This content is always visible and cannot be collapsed.</Accordion.Panel>
+            <Accordion.Item value="billing">
+                <Accordion.ControlDisabled>Billing (managed by your organization)</Accordion.ControlDisabled>
+                <Accordion.Panel>
+                    Users can't open this panel: its control has no chevron and doesn't respond to clicks.
+                </Accordion.Panel>
             </Accordion.Item>
         </Accordion>
     );

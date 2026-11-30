@@ -70,7 +70,7 @@ Key props relevant to Plasma usage patterns:
 
 **`rows`** `number` · optional — Fixed number of visible text lines (ignored when `autosize` is true).
 
-**`resize`** `'none' | 'both' | 'horizontal' | 'vertical'` · optional · default: `'both'` — Controls the CSS resize handle.
+**`resize`** `'none' | 'both' | 'horizontal' | 'vertical'` · optional · default: `'none'` — Controls the CSS resize handle.
 
 **`placeholder`** `string` · optional — Hint text shown when the field is empty.
 
