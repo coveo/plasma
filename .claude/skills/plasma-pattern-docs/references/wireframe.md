@@ -253,7 +253,7 @@ so with `withinPortal={false}` the modal and its overlay stay inside the drawing
     styles={{inner: {left: 0, right: 0}}}
 >
     <Modal.Overlay />
-    <Modal.Content>
+    <Modal.Content aria-label="Title">
         <Modal.Header>
             <Text size="sm" fw={500}>
                 Title
