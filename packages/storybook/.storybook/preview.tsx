@@ -76,6 +76,7 @@ const preview: Preview = {
                         // patterns. A group shows up once it has a page.
                         'Experiences',
                         'Page templates',
+                        ['Live editor page'],
                         'Interaction patterns',
                         ['Navigate with links'],
                     ],

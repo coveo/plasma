@@ -1,0 +1,256 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {
+    Box,
+    Button,
+    Group,
+    Header,
+    MantineThemeProvider,
+    plasmaCSSVariablesResolver,
+    SimpleGrid,
+    Slider,
+    Stack,
+    StickyFooter,
+    Text,
+    useMantineTheme,
+} from '@coveord/plasma-mantine';
+import {IconChevronLeft} from '@coveord/plasma-react-icons';
+import {useState} from 'react';
+
+export const WireframeTheme = ({children}) => {
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
+    return (
+        <MantineThemeProvider theme={theme}>
+            <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
+                style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
+                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
+                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
+                }}
+            >
+                {children}
+            </Box>
+        </MantineThemeProvider>
+    );
+};
+
+export const line = 'var(--mantine-color-default-border)';
+
+export const Bar = ({w, h = 8, c = line, radius = 4}) => (
+    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
+);
+
+export const SchematicSideBar = () => (
+    <Stack
+        w="18%"
+        gap={8}
+        p="sm"
+        style={{
+            flex: 'none',
+            background:
+                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
+        }}
+    >
+        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
+        {[3, 3, 2].map((count, section) => (
+            <Stack key={section} gap={8} mt="xs">
+                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
+                {Array.from({length: count}, (_, i) =>
+                    section === 0 && i === 1 ? (
+                        <Box
+                            key={i}
+                            p={6}
+                            mx={-6}
+                            style={{
+                                borderRadius: 6,
+                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
+                            }}
+                        >
+                            <Bar w="60%" c="var(--mantine-color-new-3)" />
+                        </Box>
+                    ) : (
+                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
+                    ),
+                )}
+            </Stack>
+        ))}
+    </Stack>
+);
+
+export const Wireframe = ({label, withSideBar = true, footer, bare = false, children}) => (
+    <Box
+        my="md"
+        p="lg"
+        style={{
+            border: `1px solid ${line}`,
+            borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
+            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+        }}
+    >
+        <Group
+            role="img"
+            aria-label={label}
+            gap={0}
+            align="stretch"
+            wrap="nowrap"
+            bg="var(--mantine-color-body)"
+            maw={560}
+            mx="auto"
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
+        >
+            {withSideBar && <SchematicSideBar />}
+            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
+                <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                    <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                    <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                </Group>
+                {bare ? (
+                    children
+                ) : (
+                    <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
+                        {children}
+                    </Stack>
+                )}
+                {footer}
+            </Stack>
+        </Group>
+    </Box>
+);
+
+export const SchematicField = ({w}) => (
+    <Stack gap={4}>
+        <Bar w={60} h={5} c="var(--mantine-color-dimmed)" />
+        <Box h={20} px={6} display="flex" style={{alignItems: 'center', border: `1px solid ${line}`, borderRadius: 4}}>
+            <Bar w={w} h={5} />
+        </Box>
+    </Stack>
+);
+
+export const ProductCard = () => (
+    <Stack gap={4} p={4} bg="var(--mantine-color-body)" style={{border: `1px solid ${line}`, borderRadius: 6}}>
+        <Box bg="var(--mantine-color-default-hover)" style={{aspectRatio: '4 / 3', borderRadius: 4}} />
+        <Bar w="80%" h={5} />
+        <Bar w="50%" h={5} c="var(--mantine-color-dimmed)" />
+    </Stack>
+);
+
+export const LiveEditorDemo = () => {
+    const [count, setCount] = useState(8);
+    return (
+        <Wireframe
+            label="Live editor page: no side navigation, a back link and title, a form column on the left with its own footer, and a live preview on the right."
+            withSideBar={false}
+            bare
+        >
+            <Group gap="sm" px="md" py={8} style={{borderBottom: `1px solid ${line}`}}>
+                <Group gap={2} c="var(--mantine-color-new-6)">
+                    <IconChevronLeft size={12} />
+                    <Text size="xs" c="inherit">
+                        Back
+                    </Text>
+                </Group>
+                <Text size="sm" fw={600}>
+                    Title
+                </Text>
+            </Group>
+            <Group gap={0} align="stretch" wrap="nowrap" style={{flex: 1, minHeight: 0}}>
+                <Stack gap={0} w="34%" style={{flex: 'none', borderRight: `1px solid ${line}`}}>
+                    <Stack gap="xs" p="sm" style={{flex: 1, minHeight: 0, overflow: 'hidden'}}>
+                        <Text size="xs" fw={500}>
+                            Group title
+                        </Text>
+                        <Stack gap={6}>
+                            <Bar w={60} h={5} c="var(--mantine-color-dimmed)" />
+                            <Slider
+                                size="xs"
+                                min={4}
+                                max={8}
+                                step={1}
+                                value={count}
+                                onChange={setCount}
+                                label={null}
+                                aria-label="Number of products in the preview"
+                            />
+                        </Stack>
+                        <SchematicField w="70%" />
+                        <SchematicField w="40%" />
+                        <Text size="xs" fw={500} mt={4}>
+                            Group title
+                        </Text>
+                        <SchematicField w="60%" />
+                    </Stack>
+                    <StickyFooter borderTop px="sm" py={6} gap="xs">
+                        <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                        <Button.Primary size="xs">Publish</Button.Primary>
+                    </StickyFooter>
+                </Stack>
+                <Stack gap="sm" p="sm" bg="var(--mantine-color-gray-0)" style={{flex: 1, minWidth: 0}}>
+                    <Group justify="space-between">
+                        <Text size="xs" fw={500}>
+                            Preview
+                        </Text>
+                        <Bar w={70} h={6} />
+                    </Group>
+                    <SimpleGrid cols={4} spacing="xs">
+                        {Array.from({length: count}, (_, i) => (
+                            <ProductCard key={i} />
+                        ))}
+                    </SimpleGrid>
+                </Stack>
+            </Group>
+        </Wireframe>
+    );
+};
+
+<Meta title="Patterns/Page templates/Live editor page" id="patterns-live-editor-page" />
+
+<Header p={0} description="Edit on one side and see what end users would get on the other.">
+    Live editor page
+</Header>
+
+## Summary
+
+The user edits a rule or a configuration on one side and watches what end users would get change on the other, then
+saves or publishes it.
+
+<Unstyled>
+    <WireframeTheme>
+        <LiveEditorDemo />
+    </WireframeTheme>
+    <Text size="sm" c="dimmed" ta="center" mb="md">
+        The form on the left has its own footer. The preview on the right refreshes as the form changes.
+    </Text>
+</Unstyled>
+
+## When to use
+
+Use this when the user needs to see the result change while they edit: a rule and the products it affects, or an
+interface and how it renders.
+
+## When not to use
+
+- There's nothing to show beside the form: use the Form page, or the Edit page when the item has a Detail page with
+  tabs.
+
+## Related
+
+Components: `Header`, `StickyFooter`, `Button`.
