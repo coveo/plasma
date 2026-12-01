@@ -24,7 +24,7 @@ description: Floating panel (popup, flyout, dropdown panel) opened by clicking a
 ## Best practices
 
 - Always open a popover from a `Button` or an `ActionIcon`, not from a `Badge` or plain text.
-- Keep content the user needs to finish the task out of a popover, because an outside click closes it and discards input. Use inline content or a `Modal`.
+- Don't include content the user needs to finish the task in a popover; use inline content or a `Modal`, because an outside click closes it and discards input.
 - Do not open another `Popover` or a `Modal` from a popover, because stacked overlays lose focus and dismissal order. Use a `Modal` in place of the popover.
 - Add a `CloseButton` when the dropdown holds inputs or buttons.
 
