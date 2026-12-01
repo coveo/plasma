@@ -151,7 +151,7 @@ export const SchematicTable = () => (
 );
 
 // The frame: dotted background, then a 4:3 screen with the sidebar, the top bar and the page.
-export const Wireframe = ({label, withSideBar = true, children}) => (
+export const Wireframe = ({label, withSideBar = true, withTopBar = true, children}) => (
     <Box
         my="md"
         p="lg"
@@ -184,10 +184,12 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
         >
             {withSideBar && <SchematicSideBar />}
             <Stack gap={0} style={{flex: 1, minWidth: 0}}>
-                <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
-                    <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
-                    <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
-                </Group>
+                {withTopBar && (
+                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                    </Group>
+                )}
                 <Stack gap="sm" px="md" py="sm">
                     {children}
                 </Stack>
@@ -224,7 +226,7 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
 ```
 
 Hide the sidebar (`withSideBar={false}`) for screens the product shows without navigation, such as a full-page
-form.
+form. Also hide the top bar (`withTopBar={false}`) for pages outside the product shell, such as the Boundaries page.
 
 ## A modal in the wireframe
 
