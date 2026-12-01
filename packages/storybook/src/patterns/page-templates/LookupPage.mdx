@@ -1,0 +1,224 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {
+    Anchor,
+    Box,
+    Button,
+    Group,
+    Header,
+    MantineThemeProvider,
+    plasmaCSSVariablesResolver,
+    Stack,
+    Text,
+    TextInput,
+    useMantineTheme,
+} from '@coveord/plasma-mantine';
+
+export const WireframeTheme = ({children}) => {
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
+    return (
+        <MantineThemeProvider theme={theme}>
+            <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
+                style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
+                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
+                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
+                }}
+            >
+                {children}
+            </Box>
+        </MantineThemeProvider>
+    );
+};
+
+export const line = 'var(--mantine-color-default-border)';
+
+export const Bar = ({w, h = 8, c = line, radius = 4}) => (
+    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
+);
+
+export const SchematicSideBar = () => (
+    <Stack
+        w="18%"
+        gap={8}
+        p="sm"
+        style={{
+            flex: 'none',
+            background:
+                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
+        }}
+    >
+        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
+        {[3, 3, 2].map((count, section) => (
+            <Stack key={section} gap={8} mt="xs">
+                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
+                {Array.from({length: count}, (_, i) =>
+                    section === 0 && i === 1 ? (
+                        <Box
+                            key={i}
+                            p={6}
+                            mx={-6}
+                            style={{
+                                borderRadius: 6,
+                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
+                            }}
+                        >
+                            <Bar w="60%" c="var(--mantine-color-new-3)" />
+                        </Box>
+                    ) : (
+                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
+                    ),
+                )}
+            </Stack>
+        ))}
+    </Stack>
+);
+
+export const Wireframe = ({label, withSideBar = true, withTopBar = true, footer, bare = false, children}) => (
+    <Box
+        my="md"
+        p="lg"
+        style={{
+            border: `1px solid ${line}`,
+            borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
+            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+        }}
+    >
+        <Group
+            role="img"
+            aria-label={label}
+            gap={0}
+            align="stretch"
+            wrap="nowrap"
+            bg="var(--mantine-color-body)"
+            maw={560}
+            mx="auto"
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
+        >
+            {withSideBar && <SchematicSideBar />}
+            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
+                {withTopBar && (
+                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                    </Group>
+                )}
+                {bare ? (
+                    children
+                ) : (
+                    <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
+                        {children}
+                    </Stack>
+                )}
+                {footer}
+            </Stack>
+        </Group>
+    </Box>
+);
+
+export const LookupPageDemo = () => (
+    <Wireframe
+        bare
+        label="Lookup page, landing: side navigation, no page header, an empty state centered on the page: on the left, a title, a short explanation, a help link, then a label, a hint, one input and an Inspect button; on the right, an illustration."
+    >
+        <Stack justify="center" px="md" style={{flex: 1}}>
+            <Group gap="md" wrap="nowrap" align="center" p="md" style={{border: `1px solid ${line}`, borderRadius: 8}}>
+                <Stack gap="md" style={{flex: 1, minWidth: 0}}>
+                    <Stack gap={8}>
+                        <Text size="sm" fw={500}>
+                            Title
+                        </Text>
+                        <Bar w="90%" h={6} />
+                        <Bar w="60%" h={6} />
+                        <Anchor size="xs" component="span">
+                            Where to find the ID ›
+                        </Anchor>
+                    </Stack>
+                    <Stack gap={6}>
+                        <Bar w="25%" h={6} />
+                        <Bar w="65%" h={5} c="var(--mantine-color-default-hover)" />
+                        <Group gap="xs" wrap="nowrap">
+                            <TextInput size="xs" aria-label="ID" style={{flex: 1}} />
+                            <Button.Primary size="xs">Inspect</Button.Primary>
+                        </Group>
+                    </Stack>
+                </Stack>
+                <Box
+                    w="30%"
+                    style={{
+                        flex: 'none',
+                        aspectRatio: '1',
+                        borderRadius: 8,
+                        backgroundColor: 'var(--mantine-color-new-0)',
+                        border: '1px solid var(--mantine-color-new-1)',
+                    }}
+                />
+            </Group>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Lookup page" id="patterns-lookup-page" />
+
+<Header p={0} description="Give one identifier to see what happened.">
+    Lookup page
+</Header>
+
+## Summary
+
+The user gives one identifier, such as a search ID or a conversation ID, to open a detailed account of what happened.
+This page template covers the landing only: what the user sees after the lookup differs from one tool to the other.
+
+<Unstyled>
+    <WireframeTheme>
+        <LookupPageDemo />
+    </WireframeTheme>
+    <Text size="sm" c="dimmed" ta="center" mb="md">
+        Landing. No page header: an empty state explains what the ID is and where to find it, and holds the input. The
+        illustration sits beside the text.
+    </Text>
+</Unstyled>
+
+## When to use
+
+Use this when the user has one identifier, such as a search ID or a conversation ID, and wants to know what happened.
+
+## When not to use
+
+- The user starts from filters, not from an identifier: use the Browse page.
+
+## After the lookup
+
+The result is not part of this page template. The two lookup tools show it differently: the Conversation Inspector
+opens a separate page with a table of turns and a setup card, and the Relevance Inspector stays on the same page with
+the execution steps beside the results. Two rules hold in both:
+
+- The result has the identifier in its URL, so it can be reloaded and shared.
+- The result offers a way back to the landing: a breadcrumb in the Conversation Inspector, an "Inspect new query"
+  button in the Relevance Inspector.
+
+## Related
+
+Components: `EmptyState`, `TextInput`, `Button`.
