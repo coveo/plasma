@@ -10,10 +10,19 @@
 }
 
 .tableContainer {
+    position: relative;
     background-color: var(--mantine-color-body);
-    border: 1px solid var(--mantine-color-default-border);
     overflow: clip;
     border-radius: var(--mantine-radius-default);
+
+    &::before {
+        content: '';
+        z-index: 0;
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--mantine-color-default-border);
+        border-radius: var(--mantine-radius-default);
+    }
 }
 
 .header {
@@ -24,22 +33,18 @@
     transition-duration: var(--coveo-transition-duration);
     z-index: 1;
 
+    &:empty {
+        display: none;
+    }
+
     &::before {
         content: '';
         position: absolute;
-        left: 0;
-        right: 0;
-        top: -1px;
-        border-top: 1px solid var(--mantine-color-default-border);
-    }
-
-    &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        border-bottom: 1px solid var(--mantine-color-default-border);
+        overflow: hidden;
+        inset: 0;
+        border: 1px solid var(--mantine-color-default-border);
+        border-top-left-radius: var(--mantine-radius-default);
+        border-top-right-radius: var(--mantine-radius-default);
     }
 }
 
@@ -136,7 +141,7 @@
     color: var(--mantine-color-text);
     font-weight: var(--coveo-fw-bold);
     font-size: var(--mantine-font-size-sm);
-    background-color: var(--mantine-color-gray-1);
+    background-color: var(--coveo-app-background);
 
     &[data-control='true'] {
         @mixin hover {
