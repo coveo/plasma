@@ -3,47 +3,38 @@ name: Input
 description: Base input wrapper and sub-components for building custom form fields.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Input` family provides shared form-field structure and small contextual help patterns for labels, descriptions, placeholders, and errors.
+The `Input` family provides the shared form-field structure behind Plasma inputs: labels, descriptions, placeholders, errors, and the wrapper that arranges them.
 
-To add short optional help next to a label, use `ContextualHelp` inside the `label` prop.
+Use its sub-components to build custom fields that stay consistent with Plasma form styling.
 
-## When to use it
+## When to use
 
-Use `Input` sub-components when:
+- You compose a custom form field that follows the Plasma input structure.
+- Descriptions, errors, or placeholders need to align with Mantine input patterns.
+- A custom field needs to stay consistent with Plasma form styling.
 
-- composing custom form fields that should follow Plasma input structure
-- descriptions, errors, or placeholders need to align with Mantine input patterns
-- a custom field should remain consistent with Plasma form styling
+## When not to use
 
-## When not to use it
+- If a dedicated input such as `TextInput`, `Select`, or `PasswordInput` already provides the structure you need, use it instead of composing a custom field.
+- For broader form-level guidance or warnings, use an `Alert`.
+- Never use `Input.LabelInfo`, which is deprecated. To add short optional help next to a label, put a `ContextualHelp` with `ml="xxs"` inside the `label` prop instead.
 
-Do not use `Input.LabelInfo`: it is deprecated. Use `ContextualHelp` with `ml="xxs"` inside the `label` prop instead.
+## Best practices
 
-## Decision-making guidance
-
-- Use field descriptions for guidance users should read before entering a value.
+- Use field descriptions for guidance users need to read before they enter a value.
 - Use `ContextualHelp` inside the `label` prop for optional clarifying context.
-- Use `Alert` for broader form-level guidance or warnings.
-- Use component-specific inputs such as `TextInput`, `Select`, or `PasswordInput` when they already provide the needed structure.
+- Keep required guidance visible instead of hiding it in a tooltip.
+- Associate error text with the field through the input component.
 
-## Accessibility expectations
+## Content guidelines
 
-- Labels MUST clearly identify the field.
-- Required guidance SHOULD remain visible instead of hidden in a tooltip.
-- Error text SHOULD be associated with the field through the input component.
-
-## Content guidance
-
-- Descriptions SHOULD explain expected input, constraints, or consequences.
-- Error text SHOULD explain what is wrong and how to fix it.
-
-## Common anti-patterns
-
-- Composing custom fields when a dedicated input component exists.
+- Always write labels that clearly identify the field.
+- Use descriptions to explain the expected input, constraints, or consequences.
+- Write error text that says what is wrong and how to fix it.
 
 # API reference
 

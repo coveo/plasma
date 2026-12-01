@@ -1,68 +1,54 @@
 ---
 name: DatePickerInput
-description: Form input that opens a calendar popover for selecting a single date, multiple dates, or a date range.
+description: Calendar input for selecting one date, multiple dates, or a continuous date range.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`DatePickerInput` lets users pick a date or date range from a calendar — so they don't have to type it manually and risk entering the wrong format.
+The `DatePickerInput` lets users select calendar dates without entering a date format manually, so they don't risk typing the wrong format.
 
-## When to use it
+It supports common date shortcuts, constrained date ranges, and different selection modes in the same familiar input pattern.
 
-- Collecting a single date from the user (e.g. event date, due date, birth date).
-- Collecting multiple individual dates that are not necessarily consecutive.
-- Collecting a date range (e.g. a report period, a booking window, a filter interval).
-- Providing common date shortcuts (Today, last week, last 7 days) via presets alongside the calendar.
+## When to use
 
-## When not to use it
+- Users need to select a specific calendar date, such as an event date or a due date.
+- Users need several individual dates or a continuous date range, such as a report period or a filter interval.
+- Common date or range presets, such as **Today** or **Last 7 days**, can make repeated selections faster.
 
-- When the user only needs to select a month — use `MonthPickerInput` instead.
-- When the user only needs to select a year — use `YearPickerInput` instead.
-- When the date is relative rather than absolute (e.g. "last 30 days") and the user doesn't need to pick exact dates — use a `Select` with predefined options.
+## When not to use
 
-## Decision-making guidance
+- For month-level selection, use a `MonthPickerInput`.
+- For year-level selection, use a `YearPickerInput`.
+- For a small set of relative periods that never requires exact dates, use a `Select` with predefined options.
 
-- Use `type="default"` (single date) for point-in-time selections.
-- Use `type="range"` for interval selections; pair it with `numberOfColumns={2}` to show two months side-by-side, making range selection easier.
-- Supply `presets` when users frequently choose well-known dates or intervals (Today, last week, this month); this reduces interaction cost significantly for power users.
-- Use `columnsToScroll={1}` with `type="range"` so users can step one month at a time while keeping the two-month view.
-- `clearable` SHOULD be enabled whenever the date is optional so users can remove a previously set value.
+## Best practices
 
-## Variants
+- Match `type` to the task: `default` for one date, `multiple` for separate dates, and `range` for an interval.
+- Show two months in range mode with `numberOfColumns={2}` when comparing adjacent dates helps users complete the selection. Add `columnsToScroll={1}` so users can step one month at a time while keeping the two-month view.
+- Never set `numberOfColumns` without `type="range"`; the multi-column layout only helps when selecting a range.
+- Limit selectable dates with `minDate` and `maxDate` when the domain has clear boundaries.
+- Always enable `clearable` for optional fields so users can remove a selection.
+- Offer presets only for frequently used dates or ranges.
+- Always give the input a visible label, with `label` or an external label connected through `aria-labelledby`.
+- Use `description` for supplementary information and `error` for validation feedback, so they render in accessible positions relative to the input.
 
-`type` controls selection behaviour:
+## Content guidelines
 
-- `'default'` — single date selection.
-- `'multiple'` — multiple individual dates.
-- `'range'` — continuous date range with start and end.
+- Use a short noun phrase for the label, such as **Due date** or **Report period**, not an instruction such as **Select a start date**.
+- Use placeholder text that reflects the selection mode, such as **Pick a date** or **Pick a date range**.
+- Explain how to correct an invalid selection, such as **End date must be after start date**, not a vague message such as **Invalid date**.
+
+# API reference
 
 ## Interaction notes
 
 - The calendar popover opens when the user focuses or clicks the input.
+- The calendar popover is keyboard-navigable: arrow keys move between days, Enter confirms selection, Escape closes the popover.
 - In `type="range"` mode, the first click sets the start date and the second click sets the end date. Hovering between clicks previews the potential range.
 - Preset buttons (when provided) appear beside the calendar and fill the range on click.
 - The clear button appears inside the input when a value is set and `clearable` is enabled.
-
-## Accessibility expectations
-
-- The input MUST have a visible label; use `label` or connect an external label with `aria-labelledby`.
-- `description` and `error` props SHOULD be used to communicate supplementary information and validation feedback respectively — these are rendered in accessible positions relative to the input.
-- The calendar popover is keyboard-navigable: arrow keys move between days, Enter confirms selection, Escape closes the popover.
-
-## Content guidance
-
-- Use a `placeholder` that indicates the expected format (e.g. `"Pick a date"`) so users understand what the field expects before interacting.
-- Labels SHOULD use noun phrases rather than instructions (e.g. "Start date" not "Select a start date").
-- Error messages SHOULD be specific: "Start date must be before end date" rather than "Invalid date".
-
-## Common anti-patterns
-
-- Setting `numberOfColumns` without `type="range"` — the multi-column layout is only useful when selecting a range.
-- Omitting `clearable` on an optional date field, forcing users to reload or use workarounds to remove a value.
-
-# API reference
 
 ## Props
 

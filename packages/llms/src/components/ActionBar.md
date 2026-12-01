@@ -3,42 +3,36 @@ name: ActionBar
 description: Floating bar, fixed to the bottom of the viewport, that shows the selection count and the actions available for the current selection.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`ActionBar` keeps bulk actions within reach while users select items, for example rows of a table. It appears when a selection exists and lets users act on it or clear it without scrolling back to a toolbar.
+The `ActionBar` appears at the bottom of the viewport when users select items, such as table rows. It keeps bulk actions within reach while users scroll, and lets them clear the selection in one click.
 
-## When to use it
+## When to use
 
 - Users select one or more items and need actions that apply to the whole selection.
 - The list is long enough that a toolbar at the top would scroll out of view.
 
-## When not to use it
+## When not to use
 
-- Actions apply to a single item only; use row or card actions instead.
-- Actions apply to the whole page and confirm or discard edits; use `StickyFooter` instead.
-- Nothing is selected; the bar SHOULD be hidden (`opened={false}`).
+- For actions on a single item, use row or card actions.
+- For actions that save or discard edits to the whole page, use a `StickyFooter`.
 
-## Decision-making guidance
+## Best practices
 
-- Start the bar with the selection count as `Text size="sm" fw={500} px="xs"`, followed by `ActionBar.Divider`.
-- Show the most frequent actions as `Button.Tertiary`. Destructive actions SHOULD use `Button.DestructiveTertiary`.
-- When there are more than three or four actions, move the less frequent ones into an overflow `Menu` with an `ActionIcon.Quaternary size="lg"` target using `IconDots` and `position="top-end"`.
-- End the bar with `ActionBar.Divider` and `ActionBar.CloseButton`. The close button calls `onClose`, which SHOULD clear the selection.
-- `withBorder` MAY be set to `false` when the bar sits on a surface where the shadow alone is enough.
+- Show the bar only while a selection exists. Never keep it open when the selection is empty.
+- Start the bar with the selection count as `Text size="sm" fw={500} px="xs"`, followed by an `ActionBar.Divider`.
+- Show the most frequent actions as `Button.Tertiary`, and use `Button.DestructiveTertiary` for destructive actions.
+- When the bar holds more than three or four actions, move the less frequent ones into an overflow `Menu` with `position="top-end"` and an `ActionIcon.Quaternary size="lg"` target showing `IconDots`.
+- End the bar with an `ActionBar.Divider` and an `ActionBar.CloseButton`, and make `onClose` clear the selection.
+- Set `withBorder` to `false` when the shadow alone separates the bar from the surface below.
 
-## Content guidance
+## Content guidelines
 
-- The selection count SHOULD read "{count} selected".
-- Action labels SHOULD be short verbs, such as "Delete" or "Export".
-- `ActionBar.CloseButton` SHOULD have an `aria-label` describing the result, such as "Clear selection".
-
-## Common anti-patterns
-
-- Keeping the bar open when the selection is empty.
-- Putting every action in the bar instead of using an overflow menu.
-- Using the bar for page-level save and cancel actions.
+- Write the count as **3 selected**.
+- Label actions with short verbs, such as **Delete** or **Export**.
+- Give `ActionBar.CloseButton` an `aria-label` that describes the result, such as **Clear selection**.
 
 # API reference
 
