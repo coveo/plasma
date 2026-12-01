@@ -24,9 +24,9 @@ description: Tree view of nested, expandable nodes for browsing, selecting or ch
 - Always give the tree an accessible name with `aria-label` or `aria-labelledby`.
 - Always show hover, selected and disabled states on rows.
 - Always show a partly checked parent as indeterminate when nodes have checkboxes.
-- Set lines, checkboxes, icons and search for the whole tree, never node by node.
+- Always set lines, checkboxes, icons and search for the whole tree, never node by node.
 - Always match the row height, padding, radius and state colors of `Select.Item` and `Menu.Item`.
-- Use one selection model per tree, not checkboxes together with click selection, because two models make a click ambiguous. Use checkboxes for multiple selection.
+- Don't use checkboxes together with click selection in one tree; use checkboxes for multiple selection, because two selection models make a click ambiguous.
 - Add a search input that filters the nodes when they overflow the container.
 - Truncate a label that can exceed the row width with `EllipsisText`.
 
