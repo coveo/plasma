@@ -28,6 +28,9 @@ export const WireframeTheme = ({children}) => {
                     ...variables,
                     ...light,
                     colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
@@ -46,6 +49,8 @@ export const layers = [
     ['Tabs', 'Horizontal tabs that split the page into groups'],
     ['Sub-tabs', 'Vertical tabs that split one tab into smaller groups'],
 ];
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 export const line = 'var(--mantine-color-default-border)';
 
@@ -149,7 +154,12 @@ export const LayersDemo = () => (
                     <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
                 </Group>
                 <Stack gap="sm" px="md" py="sm">
-                    <Header p={0} variant="secondary" description={<Bar w={160} h={6} />}>
+                    <Header
+                        p={0}
+                        variant="secondary"
+                        styles={wireframeHeaderStyles}
+                        description={<Bar w={160} h={6} />}
+                    >
                         <Group gap={6} component="span">
                             Title
                             <InfoToken.Question />
