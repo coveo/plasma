@@ -1,50 +1,40 @@
 ---
 name: CopyToClipboard
-description: Action icon that copies a string value to the clipboard and shows tooltip feedback.
+description: Icon button that copies an exact string and confirms the result in a tooltip.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `CopyToClipboard` gives users a fast, low-friction way to copy exact values that are difficult or error-prone to select manually.
+The `CopyToClipboard` helps users copy read-only values that are difficult or error-prone to select manually, such as technical identifiers, API keys, tokens, URLs, and generated IDs.
 
-It is useful for technical identifiers, API keys, tokens, URLs, generated IDs, and other read-only values that users need elsewhere.
+It is only the button: it doesn't display the value, so pair it with a field or text that shows what gets copied.
 
-## When to use it
+## When to use
 
-Use `CopyToClipboard` when:
+- Users need to copy an exact identifier, key, token, URL, or generated value.
+- The value is read-only and used elsewhere.
+- Copying is a secondary utility action attached to a visible value.
 
-- users need to copy an exact string value
-- the value is displayed as read-only or otherwise not meant to be edited in place
-- copying is a secondary utility action attached to a field or value
-- tooltip feedback should confirm the copy action
+## When not to use
 
-## When not to use it
+- If users need to edit the value before using it, use an editable input.
+- If copying the value is not a meaningful task, leave the action out. Don't add copy actions to every minor label on a page.
+- If a sensitive value should require confirmation before exposure, don't offer a one-click copy.
+- If copying is the main action on the page, such as **Copy invite link**, use a `Button` with a text label. The icon alone doesn't carry enough weight.
 
-Do not use `CopyToClipboard` when:
+## Best practices
 
-- the user needs to edit the value before using it
-- the value is short and copying is not a meaningful task
-- the copied value is sensitive and should not be exposed without confirmation
+- Place the action in the right section of a read-only input when possible. This is the most common and expected placement.
+- Always make the copied value clear through its field label or nearby context. Never copy hidden or ambiguous values.
+- Avoid placing several ambiguous copy actions close together; users can't tell them apart by the icon alone.
+- Never use the deprecated `withLabel` mode. Place the action next to the value instead.
 
-## Decision-making guidance
+## Content guidelines
 
-- When showing a read-only value like an API key or URL in a text field, place the copy icon inside the field on the right side — this is the most common and expected placement.
-- If copying is the main action on the screen (for example, "Copy invite link"), use a full button with a text label instead of the small icon — the icon alone doesn't communicate enough weight.
-- Always make sure it's obvious what the user is copying. The field label, nearby text, or context should tell them exactly what value they'll get in their clipboard.
-
-## Accessibility expectations
-
-- The copied value MUST be clear from the surrounding label or context.
-- Tooltip copy feedback SHOULD be concise.
-- Do not rely on the icon alone when several copy actions appear near each other.
-
-## Common anti-patterns
-
-- Showing copy actions for every minor label on a page.
-- Copying hidden or ambiguous values.
-- Using the deprecated label mode instead of placing the action near the value.
+- Keep copy and confirmation tooltips concise.
+- Name the value in nearby content when the destination is not obvious.
 
 # API reference
 

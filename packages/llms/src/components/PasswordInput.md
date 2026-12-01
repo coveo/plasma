@@ -1,52 +1,42 @@
 ---
 name: PasswordInput
-description: Password input with support for a read-only visual state.
+description: Password field that masks sensitive values and lets users reveal them temporarily.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `PasswordInput` lets users enter or review secret values while hiding the characters by default.
+`PasswordInput` protects passwords, tokens, and other secret values from casual viewing during entry.
 
-It is useful for credentials, tokens, and other sensitive values that should not be displayed as plain text during entry.
+It keeps the value masked by default while providing a built-in reveal action for verification. A read-only style keeps a secret in a field layout when users can review it but not edit it.
 
-## When to use it
+## When to use
 
-Use `PasswordInput` when:
+- Users enter a password, secret, token, or similar sensitive value.
+- The value should be masked by default but available for temporary verification.
+- A secret must remain in a field layout while edits are unavailable.
 
-- users enter a password, secret, token, or credential-like value
-- the value should be masked by default
-- users may need to reveal the value temporarily to verify it
-- a read-only secret field should keep field styling while preventing edits
+## When not to use
 
-## When not to use it
+- Use `TextInput` for values that are not sensitive.
+- Avoid masking values users need to scan or compare frequently.
+- Avoid masking when it makes the task harder without protecting anything meaningful.
+- Pair a read-only input with `CopyToClipboard` when users primarily need to copy a generated secret.
 
-Do not use `PasswordInput` when:
+## Best practices
 
-- the value is not sensitive
-- users need to scan or compare the full value frequently
-- the value should be copied rather than edited; pair a read-only input with `CopyToClipboard`
-- masking would make the task harder without protecting anything meaningful
+- Provide a visible label that identifies the expected secret.
+- Use `readOnly` when users can review the value but cannot edit it.
+- Use `disabled` only when the field is unavailable, never for a value that should stay readable.
+- Give users a copy action, such as `CopyToClipboard`, for a generated secret they need elsewhere.
+- Keep requirements visible instead of relying on placeholder text.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `PasswordInput` for secret entry.
-- Use `TextInput` for non-secret values.
-- Use read-only styling when the value is shown for reference and should not be edited.
-- Consider `CopyToClipboard` for read-only generated secrets users need elsewhere.
-
-## Accessibility expectations
-
-- Labels MUST identify what secret value is expected.
-- Helper text SHOULD state format or rotation requirements when relevant.
-- Do not rely on placeholder text as the only instruction.
-
-## Common anti-patterns
-
-- Masking non-sensitive values.
-- Showing generated secrets without a copy affordance.
-- Using disabled state for a value that should be readable but not editable.
+- Name the specific secret in the label, such as **Database password**.
+- State format or rotation requirements in the description.
+- Explain how to fix the value in validation messages.
 
 # API reference
 
