@@ -44,7 +44,23 @@ const _MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
 
 const MenuItem = createPolymorphicComponent<'button', MenuItemProps>(_MenuItem);
 
+MenuItem.displayName = 'Menu.Item';
+MantineMenu.Target.displayName = 'Menu.Target';
+MantineMenu.Dropdown.displayName = 'Menu.Dropdown';
+MantineMenu.Label.displayName = 'Menu.Label';
+MantineMenu.Divider.displayName = 'Menu.Divider';
+MantineMenu.Search.displayName = 'Menu.Search';
+MantineMenu.CheckboxItem.displayName = 'Menu.CheckboxItem';
+MantineMenu.CheckboxGroup.displayName = 'Menu.CheckboxGroup';
+MantineMenu.RadioItem.displayName = 'Menu.RadioItem';
+MantineMenu.RadioGroup.displayName = 'Menu.RadioGroup';
+MantineMenu.ContextMenu.displayName = 'Menu.ContextMenu';
+MantineMenu.Sub.displayName = 'Menu.Sub';
+MantineMenu.Sub.Target.displayName = 'Menu.Sub.Target';
+MantineMenu.Sub.Dropdown.displayName = 'Menu.Sub.Dropdown';
+MantineMenu.Sub.Item.displayName = 'Menu.Sub.Item';
+
 export const Menu = overrideComponent(MantineMenu, {
-    displayName: '@coveord/plasma-mantine/Menu',
+    displayName: 'Menu',
     Item: MenuItem,
 });
