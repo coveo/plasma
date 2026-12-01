@@ -12,8 +12,6 @@ import {ButtonWithDisabledTooltip, ButtonWithDisabledTooltipProps} from '../Butt
 
 export interface MenuItemProps extends MantineMenuItemProps, ButtonWithDisabledTooltipProps {}
 
-const THEME_COLOR_NAME = /^[a-z]+$/;
-
 const _MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
     ({disabledTooltip, disabled, disabledTooltipProps, color, ...others}, ref) => {
         const theme = useMantineTheme();
@@ -21,7 +19,7 @@ const _MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
         // Mantine hardcodes shade 6 for theme colors without a shade, which ignores the Plasma primaryShade
         const primaryShade =
             typeof theme.primaryShade === 'number' ? theme.primaryShade : theme.primaryShade[colorScheme];
-        const resolvedColor = color && THEME_COLOR_NAME.test(color) ? `${color}.${primaryShade}` : color;
+        const resolvedColor = color && Object.hasOwn(theme.colors, color) ? `${color}.${primaryShade}` : color;
 
         return (
             <ButtonWithDisabledTooltip

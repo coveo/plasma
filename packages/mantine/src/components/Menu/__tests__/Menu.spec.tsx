@@ -1,3 +1,5 @@
+import {Menu as MantineMenu} from '@mantine/core';
+
 import {render, screen, userEvent} from '../../../__tests__/Utils.js';
 import {plasmaTheme} from '../../../theme/Theme.js';
 import {Menu} from '../Menu.js';
@@ -56,4 +58,23 @@ describe('Menu', () => {
 
         expect(item.style.getPropertyValue('--menu-item-color')).toBe(plasmaTheme.colors!.red![5]);
     });
+
+    it.each(['white', 'transparent', 'inherit', '#ff0000'])(
+        'passes the %s color through to Mantine unchanged',
+        (color) => {
+            render(
+                <MantineMenu opened>
+                    <Menu.Item color={color}>Plasma</Menu.Item>
+                    <MantineMenu.Item color={color}>Mantine</MantineMenu.Item>
+                </MantineMenu>,
+            );
+
+            const plasmaItem = screen.getByRole('menuitem', {name: 'Plasma'});
+            const mantineItem = screen.getByRole('menuitem', {name: 'Mantine'});
+
+            expect(plasmaItem.style.getPropertyValue('--menu-item-color')).toBe(
+                mantineItem.style.getPropertyValue('--menu-item-color'),
+            );
+        },
+    );
 });
