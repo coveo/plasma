@@ -29,6 +29,9 @@ export const WireframeTheme = ({children}) => {
                     ...variables,
                     ...light,
                     colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
@@ -41,6 +44,8 @@ export const WireframeTheme = ({children}) => {
         </MantineThemeProvider>
     );
 };
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 export const line = 'var(--mantine-color-default-border)';
 
@@ -152,7 +157,7 @@ export const EditableCard = ({values}) => (
 );
 
 export const FormHeader = () => (
-    <Header p={0} variant="secondary">
+    <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
         <Header.Breadcrumbs>
             <Header.BreadcrumbAnchor href="#" single fz="xs">
                 Breadcrumb
