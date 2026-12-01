@@ -86,6 +86,8 @@ Group elements that serve the same purpose and look the same, even when the code
 grep -rnE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(" <scope>
 # CSS (border-radius: 8px) and style/styles props (borderRadius: 8, gap: '1rem')
 grep -rnE "((padding|margin)[-A-Za-z]*|gap|border-?[Rr]adius|font-?[Ss]ize|box-?[Ss]hadow)[\"']?\s*:\s*[\"']?[0-9]" <scope>
+# Mantine style props with raw values (p={12}, mt="10px", gap={10}, radius={6}, fz={13})
+grep -rnE "\b([mp][xytblrse]?|gap|rowGap|columnGap|spacing|radius|fz)=\{?[\"']?[0-9]" <scope>
 ```
 
 Ignore values inside mock data and SVG icon paths.
