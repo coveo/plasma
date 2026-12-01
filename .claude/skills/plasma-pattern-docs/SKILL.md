@@ -33,8 +33,13 @@ A group shows in the sidebar once it has a page. The existing `NavigateWithLinks
 - **One pattern per PR.** Do not bundle several patterns, or a pattern and unrelated build changes.
 - **Only agreed content.** When the source is a design artifact, take only what the team marked as agreed (for
   example a "Milestone 1" view). Do not import evidence, page counts, open questions or "In the product" content.
-- **Links only to what exists.** A pattern, page template or experience that is not in the repo yet is written as
-  plain text, not a link. Link it when it lands.
+- **Links only to what exists, or will before this merges.** Link a pattern, page template or experience that is in
+  the repo, or in an open PR that merges first (say so in the PR description: "Merge after #…"). Anything else is plain
+  text until it lands. Storybook links use the page id, which doesn't change when a page moves:
+  `<Anchor href="./?path=/docs/patterns-<kebab-name>--docs">`. LLM specs link to
+  `{{BASE_URL}}/llms/patterns/<PascalName>.md`.
+- **Stacked PRs.** When the work needs an unmerged setup PR, branch from it and target it as the PR base, so the diff
+  shows only this pattern. GitHub retargets the PR to `master` once the base merges and its branch is deleted.
 - **Folders.** Storybook pages go in their group's folder. The LLM specs stay flat in `packages/llms/src/patterns/`:
   the llms build reads only that folder's top level, and agents find patterns by name, so no build change is needed.
 
