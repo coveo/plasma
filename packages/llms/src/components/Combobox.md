@@ -19,7 +19,7 @@ description: Building blocks for a custom dropdown picker (combobox, listbox, se
 
 ## Best practices
 
-- Use `Select` or `MultiSelect` when either covers the need, because they carry the label, error and read-only handling.
+- Don't use `Combobox` when `Select` or `MultiSelect` covers the need; use `Select` or `MultiSelect`, because they carry the label, error and read-only handling.
 - Always make the dropdown at least as wide as its `Button` or `ActionIcon` target.
 - Always mark the current value with `active` on its `Combobox.Option`.
 - Add `Combobox.Search` when the options overflow the dropdown.
