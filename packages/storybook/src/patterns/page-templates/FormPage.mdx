@@ -1,0 +1,279 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {
+    Box,
+    Button,
+    Group,
+    Header,
+    InfoToken,
+    MantineThemeProvider,
+    plasmaCSSVariablesResolver,
+    Stack,
+    Stepper,
+    StickyFooter,
+    Text,
+    useMantineTheme,
+} from '@coveord/plasma-mantine';
+import {useState} from 'react';
+
+export const WireframeTheme = ({children}) => {
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
+    return (
+        <MantineThemeProvider theme={theme}>
+            <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
+                style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
+                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
+                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
+                }}
+            >
+                {children}
+            </Box>
+        </MantineThemeProvider>
+    );
+};
+
+export const line = 'var(--mantine-color-default-border)';
+
+export const Bar = ({w, h = 8, c = line, radius = 4}) => (
+    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
+);
+
+export const SchematicSideBar = () => (
+    <Stack
+        w="18%"
+        gap={8}
+        p="sm"
+        style={{
+            flex: 'none',
+            background:
+                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
+        }}
+    >
+        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
+        {[3, 3, 2].map((count, section) => (
+            <Stack key={section} gap={8} mt="xs">
+                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
+                {Array.from({length: count}, (_, i) =>
+                    section === 0 && i === 1 ? (
+                        <Box
+                            key={i}
+                            p={6}
+                            mx={-6}
+                            style={{
+                                borderRadius: 6,
+                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
+                            }}
+                        >
+                            <Bar w="60%" c="var(--mantine-color-new-3)" />
+                        </Box>
+                    ) : (
+                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
+                    ),
+                )}
+            </Stack>
+        ))}
+    </Stack>
+);
+
+export const Wireframe = ({label, withSideBar = true, footer, children}) => (
+    <Box
+        my="md"
+        p="lg"
+        style={{
+            border: `1px solid ${line}`,
+            borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
+            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+        }}
+    >
+        <Group
+            role="img"
+            aria-label={label}
+            gap={0}
+            align="stretch"
+            wrap="nowrap"
+            bg="var(--mantine-color-body)"
+            maw={560}
+            mx="auto"
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
+        >
+            {withSideBar && <SchematicSideBar />}
+            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
+                <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                    <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                    <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                </Group>
+                <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
+                    {children}
+                </Stack>
+                {footer}
+            </Stack>
+        </Group>
+    </Box>
+);
+
+export const SchematicField = ({w}) => (
+    <Stack gap={4}>
+        <Bar w={60} h={5} c="var(--mantine-color-dimmed)" />
+        <Box h={20} px={6} display="flex" style={{alignItems: 'center', border: `1px solid ${line}`, borderRadius: 4}}>
+            <Bar w={w} h={5} />
+        </Box>
+    </Stack>
+);
+
+export const EditableCard = ({values}) => (
+    <Stack gap="xs" p="sm" style={{flex: 1, minWidth: 0, border: `1px solid ${line}`, borderRadius: 8}}>
+        <Text size="xs" fw={500}>
+            Group title
+        </Text>
+        {values.map((w, i) => (
+            <SchematicField key={i} w={w} />
+        ))}
+    </Stack>
+);
+
+export const FormHeader = () => (
+    <Header p={0} variant="secondary">
+        <Header.Breadcrumbs>
+            <Header.BreadcrumbAnchor href="#" single fz="xs">
+                Breadcrumb
+            </Header.BreadcrumbAnchor>
+        </Header.Breadcrumbs>
+        <Group gap={6} component="span">
+            Title
+            <InfoToken.Question />
+        </Group>
+    </Header>
+);
+
+export const OneFormDemo = () => (
+    <Wireframe
+        label="Form page: no side navigation, breadcrumb and title, one form, and a footer with Cancel and the primary action."
+        withSideBar={false}
+        footer={
+            <StickyFooter borderTop px="md" py={8}>
+                <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                <Button.Primary size="xs">Add</Button.Primary>
+            </StickyFooter>
+        }
+    >
+        <Stack gap="sm" px="16%">
+            <FormHeader />
+            <EditableCard values={['55%', '75%', '40%', '65%']} />
+        </Stack>
+    </Wireframe>
+);
+
+export const steps = [
+    ['55%', '75%', '40%', '65%'],
+    ['70%', '45%', '60%', '50%'],
+    ['40%', '65%', '55%', '70%'],
+];
+
+export const StepsDemo = () => {
+    const [active, setActive] = useState(0);
+    const last = active === steps.length - 1;
+    return (
+        <Wireframe
+            label="Form page with steps: no side navigation, breadcrumb and title, a stepper, the current step as a form, and a footer with Cancel, Previous and Next."
+            withSideBar={false}
+            footer={
+                <StickyFooter borderTop px="md" py={8} justify="space-between">
+                    <Button.Tertiary size="xs" onClick={() => setActive(0)}>
+                        Cancel
+                    </Button.Tertiary>
+                    <Group gap="xs">
+                        <Button.Secondary
+                            size="xs"
+                            disabled={active === 0}
+                            onClick={() => setActive((step) => step - 1)}
+                        >
+                            Previous
+                        </Button.Secondary>
+                        <Button.Primary size="xs" onClick={() => setActive((step) => (last ? 0 : step + 1))}>
+                            {last ? 'Add' : 'Next'}
+                        </Button.Primary>
+                    </Group>
+                </StickyFooter>
+            }
+        >
+            <Stack gap="sm" px="16%">
+                <FormHeader />
+                <Stepper active={active} size="xs" iconSize={20}>
+                    {steps.map((values, i) => (
+                        <Stepper.Step key={i} label="Step">
+                            <Box pt="sm">
+                                <EditableCard values={values} />
+                            </Box>
+                        </Stepper.Step>
+                    ))}
+                </Stepper>
+            </Stack>
+        </Wireframe>
+    );
+};
+
+<Meta title="Patterns/Page templates/Form page" id="patterns-form-page" />
+
+<Header p={0} description="Create an item, or edit one that has no Detail page, on a full page.">
+    Form page
+</Header>
+
+## Summary
+
+The user fills in a form to create or change something, on a full page with nothing else competing for attention. The
+form is in one piece, or split into steps when the user makes several decisions in order.
+
+<Unstyled>
+    <WireframeTheme>
+        <OneFormDemo />
+    </WireframeTheme>
+    <Text size="sm" c="dimmed" ta="center" mb="md">
+        With one form. The side navigation is hidden and the footer is always visible.
+    </Text>
+    <WireframeTheme>
+        <StepsDemo />
+    </WireframeTheme>
+    <Text size="sm" c="dimmed" ta="center" mb="md">
+        With steps. The footer moves the user backward and forward, and the last step holds the final action.
+    </Text>
+</Unstyled>
+
+## When to use
+
+Use this to create any item on a full page. Use it to edit an item only when the item has no
+[Detail page](./?path=/docs/patterns-detail-page--docs): the same form opens filled in, and it's read-only for a user
+who can't edit. When the item has a Detail page, it's edited on the [Edit page](./?path=/docs/patterns-edit-page--docs).
+Use one form when everything fits in it. Use steps when the user makes several decisions in order, or when an operation
+checks something before it commits.
+
+## When not to use
+
+- The user needs to see the effect while editing: use the Live editor page.
+- The user changes an item that has a [Detail page](./?path=/docs/patterns-detail-page--docs), with its settings in
+  tabs: use the [Edit page](./?path=/docs/patterns-edit-page--docs).
+- It's a short operation on something the user is already looking at, such as reading its history: use a
+  [modal with its own URL](./?path=/docs/patterns-modal-with-its-own-url--docs) over that page.
+
+## Related
+
+Components: `Header`, `Stepper`, `StickyFooter`, `Button`.
