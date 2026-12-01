@@ -68,8 +68,9 @@ relevance). Then, in this order, keeping the sections that apply:
 - Add a schematic wireframe when the pattern has a visible shape. Follow
   [references/wireframe.md](references/wireframe.md) exactly: it encodes the agreed look (schematic, small, 4:3,
   token colors).
-- Do not put `{/* … */}` comments between the imports and the exports. oxfmt rewrites them and the Storybook
-  indexer then fails with "Could not parse expression with acorn". Use `//` comments inside components.
+- No comments at the top level of the `.mdx` file, between the imports and the exports: a `{/* … */}` comment breaks
+  the Storybook indexer ("Could not parse expression with acorn") once oxfmt rewrites it, and a `//` line is read as
+  page text and mangles the next export. Put comments inside components.
 
 ## Validate before committing
 

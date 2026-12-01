@@ -27,6 +27,7 @@ Administration Console screen, not a realistic one.
 | Sidebar glow                  | accent teal 6 at 45%                    | `color-mix(…new-6 45%…)`                                                                    |
 | Sidebar selected item         | accent teal 5 at 40%, bar accent teal 3 | `--mantine-color-new-5`, `-3`                                                               |
 | Placeholder bars, borders     | theme border and hover colors           | `--mantine-color-default-border`, `--mantine-color-default-hover`, `--mantine-color-dimmed` |
+| Unsaved-changes dot on a tab  | accent yellow 6 (`#e2b104`)             | `--mantine-color-warning-6` (the theme's `yellow` isn't the token yellow)                   |
 
 `new` is the Plasma theme color built from the accent teal of `@coveord/plasma-tokens`. The docs pages default to
 blue, so `WireframeTheme` switches the primary color to `new` at shade 6 for the wireframe only. Plasma resolves
