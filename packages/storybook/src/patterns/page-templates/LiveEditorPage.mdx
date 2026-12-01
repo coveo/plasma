@@ -7,14 +7,12 @@ import {
     MantineThemeProvider,
     plasmaCSSVariablesResolver,
     SimpleGrid,
-    Slider,
     Stack,
     StickyFooter,
     Text,
     useMantineTheme,
 } from '@coveord/plasma-mantine';
 import {IconChevronLeft} from '@coveord/plasma-react-icons';
-import {useState} from 'react';
 
 export const WireframeTheme = ({children}) => {
     // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
@@ -30,6 +28,9 @@ export const WireframeTheme = ({children}) => {
                     ...variables,
                     ...light,
                     colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
@@ -42,6 +43,8 @@ export const WireframeTheme = ({children}) => {
         </MantineThemeProvider>
     );
 };
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 export const line = 'var(--mantine-color-default-border)';
 
@@ -153,73 +156,58 @@ export const ProductCard = () => (
     </Stack>
 );
 
-export const LiveEditorDemo = () => {
-    const [count, setCount] = useState(8);
-    return (
-        <Wireframe
-            label="Live editor page: no side navigation, a back link and title, a form column on the left with its own footer, and a live preview on the right."
-            withSideBar={false}
-            bare
-        >
-            <Group gap="sm" px="md" py={8} style={{borderBottom: `1px solid ${line}`}}>
-                <Group gap={2} c="var(--mantine-color-new-6)">
-                    <IconChevronLeft size={12} />
-                    <Text size="xs" c="inherit">
-                        Back
-                    </Text>
-                </Group>
-                <Text size="sm" fw={600}>
-                    Title
+export const LiveEditorDemo = () => (
+    <Wireframe
+        label="Live editor page: no side navigation, a back link and title, a form column on the left with its own footer, and a live preview on the right."
+        withSideBar={false}
+        bare
+    >
+        <Group gap="sm" px="md" py={8} style={{borderBottom: `1px solid ${line}`}}>
+            <Group gap={2} c="var(--mantine-color-new-6)">
+                <IconChevronLeft size={12} />
+                <Text size="xs" c="inherit">
+                    Back
                 </Text>
             </Group>
-            <Group gap={0} align="stretch" wrap="nowrap" style={{flex: 1, minHeight: 0}}>
-                <Stack gap={0} w="34%" style={{flex: 'none', borderRight: `1px solid ${line}`}}>
-                    <Stack gap="xs" p="sm" style={{flex: 1, minHeight: 0, overflow: 'hidden'}}>
-                        <Text size="xs" fw={500}>
-                            Group title
-                        </Text>
-                        <Stack gap={6}>
-                            <Bar w={60} h={5} c="var(--mantine-color-dimmed)" />
-                            <Slider
-                                size="xs"
-                                min={4}
-                                max={8}
-                                step={1}
-                                value={count}
-                                onChange={setCount}
-                                label={null}
-                                aria-label="Number of products in the preview"
-                            />
-                        </Stack>
-                        <SchematicField w="70%" />
-                        <SchematicField w="40%" />
-                        <Text size="xs" fw={500} mt={4}>
-                            Group title
-                        </Text>
-                        <SchematicField w="60%" />
-                    </Stack>
-                    <StickyFooter borderTop px="sm" py={6} gap="xs">
-                        <Button.Tertiary size="xs">Cancel</Button.Tertiary>
-                        <Button.Primary size="xs">Publish</Button.Primary>
-                    </StickyFooter>
+            <Text size="sm" fw={500}>
+                Title
+            </Text>
+        </Group>
+        <Group gap={0} align="stretch" wrap="nowrap" style={{flex: 1, minHeight: 0}}>
+            <Stack gap={0} w="34%" style={{flex: 'none', borderRight: `1px solid ${line}`}}>
+                <Stack gap="xs" p="sm" style={{flex: 1, minHeight: 0, overflow: 'hidden'}}>
+                    <Text size="xs" fw={500}>
+                        Group title
+                    </Text>
+                    <SchematicField w="55%" />
+                    <SchematicField w="70%" />
+                    <SchematicField w="40%" />
+                    <Text size="xs" fw={500} mt={4}>
+                        Group title
+                    </Text>
+                    <SchematicField w="60%" />
                 </Stack>
-                <Stack gap="sm" p="sm" bg="var(--mantine-color-gray-0)" style={{flex: 1, minWidth: 0}}>
-                    <Group justify="space-between">
-                        <Text size="xs" fw={500}>
-                            Preview
-                        </Text>
-                        <Bar w={70} h={6} />
-                    </Group>
-                    <SimpleGrid cols={4} spacing="xs">
-                        {Array.from({length: count}, (_, i) => (
-                            <ProductCard key={i} />
-                        ))}
-                    </SimpleGrid>
-                </Stack>
-            </Group>
-        </Wireframe>
-    );
-};
+                <StickyFooter borderTop px="sm" py={6} gap="xs">
+                    <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                    <Button.Primary size="xs">Publish</Button.Primary>
+                </StickyFooter>
+            </Stack>
+            <Stack gap="sm" p="sm" bg="var(--mantine-color-gray-0)" style={{flex: 1, minWidth: 0}}>
+                <Group justify="space-between">
+                    <Text size="xs" fw={500}>
+                        Preview
+                    </Text>
+                    <Bar w={70} h={6} />
+                </Group>
+                <SimpleGrid cols={4} spacing="xs">
+                    {Array.from({length: 8}, (_, i) => (
+                        <ProductCard key={i} />
+                    ))}
+                </SimpleGrid>
+            </Stack>
+        </Group>
+    </Wireframe>
+);
 
 <Meta title="Patterns/Page templates/Live editor page" id="patterns-live-editor-page" />
 
