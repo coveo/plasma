@@ -16,6 +16,9 @@ export * from '@tanstack/table-core';
 // Accordion
 export {Accordion} from './components/Accordion/Accordion.js';
 
+// ActionBar
+export * from './components/ActionBar/ActionBar.js';
+
 // Action Icon - override Mantine ActionIcon
 export {ActionIcon, type ActionIconProps} from './components/ActionIcon/ActionIcon.js';
 
