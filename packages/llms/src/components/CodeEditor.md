@@ -7,7 +7,7 @@ description: Monaco-based editor for entering and reviewing structured, syntax-s
 
 ## Overview
 
-`CodeEditor` gives technical content a dedicated editing surface with syntax highlighting, search, copy, and validation behavior.
+`CodeEditor` gives technical content a dedicated editing surface with syntax highlighting, search, copy, file upload, and validation behavior.
 
 Use it when structure matters and a standard text field would make the content difficult to understand or edit.
 
@@ -16,6 +16,7 @@ Use it when structure matters and a standard text field would make the content d
 - Users edit JSON, XML, Python, Markdown, or other code-like content.
 - Syntax highlighting helps users understand or validate a value.
 - Multi-line technical content benefits from search or copy actions.
+- Users may already have the content in a file. Enable `upload` so they can load it instead of copying and pasting it.
 
 ## When not to use
 
@@ -28,6 +29,7 @@ Use it when structure matters and a standard text field would make the content d
 - Match the language to the expected syntax.
 - Give the editor enough height to understand and edit the content. Never set a very small height for multi-line technical content.
 - Use `readOnly` when content remains available for review and copy, and `disabled` when the editor is unavailable.
+- Use the built-in `upload` action instead of a separate upload button next to the editor.
 - Provide examples and useful validation for large structured values.
 
 ## Content guidelines
@@ -48,6 +50,7 @@ Use it when structure matters and a standard text field would make the content d
 **`onChange`** `(value: string) => void` · optional · default: `undefined` — For controlled input, this callback receives the updated value.
 **`onSearch`** `() => void` · optional · default: `undefined` — If provided, this callback is called whenever the search icon is clicked.
 **`onCopy`** `() => void` · optional · default: `undefined` — If provided, this callback is called whenever the copy icon is clicked.
+**`upload`** `{accept?: string; label?: string; onUpload?(file: File, content: string): void; onError?(file: File, reason: 'not-text' | 'unreadable'): void}` · optional · default: `undefined` — When defined, an upload button is rendered beside the search and copy buttons. Uploading a file replaces the editor value with the file content and calls `onChange`. `accept` defaults to the file types matching `language` (any file for `plaintext` and unknown languages); `label` defaults to `'Upload file'`. Binary or unreadable files are rejected: the value is left unchanged, an error message is displayed under the editor, and `onError` is called. The button is disabled when the editor is `disabled` or `readOnly`.
 **`onFocus`** `() => void` · optional · default: `undefined` — If provided, this callback is called whenever the code editor gets focus.
 **`editorHandle`** `React.MutableRefObject<monacoEditor.IStandaloneCodeEditor | null>` · optional · default: `undefined` — This ref MAY provide access to the editor's functionality.
 **`minHeight`** `number` · optional · default: `300` — The CodeEditor height, including label and description, is never smaller than this value. By default, the CodeEditor adjusts to fill its parent height. If the parent height is too short, the component uses this value as its minimum height.
@@ -78,6 +81,7 @@ export function JsonEditor() {
             onChange={setValue}
             monacoLoader="cdn"
             minHeight={320}
+            upload={{}}
         />
     );
 }
