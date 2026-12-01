@@ -1,40 +1,38 @@
 ---
 name: ActionIcon
-description: Icon-only button that can trigger actions and can show a disabled-state tooltip.
+description: Icon-only button for compact, familiar actions.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `ActionIcon` gives users a compact way to trigger an action when the action can be represented clearly by an icon.
+The `ActionIcon` triggers an action without adding a visible text label. It works best in dense layouts and repeated item controls, such as tables, cards, and toolbars, where a full text button would add visual noise.
 
-It is useful in dense interfaces where a full text button would add visual noise, such as tables, cards, toolbars, or repeated item actions.
+## When to use
 
-## When to use it
+- The action has a familiar, recognizable icon, such as edit, remove, copy, open, or refresh.
+- Space is limited in a table, card, or toolbar, or the action repeats on every row or card.
+- The action supports nearby content instead of carrying the main page task.
 
-Use `ActionIcon` when:
+## When not to use
 
-- the action is short, familiar, and icon-recognizable
-- space is limited or the action appears in a repeated row or card
-- the action supplements nearby content rather than carrying the primary page task alone
-- disabled actions need a tooltip explaining why they are unavailable
+- For a primary, unfamiliar, or high-impact action, use a `Button` with a visible label.
+- If the icon is ambiguous, use a text label.
+- If users need to compare choices by reading command names, use buttons with visible labels.
+- If many adjacent icons are difficult to distinguish, simplify or regroup the actions.
+- Never replace an important text button with an icon-only action just to save space.
 
-## When not to use it
+## Best practices
 
-Do not use `ActionIcon` when:
+- Always give every icon-only action an accessible name that describes the action, with `aria-label` on the control or on the icon.
+- Select emphasis through the Plasma sub-components shown in Usage.
+- Use lower-emphasis sub-components for repeated row actions so they don't compete with page-level actions.
+- Reserve destructive emphasis for actions that remove, delete, revoke, or otherwise negatively affect data.
+- Explain why a disabled action is unavailable with `disabledTooltip`.
+- Use `ActionIcon.Group` to group related icon actions visually.
 
-- the action is primary, high-stakes, or unfamiliar enough to need visible text
-- the icon would be ambiguous without a label
-- several adjacent icon-only actions would be hard to scan or distinguish
-- the user needs to compare choices by reading command names
-
-## Decision-making guidance
-
-- Use `Button` when the action label should remain visible.
-- Use `ActionIcon` for compact utility actions such as edit, remove, copy, open, or refresh.
-- Use destructive variants only for actions that can remove, delete, revoke, or otherwise negatively affect data.
-- Use lower-emphasis variants for repeated row actions so they do not compete with page-level actions.
+# API reference
 
 ## Variants
 
@@ -43,21 +41,6 @@ Do not use `ActionIcon` when:
 - Use `Secondary`, `Tertiary`, or `Quaternary` as emphasis decreases.
 - Use `DestructivePrimary` for the primary destructive action in a local context (e.g. the confirming delete in a toolbar or row).
 - Use `DestructiveSecondary`, `DestructiveTertiary`, or `DestructiveQuaternary` as the destructive action's emphasis decreases — e.g. `DestructiveQuaternary` for a low-emphasis remove in a repeated row.
-- Use `ActionIcon.Group` when related icon actions need to be visually grouped.
-
-## Accessibility expectations
-
-- Icon-only actions MUST provide an accessible name — set `aria-label` on the control (or on the icon).
-- Disabled icon actions SHOULD explain why they are unavailable with `disabledTooltip`.
-- The icon MUST NOT be the only source of meaning when the action is ambiguous.
-
-## Common anti-patterns
-
-- Replacing important text buttons with icon-only actions just to save space.
-- Using destructive styling for non-destructive actions.
-- Placing many unlabeled icons together without enough distinction.
-
-# API reference
 
 ## Props
 

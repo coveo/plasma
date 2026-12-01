@@ -1,48 +1,47 @@
 ---
 name: ContextualHelp
-description: Question icon that reveals extra explanation about nearby content in a tooltip or, for content with links, a hover card.
+description: Question icon that reveals extra explanation about nearby content.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`ContextualHelp` gives users optional details about a label, table header, card title or value without adding text to the page. It replaces hand-built `Tooltip` + `InfoToken` combinations, so icon, size, color and spacing stay consistent.
+The `ContextualHelp` lets users get optional details about a label, metric, column, title, or value without adding text to the page.
 
-## When to use it
+The help opens on hover or keyboard focus. Use the `text` variant for plain text, shown in a tooltip, and the `interactive` variant when it contains a link, shown in a hover card that users can move into.
 
-Use `ContextualHelp` when:
+## When to use
 
-- a term, metric or column needs a short definition
-- the explanation is optional and supplementary
-- the explanation links to documentation (use the `interactive` variant)
+- A term, metric, or column needs a short definition.
+- The explanation is optional and supplements what is already visible.
+- The explanation points to documentation.
 
-## When not to use it
+## When not to use
 
-Do not use `ContextualHelp` when:
+- For information users need to complete a task, show visible text instead.
+- For warnings or errors, use an `Alert` or error text.
+- For long documentation, link to the documentation instead of putting it in the help.
 
-- the information is required to complete a task; show it as visible text
-- the message is a warning or an error; use `Alert` or error text
+## Best practices
 
-## Decision-making guidance
+- Inside a clickable container, such as a card rendered as a button, set `focusable={false}`. The help then opens on hover only, so keep essential information in the container's own description. You don't need to set it in a `RadioCard` label: `RadioCard` does it automatically.
+- Place it right after the term it explains, with `xxs` spacing: `ml="xxs"` inside the `label` prop of a form field, or a `Group` with `gap="xxs"` next to a table header, card title, or value. It replaces `Input.LabelInfo`, which is deprecated.
+- Use the `text` variant for plain text and the `interactive` variant for links. Users can't interact with the content of the `text` variant, so never put links in it.
+- In the `interactive` variant, always open documentation links in a new tab.
+- Use `ContextualHelp` instead of combining `Tooltip` and `InfoToken` yourself, so icons, size, color, and spacing stay consistent.
 
-- Inside an interactive container (e.g. a card rendered as a button), you MUST set `focusable={false}` and SHOULD repeat essential information in the container's own description, since keyboard users can't reach the help. `RadioCard` sets it automatically in its label.
-- Place it right after the term it explains, with `xxs` spacing: `ml="xxs"` inside the `label` prop of a form field, or a `Group` with `gap="xxs"` next to a table header, card title, or value. It replaces the deprecated `Input.LabelInfo`.
-- Use `variant="text"` (default) for plain text.
-- Use `variant="interactive"` when the content contains links or other interactive elements. Tooltips cannot be interacted with.
-- Documentation links in the `interactive` variant MUST open in a new tab and SHOULD tell screen reader users so.
+## Content guidelines
 
-## Accessibility expectations
+- Keep the help short. One or two sentences is usually enough.
+- Define the term or explain how the value is calculated. Don't repeat the label.
 
-- The icon is a focusable button; its content opens on hover and on keyboard focus.
-- `aria-label` SHOULD name what the help is about when several `ContextualHelp` appear on the same page (e.g. `"About clickthrough rate"`).
-- Required information MUST NOT be hidden in `ContextualHelp`.
+## Accessibility
 
-## Common anti-patterns
-
-- Putting links in the `text` variant.
-- Using it for long documentation.
-- Rebuilding it with `Tooltip` and `InfoToken.Question`.
+- Never hide required information in `ContextualHelp`; some users never open it.
+- Screen readers announce the icon as "More information" unless you set an `aria-label`.
+- When several help icons appear on the same page, give each one an `aria-label` that names its subject, such as "About clickthrough rate".
+- Tell screen reader users when a link opens in a new tab, for example with visually hidden text such as "(opens in a new tab)".
 
 # API reference
 

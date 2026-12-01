@@ -1,7 +1,42 @@
 ---
 name: Navigation
-description: Sidebar navigation component with collapsible sections, active link tracking, and customizable accent colors.
+description: Collapsible application sidebar with top-level links, nested sections, and active destination states.
 ---
+
+# Guidelines
+
+## Overview
+
+The `Navigation` provider coordinates a sidebar's collapsed state with an `AppShell`. Its links and expandable sections organize primary destinations while keeping the current destination visible.
+
+## When to use
+
+- An application needs persistent navigation across primary destinations.
+- Related destinations benefit from collapsible groups.
+- The sidebar must collapse while the main application shell adapts.
+
+## When not to use
+
+- If a small set of links belongs within page content or a local component, keep the links there.
+- If users are switching between peer panels in one view, use `Tabs` instead.
+- If the hierarchy needs more than the supported top-level and nested link levels, simplify it first.
+
+## Best practices
+
+- Wrap the shell with `Navigation`, then use `useNavigation` to pass the collapsed state to the `AppShell` navbar.
+- Use level 1 for top-level links and level 2 for links inside a section.
+- Mark the current destination as active and provide a router component when navigation changes routes.
+- Let `Navigation.SideBar` provide its collapse toggle. Hide it with `withToggle={false}` only when collapsing must not be possible, and disable it with `toggleProps` when collapsing is temporarily unavailable.
+- Use `footer` for a destination that must stay visible below the links. Keep it to one or two items.
+- You don't need to hide empty sections yourself: a section with no children is omitted automatically.
+
+## Content guidelines
+
+- Use short, distinct labels that describe destinations.
+- Keep section labels broad enough to describe all links they contain.
+- Use badges only for the supported status meanings: beta, work in progress, or new.
+
+# API reference
 
 ## Props
 

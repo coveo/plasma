@@ -1,54 +1,40 @@
 ---
 name: ChildForm
-description: Expandable nested sub-form within a parent form context.
+description: Expandable nested form section for optional or conditional fields.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `ChildForm` reveals optional nested fields inside a larger form while keeping those related fields visually grouped.
+The `ChildForm` reveals related fields inside a parent form while keeping them visually grouped. It supports configurations that apply only after users opt into an additional setting.
 
-## When to use it
+## When to use
 
-Use `ChildForm` when:
+- A parent form contains optional or conditional fields.
+- Fields appear only after users opt into a related configuration.
+- Nested fields configure the same parent entity.
+- A title and description help explain why the fields appear.
 
-- a parent form has optional or conditional fields
-- fields should appear only after a user opts into a related configuration
-- nested fields belong to the same parent entity
-- title and description help explain the conditional section
+## When not to use
 
-## When not to use it
+- The fields are required and should remain visible. Never hide required fields behind an optional-looking control.
+- The nested task is complex enough to need a separate page, step, or modal.
+- The relationship between the parent and child fields is unclear.
+- Collapsing the section would hide validation errors from users.
+- The content only needs a general layout container. Use a `Card` or layout primitives instead.
 
-Do not use `ChildForm` when:
+## Best practices
 
-- the section is always required and should be visible
-- the nested flow is large enough to need a separate step or page
-- the relationship between parent and child fields is unclear
-- hiding fields would make validation errors hard to understand
+- Pair the child form with a control that clearly explains what it reveals, such as a `Checkbox` or `Switch`.
+- Preserve entered values when the section collapses unless the workflow explicitly confirms their removal.
+- Keep the hierarchy shallow and avoid nesting several child forms.
+- Make validation errors discoverable even when the section is collapsed.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `ChildForm` for conditional nested form sections.
-- Use a separate page, step, or modal when the child workflow is complex.
-- Pair it with the control that reveals the section, such as a checkbox or switch.
-
-## Interaction notes
-
-- The opening control SHOULD make it clear what fields will appear.
-- Collapsing a child form SHOULD NOT silently discard user-entered data unless the product explicitly confirms that behavior.
-- Validation errors inside a collapsed child form SHOULD remain discoverable.
-
-## Content guidance
-
-- Titles SHOULD name the nested object or configuration.
-- Descriptions SHOULD explain why the extra fields are needed.
-
-## Common anti-patterns
-
-- Hiding required fields behind an optional-looking control.
-- Nesting several child forms deeply.
-- Using `ChildForm` as a general layout card.
+- Name the nested object or configuration in the title.
+- Use the description to explain why the additional fields are needed.
 
 # API reference
 

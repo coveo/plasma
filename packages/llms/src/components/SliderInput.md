@@ -1,31 +1,39 @@
 ---
 name: SliderInput
-description: Labeled slider that displays supporting descriptions and validation feedback.
+description: Labeled range control for choosing a numeric value and displaying supporting or validation content.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`SliderInput` combines a numeric slider with the label, description, and error content expected in a form field.
+The `SliderInput` combines Plasma's `Slider` with an input label, description, and error message. Use it when the slider needs the same context and validation treatment as other form fields.
 
-## When to use it
+## When to use
 
 - The slider needs a visible field label.
-- Supporting guidance helps users understand the range or its effect.
-- Validation feedback needs to remain associated with the slider.
+- Supporting text helps users understand the range or its effect.
+- Validation feedback needs to appear with the slider.
 
-## When not to use it
+## When not to use
 
-- The surrounding interface already provides an accessible label and context; use `Slider` instead.
-- Users need to enter a precise value; use `NumberInput` instead.
-- The value represents an on or off choice; use `Switch` instead.
+- When the surrounding interface already provides an accessible label and context, use `Slider`.
+- When users need to enter an exact value, use `NumberInput`.
+- When the value is an on or off choice, use `Switch`.
 
-## Decision-making guidance
+## Best practices
 
-- Use `inputLabel` to name the value being changed.
+- Set `min`, `max`, and `step` to match the real domain.
+- Provide a concise `inputLabel` that names the value being changed.
 - Use `description` for guidance that applies before interaction.
 - Use `error` for actionable validation feedback.
+- Provide `thumbLabel` so assistive technology can identify the control.
+
+## Content guidelines
+
+- Keep labels short and specific.
+- Explain constraints in the description before users encounter an error.
+- State how to fix the value in the error message.
 
 # API reference
 

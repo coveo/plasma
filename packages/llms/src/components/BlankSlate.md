@@ -3,9 +3,13 @@ name: BlankSlate
 description: Deprecated empty state container for views with no content to display; do not use it in new implementations.
 ---
 
+# Guidelines
+
 ## Deprecation
 
-`BlankSlate` is deprecated and MUST NOT be used in new implementations. Existing usages SHOULD be migrated away from it.
+`BlankSlate` is deprecated. Never use it in new implementations, and migrate existing usages away from it.
+
+# API reference
 
 ## Props
 
