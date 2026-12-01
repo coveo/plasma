@@ -3,37 +3,54 @@ name: Notification
 description: Toast notification that communicates the outcome of an action with info, success, warning, or error severity.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Notification` gives users timely feedback about the outcome of an action — without interrupting their flow. It appears briefly as a toast in the corner of the screen, then disappears on its own. Because it's transient, it's best for low-priority feedback the user should see but doesn't need to act on immediately.
+The `Notification` provides timely, non-blocking feedback that users can understand at a glance. It appears briefly as a toast in the corner of the screen, then disappears on its own.
 
-## When to use it
+Because it's transient, it suits low-priority feedback that users should see but don't need to act on immediately. Use the notification system API to manage placement, timing, and multiple messages consistently.
 
-- Confirming that an action completed successfully (e.g. "Changes saved").
-- Letting the user know a background task finished or failed.
-- Surfacing a non-blocking warning the user should be aware of.
-- Showing a loading state while an async operation is in progress.
+## When to use
 
-## When not to use it
+- Confirm an action completed successfully, such as **Changes saved**.
+- Report that a background task finished or failed.
+- Share a non-blocking warning or an asynchronous loading state.
 
-- When the message is critical and the user must act on it — use a `Prompt` or `Alert` instead. Toasts auto-dismiss and can be missed.
-- When the error blocks the user from continuing — a toast is not enough for blocking errors.
-- When the feedback belongs to a specific form field — use inline field validation instead.
-- When the message needs to stay visible until the user dismisses it — use a persistent `Alert` in the page content.
-- When many notifications would stack at once for bulk operations — batch them into a single notification.
+## When not to use
 
-## Decision-making guidance
+- For critical feedback that users can't miss or must act on, use a `Prompt` or a persistent `Alert`. Toasts close on their own and can be missed.
+- For an error that blocks progress, show the error near the affected content. A toast isn't enough.
+- For field-specific feedback, including form validation errors, use inline validation.
+- For a message that stays in the page until the user acts on it, use an `Alert`.
+- If many similar events occur together, such as in a bulk operation, summarize them in one notification instead of stacking toasts.
 
-- Prefer the `notifications` system API for transient toasts so they are managed consistently — queued, auto-dismissed, and accessible.
-- When the message must persist in the document flow until the user acts on it, use `Alert` instead.
-- Convey severity through the `color` prop and a matching `icon` (there is no semantic `variant` prop):
-    - `info` — neutral information, no action required
-    - `success` — positive confirmation
-    - `warning` — something may go wrong; user should review
-    - `error` — something went wrong; user may need to act
-- Always pair the colour with a matching icon so the meaning is communicated by both colour and shape, not colour alone.
+## Best practices
+
+- Prefer the `notifications` system API for transient toasts, so they're queued, dismissed, and announced consistently.
+- Choose the severity that matches the message: info for neutral information, success for a positive confirmation, warning when something may go wrong and users should review it, and error when something went wrong and users may need to act.
+- Never use the error severity for an informational message just to draw attention.
+- Always pair the severity color with a matching icon, so meaning doesn't depend on color alone. The icon complements the text and never replaces it.
+- Always include a descriptive title and a message body, so every user understands the context.
+- Transition loading notifications to success or error when the operation finishes, instead of letting them disappear abruptly.
+- Keep recovery guidance visible elsewhere when users may need it after the toast closes.
+
+## Content guidelines
+
+- Write a short title, three to six words, that states the outcome. Say what happened, not what to do.
+- Keep the message brief and easy to scan, two lines at most.
+- For errors and warnings, explain what users can do next. Avoid vague messages such as **Something went wrong** with no recovery path.
+
+# API reference
+
+## Variants
+
+There is no semantic `variant` prop. Convey severity through the `color` prop and a matching `icon`:
+
+- `info` — neutral information, no action required
+- `success` — positive confirmation
+- `warning` — something may go wrong; user should review
+- `error` — something went wrong; user may need to act
 
 ## States
 
@@ -42,28 +59,7 @@ description: Toast notification that communicates the outcome of an action with 
 
 ## Interaction notes
 
-- Toasts shown via `notifications.show()` auto-dismiss after a configurable timeout. Do not rely on the user seeing them for critical error recovery.
-
-## Accessibility expectations
-
-- MUST include a descriptive `title` and a `children` message body so both sighted and screen-reader users understand the context.
-- Icon SHOULD complement, not replace, the text message — do not rely solely on colour.
-- `loading` notifications SHOULD not disappear abruptly; transition to a resolved state (success or error) after the operation settles.
-
-## Content guidance
-
-- Titles SHOULD be short (3–6 words) and outcome-focused — say what happened, not what to do.
-- Body text SHOULD be kept to 2 lines maximum — toasts are glanceable, not detailed.
-- For errors and warnings, always include what the user can do next — avoid vague messages like "Something went wrong" with no recovery path.
-
-## Common anti-patterns
-
-- Using the `error` colour/icon for informational messages just to draw attention.
-- Showing a notification without an icon, leaving the severity ambiguous.
-- Stacking many toasts at once for bulk operations — batch them into a single notification.
-- Using `Notification` in place of form validation errors — use inline field validation instead.
-
-# API reference
+- Toasts shown via `notifications.show()` auto-dismiss after a configurable timeout.
 
 ## Props
 

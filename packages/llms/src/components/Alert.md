@@ -1,37 +1,44 @@
 ---
 name: Alert
-description: Alert callout for contextual information, advice, warnings, critical errors, and success states.
+description: Persistent callout that communicates contextual information, advice, warnings, errors, or success.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Alert` makes contextual information visible in the page layout so users can notice, read, and act on it without relying on hover or transient feedback.
+The `Alert` keeps an important message visible near the page, form, or workflow it affects, so users can notice, read, and act on it without relying on hover or transient feedback.
 
-## When to use it
+Use its semantic sub-components to give each message a consistent icon and visual treatment.
 
-Use `Alert` when:
+## When to use
 
-- a message should remain visible until the user has had a chance to read it
-- the message affects the current page, form, or workflow
-- users need context, advice, warning, error, or success feedback near related content
-- the message is more important than helper text but does not require a modal interruption
+- A message needs to remain visible in the page layout until the user has had a chance to read it.
+- Users need context, advice, or feedback near related content.
+- The message matters more than helper text but doesn't require an interruption.
+- The information is important and shouldn't depend on hover or focus, as it would in a `Tooltip`.
 
-## When not to use it
+## When not to use
 
-Do not use `Alert` when:
+- For lightweight, transient feedback, use a `Notification`.
+- For optional field clarification, use helper text or `ContextualHelp`.
+- For a blocking decision the user has to make before continuing, use a `Prompt` or `Modal`.
+- For a compact status, use a `Badge` or `StatusToken`.
 
-- feedback is lightweight and transient; use `Notification`
-- information is optional clarification for one field; use helper text or `ContextualHelp`
-- the user must confirm a blocking decision; use `Prompt` or `Modal`
-- the message is only a compact status label; use `Badge` or `StatusToken`
+## Best practices
 
-## Decision-making guidance
+- Select intent with `Alert.Information`, `Alert.Advice`, `Alert.Warning`, `Alert.Critical`, or `Alert.Success`.
+- Match the alert intent to the importance of the message. Never use `Alert.Critical` for neutral information.
+- Group related messages instead of stacking several alerts.
+- Link to supporting content instead of placing long documentation in an alert.
 
-- Use `Alert` over `Notification` when the message must remain visible in the page layout.
-- Use `Alert` over `Tooltip` when the information is important and should not depend on hover or focus.
-- Use `Prompt` for confirmation flows where the user must choose before continuing.
+## Content guidelines
+
+- Write a short title that states the purpose of the message.
+- Explain the impact or next step in the body.
+- For critical alerts, make the consequence and recovery path clear.
+
+# API reference
 
 ## Variants
 
@@ -41,20 +48,6 @@ Do not use `Alert` when:
 - Use `Alert.Warning` when users can proceed but should be careful.
 - Use `Alert.Critical` for errors, failures, or blocking issues.
 - Use `Alert.Success` for persistent success states that remain relevant in context.
-
-## Content guidance
-
-- Titles SHOULD be short and state the message purpose.
-- Body text SHOULD explain the impact or next step.
-- Critical alerts SHOULD make the consequence and recovery path clear.
-
-## Common anti-patterns
-
-- Stacking several alerts instead of grouping related messages.
-- Using critical alerts for neutral information.
-- Putting long documentation inside an alert instead of linking to supporting content.
-
-# API reference
 
 ## Props
 

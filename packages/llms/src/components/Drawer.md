@@ -1,49 +1,42 @@
 ---
 name: Drawer
-description: Side panel for contextual content and tasks with optional sticky footer actions.
+description: Side panel that presents contextual content or a task without navigating away from the current page.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Drawer` presents contextual content or a task without navigating away from the current page.
+The `Drawer` opens from an edge of the viewport and keeps the current page in context, while giving more space than a popover.
 
-It opens from an edge of the viewport and provides more space than a popover while keeping the page in context.
+String titles use a secondary header that can include a description and help link.
 
-## When to use it
+## When to use
 
-Use `Drawer` when:
+- Users need to review or edit contextual information without leaving the current page.
+- A focused task needs more space than a popover.
+- Supporting content needs to remain available until users dismiss it.
 
-- users need to review or edit contextual information without leaving the current page
-- a focused task needs more space than a popover
-- supporting content needs to remain available until users dismiss it
+## When not to use
 
-## When not to use it
+- For a complex or multi-step workflow, use its own page.
+- For a short, interruptive task that needs centered attention, use a `Modal`.
+- For a simple confirmation that needs a clear decision, use a `Prompt`.
 
-Do not use `Drawer` when:
+## Best practices
 
-- a complex or multi-step workflow needs its own page
-- a short, interruptive task needs centered attention; use `Modal`
-- a simple confirmation needs a clear decision; use `Prompt`
-
-## Decision-making guidance
-
-- Use `Drawer.Footer` for actions that apply to the entire drawer.
-- Use `Drawer.Stack` when a workflow requires multiple drawers so focus and layering remain coordinated.
+- Use a clear title so users and assistive technologies can identify the drawer.
 - Open related drawers from the same side to create a predictable experience.
+- Place drawer-wide actions in `Drawer.Footer` to keep them available at the bottom of the drawer, never in the scrolling content.
+- Keep focus trapping, Escape handling, and focus return enabled unless you provide an accessible alternative.
+- Use `Drawer.Stack` when a workflow requires multiple drawers so focus and layering remain coordinated.
+- Decide whether closing the drawer preserves or discards user input, and make that behavior match the workflow.
 
-## Accessibility expectations
+## Content guidelines
 
-- Drawers SHOULD have a clear title.
-- Focus trapping, Escape handling, and focus return SHOULD remain enabled unless an accessible alternative is provided.
-- Closing behavior SHOULD preserve or intentionally discard user input according to the workflow.
-
-## Common anti-patterns
-
-- Putting complex multi-page workflows inside a drawer.
-- Opening related drawers from inconsistent sides.
-- Placing drawer-wide actions in scrolling content instead of `Drawer.Footer`.
+- Name the task or content in the title.
+- Keep supporting text concise and place the most important information first.
+- Label footer actions with the result they produce.
 
 # API reference
 

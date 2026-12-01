@@ -1,31 +1,39 @@
 ---
 name: Image
-description: Displays a responsive image with configurable object-fit behaviour inside a sized container.
+description: Responsive image that controls how visual content fits within defined dimensions.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Image` renders an image element inside a constrained container, letting you control how the image scales and crops relative to that container without writing custom CSS.
+`Image` renders an image with predictable sizing, cropping, and fallback behavior, without custom CSS.
 
-## When to use it
+Use it for meaningful or decorative images inside cards, panels, and other bounded layouts.
 
-- Displaying product thumbnails or illustrative images in a card or panel where a fixed container size is defined.
-- When you need to control how the image fills its container (cover, contain, fill, etc.) via a single prop.
+## When to use
 
-## When not to use it
+- Show a thumbnail or illustration inside a card, panel, or sized container.
+- Control whether an image fills its dimensions or remains fully visible.
 
-- When you need a full-bleed section background.
-- When you only need a user avatar at a fixed circular size.
-- When the image is purely decorative and should convey no meaning — consider whether an `aria-hidden` background image approach is better.
+## When not to use
 
-## Decision-making guidance
+- For a full section background, use `BackgroundImage`.
+- For a circular user or account image, use `Avatar`.
 
-- Choose `fit="cover"` (the default) when you want the image to fill the container and can accept cropping.
-- Choose `fit="contain"` when the full image must be visible without cropping, even if it leaves empty space.
-- Always supply explicit `w` and `h` props (or size via CSS) so the container has a defined aspect ratio before the image loads, preventing layout shift.
-- Provide `fallbackSrc` to show a placeholder image if the source fails to load.
+## Best practices
+
+- Always set explicit dimensions with `w` and `h`, or size the container with CSS, to reduce layout shift while the image loads.
+- Use the default `cover` fit when cropping is acceptable.
+- Use `contain` when the entire image needs to remain visible.
+- Rely on the Plasma fallback or provide a context-specific `fallbackSrc` for failed sources.
+
+## Content guidelines
+
+- Always describe meaningful image content with concise `alt` text.
+- Use `alt=""` when an image is purely decorative, so screen readers skip it.
+
+# API reference
 
 ## Variants
 
@@ -36,19 +44,6 @@ description: Displays a responsive image with configurable object-fit behaviour 
 - `'fill'` — stretches to fill regardless of aspect ratio.
 - `'none'` — renders at intrinsic size.
 - `'scale-down'` — behaves like `contain` or `none`, whichever is smaller.
-
-## Accessibility expectations
-
-- `Image` renders an `<img>` element. You MUST supply a meaningful `alt` prop describing the image content for screen readers.
-- For purely decorative images that add no information, set `alt=""` so screen readers skip them.
-
-## Common anti-patterns
-
-- Omitting `alt` — this fails basic accessibility requirements.
-- Rendering `Image` without a sized container or explicit `w`/`h` — the image will have no defined dimensions and may cause layout shift.
-- Using `Image` for a page-section background — use `BackgroundImage` for that pattern.
-
-# API reference
 
 ## Props
 

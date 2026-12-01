@@ -1,46 +1,37 @@
 ---
 name: Kbd
-description: Renders keyboard key names or shortcuts in a styled monospace badge that visually resembles a physical key.
+description: Represents keyboard keys and shortcuts with the appearance and semantics of a physical key.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Kbd` provides a semantic and visually distinct way to represent keyboard keys or shortcuts inline within text or UI, making instructions clearer and scannable.
+`Kbd` makes keyboard instructions easier to find and understand within help text, menus, and command interfaces.
 
-## When to use it
+It renders a `<kbd>` element, so screen readers recognize it as keyboard input without extra ARIA attributes.
 
-- Documenting keyboard shortcuts in help text (e.g. "Press ⌘ K to open search").
-- Labelling hotkeys in menus or command palettes next to their associated actions.
-- Any inline reference to a specific key the user should press.
+## When to use
 
-## When not to use it
+- Instructions identify a key that users need to press, such as "Press `⌘` + `K` to open search".
+- A menu or command interface shows an available keyboard shortcut next to its action.
 
-- For code or command strings that are not keyboard keys — use `Code` or `CodeEditor` instead.
-- Inside purely decorative contexts where the key-press semantic adds no meaning.
+## When not to use
 
-## Decision-making guidance
+- If the content is code, a command, or a file path, use `Code` or `CodeEditor` instead.
+- If the keyboard styling adds no meaning to the surrounding content, use plain text.
 
-- Combine multiple `Kbd` elements with a `+` separator (plain text) to represent key combinations: `<Kbd>⌘</Kbd> + <Kbd>K</Kbd>`.
-- Use symbolic characters (⌘, ⇧, ⌥, ⌃) for modifier keys on macOS, or spelled-out labels (Ctrl, Shift, Alt) for cross-platform or Windows-first contexts.
+## Best practices
 
-## Accessibility expectations
+- Use a separate `Kbd` for each key in a shortcut. Never put a full shortcut such as `Ctrl+Shift+P` in a single `Kbd`.
+- Separate keys with a plain-text plus sign, as in `<Kbd>⌘</Kbd> + <Kbd>K</Kbd>`.
+- Include surrounding text that explains what the shortcut does, so the key reference makes sense without the visual styling.
 
-- `Kbd` renders a `<kbd>` HTML element, which has implicit semantic meaning for screen readers as a keyboard input.
-- No additional ARIA attributes are typically needed.
-- When used inside a sentence, ensure surrounding text provides enough context so the key reference is meaningful out of visual context.
+## Content guidelines
 
-## Content guidance
-
-- Keep content short — single key names or symbols only.
-- Prefer platform-native symbols (⌘, ⇧) when writing macOS-specific documentation; prefer spelled-out labels (Ctrl, Shift) when targeting multiple platforms.
-- Avoid combining an entire shortcut string inside a single `Kbd` (e.g. `<Kbd>Ctrl+K</Kbd>`) — render each key separately so each key gets its own visual treatment.
-
-## Common anti-patterns
-
-- Putting a full shortcut string like "Ctrl+Shift+P" in one `Kbd` element instead of composing separate `Kbd` per key.
-- Using `Kbd` for non-keyboard text like file paths or code snippets — use `Code` for those.
+- Use short key names or symbols.
+- Use platform-native symbols such as `⌘`, `⇧`, `⌥` and `⌃` for macOS-specific instructions.
+- Use labels such as **Ctrl**, **Shift** and **Alt** for cross-platform or Windows-first instructions.
 
 # API reference
 

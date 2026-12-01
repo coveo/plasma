@@ -1,37 +1,39 @@
 ---
 name: Progress
-description: Horizontal bar that communicates how far along a task or process has advanced.
+description: Horizontal bar that shows how far a measurable task or process has advanced.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Progress` bar gives users a quick, at-a-glance sense of completion for a task with a known end point. It aims to replace the vague `Loader` component with a concrete, proportional signal when the information is available.
+The `Progress` gives users a proportional view of completion when a task has a known endpoint.
 
-## When to use it
+It provides more concrete feedback than an indeterminate loading indicator such as `Loader`.
 
-Use `Progress` when:
+## When to use
 
-- a task has a measurable, bounded completion percentage (0–100)
-- you want to reinforce confidence that work is proceeding (file upload, onboarding steps, form completion)
-- colour coding is needed to convey the quality or status of a result alongside its magnitude
+- A task has a measurable value between 0 and 100.
+- Users benefit from seeing advancement toward a known endpoint, such as a file upload, onboarding steps, or form completion.
+- Semantic color helps communicate the health or outcome of the process alongside its magnitude.
 
-## When not to use it
+## When not to use
 
-Do not use `Progress` when:
+- When progress can't be measured, use a `Loader` or `Skeleton`.
+- For a circular presentation, use `RingProgress` or `SemiCircleProgress`.
+- For a distribution or proportion that isn't progress, use a suitable data visualization.
 
-- the duration or completion percentage is unknown; use `Skeleton` or a `Loader` instead
-- you need a circular representation; consider Mantine's `RingProgress` or `SemiCircleProgress` available in Plasma
-- the value is not about progress but about a distribution or proportion; consider a different data visualisation
+## Best practices
 
-## Decision-making guidance
+- Pair the bar with visible text when the exact value matters.
+- Add a visible label or `aria-label` that names what the bar measures.
+- Announce meaningful dynamic updates with a live region, such as `role="status"` or `aria-live` on the wrapping region.
+- Use color consistently for information, success, caution, and error states.
+- Keep the bar wide enough to read. 300 px is a useful minimum.
 
-- Communicate semantic meaning through the `color` prop, mapped from four intents: `info` for neutral progress, `success` for completed or healthy, `caution` for warnings, `error` for failures or risk (see the mapping below).
-- Keep the bar width wide enough to be readable; the story default of 300 px is a useful minimum.
-- Pair the bar with a visible label or percentage when the exact value matters to the user.
+# API reference
 
-## Semantic colours
+## Semantic colors
 
 `Progress` has no semantic `variant` prop. Map the intent to a colour token and pass it to Mantine's `color` prop:
 
@@ -42,12 +44,7 @@ Do not use `Progress` when:
 | `caution`        | `yellow`       |
 | `error`          | `red`          |
 
-## Accessibility expectations
-
-- A `Progress` bar SHOULD be accompanied by a visible text label or an `aria-label` so screen-reader users understand what is being measured.
-- When the value changes dynamically, the wrapping region SHOULD have `role="status"` or `aria-live` so assistive technology announces updates.
-
-# API reference
+Use `info` for neutral progress, `success` for completed or healthy, `caution` for warnings, and `error` for failures or risk.
 
 ## Props
 

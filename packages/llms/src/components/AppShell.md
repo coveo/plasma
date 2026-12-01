@@ -1,51 +1,34 @@
 ---
 name: AppShell
-description: Application layout shell with a scrollable main content area.
+description: Application frame with persistent regions and an independently scrollable main content area.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `AppShell` provides the structural frame for application pages, including persistent regions such as header, navigation, main content, aside, and footer.
+The `AppShell` structures an application around regions such as a header, navigation, main content, aside, and footer. Plasma keeps the main area scrollable while the surrounding shell remains stable.
 
-Plasma's `AppShell.Main` keeps main content scrolling independently so the shell structure remains stable.
+## When to use
 
-## When to use it
+- A full application or product area needs a consistent page frame.
+- Navigation, headers, or other regions need to stay stable around scrolling content.
+- The shell needs responsive behavior around its main content.
 
-Use `AppShell` when:
+## When not to use
 
-- building a full application or product area layout
-- the page needs persistent navigation, header, footer, or aside regions
-- main content should scroll inside a stable shell
-- responsive shell behavior is needed around the main content
+- If a card, form section, or local panel only needs layout, use simple layout primitives.
+- For a temporary task, use a `Modal`.
+- If a modal or embedded preview needs its own smaller structure, use local layout primitives instead of a shell.
+- If content is shown as a simulated browser output, use `BrowserPreview`.
 
-## When not to use it
+## Best practices
 
-Do not use `AppShell` when:
-
-- only a local panel, card, or form section needs layout
-- a modal or embedded preview needs its own smaller structure
-- the layout does not need persistent shell regions
-
-## Decision-making guidance
-
-- Use `AppShell` at the application or page-frame level.
-- Use `Header` for page-level title/action structure inside a shell.
-- Use regular layout primitives for local section layout.
-- Use `BrowserPreview` when the goal is to preview content inside simulated browser chrome, not structure the application.
-
-## Accessibility expectations
-
-- Shell regions SHOULD preserve a logical page structure.
-- Main content SHOULD remain reachable without trapping keyboard users in persistent regions.
-- Navigation and header areas SHOULD have clear landmarks or labels when appropriate.
-
-## Common anti-patterns
-
-- Nesting multiple application shells inside each other.
-- Using `AppShell` for a single card or local page section.
-- Making both shell and inner content compete for scrolling in a way that hides actions.
+- Use one shell as the application-level frame. Never nest shells inside each other.
+- Keep page-level titles and actions in a `Header` within the shell.
+- Preserve logical landmarks, and give navigation and header regions clear labels when needed.
+- Keep the main content reachable by keyboard, without trapping focus in persistent regions.
+- Avoid competing scroll containers between the shell and its inner content, which can hide content or actions.
 
 # API reference
 

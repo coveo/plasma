@@ -1,49 +1,38 @@
 ---
 name: BrowserPreview
-description: Renders a simulated browser chrome frame around preview content.
+description: Simulated browser frame that places preview content in context.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `BrowserPreview` frames content as a simulated browser view so users can evaluate how a rendered page, result, or experience will look in context.
+The `BrowserPreview` separates rendered output from the settings or authoring controls around it. Its browser-like header helps users understand that they are evaluating a preview rather than the current application page.
 
-## When to use it
+## When to use
 
-Use `BrowserPreview` when:
+- Users need to evaluate content as it will appear in a browser-like surface.
+- A configuration or authoring flow needs a clear preview region that is distinct from the editable settings.
+- A title or brief tooltip helps identify the preview.
 
-- users need to preview content as it will appear in a browser-like surface
-- the preview benefits from a title or header tooltip
-- the content is separate from the configuration controls around it
-- the interface needs to distinguish editable settings from preview output
+## When not to use
 
-## When not to use it
+- The content is the actual page rather than a preview.
+- A browser frame adds decoration without useful context.
+- The preview content is too small or abstract for a browser frame to add meaningful context.
+- The interface needs a real application layout or a full application shell. Use `AppShell` instead.
+- The content only needs ordinary grouping. Use a `Card` or layout primitives instead.
 
-Do not use `BrowserPreview` when:
+## Best practices
 
-- the content is the actual page, not a preview
-- the frame would add decoration without clarifying context
-- users need to interact with a full application shell
-- the preview content is too small or abstract for the simulated browser frame to add meaningful context
+- Keep controls that change the output outside the preview frame when possible, and never put unrelated controls inside it.
+- Include interactive preview content only when it helps users validate behavior.
+- Never treat the preview frame as the real navigational shell of the page.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `BrowserPreview` for preview surfaces inside configuration or authoring flows.
-- Use `AppShell` for real application layout.
-- Use `Card` or layout primitives for ordinary content grouping.
-
-## Interaction notes
-
-- Preview content MAY be interactive when that helps users validate behavior.
-- Header tooltips SHOULD clarify what is being previewed, not explain the whole feature.
-- Keep controls that modify the preview outside the preview frame when possible.
-
-## Common anti-patterns
-
-- Using browser chrome as decoration around normal content.
-- Putting unrelated controls inside the preview surface.
-- Treating a preview frame as the real navigational shell.
+- Use a short title that identifies what is being previewed.
+- Keep the header tooltip focused on the preview, not the entire feature.
 
 # API reference
 

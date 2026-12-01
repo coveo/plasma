@@ -1,37 +1,42 @@
 ---
 name: Badge
-description: Status label that can display short text, counts, or metadata tags.
+description: Compact label that communicates status, category, count, or other metadata near an item.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Badge` gives users a compact text label for status, category, count, or metadata that needs to be visible near an object.
+The `Badge` makes short metadata easy to scan without interrupting the surrounding content.
 
-## When to use it
+Its semantic sub-components provide consistent emphasis for neutral, success, warning, critical, and disabled states.
 
-Use `Badge` when:
+## When to use
 
-- a short label adds scannable metadata to an item
-- a state or category should be visible but not interruptive
-- the value is textual and needs more context than an icon alone
-- a list, card, or header needs compact status information
+- Add a short status, category, count, or metadata label to a list item, card, or heading.
+- Show a state or category that needs to be visible but not interruptive.
+- Show a textual state that needs more context than an icon alone.
 
-## When not to use it
+## When not to use
 
-Do not use `Badge` when:
+- For a message that needs explanation or action, use an `Alert` or inline text.
+- For a small semantic marker without text, or when space is very constrained, use a `StatusToken`.
+- For an interactive value, use a button, link, or selection control. Never use a badge as a button.
+- Never use a badge for a long label or an explanatory message, since it can't be scanned as metadata.
 
-- the message needs explanation or action; use `Alert` or inline text
-- only a small semantic marker is needed; use `StatusToken`
-- the value is interactive; use a button or link pattern
-- the label is too long to scan as metadata
+## Best practices
 
-## Decision-making guidance
+- Choose the semantic sub-component by meaning, not visual preference.
+- Use `Badge.Success`, `Badge.Warning`, and `Badge.Critical` consistently for matching states.
+- Use the default `small` size in dense lists and inline metadata, and `large` only for a standalone status indicator.
 
-- Use `Badge` for readable status or metadata text.
-- Use `StatusToken` when an icon-like status marker is enough or space is very constrained.
-- Keep the default `small` size for dense lists and inline metadata; use `large` only when the badge must read as a standalone status indicator.
+## Content guidelines
+
+- Keep labels to one to three words.
+- Use concise nouns or state labels instead of sentences.
+- Use consistent wording for badges in the same set.
+
+# API reference
 
 ## Variants
 
@@ -42,20 +47,6 @@ Do not use `Badge` when:
 - Use `Badge.Warning` for cautionary states.
 - Use `Badge.Critical` for error or failure states.
 - Use `Badge.Disabled` for unavailable or inactive states.
-
-## Content guidance
-
-- Badge text SHOULD be short, usually one to three words.
-- Use nouns or concise state labels rather than full sentences.
-- Keep wording consistent across badges in the same set.
-
-## Common anti-patterns
-
-- Using badges as buttons.
-- Writing long explanatory messages inside badges.
-- Using semantic colors inconsistently across similar statuses.
-
-# API reference
 
 ## Props
 
