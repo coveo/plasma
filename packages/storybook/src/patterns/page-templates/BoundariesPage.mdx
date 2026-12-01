@@ -1,0 +1,197 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {
+    Box,
+    Button,
+    Group,
+    Header,
+    MantineThemeProvider,
+    plasmaCSSVariablesResolver,
+    Stack,
+    Text,
+    useMantineTheme,
+} from '@coveord/plasma-mantine';
+
+export const WireframeTheme = ({children}) => {
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
+    return (
+        <MantineThemeProvider theme={theme}>
+            <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
+                style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
+                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
+                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
+                }}
+            >
+                {children}
+            </Box>
+        </MantineThemeProvider>
+    );
+};
+
+export const line = 'var(--mantine-color-default-border)';
+
+export const Bar = ({w, h = 8, c = line, radius = 4}) => (
+    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
+);
+
+export const SchematicSideBar = () => (
+    <Stack
+        w="18%"
+        gap={8}
+        p="sm"
+        style={{
+            flex: 'none',
+            background:
+                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
+        }}
+    >
+        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
+        {[3, 3, 2].map((count, section) => (
+            <Stack key={section} gap={8} mt="xs">
+                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
+                {Array.from({length: count}, (_, i) =>
+                    section === 0 && i === 1 ? (
+                        <Box
+                            key={i}
+                            p={6}
+                            mx={-6}
+                            style={{
+                                borderRadius: 6,
+                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
+                            }}
+                        >
+                            <Bar w="60%" c="var(--mantine-color-new-3)" />
+                        </Box>
+                    ) : (
+                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
+                    ),
+                )}
+            </Stack>
+        ))}
+    </Stack>
+);
+
+export const Wireframe = ({label, withSideBar = true, withTopBar = true, footer, bare = false, children}) => (
+    <Box
+        my="md"
+        p="lg"
+        style={{
+            border: `1px solid ${line}`,
+            borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
+            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+        }}
+    >
+        <Group
+            role="img"
+            aria-label={label}
+            gap={0}
+            align="stretch"
+            wrap="nowrap"
+            bg="var(--mantine-color-body)"
+            maw={560}
+            mx="auto"
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
+        >
+            {withSideBar && <SchematicSideBar />}
+            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
+                {withTopBar && (
+                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                    </Group>
+                )}
+                {bare ? (
+                    children
+                ) : (
+                    <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
+                        {children}
+                    </Stack>
+                )}
+                {footer}
+            </Stack>
+        </Group>
+    </Box>
+);
+
+export const BoundariesPageDemo = () => (
+    <Wireframe
+        label="Boundaries page: no navigation, a centered illustration, a title, a short message and one button."
+        withSideBar={false}
+        withTopBar={false}
+        bare
+    >
+        <Stack gap="sm" align="center" justify="center" style={{flex: 1}}>
+            <Box
+                w={72}
+                h={72}
+                bg="var(--mantine-color-new-0)"
+                style={{borderRadius: '50%', border: '1px solid var(--mantine-color-new-1)'}}
+            />
+            <Text size="sm" fw={500}>
+                Title
+            </Text>
+            <Stack gap={6} align="center">
+                <Bar w={200} h={6} />
+                <Bar w={140} h={6} />
+            </Stack>
+            <Button.Primary size="xs" mt={4}>
+                Action
+            </Button.Primary>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Boundaries page" id="patterns-boundaries-page" />
+
+<Header p={0} description="Explain why the user can't continue, and offer one way forward.">
+    Boundaries page
+</Header>
+
+## Summary
+
+The user can't continue to the page they wanted: something failed, they lack access, or a step is needed before
+entering the product. They read a short message and take the one way forward it offers.
+
+<Unstyled>
+    <WireframeTheme>
+        <BoundariesPageDemo />
+    </WireframeTheme>
+    <Text size="sm" c="dimmed" ta="center" mb="md">
+        Outside the product shell: a short message and at most one way forward.
+    </Text>
+</Unstyled>
+
+## When to use
+
+Use this when the user can't continue: an error, missing access, or a step before entering the product.
+
+## When not to use
+
+- The list is empty or a search has no result: those are states inside a page, not a page of their own.
+
+## Related
+
+Components: `Button`.
