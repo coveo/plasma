@@ -1,34 +1,46 @@
 ---
 name: TextInput
-description: Single-line text field for free-form string input, with support for icons, labels, descriptions, and validation.
+description: Single-line field for names, email addresses, search queries, URLs, and other short text values.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`TextInput` is the standard control for collecting a single line of free-form text — names, email addresses, search queries, URLs, and similar short strings.
+`TextInput` is the standard control for collecting one line of free-form text in a form or focused search experience.
 
-## When to use it
+It supports labels, descriptions, validation feedback, and optional content on either side of the value.
 
-- The user needs to enter a short, free-form string value.
-- The field belongs to a form and may require validation feedback.
+## When to use
 
-## When not to use it
+- Users enter a short, free-form string.
+- The value belongs to a form and may need inline guidance or validation.
+- A compact search or filter needs a single-line field.
 
-- The value spans multiple lines; use `Textarea` instead.
-- The value is numeric; use `NumberInput` to get proper type handling and increment/decrement controls.
-- The value must come from a fixed list; use `Select` or `Autocomplete`.
-- The value is a date or time; use `DatePickerInput` or `TimePicker`.
+## When not to use
 
-## Decision-making guidance
+- Use `Textarea` for text that can span multiple lines.
+- Use `NumberInput` for numeric values, to get proper type handling and increment and decrement controls.
+- Use `Select` or `Autocomplete` when values come from a known list.
+- Use a date or time input, such as `DatePickerInput` or `TimePicker`, for temporal values.
 
-- Always provide a `label` unless the field's purpose is self-evident from context (e.g., a standalone search bar with a placeholder and a search icon).
-- Use `placeholder` as a hint about format or example value, not as a replacement for `label`.
-- Use `description` for concise help text that is always visible, not a tooltip.
-- Use `error` to surface validation messages inline; do not surface errors only in a toast or banner.
-- Mark fields `required` when empty submission would fail; this adds the visual required indicator and sets `aria-required`.
-- Set the HTML `type` prop to match the expected value (`email`, `tel`, `url`, `number`, `password`, …) so browsers show the right keyboard and apply native validation.
+## Best practices
+
+- Provide a visible `label` unless nearby context gives the field a clear accessible name, such as a standalone search bar with a search icon. Without a visible label, set `aria-label` or `aria-labelledby`.
+- Never use `placeholder` as the only label. Placeholders disappear on input and not every screen reader announces them.
+- Match the HTML input `type` to the expected value, such as `email`, `tel`, or `url`, so browsers show the right keyboard and apply native validation.
+- Use `description` for guidance users need before entering a value. It stays visible, unlike a tooltip.
+- Mark the field `required` when an empty submission would fail.
+- Keep interactive section content keyboard accessible.
+- Show validation feedback inline with `error` after users interact with the field. Never show errors only in a toast or banner.
+
+## Content guidelines
+
+- Use a noun or short noun phrase for the label, such as **Email address** or **First name**.
+- Use placeholder text for an example or format hint, such as **e.g. john@example.com** or **DD/MM/YYYY**, not as the label.
+- Explain what is wrong and how to fix it in error messages. Write **Email address must contain @**, not **Invalid input**.
+
+# API reference
 
 ## States
 
@@ -43,25 +55,8 @@ description: Single-line text field for free-form string input, with support for
 
 - `leftSection` and `rightSection` accept any `ReactNode`; icons or small interactive elements (e.g., a clear button) work well here.
 - Section elements do not receive focus automatically; interactive elements inside sections MUST be individually focusable.
-
-## Accessibility expectations
-
-- The `label` prop renders a `<label>` associated with the `<input>` via `id`/`htmlFor`. Prefer a visible label; if you omit it, provide an accessible name with `aria-label` or `aria-labelledby`.
-- `required` sets `aria-required="true"` on the native input.
-
-## Content guidance
-
-- Labels SHOULD be nouns or short noun phrases ("Email address", "First name").
-- Placeholders SHOULD show example input ("e.g. john@example.com") or format hints ("DD/MM/YYYY").
-- Error messages MUST be specific and actionable ("Email address must contain @" not "Invalid input").
-
-## Common anti-patterns
-
-- Using `placeholder` as the only label — placeholders disappear on input and are not read by all screen readers.
-- Putting interactive controls in `leftSection`/`rightSection` without making them keyboard-accessible.
-- Showing validation errors before the user has interacted with the field.
-
-# API reference
+- The `label` prop renders a `<label>` associated with the `<input>` via `id`/`htmlFor`.
+- `required` adds the visual required indicator and sets `aria-required="true"` on the native input.
 
 ## Props
 

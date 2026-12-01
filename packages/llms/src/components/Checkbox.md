@@ -1,41 +1,44 @@
 ---
 name: Checkbox
-description: Boolean selection control for choosing zero, one, or many visible options, including stand-alone opt-in choices.
+description: Boolean selection control for choosing any number of visible options or confirming an optional commitment.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Checkbox` lets users select zero, one, or many options from a visible set.
+The `Checkbox` keeps choices visible so users can compare and select none, one, or many options. It works best when the list stays short enough to scan comfortably.
 
-It is useful when users need to compare options directly and the list remains short enough to scan comfortably.
+Use `Checkbox.Group` when related checkboxes form one field or choice set.
 
-## When to use it
+## When to use
 
-Use `Checkbox` when:
+- Users can choose any number of options from a visible set.
+- A short list benefits from direct comparison.
+- Users need to accept or request an optional commitment, with a stand-alone checkbox.
 
-- users can choose any number of options, from none to many
-- options SHOULD remain visible for comparison
-- a stand-alone optional commitment or confirmation is needed
+## When not to use
 
-`Checkbox.Group` SHOULD be used when multiple related checkboxes form a single field or choice set.
+- For mutually exclusive choices, use a `Radio` or `SegmentedControl`.
+- For a persistent binary setting, or a choice between view modes or display states that applies immediately, use a `Switch` or another toggle-like control.
+- For a long list where scanning individual options becomes inefficient, use a searchable `MultiSelect`.
 
-## When not to use it
+## Best practices
 
-Do not use `Checkbox` when:
+- Group related choices with `Checkbox.Group` and provide a group label, so they behave and read as a set.
+- Avoid showing more than about 8 checkboxes together, unless there is a strong reason to keep the full list visible.
+- Give every checkbox a clear, programmatically associated label.
+- Use the indeterminate state only for a real partial selection, such as a parent option when some but not all of its items are checked.
+- Arrange grouped checkboxes in a single row or stacked vertically, based on how many there are and the space available. Stack longer labels vertically to make the set easier to scan.
+- Make sure keyboard users can move through and toggle the options predictably.
 
-- only one option can be selected
-- the user is choosing between immediate view modes or display states
-- the list is so long that scanning individual options becomes inefficient
+## Content guidelines
 
-## Decision-making guidance
+- Keep option labels short, distinct, parallel, and consistent across a group.
+- Describe the selected outcome in a stand-alone checkbox label.
+- Name the option category in a group label instead of repeating an instruction.
 
-- Use `Checkbox` when direct visibility of options matters
-- Prefer a stand-alone checkbox for an optional commitment or confirmation
-- If the result applies immediately, another control such as a toggle-like option MAY be more appropriate
-- If the list grows too long, a searchable multi-select pattern is often a better fit than simply adding more checkboxes
-- As a starting product guideline, forms SHOULD avoid showing more than about 8 checkboxes together unless there is a strong reason to keep the full list visible
+# API reference
 
 ## States
 
@@ -46,33 +49,6 @@ Important states include:
 - indeterminate
 - disabled
 - read-only, when provided by the consumer
-
-## Interaction notes
-
-- When presenting multiple related checkboxes, group them together so they behave and read as a set.
-- The indeterminate state (a dash instead of a checkmark) should only appear when it genuinely reflects a partial selection — for example, when some but not all items in a group are checked.
-- Grouped checkboxes can be arranged in a single row or stacked vertically — choose based on how many there are and how much space is available.
-
-## Accessibility expectations
-
-- Each checkbox MUST have a clear, programmatically associated label
-- Related checkbox groups SHOULD have a group label or legend
-- Indeterminate state SHOULD only be used when it has a real parent-child meaning
-- Keyboard users MUST be able to move through and toggle options predictably
-
-## Content guidance
-
-- Labels SHOULD be short, self-explanatory, and consistent across a group
-- For a stand-alone checkbox, the label SHOULD describe what happens if the checkbox is selected
-- Group titles SHOULD describe the type of options available rather than instructing the user with an action phrase
-
-## Common anti-patterns
-
-- Using checkboxes for mutually exclusive choices
-- Showing long checkbox lists that are hard to scan
-- Using an indeterminate state without a real parent-child relationship
-
-# API reference
 
 ## Props
 

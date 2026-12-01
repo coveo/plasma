@@ -1,43 +1,34 @@
 ---
 name: CloseButton
-description: Icon-only button for dismissing or closing an overlaying element such as a modal, drawer, or tag.
+description: Icon-only button for closing or dismissing an interface element.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`CloseButton` provides a standardised dismiss affordance — a small × icon button — for components that can be closed or removed by the user, keeping the action visually lightweight and consistent across the product.
+The `CloseButton` provides a consistent, lightweight close action for overlays and removable items. It keeps the dismiss affordance, a small cross icon, the same across the product.
 
-## When to use it
+## When to use
 
-- Dismissing modals, drawers, popovers, or notifications.
-- Removing a tag, chip, or filter pill from a selection.
-- Closing an inline alert or banner that the user can opt out of.
+- To dismiss a modal, drawer, popover, notification, alert, or banner.
+- To remove a tag, chip, or filter from a selection.
+- To provide a compact close action within a dismissible element.
 
-## When not to use it
+## When not to use
 
-- When the dismissal action needs a text label for clarity — use a `Button.Tertiary` with a "Close" or "Dismiss" label instead.
-- As a primary or destructive action — `CloseButton` communicates cancellation and closure, not data deletion.
-- When a full-width or prominent cancel action is needed in a form footer — use `Button.Secondary` labelled "Cancel".
+- If the action needs a visible label, use a `Button.Tertiary` labeled **Close** or **Dismiss**.
+- For deleting data or triggering another destructive action. The `CloseButton` communicates closure, not deletion.
+- For a prominent cancel action in a form footer, use a `Button.Tertiary` labeled **Cancel**.
+- If nothing is being closed or removed, use an `ActionIcon` with an appropriate icon and label.
 
-## Decision-making guidance
+## Best practices
 
-- Use `size="md"` (default) for standalone overlays such as modals and drawers.
-- Use `size="sm"` for compact contexts such as chips, tags, and inline alerts where a full-size button would overpower the surrounding element.
-- Do not use `CloseButton` as the sole means of closing a modal — always pair it with an alternative (a "Cancel" button, pressing Escape, or clicking the backdrop) to ensure keyboard and assistive technology users can close the overlay.
-
-## Accessibility expectations
-
-- `CloseButton` renders a `<button>` element and is keyboard-accessible by default.
-- The default icon provides an `aria-label` of "close". Override it with a more specific `aria-label` when the context needs one (e.g. "Close notification" or "Remove tag: Sales").
-- When used to close a modal, the focus SHOULD return to the element that triggered the modal after dismissal.
-
-## Common anti-patterns
-
-- Using `CloseButton` without an associated overlay or dismissible element — if nothing is being closed, use `ActionIcon` with an appropriate icon and label.
-- Placing `CloseButton` inside interactive elements that already have click handlers without stopping event propagation.
-- Relying solely on `CloseButton` to close a modal without also handling the Escape key.
+- Use `size="md"` for standalone overlays such as modals and drawers, and `size="sm"` for compact items such as chips, tags, and inline alerts.
+- Provide a specific `aria-label`, such as **Close notification** or **Remove tag: Sales**, when the default **close** label does not identify the target clearly.
+- Never make the `CloseButton` the only way to close a modal. Pair it with another keyboard-accessible way to dismiss it, such as a **Cancel** button, the Escape key, or a backdrop click.
+- Return focus to the element that opened an overlay after it closes.
+- Stop event propagation when you place a `CloseButton` inside an element that already has a click handler.
 
 # API reference
 

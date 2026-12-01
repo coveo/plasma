@@ -1,56 +1,47 @@
 ---
 name: Breadcrumbs
-description: Horizontal trail of navigation links showing the user's position within a page hierarchy.
+description: Navigation trail that shows a page's ancestors within a hierarchy.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Breadcrumbs` shows users where they are within a multi-level information hierarchy and lets them navigate back to ancestor pages without using the browser back button.
+The `Breadcrumbs` helps users understand their location and return directly to an ancestor page, without using the browser's back button.
 
-## When to use it
+## When to use
 
-- Pages that sit two or more levels deep in a navigation tree.
-- Drill-down workflows such as an item detail page reached from a list.
-- Contexts where the user may want to jump directly to a grandparent level rather than navigating step-by-step.
+- The page sits two or more levels deep in a navigation hierarchy.
+- Users might need to return directly to an ancestor page, such as a grandparent, instead of going back one level at a time.
+- A drill-down workflow moves from a list to item details.
 
-## When not to use it
+## When not to use
 
-- Flat, single-level applications where there is no meaningful hierarchy.
-- Inside modals or drawers where the user is expected to close rather than navigate away.
+- For a flat application without a meaningful hierarchy.
+- Inside a modal or drawer, which users close instead of navigating away from.
+- When the page header already provides breadcrumbs.
 
-## Decision-making guidance
+## Best practices
 
-- In Plasma products, breadcrumbs are normally placed inside a page `Header` via `Header.Breadcrumbs` / `Header.BreadcrumbAnchor`; use standalone `Breadcrumbs` only outside a `Header` context.
-- Tabs are not pages. A tab MUST NOT be a level in the breadcrumb trail. A page opened from a tab points to the page that contains the tab. For example, editing a ranking rule opened from the Ranking rules tab of Product listing shows `< Product listing`, not `< Ranking rules`.
-- When there is one ancestor, show a single breadcrumb with a back arrow.
-- When there are two ancestors, use two `Anchor` links.
-- When there are three or more ancestors, show up to three `Anchor` links — avoid going deeper as it becomes unreadable.
-- Do not include the current page in the trail — the page header already shows the current page name.
-- All items MUST be `Anchor` elements so they are keyboard-focusable and screen-reader navigable. Every item is a link.
-- Each link MUST point to a fixed parent route, never to the browser history (`history.back()`).
-- When the parent page has tabs, the link MUST open the parent page on the tab the item belongs to, regardless of how the user reached the item. For example, `< Product listing` on a ranking rule opens Product listing on the Ranking rules tab. If the item doesn't belong to a specific tab, the link MUST open the parent page's default tab.
-- Pass `inherit` on each `Anchor` child so its font size matches the `Breadcrumbs` container styling.
+- Use `Header.Breadcrumbs` with `Header.BreadcrumbAnchor` inside a page header, and standalone `Breadcrumbs` elsewhere.
+- With one ancestor, show a single breadcrumb anchor with a back arrow.
+- Show no more than three ancestor links. A deeper trail becomes hard to read and suggests the information architecture needs rethinking.
+- Don't include tabs in breadcrumbs, since tabs aren't pages. Link to the page that contains the tabs instead.
+- Return users to the tab the item belongs to, however they reached it. For example, on a ranking rule, the breadcrumb
+  reads **< Product listing** and opens Product listing on the Ranking rules tab. If the item doesn't belong to a
+  specific tab, open the parent page's default tab.
+- Link every item to a fixed parent page, never to the browser's previous page with `history.back()`.
+- Omit the current page because the page header already identifies it.
+- Always use `Anchor` with `inherit` for every item, never a plain `<a>` element, so items get Plasma theming and focus styles and stay keyboard-focusable.
+- Let the component add separators. Never type separator characters between items.
+- Never add an `onClick` handler to the `Breadcrumbs` container. Only the links are clickable.
+- Consider wrapping `Breadcrumbs` in a `<nav aria-label="Breadcrumb">` landmark when the page has no dedicated navigation region for it.
 
-## Interaction notes
+## Content guidelines
 
-The separator between items is rendered automatically by the component. Do not place separator characters manually between children.
-
-Only the links are clickable. You MUST NOT add a click handler (`onClick`) to the `Breadcrumbs` container.
-
-## Accessibility expectations
-
-- Consider wrapping the `Breadcrumbs` in a `<nav aria-label="Breadcrumb">` landmark when the page does not already have a dedicated navigation region for it.
-- Each ancestor link MUST have descriptive text that matches or summarises the target page title. You MUST use the parent page's name, never generic labels such as "Back", "Go back", or "Previous".
-
-## Common anti-patterns
-
-- Including the current page in the trail — the page header already communicates where the user is.
-- Using a tab name as a level, or combining the page and tab names (e.g. `< Product listing - Ranking rules`).
-- Using generic labels such as "Back", "Go back", "Previous", or "Back to Answers" instead of the parent page's name.
-- Nesting more than three levels; deeply nested breadcrumbs become unreadable and suggest that the information architecture needs rethinking.
-- Using plain `<a>` tags instead of `Anchor` children, which bypasses Plasma theming and focus styles.
+- Use the parent page's name as the link text, such as **Sources** or **Product listing**.
+- Don't use generic labels such as **Back**, **Go back**, **Previous**, or **Back to Answers**.
+- Don't add the tab name to the link text, as in **Product listing - Ranking rules**.
 
 # API reference
 
