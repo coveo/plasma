@@ -6,17 +6,18 @@ Administration Console screen, not a realistic one.
 
 ## Look
 
-| Aspect     | Rule                                                                                                                             |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Style      | Schematic. Chrome and content are gray placeholder bars, not real data.                                                          |
-| Components | Only what the pattern is about is a real Plasma component (for example `Header`, `Tabs`, `Button`), clickable.                   |
-| Labels     | Generic: "Title", "Tab", "Sub-tab", "Section title", "Action", "Add". No product data.                                           |
-| Size       | Frame `maw={560}`, `aspectRatio: '4 / 3'`, centered on a dotted background.                                                      |
-| Type       | Small and quiet: `Header variant="secondary"`, `Tabs.Tab fz="xs"`, `Button size="xs"`, section titles `Text size="xs" fw={500}`. |
-| Actions    | The page's primary action, in the `Header`, is `Button.Primary`. Actions deeper in the content are `Button.Secondary`.           |
-| Colors     | Tokens, not the Storybook primary (blue): wrap the demo in `WireframeTheme`.                                                     |
-| Theme      | Always light. The products have no dark mode, so the wireframe stays light when the docs switch to dark.                         |
-| A11y       | The frame has `role="img"` and an `aria-label` that describes the drawing in one sentence.                                       |
+| Aspect      | Rule                                                                                                                                                                                                                                                                                                            |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Style       | Schematic. Chrome and content are gray placeholder bars, not real data.                                                                                                                                                                                                                                         |
+| Components  | Only what the pattern is about is a real Plasma component (for example `Header`, `Tabs`, `Button`), clickable.                                                                                                                                                                                                  |
+| Labels      | Generic: "Title", "Tab", "Sub-tab", "Section title", "Action", "Add". No product data.                                                                                                                                                                                                                          |
+| Interaction | Only what the pattern itself does: tabs switch, a modal opens and closes, steps advance. No extra controls (sliders, toggles) added just to animate the drawing: they add visual noise.                                                                                                                         |
+| Size        | Frame `maw={560}`, `aspectRatio: '4 / 3'`, centered on a dotted background.                                                                                                                                                                                                                                     |
+| Type        | Small and quiet: inside the wireframe `xs` is 11 px and `sm` is 13 px (set by `WireframeTheme`). The page title is 13 px at weight 500, never bold (`styles={wireframeHeaderStyles}` on `Header variant="secondary"`). Tabs `fz="xs"`, buttons `size="xs"`, section and group titles `Text size="xs" fw={500}`. |
+| Actions     | The page's primary action, in the `Header`, is `Button.Primary`. Actions deeper in the content are `Button.Secondary`.                                                                                                                                                                                          |
+| Colors      | Tokens, not the Storybook primary (blue): wrap the demo in `WireframeTheme`.                                                                                                                                                                                                                                    |
+| Theme       | Always light. The products have no dark mode, so the wireframe stays light when the docs switch to dark.                                                                                                                                                                                                        |
+| A11y        | The frame has `role="img"` and an `aria-label` that describes the drawing in one sentence.                                                                                                                                                                                                                      |
 
 ## Color tokens
 
@@ -60,6 +61,9 @@ export const WireframeTheme = ({children}) => {
                     ...variables,
                     ...light,
                     colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
@@ -72,6 +76,8 @@ export const WireframeTheme = ({children}) => {
         </MantineThemeProvider>
     );
 };
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 export const line = 'var(--mantine-color-default-border)';
 
@@ -194,7 +200,7 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
 ## Page header inside the frame
 
 ```jsx
-<Header p={0} variant="secondary" description={<Bar w={160} h={6} />}>
+<Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
     <Group gap={6} component="span">
         Title
         <InfoToken.Question />
@@ -247,7 +253,9 @@ so with `withinPortal={false}` the modal and its overlay stay inside the drawing
     <Modal.Overlay />
     <Modal.Content>
         <Modal.Header>
-            <Text fw={500}>Title</Text>
+            <Text size="sm" fw={500}>
+                Title
+            </Text>
             {/* CloseButton has a dark-only color rule, so set its light color here. */}
             <Modal.CloseButton c="var(--mantine-color-gray-7)" />
         </Modal.Header>
