@@ -1,0 +1,294 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {
+    Box,
+    Group,
+    Header,
+    InfoToken,
+    MantineTable,
+    MantineThemeProvider,
+    plasmaCSSVariablesResolver,
+    Stack,
+    Text,
+    useMantineTheme,
+} from '@coveord/plasma-mantine';
+import {IconChevronRight} from '@coveord/plasma-react-icons';
+
+export const WireframeTheme = ({children}) => {
+    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
+    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
+    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
+    const {variables, light} = plasmaCSSVariablesResolver(theme);
+    return (
+        <MantineThemeProvider theme={theme}>
+            <Box
+                data-mantine-color-scheme="light"
+                c="var(--mantine-color-text)"
+                style={{
+                    ...variables,
+                    ...light,
+                    colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
+                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
+                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
+                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
+                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
+                }}
+            >
+                {children}
+            </Box>
+        </MantineThemeProvider>
+    );
+};
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
+
+export const line = 'var(--mantine-color-default-border)';
+
+export const Bar = ({w, h = 8, c = line, radius = 4}) => (
+    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
+);
+
+export const SchematicSideBar = () => (
+    <Stack
+        w="18%"
+        gap={8}
+        p="sm"
+        style={{
+            flex: 'none',
+            background:
+                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
+        }}
+    >
+        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
+        {[3, 3, 2].map((count, section) => (
+            <Stack key={section} gap={8} mt="xs">
+                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
+                {Array.from({length: count}, (_, i) =>
+                    section === 0 && i === 1 ? (
+                        <Box
+                            key={i}
+                            p={6}
+                            mx={-6}
+                            style={{
+                                borderRadius: 6,
+                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
+                            }}
+                        >
+                            <Bar w="60%" c="var(--mantine-color-new-3)" />
+                        </Box>
+                    ) : (
+                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
+                    ),
+                )}
+            </Stack>
+        ))}
+    </Stack>
+);
+
+export const Wireframe = ({label, withSideBar = true, withTopBar = true, footer, bare = false, children}) => (
+    <Box
+        my="md"
+        p="lg"
+        style={{
+            border: `1px solid ${line}`,
+            borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-gray-0)',
+            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+        }}
+    >
+        <Group
+            role="img"
+            aria-label={label}
+            gap={0}
+            align="stretch"
+            wrap="nowrap"
+            bg="var(--mantine-color-body)"
+            maw={560}
+            mx="auto"
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
+        >
+            {withSideBar && <SchematicSideBar />}
+            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
+                {withTopBar && (
+                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                    </Group>
+                )}
+                {bare ? (
+                    children
+                ) : (
+                    <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
+                        {children}
+                    </Stack>
+                )}
+                {footer}
+            </Stack>
+        </Group>
+    </Box>
+);
+
+export const FacetGroup = () => (
+    <Stack gap={8}>
+        <Text size="xs" fw={500}>
+            Filter
+        </Text>
+        {['70%', '55%', '80%', '60%'].map((w, i) => (
+            <Group key={i} gap={6} wrap="nowrap">
+                <Box w={10} h={10} style={{flex: 'none', border: `1px solid ${line}`, borderRadius: 2}} />
+                <Bar w={w} h={5} />
+                <Box ml="auto">
+                    <Bar w={14} h={5} c="var(--mantine-color-dimmed)" />
+                </Box>
+            </Group>
+        ))}
+    </Stack>
+);
+
+export const results = [
+    ['30%', '22%', '14%'],
+    ['24%', '26%', '12%'],
+    ['34%', '18%', '15%'],
+    ['22%', '24%', '11%'],
+    ['28%', '20%', '14%'],
+    ['26%', '22%', '12%'],
+    ['32%', '18%', '13%'],
+];
+
+export const BrowsePageDemo = () => (
+    <Wireframe label="Browse page: side navigation, title, filters with counts on the left, and on the right a search box, a sort control, expandable results and pagination.">
+        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+            <Group gap={6} component="span">
+                Title
+                <InfoToken.Question />
+            </Group>
+        </Header>
+        <Group gap="md" align="flex-start" wrap="nowrap">
+            <Stack gap="md" w="28%" style={{flex: 'none'}}>
+                <FacetGroup />
+                <FacetGroup />
+            </Stack>
+            <Stack gap="xs" style={{flex: 1, minWidth: 0}}>
+                <Group gap="xs" wrap="nowrap">
+                    <Box h={22} style={{flex: 1, border: `1px solid ${line}`, borderRadius: 4}} />
+                    <Box w={70} h={22} style={{flex: 'none', border: `1px solid ${line}`, borderRadius: 4}} />
+                </Group>
+                <Box style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden'}}>
+                    {results.map((widths, i) => (
+                        <Group
+                            key={i}
+                            gap="5%"
+                            wrap="nowrap"
+                            px="sm"
+                            py={7}
+                            style={{borderTop: i ? `1px solid ${line}` : undefined}}
+                        >
+                            {widths.map((w, j) => (
+                                <Bar key={j} w={w} h={5} />
+                            ))}
+                            <Box ml="auto" c="var(--mantine-color-dimmed)" style={{display: 'flex'}}>
+                                <IconChevronRight size={12} />
+                            </Box>
+                        </Group>
+                    ))}
+                </Box>
+                <Group justify="space-between">
+                    <Bar w={80} h={6} />
+                    <Group gap={4}>
+                        {[1, 2, 3].map((n) => (
+                            <Box
+                                key={n}
+                                w={14}
+                                h={14}
+                                style={{
+                                    border: `1px solid ${n === 1 ? 'var(--mantine-color-new-6)' : line}`,
+                                    borderRadius: 3,
+                                }}
+                            />
+                        ))}
+                    </Group>
+                </Group>
+            </Stack>
+        </Group>
+    </Wireframe>
+);
+
+export const interactionPatterns = [
+    {name: 'Modal with its own URL', use: 'The user opens a quick read of one result over the list of results.'},
+];
+
+<Meta title="Patterns/Page templates/Browse page" id="patterns-browse-page" />
+
+<Header p={0} description="Search the records the platform produces, with filters, to find one.">
+    Browse page
+</Header>
+
+## Summary
+
+The user searches records the platform produces, such as indexed items, log lines, entries in the activity log or
+visits, with filters until they find the one they need. Nothing is created or changed here.
+
+<Unstyled>
+    <WireframeTheme>
+        <BrowsePageDemo />
+    </WireframeTheme>
+    <Text size="sm" c="dimmed" ta="center" mb="md">
+        Filters with counts on the left narrow a very large set of results on the right.
+    </Text>
+</Unstyled>
+
+## When to use
+
+Use this when the entries are records the platform produces and the user only reads them, narrowing the set with
+filters to find one entry.
+
+## When not to use
+
+- The user already has an identifier: use the Lookup page.
+- The entries are items the user's team creates and looks after, each with its own page where it can be changed: use
+  the List page.
+
+## Interaction patterns
+
+The interaction patterns this page can use, and when.
+
+<Unstyled>
+    <MantineTable withTableBorder withColumnBorders layout="auto" my="sm">
+        <MantineTable.Thead>
+            <MantineTable.Tr>
+                <MantineTable.Th>Interaction pattern</MantineTable.Th>
+                <MantineTable.Th>On this page</MantineTable.Th>
+            </MantineTable.Tr>
+        </MantineTable.Thead>
+        <MantineTable.Tbody>
+            {interactionPatterns.map(({name, use}) => (
+                <MantineTable.Tr key={name}>
+                    <MantineTable.Td>
+                        <Text size="sm" fw={500}>
+                            {name}
+                        </Text>
+                    </MantineTable.Td>
+                    <MantineTable.Td>
+                        <Text size="sm">{use}</Text>
+                    </MantineTable.Td>
+                </MantineTable.Tr>
+            ))}
+        </MantineTable.Tbody>
+    </MantineTable>
+</Unstyled>
+
+## Related
+
+Components: `Facet`, `Table`, `Pagination`.
