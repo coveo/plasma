@@ -3,33 +3,45 @@ name: Switch
 description: Toggle control for a binary on/off setting, with optional group support for multiple related toggles.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Switch` gives users a single control for turning a binary setting on or off. The change can apply immediately or be saved with the surrounding form, depending on the flow.
+The `Switch` communicates the current state of an independent setting and lets users change it directly. The change can apply immediately or be saved with the surrounding form, depending on the flow.
 
-## When to use it
+Use `Switch.Group` when several related settings remain independent from one another.
 
-- The setting is a boolean the user turns on or off (e.g., enable notifications, dark mode, feature flag).
-- The options are a true binary (on / off, enabled / disabled, visible / hidden).
-- Multiple independent boolean settings can be grouped under a shared label using `Switch.Group`.
+## When to use
 
-## When not to use it
+- Users turn a true binary setting on or off, such as notifications, dark mode, or a feature flag.
+- The control represents states such as enabled, visible, or active.
+- Several independent settings share one category. Group them under a shared label with `Switch.Group` instead of repeating individual labels.
 
-- The binary choice is part of a mutually exclusive option set; use `Radio` or `SegmentedControl`.
-- The control is one of several selections in a set rather than a standalone on/off toggle; use `Checkbox`.
+## When not to use
 
-## Decision-making guidance
+- For mutually exclusive options, use a `Radio` or `SegmentedControl`.
+- For selecting any number of options from a set, use a `Checkbox`.
+- For destructive or irreversible actions, use an explicit confirmation flow. A switch implies safety and immediacy.
 
-- The label SHOULD describe the active state (what happens when switched on), not the toggle action. Prefer "Email notifications" over "Enable email notifications".
-- Keep the `description` prop concise — one sentence explaining the consequence of toggling.
-- Use `Switch.Group` when several independent boolean settings share a single category heading, rather than repeating individual labels.
+## Best practices
+
+- Always give every switch a visible, programmatically associated `label`. Never rely only on an icon or surrounding text.
+- Describe the active state, not the action of toggling it.
+- Add a concise `description` when users need to understand the setting's effect.
+- Keep grouped switches independent. Use a different control, such as `Radio.Group`, when only one option can be active.
+- Show the current state when a switch is disabled or read-only, so users understand the system's configuration.
+
+## Content guidelines
+
+- Use labels such as **Email notifications**, not **Enable email notifications**.
+- Keep descriptions to one sentence and explain the result of turning the setting on.
+
+# API reference
 
 ## States
 
 - **Unchecked / checked**: controlled via `checked` prop.
-- **Disabled**: non-interactive; SHOULD still show the current state so the user understands the system's configuration.
+- **Disabled**: non-interactive.
 - **Read-only**: non-interactive but communicates the value clearly.
 - **Error**: shows validation feedback below the control.
 
@@ -37,20 +49,8 @@ description: Toggle control for a binary on/off setting, with optional group sup
 
 - Toggling fires `onChange` immediately; whether the change applies right away or is saved with the surrounding form is up to the consumer.
 - Inside `Switch.Group`, each `Switch` carries its own `value` string; the group's `value` array reflects which switches are on.
-
-## Accessibility expectations
-
-- Every `Switch` MUST have a visible `label` prop; avoid label-less switches that rely on surrounding context alone.
 - The underlying element is a native `<input type="checkbox" role="switch">`, so screen readers announce it as a switch.
 - `description` and `error` text are linked via `aria-describedby` by Mantine automatically.
-
-## Common anti-patterns
-
-- Using `Switch` for a destructive or irreversible action — the visual implies safety and immediacy.
-- Omitting a label and relying solely on an icon or surrounding text.
-- Using `Switch.Group` with options that are mutually exclusive (use `Radio.Group` instead).
-
-# API reference
 
 ## Props
 

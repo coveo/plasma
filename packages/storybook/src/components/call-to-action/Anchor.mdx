@@ -1,15 +1,12 @@
 import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../.storybook/ComponentSpec';
 import * as AnchorStories from './Anchor.stories';
 
 <Meta of={AnchorStories} tags={['!dev']} />
 
 # Anchor
 
-Inline text link that takes users to another page, section, or resource.
-
-## Overview
-
-The `Anchor` adds navigation within text without giving the link the visual weight of a button.
+<ComponentIntro of="Anchor" />
 
 ## Usage
 
@@ -24,30 +21,4 @@ It opens the destination in a new tab, adds an external link icon, and tells scr
 <Canvas of={AnchorStories.External} />
 <Controls of={AnchorStories.External} />
 
-## Guidelines
-
-### When to use
-
-- To link to another route, section, or external resource.
-- To place a navigation action within a sentence or paragraph.
-- To offer secondary navigation beside descriptive text.
-
-### When not to use
-
-- For an action that changes data or advances a workflow, use a `Button`.
-- For prominent standalone actions, use the appropriate button hierarchy.
-- For hierarchical navigation, use breadcrumbs.
-
-### Best practices
-
-- Use `inherit` when the link belongs inside another text component.
-- Links to another site open in a new tab automatically, and links within the application open in the same tab. Pass `target` only to change that.
-- Use `Anchor.External` instead of setting `target` on an `Anchor` when the link leaves the application, so users can tell before they select it.
-- Translate the new tab announcement with `newTabLabel` when the interface isn't in English.
-- Use `xs` in compact contexts and `sm` with body text.
-
-### Content guidelines
-
-- Use short link text that describes the destination.
-- Avoid vague labels such as **Click here** or **Read more**.
-- Include punctuation only when the link is part of a sentence.
+<ComponentGuidelines of="Anchor" />

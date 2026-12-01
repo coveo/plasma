@@ -45,21 +45,29 @@ MDX treats angle brackets and curly braces as JSX syntax.
 
 Do not escape valid JSX elements used by the page.
 
-## Source-only syntax
+## Spec blocks
 
-Component specifications contain YAML frontmatter and this generated-site footer:
+`ComponentIntro` and `ComponentGuidelines` render parts of `packages/llms/src/components/<Name>.md`:
 
-```md
-[Full Plasma documentation]({{BASE_URL}})
+```mdx
+import {ComponentGuidelines, ComponentIntro} from '../../../.storybook/ComponentSpec';
+
+<ComponentIntro of="ComponentName" />
+<ComponentGuidelines of="ComponentName" />
 ```
 
-Do not copy either into Storybook MDX.
-The specification remains unchanged.
+Adjust the relative import to the page's depth.
+`of` is the spec's file name without `.md`.
+A missing spec, or one without `# Guidelines`, throws an error on the Docs page that names the file.
+
+The blocks render Markdown with `markdown-to-jsx`, so the MDX escaping rules below don't apply to spec text.
+In the spec, a bare `<Tag>` in prose is parsed as HTML: keep component names and code in backticks.
 
 ## Tables
 
-This Storybook does not configure `remark-gfm`, so Markdown pipe tables render incorrectly.
-Use a Plasma table component instead:
+This Storybook does not configure `remark-gfm`, so Markdown pipe tables in MDX render incorrectly.
+(Pipe tables in a spec are fine: `markdown-to-jsx` renders them.)
+In MDX, use a Plasma table component instead:
 
 ```mdx
 import {MantineTable as Table} from '@coveord/plasma-mantine';

@@ -1,31 +1,42 @@
 ---
 name: Stepper
-description: Progress indicator that guides users through a linear multi-step flow with labelled, clickable steps.
+description: Progress indicator that guides users through a linear, multi-step task.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Stepper` breaks a complex task into discrete, numbered stages so users always know where they are in the flow, what they have completed, and what remains.
+The `Stepper` breaks a complex flow into distinct, numbered stages and shows what is complete, active, and upcoming, so users always know where they are.
 
-## When to use it
+Users can move forward with navigation controls and return to completed steps when they need to review earlier work.
 
-- The task has a clear, sequential order that the user must follow (e.g., account setup, checkout, onboarding wizard).
-- Each stage has distinct content that should not be shown all at once.
-- Users need to navigate back to review or edit a previous stage.
+## When to use
 
-## When not to use it
+- A task has a clear sequence of distinct stages, such as account setup, checkout, or an onboarding wizard.
+- Showing all stage content at once would make the task harder to complete.
+- Users might need to return to completed stages to review or edit them.
 
-- There are only two states (start and done); a simple confirmation flow with a `Button` is sufficient.
-- The number of steps exceeds roughly five to six; the header becomes crowded and hard to scan.
+## When not to use
 
-## Decision-making guidance
+- For a task with only a start and completion state, use a simpler flow, such as a confirmation with a `Button`.
+- For parallel tasks or skippable stages that don't follow a set order.
+- When more than five or six steps would make the header difficult to scan.
 
-- Always pair `Stepper` with navigation buttons (Back / Next) so users can move through steps without having to click step headers directly.
-- Use `Stepper.Completed` to render a final confirmation state after all steps are done.
-- Step labels SHOULD be short (two to three words). Use `description` for supplementary detail.
-- Allow `onStepClick` only on steps the user has already visited to prevent skipping required input.
+## Best practices
+
+- Always provide **Back** and **Next** controls instead of relying only on step headers.
+- Let users select completed steps with `onStepClick`, but prevent them from clicking upcoming step headers to skip input or validation they still need to complete.
+- Use `Stepper.Completed` to confirm that the flow has finished. Never leave users without a confirmation after the last step.
+- Keep the logical and keyboard focus order aligned with the visual step order.
+
+## Content guidelines
+
+- Keep step labels to two or three words.
+- Use descriptions only for short supporting details.
+- Make navigation button labels describe the direction or result, so their accessible names match what they do.
+
+# API reference
 
 ## States
 
@@ -38,21 +49,7 @@ Steps can be in one of three states automatically managed by the `active` prop:
 ## Interaction notes
 
 - Clicking a completed step header navigates back to that step (when `onStepClick` is wired).
-- Upcoming steps are visually accessible but SHOULD be made non-interactive until reached.
-
-## Accessibility expectations
-
-- The step list renders as a visual sequence; you SHOULD ensure keyboard focus order follows the logical step order.
-- Navigation buttons (Back / Next) MUST have accessible labels that match what they do.
 - Step labels and descriptions are read by screen readers as the user moves through the flow.
-
-## Common anti-patterns
-
-- Allowing forward navigation by clicking future step headers before validation is complete.
-- Using `Stepper` for content that is inherently parallel or optional.
-- Omitting `Stepper.Completed` and leaving the user with no confirmation after the last step.
-
-# API reference
 
 ## Props
 
