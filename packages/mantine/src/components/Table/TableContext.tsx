@@ -16,6 +16,10 @@ export interface TableContextValue<TData = unknown> {
     rangeSelectionAnchorRef: RefObject<string | null>;
     handleRowSelection: (row: Row<TData>, selectRange: boolean) => void;
     handlePageSelection: (rows: Row<TData>[], selected: boolean) => void;
+    /**
+     * Lets Table.Toolbar report its height so the column headers stick right below it
+     */
+    setToolbarHeight: (height: number) => void;
 }
 
 export interface TableProviderProps<T> {

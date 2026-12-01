@@ -8,7 +8,7 @@ import {
     Row,
     useReactTable,
 } from '@tanstack/react-table';
-import {Children, ForwardedRef, ReactElement} from 'react';
+import {Children, ForwardedRef, ReactElement, useState} from 'react';
 import {CustomComponentThemeExtend, identity} from '../../utils/createFactoryComponent.js';
 import {TableLayouts} from './layouts/TableLayouts.js';
 import {
@@ -46,12 +46,6 @@ import {
     type TableFilterStylesNames,
 } from './table-filter/TableFilter.js';
 import {TableFooter, type TableFooterProps} from './table-footer/TableFooter.js';
-import {
-    TableHeader,
-    type TableHeaderFactory,
-    type TableHeaderProps,
-    type TableHeaderStylesNames,
-} from './table-header/TableHeader.js';
 import {type TableThStylesNames} from './table-header/Th.js';
 import {
     TableLastUpdated,
@@ -86,6 +80,7 @@ import {useTableSelection} from './use-table-selection.js';
 export type TableStylesNames =
     | 'root'
     | 'table'
+    | 'tableContainer'
     | 'header'
     | 'body'
     | TableHeaderActionsStylesNames
@@ -95,11 +90,10 @@ export type TableStylesNames =
     | TableSelectRowCheckboxStylesNames
     | TableDateRangePickerStylesNames
     | TableFilterStylesNames
-    | TableHeaderStylesNames
+    | TableToolbarStylesNames
     | TableThStylesNames
     | TableLastUpdatedStylesNames
-    | TablePredicateStylesNames
-    | TableToolbarStylesNames;
+    | TablePredicateStylesNames;
 
 export type PlasmaTableFactory = Factory<{
     props: TableProps<unknown>;
@@ -114,7 +108,6 @@ export type PlasmaTableFactory = Factory<{
         DateRangePicker: typeof TableDateRangePicker;
         Filter: typeof TableFilter;
         Footer: typeof TableFooter;
-        Header: typeof TableHeader;
         LastUpdated: typeof TableLastUpdated;
         Layouts: typeof TableLayouts;
         Loading: typeof TableLoading;
@@ -175,9 +168,8 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
     });
 
     const convertedChildren = Children.toArray(children) as ReactElement[];
-    const header = convertedChildren.find((child) => child.type === TableHeader);
-    const footer = convertedChildren.find((child) => child.type === TableFooter);
     const toolbar = convertedChildren.find((child) => child.type === TableToolbar);
+    const footer = convertedChildren.find((child) => child.type === TableFooter);
     const lastUpdated = convertedChildren.find((child) => child.type === TableLastUpdated);
     const noData = convertedChildren.find((child) => child.type === TableNoData);
 
@@ -188,7 +180,10 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         state: {
             globalFilter: store.state.globalFilter,
             sorting: store.state.sorting,
-            pagination: {pageIndex: store.state.pagination.page, pageSize: store.state.pagination.perPage},
+            pagination: {
+                pageIndex: store.state.pagination.page,
+                pageSize: store.state.pagination.perPage,
+            },
             columnVisibility: store.state.columnVisibility,
             expanded: store.state.expanded,
         },
@@ -197,7 +192,10 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         onSortingChange: store.setSorting,
         onPaginationChange: (updater) => {
             store.setPagination((prev) => {
-                const tanstackPrev: TanStackPaginationState = {pageIndex: prev.page, pageSize: prev.perPage};
+                const tanstackPrev: TanStackPaginationState = {
+                    pageIndex: prev.page,
+                    pageSize: prev.perPage,
+                };
                 const next = updater instanceof Function ? updater(tanstackPrev) : updater;
                 return {page: next.pageIndex, perPage: next.pageSize};
             });
@@ -226,6 +224,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         store,
     });
     const mergedRef = useMergedRef(containerRef, ref);
+    const [toolbarHeight, setToolbarHeight] = useState(0);
 
     const bulkSelectionActive = hasActiveBulkSelection(table);
 
@@ -257,28 +256,26 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     rangeSelectionAnchorRef,
                     handleRowSelection,
                     handlePageSelection,
+                    setToolbarHeight,
                 }}
             >
-                <>
-                    {store.isVacant && !store.isFiltered ? null : toolbar}
-                    <Layout>
-                        {store.isVacant && !store.isFiltered ? (
-                            noData
-                        ) : (
-                            <>
+                <Layout>
+                    {store.isVacant && !store.isFiltered ? (
+                        noData
+                    ) : (
+                        <>
+                            {toolbar}
+                            <Box {...getStyles('tableContainer')}>
                                 <Box
                                     component="table"
                                     {...getStyles('table')}
-                                    mod={{loading, 'bulk-selection-active': bulkSelectionActive}}
+                                    mod={{
+                                        loading,
+                                        'bulk-selection-active': bulkSelectionActive,
+                                    }}
+                                    __vars={{'--table-toolbar-height': `${toolbarHeight}px`}}
                                 >
                                     <thead {...getStyles('header')}>
-                                        {header ? (
-                                            <tr>
-                                                <th style={{padding: 0}} colSpan={table.getAllColumns().length}>
-                                                    {header}
-                                                </th>
-                                            </tr>
-                                        ) : null}
                                         {hasRows || loading ? (
                                             <Layout.Header
                                                 getRowExpandedContent={getRowExpandedContent}
@@ -309,22 +306,13 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                                 </Box>
                                 {footer}
                                 {lastUpdated}
-                            </>
-                        )}
-                    </Layout>
-                </>
+                            </Box>
+                        </>
+                    )}
+                </Layout>
             </TableProvider>
         </Box>
     );
-};
-
-export const TableComponentsOrder = {
-    MultiSelectInfo: 7,
-    Actions: 6,
-    Predicate: 5,
-    Filter: 4,
-    DateRangePicker: 3,
-    LayoutControl: 1,
 };
 
 /**
@@ -361,10 +349,6 @@ Table.Filter = TableFilter;
  */
 Table.Footer = TableFooter;
 /**
- * Container for elements displayed above the table body such as filters, predicates, and actions.
- */
-Table.Header = TableHeader;
-/**
  * Displays the time of the last data update, automatically refreshing when table data changes.
  */
 Table.LastUpdated = TableLastUpdated;
@@ -392,6 +376,10 @@ Table.PerPage = TablePerPage;
  * A dropdown that filters table data by a predefined set of values and resets pagination on change.
  */
 Table.Predicate = TablePredicate;
+/**
+ * Container rendered above the table for elements such as filters, predicates, and actions.
+ * `Table.Filter` is always rendered on the left, every other child on the right.
+ */
 Table.Toolbar = TableToolbar;
 
 Table.extend = identity as CustomComponentThemeExtend<PlasmaTableFactory>;
@@ -427,12 +415,6 @@ export namespace Table {
 
     export namespace Footer {
         export type Props = TableFooterProps;
-    }
-
-    export namespace Header {
-        export type Props = TableHeaderProps;
-        export type StylesNames = TableHeaderStylesNames;
-        export type Factory = TableHeaderFactory;
     }
 
     export namespace LastUpdated {

@@ -437,11 +437,6 @@ export {
 } from './components/Table/table-filter/TableFilter.js';
 export {type TableFooterProps} from './components/Table/table-footer/TableFooter.js';
 export {
-    type TableHeaderFactory,
-    type TableHeaderProps,
-    type TableHeaderStylesNames,
-} from './components/Table/table-header/TableHeader.js';
-export {
     type TableLastUpdatedFactory,
     type TableLastUpdatedProps,
     type TableLastUpdatedStylesNames,
@@ -459,13 +454,7 @@ export {
     type TableToolbarProps,
     type TableToolbarStylesNames,
 } from './components/Table/table-toolbar/TableToolbar.js';
-export {
-    Table,
-    TableComponentsOrder,
-    type PlasmaTableFactory,
-    type TableFactory,
-    type TableStylesNames,
-} from './components/Table/Table.js';
+export {Table, type PlasmaTableFactory, type TableFactory, type TableStylesNames} from './components/Table/Table.js';
 export {
     type TableAction,
     type TableLayout,
