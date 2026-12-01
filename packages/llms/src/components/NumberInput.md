@@ -3,36 +3,45 @@ name: NumberInput
 description: Numeric text field with increment/decrement controls, configurable formatting, and optional prefix, suffix, and range constraints.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`NumberInput` provides a purpose-built field for numeric values. Unlike a plain text input, it enforces numeric-only entry, exposes stepper controls, and handles locale-aware formatting (thousand separators, decimal separators, prefix/suffix) so products do not need to implement custom number parsing.
+The `NumberInput` lets users type or step through numeric values while preserving intermediate input states.
 
-## When to use it
+Unlike a plain text input, it accepts only numbers, provides stepper controls, and handles formatting such as grouping separators, decimal separators, and unit or currency affixes, so products don't need custom number parsing.
 
-Use `NumberInput` when:
+## When to use
 
-- the user must enter a number (quantity, threshold, percentage, page count, etc.)
-- the value has a defined minimum and/or maximum that should be enforced at the input level
-- the user may need to increment or decrement the value in small steps
-- the value requires display formatting such as currency, units, or large-number separators
+- Users need to enter an exact quantity, threshold, percentage, amount, or count.
+- The value has a minimum, maximum, or increment.
+- The value needs numeric formatting or an attached unit, such as a currency.
+- You would otherwise validate numbers by hand in a `TextInput`.
 
-## When not to use it
+## When not to use
 
-Do not use `NumberInput` when:
+- For values that aren't arithmetic, such as phone numbers or postal codes, use a `TextInput` with an appropriate `inputMode`.
+- For a small set of discrete values, use a `Select`.
+- When relative position matters more than exact entry, use a `Slider`.
+- If the field expects free-form text alongside the number, use a different input.
 
-- the "number" is not arithmetic — use a plain `TextInput` with appropriate `inputMode`
-- the range of valid values is small and discrete — use a `Select` or `Slider` instead
-- free-form text alongside a number is expected in the same field
+## Best practices
 
-## Decision-making guidance
+- Set `min` and `max` when the domain has hard boundaries, so users can't enter an invalid value before they submit. Values are clamped on blur by default.
+- Disable negative values with `allowNegative={false}` when the value can't be negative, such as a quantity, duration, or price.
+- Disable decimal values with `allowDecimal={false}` when only whole numbers make sense.
+- Use `prefix` or `suffix` to keep currencies and units visually connected to the value, such as `$` before a price or `%` after a percentage. Never place the unit as separate text next to the field.
+- Add a thousands separator when it improves scanning of large values, such as financial amounts.
+- Keep stepper controls when users benefit from small incremental changes.
+- Always give the field a visible label, with the `label` prop or an `InputWrapper` label.
 
-- Set minimum and maximum values when the field has hard limits — this prevents users from entering something invalid before they submit.
-- If the value can't be negative (like a quantity or a count), restrict the field to positive numbers only.
-- If only whole numbers make sense, prevent decimal entry.
-- Use a prefix or suffix to show the unit directly inside the field (e.g. `$` before a price, `%` after a percentage) — don't place it as separate text next to the field.
-- For large numbers like financial amounts, use a thousands separator to make them easier to read at a glance.
+## Content guidelines
+
+- Use a label that names the value and include the unit when needed, such as **Monthly budget** or **Threshold (%)**.
+- Put units and constraints in the description when the context doesn't make them obvious, instead of relying on placeholder text.
+- In error messages, say what's wrong and state the valid range.
+
+# API reference
 
 ## States
 
@@ -45,21 +54,6 @@ Do not use `NumberInput` when:
 ## Interaction notes
 
 Users can type directly into the field or use the `+`/`−` stepper buttons. The field clamps the value to `min`/`max` on blur. Pressing the up/down arrow keys also increments/decrements by `step`.
-
-## Accessibility expectations
-
-- MUST include a visible `label` — use `InputWrapper` label or the `label` prop.
-- `description` SHOULD explain units or constraints when they are not self-evident from context.
-- `error` MUST describe what is wrong and what the valid range is when the constraint is violated.
-
-## Common anti-patterns
-
-- Using `NumberInput` for non-arithmetic identifiers (phone numbers, ZIP codes).
-- Omitting `min={0}` for fields that cannot logically be negative (quantity, duration, price).
-- Relying on `placeholder` to communicate constraints instead of `description`.
-- Using a plain `TextInput` with manual number validation when `NumberInput` handles it natively.
-
-# API reference
 
 ## Props
 

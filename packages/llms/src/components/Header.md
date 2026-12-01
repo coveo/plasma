@@ -3,52 +3,42 @@ name: Header
 description: Page-level header with a title and optional breadcrumbs, actions, and a documentation link.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Header` gives a page or major section a clear title area with optional breadcrumbs, description, documentation link, and right-aligned actions.
+The `Header` establishes the purpose and hierarchy of a page or major section. It gives related context and page-level actions a consistent location around the title.
 
-## When to use it
+It can hold breadcrumbs, a description, a documentation link, and right-aligned actions.
 
-Use `Header` when:
+## When to use
 
-- a page or major section needs a clear title
-- users need breadcrumb context or a documentation link
-- primary page actions should align with the title area
-- a description helps users understand the scope of the view
+- A page or major section needs a clear title and supporting context.
+- Breadcrumbs or external documentation help users understand the view.
+- Actions apply to the page or section as a whole.
+- A description helps users understand the scope of the view.
 
-## When not to use it
+## When not to use
 
-Do not use `Header` when:
+- If a card or small form group only needs a local heading, use a title instead. Never use page headers inside repeated cards.
+- If the surrounding page already provides its title structure, don't add another `Header`.
+- If actions belong near a form, in a modal footer, or in a sticky footer, place them there instead of in the header.
 
-- a small card or form group only needs a local heading
-- the heading does not need page-level spacing or action placement
-- actions belong in a sticky footer or modal footer instead
-- the surrounding page already provides the header structure
+## Best practices
 
-## Decision-making guidance
+- Use the `primary` variant for page headers and the `secondary` variant for lower-level sections.
+- Place only page-level actions in `Header.Right` and limit them to the most relevant commands. Never fill the header with competing actions.
+- Use `Header.Breadcrumbs` to show hierarchy, with a link for each ancestor page. Leave the current page out of the trail; the header title already shows it.
+- With one ancestor, set `single` on `Header.BreadcrumbAnchor` to show the back arrow; it isn't added automatically.
+- Make every breadcrumb item a `Header.BreadcrumbAnchor`. Never use `Header.BreadcrumbText`, which is deprecated.
+- Never add an `onClick` handler to the `Header.Breadcrumbs` container; only the anchors are clickable.
+- Link to relevant external help through `Header.DocAnchor` on the `primary` variant. It opens the documentation, not the current page.
 
-- Use the `primary` variant for page headers.
-- Use the `secondary` variant for lower-level sections when the component is still appropriate.
-- Use `Header.Right` for actions that apply to the page or section as a whole.
-- Use `Header.Breadcrumbs` for hierarchy, with a `Header.BreadcrumbAnchor` for each ancestor page. The trail MUST NOT include the current page, which the header title already shows. You MUST NOT use `Header.BreadcrumbText`, which is deprecated.
-- With a single ancestor, you MUST set `single` on the `Header.BreadcrumbAnchor` to show the back arrow; the arrow is not added automatically.
-- You MUST NOT add a click handler (`onClick`) to the `Header.Breadcrumbs` container; only the anchors are clickable.
-- Use `Header.DocAnchor` on the `primary` variant whenever relevant external documentation exists — it opens the docs/help, it is not a link to the current page.
+## Content guidelines
 
-## Content guidance
-
-- Header titles SHOULD be specific and scannable.
-- Descriptions SHOULD explain the page purpose, not repeat the title.
-- Breadcrumb text SHOULD reflect the current hierarchy.
-- Actions SHOULD be limited to the most relevant page-level commands.
-
-## Common anti-patterns
-
-- Filling the header with too many actions.
-- Using page headers inside repeated cards.
-- Hiding important workflow actions in the header when they belong near the form or footer.
+- Write specific, scannable titles.
+- Use the description to explain the page purpose rather than repeat the title.
+- Keep breadcrumb labels aligned with the application's hierarchy.
 
 # API reference
 

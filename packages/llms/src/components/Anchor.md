@@ -1,59 +1,50 @@
 ---
 name: Anchor
-description: Inline text link that navigates the user to another page or section.
+description: Inline text link that takes users to another page, section, or resource.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Anchor` lets users navigate to another page, section, or resource directly from within text — without breaking the reading flow or pulling attention away from the content with a button. A plain `<a>` tag would be unstyled and inconsistent; a `Button` would be too heavy for in-context navigation. `Anchor` is the right weight when the navigation action lives inside prose.
+The `Anchor` adds navigation within text without giving the link the visual weight of a button.
 
-## When to use it
+It keeps users in the reading flow. A plain `<a>` element would miss Plasma styling, and a `Button` would be too heavy for navigation inside prose.
 
-- Navigating to an external URL or a different route within the application.
-- Embedding a navigation action inline within a sentence or paragraph.
-- Providing secondary navigation options such as "View documentation" or "See all results" beside descriptive text.
+## When to use
 
-## When not to use it
+- To link to another route, section, or external resource.
+- To place a navigation action within a sentence or paragraph.
+- To offer secondary navigation, such as **View documentation** or **See all results**, beside descriptive text.
 
-- When the action triggers a mutation, submission, or workflow step — use `Button` instead.
-- When the link stands alone as a primary call-to-action with enough prominence to warrant a button shape.
-- When breadcrumb-style navigation is needed — use `Header.Breadcrumbs` with `Header.BreadcrumbAnchor` rather than bare `Anchor` elements.
+## When not to use
 
-## Decision-making guidance
+- For an action that changes data, submits a form, or advances a workflow, use a `Button`.
+- For an action with no destination, use a `Button.Tertiary` or an `ActionIcon`. Never give an `Anchor` an `onClick` without an `href`.
+- For prominent standalone actions, use the appropriate button hierarchy.
+- For hierarchical navigation, use `Breadcrumbs`, or `Header.Breadcrumbs` with `Header.BreadcrumbAnchor` inside a page header.
 
-- Prefer `Anchor` over a plain `<a>` element so that Plasma theming, focus styles, and size tokens are applied consistently.
-- `Anchor` opens links to another origin in a new tab with `rel="noopener noreferrer"`. Relative and same-origin links open in the same tab. An explicit `target` or `rel` MAY be passed to override this.
-- Links that leave the application (documentation, third-party services) SHOULD use `Anchor.External` rather than an `Anchor` with `target="_blank"`, so the new tab behavior is signalled visually and to screen readers.
-- Use `size="xs"` for compact contexts such as table cells or captions; use `size="sm"` for body text.
-- Pass `inherit` when the anchor sits inside a `Text` or other typographic container so its font size and font-weight inherit from the parent rather than resetting.
+## Best practices
+
+- Use `Anchor` instead of a plain `<a>` element, so Plasma theming, focus styles, and size tokens apply consistently.
+- Use `inherit` when the link belongs inside another text component, such as `Text`, so it keeps the parent's font size and weight.
+- Links to another site open in a new tab automatically, and links within the application open in the same tab. Pass `target` only to change that.
+- Use `Anchor.External` instead of setting `target` on an `Anchor` when the link leaves the application, so users can tell before they select it.
+- Translate the new tab announcement with `newTabLabel` when the interface isn't in English.
+- Use `xs` in compact contexts, such as table cells or captions, and `sm` with body text.
+- Keep the link on a meaningful, concise label instead of wrapping a large block of content in it.
+
+## Content guidelines
+
+- Use short link text that describes the destination.
+- Avoid vague labels such as **Click here** or **Read more**.
+- Include punctuation only when the link is part of a sentence.
+
+# API reference
 
 ## Variants
 
-`Anchor` wraps Mantine's `Anchor`, so the full Mantine `size` scale (`xs`–`xl`) is available. In practice, prefer:
-
-- `sm` — standard body-text links.
-- `xs` — compact areas such as table cells or captions.
-
-## Accessibility expectations
-
-- Link text MUST describe the destination or action, not just "click here" or "read more".
-- When opening a new tab, the link SHOULD signal this to screen-reader users. `Anchor.External` does this with visually hidden text; `newTabLabel` MUST be translated in non-English interfaces.
-
-## Content guidance
-
-- Keep link labels short and descriptive.
-- Avoid punctuation at the end of a link label unless it is part of a sentence.
-
-## Common anti-patterns
-
-- Using `Anchor` to trigger an `onClick` action with no `href` — use `Button.Tertiary` or an `ActionIcon` instead.
-- Wrapping large blocks of content in an `Anchor`; links SHOULD target meaningful, concise labels.
-- Omitting `inherit` when placing an `Anchor` inside a typographic component, causing a size mismatch.
-- Setting `target="_blank"` manually on a plain `Anchor`; links to another origin already open in a new tab, and standalone external links SHOULD use `Anchor.External`.
-
-# API reference
+`Anchor` wraps Mantine's `Anchor`, so the full Mantine `size` scale (`xs`–`xl`) is available.
 
 ## Props
 
