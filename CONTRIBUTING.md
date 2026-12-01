@@ -78,14 +78,14 @@ Run all tests from the root with `pnpm test`. From within `packages/{name}` you 
 
 - Keep README files current when you add or change features.
 - Add JSDoc to exported functions and components.
-- When a component's public API changes, update its spec in `packages/llms/src/components/<ComponentName>.md` and keep Storybook in sync. See the [internal agent skills](#internal-skills) for the exact workflow.
+- When a component's public API or guidelines change, update its spec in `packages/llms/src/components/<ComponentName>.md`. Storybook renders the spec's `# Guidelines` section, so never write guidance in the MDX page. See the [internal agent skills](#internal-skills) for the exact workflow.
 
 ### Internal skills
 
 `.claude/skills/` contains agent skills that encode our documentation workflows. It is symlinked from `.agents/skills/`, `.kiro/skills/` and `.github/skills/` so Claude Code, Codex, OpenCode, Kiro and GitHub Copilot load them automatically:
 
-- **`plasma-component-docs`** — write or update the per-component LLM specs in `packages/llms/src/components/`.
-- **`storybook-component-docs`** — create or update human-facing Storybook component pages using the LLM specs as read-only source material.
+- **`plasma-component-docs`** — write or update the per-component specs in `packages/llms/src/components/`, the single source for Storybook guidelines and LLM docs.
+- **`storybook-component-docs`** — create or update a component's Storybook page shell, story and controls.
 - **`plasma-pattern-docs`** — add or update a pattern in both the LLM docs and Storybook, including its schematic wireframe demo.
 - **`changesets-author`** — write or edit a changeset that follows the template documented below.
 

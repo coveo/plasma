@@ -1,57 +1,46 @@
 ---
 name: Skeleton
-description: Animated placeholder block that represents content still loading, preventing layout shift.
+description: Placeholder that reserves the shape of content while it loads.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Skeleton` prevents layout shift and reduces perceived wait time by reserving exactly the space a content block will occupy before the data is available. It signals "content is coming" without forcing users to look at a blank or jumping layout.
+The `Skeleton` reduces layout shifts and perceived wait time by showing where incoming content will appear, instead of a blank or jumping layout.
 
-## When to use it
+It works best when the approximate size and shape of that content are known.
 
-Use `Skeleton` when:
+## When to use
 
-- content is loading asynchronously and will replace the placeholder once ready
-- you want to communicate the rough shape of the incoming content (text lines, images, avatars, cards)
-- the loading duration is unknown; `Skeleton` is appropriate for both short and long waits
+- Asynchronous content will replace a predictable layout.
+- Users benefit from seeing the rough shape of incoming text, images, avatars, or cards.
+- The interface needs to reserve space while data loads, for a short or a long wait.
 
-## When not to use it
+## When not to use
 
-Do not use `Skeleton` when:
+- When completion can be measured, use `Progress`.
+- For a compact indeterminate indicator, use `Loader` or the `Button` loading state.
+- When the final content shape isn't predictable, since a skeleton would be misleading.
+- For a true empty state, show an empty-state message instead. A skeleton implies that content is on its way.
 
-- the completion percentage is known; use `Progress` to convey measurable advancement
-- the component is a small inline spinner (e.g. button loading); use Mantine's `Loader` or the `Button` loading state
-- the content area has no predictable shape and a skeleton would be misleading
+## Best practices
 
-## Decision-making guidance
+- Match each placeholder's dimensions to the content it replaces. For text, use the font's line height; for headings, use the heading size.
+- Use `circle` for avatar or round icon placeholders.
+- Combine multiple skeletons to reflect the structure of a larger content region, such as one wide bar for a heading followed by narrower bars for body text. Never use a single full-page skeleton that doesn't reflect the content's shape.
+- Replace skeletons with the real content as soon as the data loads.
+- Use `visible={false}` to show the loaded content while keeping the component in the tree, so a single state variable controls visibility.
+- Set `animate={false}` for automated visual tests or when the user prefers reduced motion. Handle reduced motion at the application level, not per instance.
+- Set `aria-busy="true"` on the surrounding region while content is pending, then set it to `false` when content loads. The `Skeleton` itself has no semantic role, so the announcement comes from that region.
 
-- Match the `height` and `width` of the skeleton to the element it replaces. For text, use the font's line height; for headings, use the heading size.
-- Use `circle` for avatar or icon placeholders.
-- Stack multiple `Skeleton` elements to approximate a full content region — e.g. one wide bar for a heading followed by several narrower bars for body text.
-- Set `animate={false}` when running automated visual tests or when the user prefers reduced motion (handle this at the application level, not per-instance).
-- Use `visible={false}` to hide the skeleton once data has loaded while keeping the component in the tree; this is useful when managing visibility through a single state variable.
+# API reference
 
 ## States
 
 - `visible + animate` — default animated shimmer placeholder
 - `visible + animate={false}` — static (non-animated) placeholder, for reduced-motion or snapshot testing
 - `visible={false}` — renders the `children` instead of the skeleton; the component acts as a transparent pass-through
-
-## Accessibility expectations
-
-- Skeleton placeholders SHOULD be wrapped in a region with `aria-busy="true"` while loading so assistive technology announces that content is pending.
-- The `Skeleton` itself carries no semantic role; the meaningful announcement comes from the surrounding container.
-- When content loads, `aria-busy` SHOULD be set to `false` so screen-reader users know the region is ready.
-
-## Common anti-patterns
-
-- Using a single full-page skeleton that does not reflect the actual content shape, making the transition jarring.
-- Leaving skeletons on screen after data has loaded — always swap to real content promptly.
-- Using `Skeleton` for deliberate empty states; `Skeleton` implies transience, not a genuine "no data" scenario.
-
-# API reference
 
 ## Props
 
