@@ -31,6 +31,7 @@ It truncates long page ranges with an ellipsis, so the control stays compact eve
 - Disable controls while new page data loads, to prevent conflicting requests.
 - Hide pagination when no results or only one page exists. Never leave it permanently disabled.
 - Move focus to the top of the updated content after the page changes, so keyboard and screen reader users know the page has updated.
+- Always name the icon-only controls through `getControlProps`, such as **Previous page** and **Next page**, and **First page** and **Last page** when `withEdges` is on. Without a name, screen readers announce them as unlabeled buttons.
 
 # API reference
 
