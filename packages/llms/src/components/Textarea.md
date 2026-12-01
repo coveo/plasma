@@ -1,64 +1,60 @@
 ---
 name: Textarea
-description: Multi-line text input for collecting longer-form free-text content such as descriptions, comments, or notes.
+description: Multi-line field for descriptions, comments, notes, and other longer free-form text.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Textarea` gives users a resizable multi-line input area for free-text that does not fit in a single-line `TextInput`, preventing content from being cut off and making the intended length of a response clear.
+`Textarea` gives users enough room to enter and review text that does not fit on one line, and makes the expected length of a response clear.
 
-## When to use it
+It can keep a fixed height or grow with content while remaining within layout limits.
 
-- Collecting descriptions, comments, notes, or any prose where the expected length exceeds one line.
-- Providing a feedback or message body field where users need to see several lines at once.
-- Situations where the rough length of a response is meaningful to communicate (e.g. a bio field or a search query explanation).
+## When to use
 
-## When not to use it
+- Users enter descriptions, comments, notes, or message bodies.
+- The expected response can span several lines.
+- Showing the rough expected length helps users understand the task.
 
-- When a single line is sufficient — use `TextInput` instead; `Textarea` introduces extra visual weight and resize affordances that are unnecessary for short values.
-- When the content is structured (e.g. a list of values, tags) — use `Chip`, `Collection`, or `MultiSelect`.
-- When rich text formatting is required — use `CodeEditor` or an external rich-text editor, not `Textarea`.
+## When not to use
 
-## Decision-making guidance
+- Use `TextInput` when the value fits on one line, such as a name or email address. A `Textarea` overstates the expected length and wastes vertical space.
+- Use a collection control, such as `Chip`, `Collection`, or `MultiSelect`, for tags, lists, or other structured values.
+- Use `CodeEditor` for syntax-sensitive or tab-indented technical content.
+- Use a rich-text editor when users need text formatting.
 
-- Default `rows` is sufficient for most use cases; only increase it when the expected content is substantially longer (e.g. a legal disclaimer or a full message body).
-- Enable `autosize` when the amount of text is unpredictable and you want the field to grow with the user's input rather than scroll internally; pair with `minRows` and `maxRows` to keep the layout bounded.
-- Set `resize="none"` in constrained layouts (e.g. inside cards or narrow panels) where user resizing would break the surrounding design.
-- `clearable` is not a prop on `Textarea`; to allow clearing, provide a separate clear button or use a controlled value.
+## Best practices
+
+- Keep the default `rows` for most fields. Increase it only when the expected content is substantially longer, such as a full message body.
+- Use `autosize` when content length is unpredictable, with `minRows` and `maxRows` limits. Never set a fixed `rows` together with `autosize`.
+- Use a fixed size when the surrounding layout must remain stable. Keep `resize` at its default, `none`, in constrained layouts, such as cards or narrow panels, where user resizing would break the design.
+- Always provide a visible label, with `label` or an element connected through `aria-labelledby`. Never rely on `placeholder` alone.
+- Show validation feedback with `error` rather than custom adjacent text, so the message is associated with the field.
+- Use `readOnly` for visible values users cannot edit, such as when they lack permission, and `disabled` for fields that don't apply in the current context.
+
+## Content guidelines
+
+- Use a short noun phrase for the label, such as **Description** or **Additional notes**, not an instruction such as **Enter your description**.
+- Make placeholder text an example or hint, not a copy of the label.
+- Put character limits in the description, such as **Max 500 characters**, and enforce them with `maxLength`.
+- Make validation messages specific and actionable.
+
+# API reference
 
 ## States
 
 - **Default** — editable, showing `placeholder` when empty.
-- **Disabled** — visually dimmed; interaction is blocked. Use when the field is not applicable in the current context.
-- **Read-only** — displays the value without allowing edits. Use when the value must be visible but not changeable (e.g. the user lacks permissions to edit).
+- **Disabled** — visually dimmed; interaction is blocked.
+- **Read-only** — displays the value without allowing edits.
 - **Error** — the `error` prop renders a validation message below the field in red and marks the border accordingly.
 
 ## Interaction notes
 
 - Pressing Tab inside a `Textarea` moves focus to the next control by default; if users must enter tab-indented content, use `CodeEditor` or implement custom key handling.
-
-## Accessibility expectations
-
-- The field MUST have a visible label via the `label` prop or an external element connected with `aria-labelledby`.
-- Use `description` to communicate format hints or character limits; this renders in an accessible position below the label.
-- Use `error` for validation feedback rather than custom adjacent text, so the message is correctly associated with the input.
-- `required` adds a visual indicator and the `aria-required` attribute.
-
-## Content guidance
-
-- Labels SHOULD use noun phrases ("Description", "Additional notes") rather than imperative verbs ("Enter your description").
-- Placeholder text SHOULD give an example or a short hint, not repeat the label.
-- If there is a character limit, communicate it in `description` (e.g. "Max 500 characters") and enforce it with `maxLength`.
-
-## Common anti-patterns
-
-- Using `Textarea` for a single-line value such as a name or email address — this overstates the expected length and wastes vertical space.
-- Setting `autosize` and a fixed `rows` at the same time — `rows` is ignored when `autosize` is active; use `minRows` instead.
-- Omitting `label` and relying on `placeholder` alone — placeholder disappears when the user starts typing and is not a substitute for an accessible label.
-
-# API reference
+- `rows` is ignored when `autosize` is active; use `minRows` instead.
+- `clearable` is not a prop on `Textarea`; to allow clearing, provide a separate clear button or use a controlled value.
+- `description` renders in an accessible position below the label; `required` adds a visual indicator and the `aria-required` attribute.
 
 ## Props
 
@@ -74,7 +70,7 @@ Key props relevant to Plasma usage patterns:
 
 **`rows`** `number` · optional — Fixed number of visible text lines (ignored when `autosize` is true).
 
-**`resize`** `'none' | 'both' | 'horizontal' | 'vertical'` · optional · default: `'both'` — Controls the CSS resize handle.
+**`resize`** `'none' | 'both' | 'horizontal' | 'vertical'` · optional · default: `'none'` — Controls the CSS resize handle.
 
 **`placeholder`** `string` · optional — Hint text shown when the field is empty.
 

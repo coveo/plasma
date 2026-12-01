@@ -1,40 +1,44 @@
 ---
 name: Facet
-description: Facet renders a searchable list of selectable filter options with optional counts and grouping.
+description: Searchable list of selectable values for filtering a result set.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Facet` lets users narrow a result set by selecting one or more filter values from a visible, searchable list.
+The `Facet` helps users narrow search, analytics, catalog, or table results by a known dimension.
 
-It is useful in search, analytics, catalog, and table experiences where users refine data by known dimensions.
+It supports multiple selections, grouped values, result counts, and search for longer lists.
 
-## When to use it
+## When to use
 
-Use `Facet` when:
+- Users filter results by one or more values in a category.
+- Option counts help users understand the available results.
+- A longer list benefits from search or grouping.
 
-- users filter a result set by selectable values
-- options may include counts or groups
-- users can select multiple values within a filter category
-- search is useful for longer option lists
+## When not to use
 
-## When not to use it
+- For a value submitted as part of a form, use a form selection control such as a `Checkbox` group. Never use facets as general form fields.
+- For a compact single-selection field, use a `Select` or `Radio`.
+- For dates, ranges, or predicates, use a specialized filter.
+- For a very short option list that doesn't need a filter panel, use a simpler control.
 
-Do not use `Facet` when:
+## Best practices
 
-- users are choosing a value to submit in a form rather than filtering results
-- only one option can be selected and it is a form field; use `Select` or radio controls
-- the option list is very short and does not need a filter panel pattern
-- the filter is a date, range, or predicate better represented by a specialized table filter
+- Keep short lists directly scannable. Search is hidden by default for seven or fewer values, and only helps on longer lists where scanning is inefficient.
+- Keep selected filters visible so users can explain the current results.
+- Group related values under clear, distinct headings.
+- Use counts only when they accurately reflect the available results.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Facet` for result filtering dimensions.
-- Use `Checkbox` for ordinary form multi-selection.
-- Use `Select` for compact single-selection fields.
-- Hide search for short lists and show it for longer lists where scanning is inefficient; by default the search auto-hides at 7 or fewer values.
+- Name the filter dimension in the title, such as **Sources** or **Language**.
+- Match option labels to terms users recognize in the results.
+- Format counts consistently within the filter panel.
+- Make empty and no-match messages concise and specific.
+
+# API reference
 
 ## States
 
@@ -46,20 +50,6 @@ Important states include:
 - no matching search results
 - empty facet
 - removable facet
-
-## Content guidance
-
-- Facet titles SHOULD name the filter dimension, such as "Sources" or "Language."
-- Option labels SHOULD match the terms users recognize in the result set.
-- Count formatting SHOULD remain consistent within a filter panel.
-
-## Common anti-patterns
-
-- Using facets as general form fields.
-- Showing search for very short option lists.
-- Hiding selected filters in a way that makes the result set hard to explain.
-
-# API reference
 
 ## Props
 

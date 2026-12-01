@@ -8,19 +8,44 @@ const template = fs.readFileSync(path.resolve(currentDir, '../src/llms-full-txt.
 
 const BOUNDARY = `\n\n${'─'.repeat(80)}\n\n`;
 
-/** Formats a single doc entry for inline inclusion in llms-full.txt. */
-const formatEntry = (entry: DocEntry): string => {
+/** Moves every Markdown heading down `levels` levels, leaving `#` lines inside code fences alone. */
+const shiftHeadings = (markdown: string, levels: number): string => {
+    let inFence = false;
+    return markdown
+        .split('\n')
+        .map((line) => {
+            if (line.trimStart().startsWith('```')) {
+                inFence = !inFence;
+            }
+            return !inFence && /^#{1,6} /.test(line) ? `${'#'.repeat(levels)}${line}` : line;
+        })
+        .join('\n');
+};
+
+/**
+ * Component specs split their content into `# Guidelines` and `# API reference` sections, so their H1s
+ * are part of the content. Other docs (the components overview, patterns, content guidelines and
+ * foundations) open with a title H1 that the entry header replaces.
+ */
+const hasTopLevelSections = (content: string): boolean => /^# Guidelines$/m.test(content);
+
+/** Formats a single doc entry for inline inclusion in llms-full.txt, nested under a `###` entry header. */
+export const formatEntry = (entry: DocEntry): string => {
     const header = `### ${entry.name}\n\n${entry.description}`;
-    const body = entry.content
-        // Remove the top-level heading (replaced by the ### header above)
-        .replace(/^# .+\n/m, '')
-        // Strip the trailing "Full Plasma documentation" link found in component docs
-        .replace(/\n---\n\n\[Full Plasma documentation\]\([^)]+\)\s*$/m, '')
-        // Collapse excessive blank lines into a single blank line
-        .replace(/\n{3,}/g, '\n\n')
-        // Shift all headings down two levels to nest under the ### entry header
-        .replace(/^(#{1,6} )/gm, '##$1')
-        .trim();
+    const sectioned = hasTopLevelSections(entry.content);
+    const content = sectioned
+        ? entry.content
+        : // Remove the title heading (replaced by the ### header above)
+          entry.content.replace(/^# .+\n/m, '');
+    const body = shiftHeadings(
+        content
+            // Strip the trailing "Full Plasma documentation" link found in component docs
+            .replace(/\n---\n\n\[Full Plasma documentation\]\([^)]+\)\s*$/m, '')
+            // Collapse excessive blank lines into a single blank line
+            .replace(/\n{3,}/g, '\n\n'),
+        // `# Guidelines` becomes `#### Guidelines`; a title-less `## Section` becomes `#### Section`
+        sectioned ? 3 : 2,
+    ).trim();
     return `${header}\n\n${body}`;
 };
 

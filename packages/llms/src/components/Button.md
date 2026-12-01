@@ -3,37 +3,44 @@ name: Button
 description: Action button that triggers tasks and provides async loading and disabled-tooltip feedback.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
 The `Button` lets users intentionally trigger an action, submit a decision, or move a workflow forward.
 
 It provides clear visual hierarchy for actions and supports async loading and disabled-state explanations.
 
-## When to use it
+## When to use
 
-Use `Button` when:
+- Users need to trigger an explicit command.
+- The action needs a visible text label.
+- The action belongs to a form, modal, footer, toolbar, or page-level command area.
 
-- the user triggers an explicit command
-- the action label should be visible
-- the action participates in a form, modal, footer, toolbar, or page-level command area
-- the interface needs a clear primary, secondary, tertiary, or destructive action
+## When not to use
 
-## When not to use it
+- For a compact, familiar action that doesn't need visible text, use an `ActionIcon`.
+- For a persistent setting that takes effect immediately, use a selection or boolean control.
+- For navigation to another destination, use a link.
+- If many buttons compete for attention, simplify or regroup the available actions.
 
-Do not use `Button` when:
+## Best practices
 
-- the action is compact and familiar enough to be icon-only; use `ActionIcon`
-- the control represents an immediate persistent setting; use a selection or boolean control
-- too many buttons would make the decision hierarchy unclear
+- Give one action the strongest emphasis within each decision area, with `Button.Primary`. Never use two primary buttons in the same decision area.
+- Give supporting actions less emphasis: `Button.Secondary` for important alternatives, `Button.Tertiary` or `Button.Quaternary` for low-emphasis actions such as preview or back.
+- Always use `Button.Tertiary` for **Cancel**, so it looks the same in forms, modals, drawers, sticky footers, and inline confirmations.
+- Reserve destructive emphasis for actions that delete, revoke, archive, or negatively affect data.
+- Group related actions and make their hierarchy visually clear.
+- When you disable a button, explain what's missing with `disabledTooltip`, unless the reason is already visible nearby.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use one primary button per decision area when possible.
-- Use `Button.Secondary` for important supporting actions; use `Button.Tertiary` or `Button.Quaternary` for low-emphasis actions such as preview or back.
-- Cancel buttons MUST use `Button.Tertiary`, in every context: forms, modals, drawers, sticky footers, and inline confirmations.
-- Use destructive variants only when the action can delete, revoke, archive, or otherwise negatively affect data.
+- Start labels with a specific verb that describes the result, such as **Save changes** or **Publish**.
+- Keep labels to three words or fewer.
+- Make destructive consequences explicit.
+- Use specific labels such as **Delete project**, not vague labels such as **OK**.
+
+# API reference
 
 ## Variants
 
@@ -52,22 +59,6 @@ Important states include:
 - loading during async `onClick`
 - disabled with optional tooltip explanation
 - full width when the surrounding layout requires it
-
-## Accessibility expectations
-
-- Button text MUST describe the action that will happen.
-- Disabled buttons SHOULD explain the missing requirement when the reason is not visible nearby.
-- Destructive buttons SHOULD use wording that makes the consequence clear.
-
-## Common anti-patterns
-
-- Using multiple primary buttons in one decision area.
-- Using a button for navigation.
-- Disabling a button without explaining how the user can enable it.
-- Hiding destructive consequences behind vague labels such as "OK".
-- Styling a Cancel button as `Button.Secondary` or any variant other than `Button.Tertiary`.
-
-# API reference
 
 ## Props
 

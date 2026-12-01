@@ -1,54 +1,36 @@
 ---
 name: InfoToken
-description: Inline token for displaying semantic metadata with a predefined icon.
+description: Compact semantic icon that reinforces the meaning of nearby text.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `InfoToken` gives users a compact semantic icon that can reinforce the tone or type of nearby information without adding a full message.
+The `InfoToken` helps users recognize information, advice, warnings, errors, questions, or success at a glance.
 
-## When to use it
+It supports surrounding content and doesn't replace a visible message or label.
 
-Use `InfoToken` when:
+## When to use
 
-- a small semantic marker helps users recognize information type
-- the surrounding text already explains the meaning
-- the interface needs a compact icon for information, advice, warning, error, question, or success
-- the token is decorative support rather than the only message
+- A small semantic cue helps users scan nearby text.
+- The surrounding content already explains the meaning.
+- Space is limited but a semantic icon adds useful context.
 
-## When not to use it
+## When not to use
 
-Do not use `InfoToken` when:
+- For a visible status label, use a `Badge`.
+- For a standalone object status or lifecycle state, use a `StatusToken`.
+- For a message with explanatory text or actions, use an `Alert`.
+- If the icon would be the only way to understand the meaning, add visible text.
+- If no semantic cue is needed, leave the token out rather than add it as decoration.
 
-- users need a full status label; use `Badge`
-- the state needs to be represented as a standalone status indicator; use `StatusToken`
-- the message needs explanatory text or actions; use `Alert`
-- the icon would be the only way to understand the meaning
+## Best practices
 
-## Decision-making guidance
-
-- Use `InfoToken` as an inline semantic cue next to text.
-- Use `StatusToken` for object state or lifecycle status.
-- Use `Alert` when users need to read a persistent message.
-
-## Variants
-
-- Use semantic sub-components to choose the token type.
-- Use `outline` for the default compact token treatment.
-- Use `light` when the token needs a filled background treatment.
-
-## Accessibility expectations
-
-- Do not rely on color or icon shape alone to communicate critical meaning.
-- Pair the token with nearby text that names the state or message.
-
-## Common anti-patterns
-
-- Using an `InfoToken` as the only label for an error or warning.
-- Mixing token semantics inconsistently in the same interface.
-- Using decorative tokens where no semantic cue is needed.
+- Choose intent with the matching semantic sub-component.
+- Use `outline` for the default compact treatment and `light` for a filled background.
+- Always pair the token with text that names the state or message. Never rely on color or icon shape alone to communicate critical meaning.
+- Apply each semantic type consistently within the same interface.
 
 # API reference
 
