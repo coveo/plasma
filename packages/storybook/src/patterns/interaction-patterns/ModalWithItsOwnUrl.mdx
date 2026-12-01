@@ -28,6 +28,9 @@ export const WireframeTheme = ({children}) => {
                     ...variables,
                     ...light,
                     colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
@@ -40,6 +43,8 @@ export const WireframeTheme = ({children}) => {
         </MantineThemeProvider>
     );
 };
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 export const line = 'var(--mantine-color-default-border)';
 
@@ -179,7 +184,7 @@ export const ModalDemo = () => {
     const [opened, setOpened] = useState(true);
     return (
         <Wireframe label="A modal open over a list page: a title with a close button, a short form, and a footer with Cancel and Save. The list stays visible behind it.">
-            <Header p={0} variant="secondary" description={<Bar w={160} h={6} />}>
+            <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
                 <Group gap={6} component="span">
                     Title
                     <InfoToken.Question />
@@ -232,7 +237,9 @@ export const ModalDemo = () => {
                 <Modal.Overlay />
                 <Modal.Content>
                     <Modal.Header>
-                        <Text fw={500}>Title</Text>
+                        <Text size="sm" fw={500}>
+                            Title
+                        </Text>
                         {/* CloseButton has a dark-only color rule, so set its light color here. */}
                         <Modal.CloseButton c="var(--mantine-color-gray-7)" />
                     </Modal.Header>
