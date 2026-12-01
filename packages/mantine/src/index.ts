@@ -458,6 +458,12 @@ export {
     type TablePredicateStylesNames,
 } from './components/Table/table-predicate/TablePredicate.js';
 export {
+    type TableResultsRange,
+    type TableResultsRangeFactory,
+    type TableResultsRangeProps,
+    type TableResultsRangeStylesNames,
+} from './components/Table/table-results-range/TableResultsRange.js';
+export {
     type TableToolbarFactory,
     type TableToolbarProps,
     type TableToolbarStylesNames,

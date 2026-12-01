@@ -45,7 +45,12 @@ import {
     type TableFilterProps,
     type TableFilterStylesNames,
 } from './table-filter/TableFilter.js';
-import {TableFooter, type TableFooterProps} from './table-footer/TableFooter.js';
+import {
+    TableFooter,
+    type TableFooterFactory,
+    type TableFooterProps,
+    type TableFooterStylesNames,
+} from './table-footer/TableFooter.js';
 import {
     TableHeader,
     type TableHeaderFactory,
@@ -62,9 +67,15 @@ import {
 import {TableLoading} from './table-loading/TableLoading.js';
 import {TableNoData, type TableNoDataProps} from './table-no-data/TableNoData.js';
 import {TablePagination} from './table-pagination/TablePagination.js';
-import {type TablePaginationProps} from './table-pagination/TablePagination.types.js';
+import {type TablePaginationProps, type TablePaginationStylesNames} from './table-pagination/TablePagination.types.js';
+import {
+    TableResultsRange,
+    type TableResultsRangeFactory,
+    type TableResultsRangeProps,
+    type TableResultsRangeStylesNames,
+} from './table-results-range/TableResultsRange.js';
 import {TablePerPage} from './table-per-page/TablePerPage.js';
-import {type TablePerPageProps} from './table-per-page/TablePerPage.types.js';
+import {type TablePerPageProps, type TablePerPageStylesNames} from './table-per-page/TablePerPage.types.js';
 import {
     TablePredicate,
     type TablePredicateFactory,
@@ -95,10 +106,14 @@ export type TableStylesNames =
     | TableSelectRowCheckboxStylesNames
     | TableDateRangePickerStylesNames
     | TableFilterStylesNames
+    | TableFooterStylesNames
     | TableHeaderStylesNames
     | TableThStylesNames
     | TableLastUpdatedStylesNames
+    | TablePaginationStylesNames
+    | TablePerPageStylesNames
     | TablePredicateStylesNames
+    | TableResultsRangeStylesNames
     | TableToolbarStylesNames;
 
 export type PlasmaTableFactory = Factory<{
@@ -121,6 +136,7 @@ export type PlasmaTableFactory = Factory<{
         NoData: typeof TableNoData;
         Pagination: typeof TablePagination;
         PerPage: typeof TablePerPage;
+        ResultsRange: typeof TableResultsRange;
         Predicate: typeof TablePredicate;
         Toolbar: typeof TableToolbar;
     };
@@ -178,7 +194,6 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
     const header = convertedChildren.find((child) => child.type === TableHeader);
     const footer = convertedChildren.find((child) => child.type === TableFooter);
     const toolbar = convertedChildren.find((child) => child.type === TableToolbar);
-    const lastUpdated = convertedChildren.find((child) => child.type === TableLastUpdated);
     const noData = convertedChildren.find((child) => child.type === TableNoData);
 
     const selectionCheckboxesVisible = areSelectionCheckboxesVisible(store);
@@ -308,7 +323,6 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                                     </tbody>
                                 </Box>
                                 {footer}
-                                {lastUpdated}
                             </>
                         )}
                     </Layout>
@@ -392,6 +406,10 @@ Table.PerPage = TablePerPage;
  * A dropdown that filters table data by a predefined set of values and resets pagination on change.
  */
 Table.Predicate = TablePredicate;
+/**
+ * Text showing the range of displayed items, such as "Showing 1-25 of 250".
+ */
+Table.ResultsRange = TableResultsRange;
 Table.Toolbar = TableToolbar;
 
 Table.extend = identity as CustomComponentThemeExtend<PlasmaTableFactory>;
@@ -427,6 +445,8 @@ export namespace Table {
 
     export namespace Footer {
         export type Props = TableFooterProps;
+        export type StylesNames = TableFooterStylesNames;
+        export type Factory = TableFooterFactory;
     }
 
     export namespace Header {
@@ -461,6 +481,12 @@ export namespace Table {
         export type Props = TablePredicateProps;
         export type StylesNames = TablePredicateStylesNames;
         export type Factory = TablePredicateFactory;
+    }
+
+    export namespace ResultsRange {
+        export type Props = TableResultsRangeProps;
+        export type StylesNames = TableResultsRangeStylesNames;
+        export type Factory = TableResultsRangeFactory;
     }
 
     export namespace Toolbar {
