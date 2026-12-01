@@ -1,52 +1,41 @@
 ---
 name: Menu
-description: Dropdown menu with transparent support for disabled-state tooltips on `Menu.Item`.
+description: Groups contextual commands in a compact dropdown near their trigger.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Menu` presents a compact list of contextual commands without permanently taking space in the layout.
+`Menu` keeps secondary and overflow actions available without giving each action permanent space in the layout.
 
-It is useful for secondary actions, overflow actions, row actions, and command groups that should stay close to their trigger.
+It suits overflow actions, row actions, bulk actions, and command groups that need to stay close to their trigger.
 
-## When to use it
+## When to use
 
-Use `Menu` when:
+- Actions relate to a nearby trigger, selected item, or group of records.
+- Secondary commands would compete with more important visible actions.
+- Users need a compact list of related commands that is easier to scan than several visible buttons.
 
-- actions are contextual to a nearby trigger or selected item
-- actions are secondary or overflow commands
-- a compact command list is easier to scan than several visible buttons
-- disabled menu items need tooltip explanations
+## When not to use
 
-## When not to use it
+- If the action is primary or used frequently, keep it visible with a `Button` or `ActionIcon`.
+- If users need to compare complex options or enter information, use form controls.
+- If the choices navigate between major sections, use the navigation structure instead.
+- If hiding the actions would make the workflow hard to discover, keep them visible. Never make a menu the only path to an important action.
 
-Do not use `Menu` when:
+## Best practices
 
-- the action is primary and should always be visible
-- the user needs to compare complex options or fill out inputs
-- the content is navigation between major sections
-- hiding the available actions would make the workflow hard to discover
+- Always give the trigger a clear label or accessible name.
+- Group related actions with `Menu.Label` and `Menu.Divider`. Never mix unrelated commands in one menu without grouping.
+- Keep important and frequent actions visible outside the menu.
+- Explain a disabled item with `disabledTooltip` when its requirement or permission isn't obvious. Skip the tooltip when it wouldn't help users understand the requirement.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Button` or `ActionIcon` for visible high-frequency actions.
-- Use `Menu` for grouped contextual commands such as bulk actions or row actions.
-- Use labels and dividers to separate distinct action groups.
-- Use disabled tooltips only when they help users understand a requirement or permission boundary.
-
-## Accessibility expectations
-
-- Menu triggers MUST have clear labels or accessible names.
-- Menu item labels SHOULD be action-oriented and specific.
-- Disabled menu items SHOULD explain the missing condition when the reason is not obvious.
-
-## Common anti-patterns
-
-- Hiding the only path to an important action inside a menu.
-- Mixing unrelated commands in one menu without grouping.
-- Using a menu as a replacement for form controls or navigation structure.
+- Start item labels with a specific verb, such as **Archive selected**.
+- Keep labels concise and make destructive consequences explicit.
+- Write disabled tooltips that explain how to make the action available.
 
 # API reference
 

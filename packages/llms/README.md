@@ -39,7 +39,7 @@ PLASMA_BASE_URL=http://localhost:6006 pnpm build
 
 ### Updating component docs
 
-Each component has a hand-maintained `src/components/ComponentName.md` file. These are the source of truth for all LLM-facing documentation.
+Each component has a hand-maintained `src/components/ComponentName.md` file, the single source of its documentation. Its `# Guidelines` section is also rendered on the component's Storybook Docs page; its `# API reference` section is for LLMs only.
 
 When a component's API changes, use the internal `plasma-component-docs` skill to update the spec. It knows the expected format and conventions. You can also edit the files manually.
 
