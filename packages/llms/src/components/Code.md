@@ -20,7 +20,7 @@ description: Inline code text for a field name, value, path or command inside a 
 
 ## Best practices
 
-- Never use `Code` with `block`. Use `CodeEditor` with `readOnly`, because code blocks need scrolling, highlighting and copy.
+- Never use `Code` with `block`; use `CodeEditor` with `readOnly`, because code blocks need scrolling, highlighting and copy.
 
 # API reference
 
