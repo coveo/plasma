@@ -3,47 +3,39 @@ name: EllipsisText
 description: Text component that truncates overflowing content and can show the full value in a tooltip.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `EllipsisText` keeps long text from breaking dense layouts while still letting users access the full value when it overflows.
+`EllipsisText` keeps long labels and names from disrupting constrained layouts while still letting users access the full value when it overflows.
 
-## When to use it
+It supports single-line and multi-line truncation, and shows the tooltip only when the text is actually truncated.
 
-Use `EllipsisText` when:
+## When to use
 
-- text appears in a constrained area such as a table cell, card, or compact panel
-- the full value is useful but does not need to be visible all the time
-- truncation prevents layout wrapping, overflow, or visual imbalance
-- a tooltip should reveal the full value only when truncation occurs
-- text should truncate on a single line, or across a fixed number of lines via `lineClamp`
+- Text appears in a constrained area such as a table cell, card, or compact panel.
+- The full value is useful, but doesn't need to remain visible.
+- Truncation prevents wrapping or overflow from disrupting the layout.
 
-## When not to use it
+## When not to use
 
-Do not use `EllipsisText` when:
+- If the full text is essential for the primary task, use normal text, multi-line text, or a layout that fits it.
+- If truncation would hide errors, warnings, or required decisions, show the full text.
+- If the content is already short enough to fit, use normal text.
+- If the tooltip would contain long-form guidance, put the guidance in the page.
 
-- the full text is essential for the primary task
-- truncation would hide errors, warnings, or required decisions
-- the content is already short enough to fit
-- the tooltip would contain long-form documentation
+## Best practices
 
-## Decision-making guidance
+- Keep enough visible text to distinguish similar items. Never truncate away the key differentiators between items.
+- Use `lineClamp` when a fixed number of lines provides useful context.
+- Change the layout when the full content is central to the task. Never use truncation to avoid designing a layout that supports the expected content length.
+- Don't truncate every label by default; use it where space is actually constrained.
+- Keep truncated text understandable from its visible context. Never rely on the tooltip as the only source of critical information.
 
-- Use `EllipsisText` for compact display of long labels or names.
-- Use normal text when content should be read directly.
-- Use multi-line text or layout changes when the full content is central to the task.
+## Content guidelines
 
-## Accessibility expectations
-
-- Truncated text SHOULD remain understandable from visible context.
-- Do not hide critical information only in a hover tooltip.
-
-## Common anti-patterns
-
-- Truncating every label by default.
-- Hiding key differentiators between similar items.
-- Using ellipsis to avoid designing a layout that supports expected content length.
+- Put the most distinctive information first so it remains visible before truncation.
+- Keep the full value concise enough to scan in a tooltip.
 
 # API reference
 

@@ -1,41 +1,42 @@
 ---
 name: Chip
-description: Selectable pill-shaped control that strips the Mantine variant prop to enforce Plasma styling.
+description: Compact pill-shaped control for selecting one or more short options.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Chip` lets users select compact options in a pill-shaped control when the choices are short and benefit from being visible together.
+The `Chip` keeps a small choice set visible while giving each option less visual weight than a standard form field.
 
-## When to use it
+Use `Chip.Group` to manage related chips as one single-select or multi-select choice set.
 
-Use `Chip` when:
+## When to use
 
-- users choose from a small set of short options
-- the choices can fit comfortably in the available space
-- the selection should feel lighter than a full form field
-- single or multiple selection can be represented as selectable pills
+- Users choose from a small set of short options.
+- All choices fit comfortably in the available space.
+- The selection needs less emphasis than a standard form field.
 
-`Chip.Group` SHOULD be used when related chips form a single choice set.
+## When not to use
 
-## When not to use it
+- For long or searchable lists, use a `Select` when only one option can be chosen or a `MultiSelect` when users pick several.
+- For choices that need labels, descriptions, or standard form behavior, use a `Checkbox` or `Radio`.
+- For a primary form field that needs stronger labeling or validation, use a standard form field.
+- For non-interactive labels or metadata, use a `Badge`. Never use chips as decorative tags that users can't select.
 
-Do not use `Chip` when:
+## Best practices
 
-- choices are long, numerous, or need search
-- the option descriptions are important to the decision
-- the control is only displaying metadata; use `Badge`
-- the choice is a primary form field that needs stronger labeling or validation
+- Group related choices with `Chip.Group`, and never mix unrelated choices in one group.
+- Make the single-select or multi-select behavior clear from the surrounding context.
+- Avoid chip sets that wrap across many lines or compete with primary actions.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Chip` for compact selectable options.
-- Use `Checkbox` for visible multi-select choices that need labels, descriptions, or standard form behavior.
-- Use `Select` when only one option can be chosen from a larger list.
-- Use `MultiSelect` when users pick several options from a longer list that benefits from search.
-- Use `Badge` for non-interactive labels.
+- Keep labels short enough to remain on one line. If a label wraps or needs an explanation, use another control.
+- Use parallel terms that users can compare quickly.
+- Give the group a label that explains what the choices control.
+
+# API reference
 
 ## States
 
@@ -45,20 +46,6 @@ Important states include:
 - unselected
 - disabled
 - grouped single-selection or multiple-selection
-
-## Content guidance
-
-- Chip labels SHOULD be short and parallel.
-- Do not use chips when labels wrap or require explanation.
-- Group labels SHOULD explain what the chip set controls.
-
-## Common anti-patterns
-
-- Using chips for long lists that need search.
-- Using chips as decorative tags when the user cannot select them.
-- Mixing unrelated choices in one chip group.
-
-# API reference
 
 ## Props
 

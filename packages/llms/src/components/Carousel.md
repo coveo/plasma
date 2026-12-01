@@ -1,66 +1,44 @@
 ---
 name: Carousel
-description: Scrollable set of slides that users browse one view at a time with controls, indicators, swipe, or arrow keys.
+description: Set of slides that users browse one view at a time.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Carousel` presents a set of related, equally weighted items in limited space. Users move through the items one view at a time instead of seeing them all at once.
+`Carousel` presents related, equally weighted items in limited space. Users move between slides with the previous and next buttons, the indicators, a drag or swipe gesture, or the arrow keys.
 
-It is useful when the items are visual, independent of each other, and secondary to the main task, so hiding some of them behind navigation does not cost the user anything important.
+It suits visual items that support the main task, where keeping some of them out of view doesn't hide anything users need.
 
-## When to use it
+## When to use
 
-- Browsing a small set of visual items, such as screenshots, illustrations, or feature highlights, where the available space fits only one or a few at a time.
-- The items are independent and users can view them in any order.
-- Users benefit from seeing a preview of the next item to understand that more content is available.
+- Users browse a small set of visual items, such as screenshots, illustrations, or feature highlights, and the space fits only one or a few at a time.
+- The items are independent, and users can view them in any order.
+- Showing part of the next slide helps users see that more content is available.
 
-## When not to use it
+## When not to use
 
-- When users must see the content to complete their task — content on later slides is easily missed. Use a visible layout such as `Stack`, `SimpleGrid`, or a group of `Card`s.
-- When users need to compare items side by side — use a `Table` or a grid of `Card`s.
-- When the items are ordered steps with tracked progress — use `Stepper`.
-- When the items are peer views of the same context — use `Tabs`.
-- When the set is large or open-ended — use a list, a grid, or a `Table` with pagination.
+- If users need the content to complete their task, show it in a visible layout such as `Stack`, `SimpleGrid`, or a group of `Card` components. Never hide required information, warnings, or form fields on later slides, where users easily miss them.
+- If users need to compare items side by side, use a `Table` or a grid of `Card` components.
+- For ordered steps with tracked progress, use `Stepper`.
+- For peer views of the same context, use `Tabs`.
+- For a large or open-ended set, use a list, a grid, or a `Table` with pagination.
 
-## Decision-making guidance
+## Best practices
 
-- Use `slideSize` to set how many slides are visible at once: `'100%'` (the default) shows one slide, `'50%'` shows two, and `'33.333333%'` shows three. Responsive values such as `{base: '100%', sm: '50%'}` MAY be passed.
-- When more than one slide is visible, you SHOULD set `slideGap` with a theme spacing key (`'xs'`, `'sm'`, `'md'`) so slides do not touch. The default gap is `0`.
-- You SHOULD set `height` on the carousel, or give the slide content a fixed height, so slides render at a consistent size. `height` is REQUIRED when `orientation="vertical"`.
-- Use `withIndicators` for short sets where users benefit from seeing their position and jumping directly to a slide. Indicators are hidden by default.
-- You SHOULD NOT turn off `withControls` unless indicators are shown; without either, users can only navigate by dragging, swiping, or using the keyboard.
-- Behaviour options are passed through `emblaOptions`, not as top-level props. For example, `{loop: true}` wraps from the last slide back to the first, `{align: 'start'}` aligns slides to the start edge, and `{slidesToScroll: 2}` moves two slides per step.
-- Use `onSlideChange` to react to the active slide index, and `getEmblaApi` when you need imperative control.
-
-## Interaction notes
-
-- Users can navigate with the previous and next controls, the indicators when shown, drag or swipe gestures, and the Left arrow, Right arrow, Home, and End keys while focus is inside the carousel. Keyboard navigation is controlled by `withKeyboardEvents` and is on by default.
-- The Plasma theme replaces Mantine's chevrons with Plasma arrow icons, rounds the controls, and colours the active indicator with the primary colour. `nextControlIcon` and `previousControlIcon` MAY be overridden, but the Plasma defaults SHOULD be kept for consistency.
-- A visually hidden live region announces the current position ("Slide 2 of 5") when the slide changes.
-
-## Accessibility expectations
-
-- The carousel renders as a `region` landmark with no accessible name. You SHOULD pass an `aria-label` (or `aria-labelledby`) that describes the content, such as `aria-label="Search page screenshots"`.
-- Images inside slides MUST have meaningful `alt` text, or `alt=""` when they are purely decorative.
-- The control labels ("Previous slide", "Next slide") and indicator labels ("Go to slide 1") are in English. When the interface is localized, you SHOULD override them through `previousControlProps`, `nextControlProps`, and `getIndicatorProps`.
-- Slides SHOULD NOT advance automatically. If an autoplay plugin is added through `plugins`, you MUST provide a visible control that lets users pause it.
-
-## Content guidance
-
-- Each slide SHOULD present one self-contained item, with the same structure as the other slides.
 - Keep the set short enough that users can reasonably view every slide.
-- Content on the first slide SHOULD stand on its own, because many users never move past it.
-
-## Common anti-patterns
-
-- Forgetting to import `@mantine/carousel/styles.layer.css` — the slides stack vertically instead of forming a track.
-- Passing items directly as children — each item MUST be wrapped in `Carousel.Slide`.
-- Passing `loop`, `align`, or `slidesToScroll` as top-level props — they MUST be passed through `emblaOptions`.
-- Using a vertical carousel without `height`.
-- Hiding required information, warnings, or form fields on later slides.
+- Make the first slide stand on its own, because many users never move past it.
+- Give every slide one self-contained item with the same structure as the other slides.
+- Add a gap between slides with `slideGap` when more than one slide is visible. The default gap is `0`.
+- Set a height on the carousel or its slide content so every slide renders at the same size. Vertical carousels require a height.
+- Show indicators with `withIndicators` for short sets where users benefit from seeing their position and jumping directly to a slide.
+- Keep the previous and next buttons visible unless you show indicators instead. Without either, users can only navigate by dragging, swiping, or using the keyboard.
+- Keep the Plasma arrow icons for the previous and next buttons, for consistency.
+- Give the carousel an `aria-label` that describes its content, such as **Product screenshots**. It renders as a landmark region with no name by default.
+- Always give images in slides meaningful `alt` text, or `alt=""` when they are purely decorative.
+- Don't advance slides automatically. If you add autoplay, always provide a visible control that lets users pause it.
+- When the interface is localized, translate the built-in **Previous slide**, **Next slide**, and **Go to slide** labels through `previousControlProps`, `nextControlProps`, and `getIndicatorProps`.
 
 # API reference
 
@@ -75,6 +53,22 @@ pnpm add @mantine/carousel embla-carousel-react
 ```tsx
 import '@mantine/carousel/styles.layer.css';
 ```
+
+## Configuration
+
+- Each item MUST be wrapped in `Carousel.Slide`; items passed directly as children are not laid out as slides.
+- Without `@mantine/carousel/styles.layer.css` (see Setup), the slides stack vertically instead of forming a track.
+- Use `slideSize` to set how many slides are visible at once: `'100%'` (the default) shows one slide, `'50%'` shows two, and `'33.333333%'` shows three. Responsive values such as `{base: '100%', sm: '50%'}` MAY be passed.
+- When more than one slide is visible, you SHOULD set `slideGap` with a theme spacing key (`'xs'`, `'sm'`, `'md'`).
+- `height` is REQUIRED when `orientation="vertical"`.
+- Behaviour options MUST be passed through `emblaOptions`, not as top-level props. For example, `{loop: true}` wraps from the last slide back to the first, `{align: 'start'}` aligns slides to the start edge, and `{slidesToScroll: 2}` moves two slides per step.
+- Use `onSlideChange` to react to the active slide index, and `getEmblaApi` when you need imperative control.
+
+## Interaction notes
+
+- Users can navigate with the previous and next controls, the indicators when shown, drag or swipe gestures, and the Left arrow, Right arrow, Home, and End keys while focus is inside the carousel. Keyboard navigation is controlled by `withKeyboardEvents` and is on by default.
+- The Plasma theme replaces Mantine's chevrons with Plasma arrow icons, rounds the controls, and colours the active indicator with the primary colour. `nextControlIcon` and `previousControlIcon` MAY be overridden.
+- A visually hidden live region announces the current position ("Slide 2 of 5") when the slide changes.
 
 ## Props
 

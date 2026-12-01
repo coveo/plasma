@@ -1,37 +1,46 @@
 ---
 name: Radio
-description: Single-selection control that lets users pick exactly one option from a visible set.
+description: Single-selection control for choosing exactly one option from a small, visible set.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Radio` makes mutually exclusive choices explicit by keeping all options visible simultaneously. Users can compare every option before committing, which reduces errors in high-stakes selections.
+`Radio` keeps mutually exclusive options visible so users can compare them before choosing, which reduces errors in high-stakes selections.
 
-## When to use it
+Use `Radio.Group` to provide shared labeling, validation, value management, and keyboard navigation.
 
-Use `Radio` / `Radio.Group` when:
+## When to use
 
-- the user must choose exactly one value from a small, fixed set (typically 2–6 options)
-- all options should remain visible so the user can compare them before deciding
-- the options do not have enough complexity to warrant `RadioCard`
+- Users choose one value from a small, fixed set, typically two to six options.
+- Every option should remain visible for comparison.
+- Options are simple enough to describe with short labels.
 
-## When not to use it
+## When not to use
 
-Do not use `Radio` when:
+- Use `Checkbox` when users can choose multiple options.
+- Use `Select` for a longer list, beyond about six to eight options, that does not need to remain visible.
+- Use `RadioCard` when each option needs a description, an icon, supporting content, or stronger emphasis.
+- Use `Switch` or `Checkbox` for one setting that turns on or off.
+- For settings that take effect immediately without a submit action, use `SegmentedControl` or `Switch`.
 
-- users can select more than one option; use `Checkbox`
-- there are more than ~6–8 options; use `Select` to keep the UI compact
-- each option needs a detailed description, icon, or supporting content; use `RadioCard`
-- there is only one option to toggle on or off; use `Checkbox` or a `Switch`
+## Best practices
 
-## Decision-making guidance
+- Always put radio items inside `Radio.Group` for group semantics, label association, and keyboard navigation.
+- Label both the group decision and every option. Never use icon-only radios.
+- Use a horizontal layout for a few short labels and a vertical layout for longer labels or more options.
+- Apply required state and validation to the group, not individual items.
+- Use `readOnly` on the items when the current selection should be visible but not editable.
+- Never pre-select more than one option in a group.
 
-- Always wrap individual `Radio` items in a `Radio.Group` to get group-level labelling, validation, and keyboard navigation.
-- Lay out options horizontally when they are short and there are few of them; switch to vertical layout when labels are longer or there are more options.
-- Mark a group as `required` at the `Radio.Group` level, not on individual items.
-- Use `readOnly` on individual `Radio` items when the current selection should be visible but not editable.
+## Content guidelines
+
+- Name the decision in the group label, such as **Notification frequency**, not the concept, such as **Notifications**.
+- Keep option labels short, parallel, and in sentence case.
+- Avoid double negatives and technical jargon.
+
+# API reference
 
 ## States
 
@@ -41,25 +50,10 @@ Do not use `Radio` when:
 - read-only
 - error (applied via `Radio.Group` validation)
 
-## Accessibility expectations
+## Interaction notes
 
-- `Radio.Group` MUST have a `label` (or `aria-label`) that describes the group decision.
-- Individual `Radio` items MUST have a `label` prop; icon-only radios are not acceptable.
-- Keyboard users MUST be able to move between options using arrow keys within the group.
-
-## Content guidance
-
-- Group labels SHOULD name the decision being made, not the concept (e.g. "Notification frequency", not "Notifications").
-- Individual labels SHOULD be short, parallel, and in sentence case.
-- Avoid double negatives or technical jargon in option labels.
-
-## Common anti-patterns
-
-- Rendering `Radio` items without a wrapping `Radio.Group` — this breaks keyboard navigation and label association.
-- Using radio buttons for settings that take effect immediately without a submit action; use `SegmentedControl` or a `Switch` instead.
-- Having more than one pre-selected option in a group (the data model only allows one).
-
-# API reference
+- `Radio.Group` MUST have a `label`, or an `aria-label` when no visible label fits.
+- Within a `Radio.Group`, keyboard users move between options with the arrow keys.
 
 ## Props
 

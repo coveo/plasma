@@ -3,30 +3,42 @@ name: MonthPickerInput
 description: Form input that opens a calendar popover for selecting a single month, multiple months, or a month range.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`MonthPickerInput` lets users select a month (or range of months) without typing, eliminating format ambiguity and invalid-date errors in contexts where day-level precision is unnecessary.
+The `MonthPickerInput` collects month-level values without requiring users to choose an unnecessary day or type a date format. Because users never type the value, it avoids format ambiguity and invalid-date errors.
 
-## When to use it
+It supports single, multiple, and range selection for reporting periods, billing cycles, and other month-based workflows. Choosing a month is less granular and less demanding than choosing a specific date.
 
-- Collecting a single month (e.g. "Report month", "Billing period").
-- Collecting multiple individual months that are not necessarily consecutive.
-- Collecting a month range (e.g. a subscription period, a fiscal window).
-- Any scenario where a user needs to select at the month level rather than a specific date — this is less granular and less cognitively demanding than `DatePickerInput`.
+## When to use
 
-## When not to use it
+- Users need a reporting, billing, or planning month.
+- Users need a continuous range of months, such as a subscription period or a fiscal window.
+- Users need several specific, nonconsecutive months.
 
-- When day-level precision is required — use `DatePickerInput` instead.
-- When only a year is needed and not a month — use `YearPickerInput` instead.
+## When not to use
 
-## Decision-making guidance
+- For day-level precision, use a `DatePickerInput`.
+- For year-level precision, use a `YearPickerInput`.
+- For a small fixed set of months, use a `Select`, a `MultiSelect`, or checkboxes with month options.
 
-- Use `type="default"` (single month) for point-in-time selections such as a report month.
-- Use `type="range"` for interval selections such as a date range filter over months; this covers the most common multi-month use case.
-- Use `type="multiple"` when users need to pick specific, non-contiguous months (unusual — validate this is truly needed before using it).
-- Enable `clearable` whenever the field is optional, so users can remove a previously set value without workarounds.
+## Best practices
+
+- Use `type="default"` for one month, such as a report month, and `type="range"` for a continuous period, such as a filter over months.
+- Use `type="multiple"` only when users genuinely need nonconsecutive months. This need is rare, so confirm it before you choose this mode.
+- Limit the available period with `minDate` and `maxDate` when the workflow has known boundaries.
+- Always enable `clearable` for optional fields, so users can remove a value without workarounds.
+- Always give the input a visible label, with the `label` prop or an external label connected through `aria-labelledby`.
+- Use the `description` and `error` props for guidance and validation feedback, so they're rendered in accessible positions.
+
+## Content guidelines
+
+- Use a short noun phrase for the label, such as **Report month** or **Billing period**, not **Select a report month**.
+- Match the placeholder to the mode, such as **Pick a month** or **Pick a month range**.
+- Explain how to correct an invalid range instead of using a generic error, such as **End month must be after start month** rather than **Invalid selection**.
+
+# API reference
 
 ## Variants
 
@@ -41,26 +53,7 @@ description: Form input that opens a calendar popover for selecting a single mon
 - The popover opens when the user focuses or clicks the input.
 - In `type="range"` mode, the first click sets the start month and the second click sets the end month.
 - When `clearable` is enabled, a clear button appears inside the input when a value is set.
-
-## Accessibility expectations
-
-- The input MUST have a visible label; use the `label` prop or connect an external label with `aria-labelledby`.
-- `description` and `error` props SHOULD be used to provide supplementary guidance and validation feedback — these are rendered in accessible positions.
 - The popover calendar is keyboard-navigable: arrow keys move between months, Enter confirms selection, Escape closes the popover.
-
-## Content guidance
-
-- Use a `placeholder` that signals what kind of value is expected (e.g. `"Pick a month"`).
-- Labels SHOULD be noun phrases: "Report month" rather than "Select a report month".
-- Error messages SHOULD be specific: "End month must be after start month" rather than "Invalid selection".
-
-## Common anti-patterns
-
-- Using `MonthPickerInput` when day-level precision is needed — use `DatePickerInput` in that case.
-- Omitting `clearable` on optional fields, forcing users to reload or use workarounds to unset a value.
-- Using `type="multiple"` without a clear rationale — multi-select month patterns are rare and often better served by checkboxes or a `MultiSelect` with month options.
-
-# API reference
 
 ## Props
 

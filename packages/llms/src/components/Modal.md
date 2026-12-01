@@ -1,51 +1,41 @@
 ---
 name: Modal
-description: Overlay dialog that focuses user attention and can render a description, help link, and footer actions.
+description: Overlay dialog that focuses attention on a contained task or information surface.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Modal` focuses users on a contained task or information surface without navigating away from the current page.
+The `Modal` lets users complete, review, or inspect something without navigating away from the current page. It provides focused context, a clear close action, and an optional footer for decisions.
 
-It is useful when users need to complete, review, or inspect something in a temporary overlay.
+It can also show a description below the title and a help link in the header.
 
-## When to use it
+## When to use
 
-Use `Modal` when:
+- A contained task needs temporary prominence over the current page.
+- Users need focused content and actions without losing page context.
+- The task is related to the current view and can be completed in one overlay.
 
-- a contained task should interrupt the current page without replacing it
-- users need focused context, actions, and a clear way to close
-- the content is related to the current page but needs temporary prominence
+## When not to use
 
-## When not to use it
+- If a task is complex enough to need its own page or step, such as a multi-step flow, many form inputs, or content that would need its own tabs, use page navigation instead.
+- If users must compare the overlay content with the underlying page, keep the content on the page.
+- For a simple confirmation decision, use `Prompt` instead.
+- If the content is contextual and lightweight, use inline disclosure or a menu instead.
 
-Do not use `Modal` when:
+## Best practices
 
-- the task is complex enough to warrant its own page or step — multi-step flows, many form inputs, or content that would need its own tabs
-- users need to compare modal content with the underlying page
-- the overlay is only a simple confirmation; use `Prompt`
-- the content is contextual and lightweight enough for inline disclosure or a menu
+- Give the modal a clear title and an intentional close behavior.
+- Put modal actions in `Modal.Footer`.
+- Never stack modals. Resolve the current task before opening another.
+- Preserve or discard entered data according to the workflow, not as an accidental effect of closing.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Modal` for focused temporary tasks.
-- Use `Prompt` for confirmation decisions with semantic intent.
-- Use page navigation for complex flows with several steps or deep editing.
-- Use `Modal.Footer` for modal actions.
-
-## Accessibility expectations
-
-- Modals SHOULD have clear titles.
-- Descriptions SHOULD explain impact when the task is risky or complex.
-- Closing behavior SHOULD preserve or intentionally discard user input according to the workflow.
-
-## Common anti-patterns
-
-- Putting multi-page workflows inside a modal.
-- Opening a modal for information that could be inline.
-- Stacking multiple modals on top of each other — resolve one before opening the next.
+- Name the task in the title.
+- Use the description to clarify impact when the task is risky or complex.
+- Label footer actions with the result they produce.
 
 # API reference
 
