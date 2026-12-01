@@ -30,6 +30,9 @@ export const WireframeTheme = ({children}) => {
                     ...variables,
                     ...light,
                     colorScheme: 'light',
+                    // Quieter type than the docs page: the wireframe only supports the guidance.
+                    '--mantine-font-size-xs': '11px',
+                    '--mantine-font-size-sm': '13px',
                     '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
                     '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
                     '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
@@ -42,6 +45,8 @@ export const WireframeTheme = ({children}) => {
         </MantineThemeProvider>
     );
 };
+
+export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 export const line = 'var(--mantine-color-default-border)';
 
@@ -168,7 +173,7 @@ export const Wireframe = ({label, withSideBar = true, children}) => (
 
 export const ListPageDemo = () => (
     <Wireframe label="List page: side navigation, title with description, an activity button and an Add button, a filter, a table with one selected row and its actions, and pagination.">
-        <Header p={0} variant="secondary" description={<Bar w={160} h={6} />}>
+        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
             <Group gap={6} component="span">
                 Title
                 <InfoToken.Question />
