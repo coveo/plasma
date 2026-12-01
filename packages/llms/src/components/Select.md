@@ -50,6 +50,10 @@ Important states include:
 - read-only
 - error, when used inside validation
 
+## Interaction notes
+
+- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`, because a portaled list closes the popover on pick.
+
 ## Props
 
 _No additional props beyond the Mantine base component._
