@@ -1,39 +1,43 @@
 ---
 name: Select
-description: Select input for choosing a single option with support for a read-only visual state.
+description: Compact input for choosing one value from a predefined list.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Select` lets users choose one value from a list while keeping the form compact.
+The `Select` presents mutually exclusive options in a dropdown when they don't all need to remain visible, which keeps the form compact.
 
-It is useful when options are known, mutually exclusive, and do not all need to remain visible at once.
+It supports searchable and clearable experiences while preserving familiar form-field structure.
 
-## When to use it
+## When to use
 
-Use `Select` when:
+- Users choose exactly one value from a predefined list.
+- The list is too long or secondary to show as visible radio options.
+- A selected value needs a read-only field presentation.
 
-- the user can choose exactly one option
-- the option list is too long or too secondary for radio-style visible choices
-- a read-only selected value needs to be shown in a form layout
+## When not to use
 
-## When not to use it
+- When users can choose multiple values, use `Checkbox` for a few always-visible options or `MultiSelect` for a longer list.
+- When a small, important option set needs to stay visible, use `Radio`.
+- When options need descriptions or stronger comparison, use `RadioCard`.
+- When the value is informational and doesn't need a field affordance, use plain text.
 
-Do not use `Select` when:
+## Best practices
 
-- users can choose multiple values
-- all options should remain visible for comparison
-- options need rich descriptions to make the decision
-- the value is only informational and does not need a field affordance
+- Turn on search when users would otherwise scan a long list.
+- Use `readOnly` when users need to review the selected value without editing it. Plasma gives it a distinct read-only style that stays legible.
+- Use `disabled` only when the field is unavailable, not when the value is informational.
+- Order options predictably and keep their labels easy to distinguish.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Select` for compact single selection.
-- Use `RadioCard` or radio controls when choices need descriptions or stronger comparison.
-- Use `Checkbox` for a few always-visible multi-select options, or `MultiSelect` for compact multi-selection from a longer list.
-- Use `readOnly` instead of `disabled` when the value is informational but should remain legible as a field.
+- Label the decision users are making.
+- Use placeholder text to prompt a choice, not repeat the label.
+- Keep option labels concise and parallel.
+
+# API reference
 
 ## States
 
@@ -45,20 +49,6 @@ Important states include:
 - disabled
 - read-only
 - error, when used inside validation
-
-## Content guidance
-
-- Labels SHOULD describe the decision being made.
-- Placeholder text SHOULD explain what to choose, not repeat the label.
-- Option labels SHOULD be concise and parallel.
-
-## Common anti-patterns
-
-- Using `Select` for a list that needs multi-selection.
-- Hiding a very small, important choice set in a dropdown.
-- Using `disabled` when the value should be read-only and readable.
-
-# API reference
 
 ## Props
 

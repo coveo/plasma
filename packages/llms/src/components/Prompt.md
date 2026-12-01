@@ -3,52 +3,40 @@ name: Prompt
 description: Confirmation modal with semantic variants and optional footer actions.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Prompt` asks users to confirm or acknowledge an important decision in a focused modal with semantic intent.
+The `Prompt` asks users to confirm or acknowledge an important decision before continuing, in a focused modal. Information, success, warning, and critical variants communicate the consequence or tone of that decision.
 
-It is useful when the user must make a clear choice before continuing.
+## When to use
 
-## When to use it
+- Users must confirm a meaningful or consequential action.
+- The decision has risk, consequence, or important feedback.
+- Semantic tone helps communicate information, success, warning, or critical impact.
+- The decision has a clear cancel and confirm path.
 
-Use `Prompt` when:
+## When not to use
 
-- the user must confirm a meaningful action
-- the decision has risk, consequence, or important feedback
-- semantic tone helps communicate information, success, warning, or critical impact
-- footer actions should clearly separate cancel and confirm choices
+- The overlay contains a larger form or custom task. Use `Modal` instead.
+- The message can remain visible inline. Use `Alert` instead.
+- A routine, low-risk action does not need confirmation.
+- Users need to compare information on the underlying page while deciding.
 
-## When not to use it
+## Best practices
 
-Do not use `Prompt` when:
+- Use `Prompt.Warning` when an action needs caution.
+- Reserve `Prompt.Critical` for destructive or high-risk decisions.
+- Use `Prompt.Information` for neutral acknowledgment and `Prompt.Success` for positive confirmation or completion messages.
+- Keep the prompt focused on one decision and place its actions in `Prompt.Footer`.
+- Never put complex forms inside a prompt.
 
-- the overlay contains a larger form or custom task; use `Modal`
-- the message can remain inline; use `Alert`
-- the action is low-risk and does not need confirmation
-- users need to compare information on the underlying page while deciding
+## Content guidelines
 
-## Decision-making guidance
-
-- Use `Prompt.Warning` when the action needs caution.
-- Use `Prompt.Critical` for destructive or high-risk confirmation.
-- Use `Prompt.Information` for neutral acknowledgment.
-- Use `Prompt.Success` for positive confirmation or completion messaging.
-- Use `Modal` when the content is more than a confirmation decision.
-
-## Content guidance
-
-- Titles SHOULD name the decision.
-- Body text SHOULD explain consequences and reversibility.
-- Confirm button text SHOULD describe the action, not say "OK."
-- Cancel button text SHOULD make the safe alternative clear.
-
-## Common anti-patterns
-
-- Asking for confirmation on routine low-risk actions.
-- Using vague button labels for destructive actions.
-- Putting complex forms inside a prompt.
+- Name the decision in the title.
+- Explain the consequences and whether the action is reversible.
+- Use a specific confirm label such as **Delete source**, not **OK**. This matters most for destructive actions.
+- Make the safe alternative clear in the cancel label.
 
 # API reference
 
