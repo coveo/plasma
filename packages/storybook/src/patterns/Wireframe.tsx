@@ -106,27 +106,8 @@ export const SchematicSideBar = () => (
     </Stack>
 );
 
-interface WireframeProps {
-    /** Describes the drawing for screen readers. */
-    label: string;
-    withSideBar?: boolean;
-    withTopBar?: boolean;
-    /** Sits at the bottom of the frame, under the content, such as a sticky footer. */
-    footer?: ReactNode;
-    /** Renders the children as they are, without the padded content area. */
-    bare?: boolean;
-    children: ReactNode;
-}
-
-/** A 4:3 frame of a product page on a dotted background, in the wireframe theme. */
-export const Wireframe = ({
-    label,
-    withSideBar = true,
-    withTopBar = true,
-    footer,
-    bare = false,
-    children,
-}: WireframeProps) => (
+/** The dotted background a wireframe sits on, in the wireframe theme. Holds one frame, or several side by side. */
+export const WireframeCanvas = ({children}: {children: ReactNode}) => (
     <WireframeTheme>
         <Box
             my="md"
@@ -140,45 +121,75 @@ export const Wireframe = ({
                 backgroundSize: '18px 18px',
             }}
         >
-            <Group
-                role="img"
-                aria-label={label}
-                gap={0}
-                align="stretch"
-                wrap="nowrap"
-                bg="var(--mantine-color-body)"
-                maw={560}
-                mx="auto"
-                style={{
-                    border: `1px solid ${line}`,
-                    borderRadius: 8,
-                    overflow: 'hidden',
-                    aspectRatio: '4 / 3',
-                    // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
-                    transform: 'translateZ(0)',
-                }}
-            >
-                {withSideBar && <SchematicSideBar />}
-                <Stack gap={0} style={{flex: 1, minWidth: 0}}>
-                    {withTopBar && (
-                        <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
-                            <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
-                            <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
-                        </Group>
-                    )}
-                    {bare ? (
-                        children
-                    ) : (
-                        <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
-                            {children}
-                        </Stack>
-                    )}
-                    {footer}
-                </Stack>
-            </Group>
+            {children}
         </Box>
     </WireframeTheme>
 );
+
+interface WireframeProps {
+    /** Describes the drawing for screen readers. */
+    label: string;
+    withSideBar?: boolean;
+    withTopBar?: boolean;
+    /** Sits at the bottom of the frame, under the content, such as a sticky footer. */
+    footer?: ReactNode;
+    /** Renders the children as they are, without the padded content area. */
+    bare?: boolean;
+    /** Draws the frame alone, for several frames placed together in one `WireframeCanvas`. */
+    withCanvas?: boolean;
+    children: ReactNode;
+}
+
+/** A 4:3 frame of a product page on a dotted background, in the wireframe theme. */
+export const Wireframe = ({
+    label,
+    withSideBar = true,
+    withTopBar = true,
+    footer,
+    bare = false,
+    withCanvas = true,
+    children,
+}: WireframeProps) => {
+    const frame = (
+        <Group
+            role="img"
+            aria-label={label}
+            gap={0}
+            align="stretch"
+            wrap="nowrap"
+            bg="var(--mantine-color-body)"
+            maw={560}
+            mx="auto"
+            style={{
+                border: `1px solid ${line}`,
+                borderRadius: 8,
+                overflow: 'hidden',
+                aspectRatio: '4 / 3',
+                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
+                transform: 'translateZ(0)',
+            }}
+        >
+            {withSideBar && <SchematicSideBar />}
+            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
+                {withTopBar && (
+                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
+                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                    </Group>
+                )}
+                {bare ? (
+                    children
+                ) : (
+                    <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
+                        {children}
+                    </Stack>
+                )}
+                {footer}
+            </Stack>
+        </Group>
+    );
+    return withCanvas ? <WireframeCanvas>{frame}</WireframeCanvas> : <WireframeTheme>{frame}</WireframeTheme>;
+};
 
 /** The caption under a wireframe, in the docs theme. */
 export const WireframeCaption = ({children}: {children: ReactNode}) => (
