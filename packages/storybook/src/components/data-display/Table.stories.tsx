@@ -42,6 +42,7 @@ type StoryArgs = TableProps<Person> & {
     enableMultiRowSelection: boolean;
     withSingleSelectRows: boolean;
     withLastUpdated: boolean;
+    withResultsRange: boolean;
     withCollapsibleRows: boolean;
     collapsibleBehavior: 'collapse' | 'accordion';
 };
@@ -116,6 +117,7 @@ export const Demo: Story = {
         enableMultiRowSelection: false,
         withSingleSelectRows: false,
         withLastUpdated: false,
+        withResultsRange: false,
         withCollapsibleRows: false,
         collapsibleBehavior: 'collapse',
     },
@@ -176,6 +178,11 @@ export const Demo: Story = {
             description: 'Shows when the table data was last updated in this example.',
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
+        withResultsRange: {
+            control: 'boolean',
+            description: 'Shows the range of displayed rows in this example.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+        },
         withCollapsibleRows: {
             control: 'boolean',
             description: 'Adds expandable details to each row in this example.',
@@ -213,6 +220,7 @@ export const Demo: Story = {
         enableMultiRowSelection,
         withSingleSelectRows,
         withLastUpdated,
+        withResultsRange,
         withCollapsibleRows,
         collapsibleBehavior,
     }) => {
@@ -384,6 +392,7 @@ export const Demo: Story = {
                             <Table.Pagination />
                         </>
                     )}
+                    {withResultsRange && <Table.ResultsRange />}
                     {withLastUpdated && <Table.LastUpdated />}
                 </Table.Footer>
             </Table>

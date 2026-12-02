@@ -16,6 +16,9 @@ export * from '@tanstack/table-core';
 // Accordion
 export {Accordion} from './components/Accordion/Accordion.js';
 
+// ActionBar
+export * from './components/ActionBar/ActionBar.js';
+
 // Action Icon - override Mantine ActionIcon
 export {ActionIcon, type ActionIconProps} from './components/ActionIcon/ActionIcon.js';
 
@@ -449,6 +452,12 @@ export {
     type TablePredicateProps,
     type TablePredicateStylesNames,
 } from './components/Table/table-predicate/TablePredicate.js';
+export {
+    type TableResultsRange,
+    type TableResultsRangeFactory,
+    type TableResultsRangeProps,
+    type TableResultsRangeStylesNames,
+} from './components/Table/table-results-range/TableResultsRange.js';
 export {
     type TableToolbarFactory,
     type TableToolbarProps,

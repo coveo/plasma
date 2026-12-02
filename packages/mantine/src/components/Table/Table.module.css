@@ -151,7 +151,7 @@
 }
 
 .lastUpdatedLabel {
-    color: var(--mantine-color-text);
+    color: var(--mantine-color-dimmed);
 }
 
 /* Table.Predicate */
@@ -162,4 +162,72 @@
 /* Table.ColumnsSelector */
 .columnSelector {
     max-width: 100%;
+}
+
+/* Table.Footer */
+.footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+        'range center end'
+        'updated center end';
+    align-items: center;
+    gap: var(--mantine-spacing-xxs) var(--mantine-spacing-md);
+    padding: var(--mantine-spacing-sm);
+    background-color: var(--mantine-color-default);
+
+    /* Overlaps the last row's border so it isn't doubled, but stays visible while sticking */
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -1px;
+        border-top: 1px solid var(--mantine-color-default-border);
+    }
+
+    /* Hide the footer when its controls render nothing (e.g. a single page) */
+    &:empty {
+        display: none;
+    }
+
+    /* Results range stacks above the last update; either one alone takes the full height */
+    & > .resultsRange {
+        grid-area: range;
+        align-self: end;
+    }
+
+    & > .lastUpdatedRoot {
+        grid-area: updated;
+        align-self: start;
+    }
+
+    &:not(:has(> .lastUpdatedRoot)) > .resultsRange,
+    &:not(:has(> .resultsRange)) > .lastUpdatedRoot {
+        grid-row: 1 / -1;
+        align-self: center;
+    }
+
+    & > .pagination {
+        grid-area: center;
+    }
+
+    & > .perPage {
+        grid-area: end;
+        justify-self: end;
+    }
+}
+
+/* Table.ResultsRange */
+.resultsRange {
+    font-weight: var(--coveo-fw-bold);
+}
+
+/* Table.PerPage */
+.perPageLabel {
+    font-weight: var(--coveo-fw-bold);
+    white-space: nowrap;
 }
