@@ -116,8 +116,8 @@ export const LookupFrame = ({label}: {label: string}) => (
             </Stack>
             <Box
                 display="flex"
-                c="var(--mantine-color-new-5)"
-                bg="var(--mantine-color-new-0)"
+                c="var(--mantine-primary-color-filled)"
+                bg="var(--mantine-primary-color-light)"
                 style={{flex: 2, aspectRatio: '1', borderRadius: 8, alignItems: 'center', justifyContent: 'center'}}
             >
                 <IconSearch size={40} aria-hidden />
@@ -158,13 +158,13 @@ export const BrowseFrame = ({label}: {label: string}) => (
                 </Group>
                 {['70%', '55%', '65%', '50%'].map((w, i) => (
                     <Stack key={i} gap={6} py={6} style={{borderBottom: `1px solid ${line}`}}>
-                        <Bar w={w} h={6} c="var(--mantine-color-new-3)" />
+                        <Bar w={w} h={6} c="var(--mantine-primary-color-3)" />
                         <Bar w="90%" h={5} />
                     </Stack>
                 ))}
                 <Group gap={6} justify="flex-end" mt="auto">
                     {[0, 1, 2].map((i) => (
-                        <Bar key={i} w={14} h={14} c={i === 0 ? 'var(--mantine-color-new-3)' : line} />
+                        <Bar key={i} w={14} h={14} c={i === 0 ? 'var(--mantine-primary-color-3)' : line} />
                     ))}
                 </Group>
             </Stack>

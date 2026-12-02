@@ -16,7 +16,7 @@ Use this when the request is a diagnostic tool: "let admins inspect X", "show wh
 ## When not to use
 
 - The user configures the thing being inspected, such as a security identity provider: use [Manage resources]({{BASE_URL}}/llms/patterns/ManageResources.md).
-- The user watches aggregated numbers over time: use Monitor health and usage (later milestone).
+- The user watches aggregated numbers over time: that is monitoring, outside this experience.
 - The log is the change history of one resource: that is the activity modal inside [Manage resources]({{BASE_URL}}/llms/patterns/ManageResources.md).
 
 ## How it unfolds
@@ -28,16 +28,16 @@ Use this when the request is a diagnostic tool: "let admins inspect X", "show wh
 
 ## Choosing a page template
 
-Where a phase lists several page templates, this is when to use each one. It describes how the product uses them today, so it is guidance, not a rule your team has confirmed.
+Where a phase lists several page templates, this is when to use each one.
 
-| Phase       | Page template        | Use it when                                                                                                                                                                                           |
-| ----------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Find**    | Lookup page          | The user starts from one ID.                                                                                                                                                                          |
-|             | Browse page          | The user starts from a large set and narrows it with filters.                                                                                                                                         |
-|             | List page            | The set is small enough for a plain table (the identities held by one security provider).                                                                                                             |
-| **Inspect** | Browse page          | A quick read of one item, in a modal with its own URL over the results.                                                                                                                               |
-|             | Detail page          | The item has several related views (relationships of a security identity).                                                                                                                            |
-|             | No page template yet | The item is the result of a lookup: the steps of a query or the turns of a conversation. The two lookup tools lay it out differently. Keep the ID in the URL and offer a way back to the Lookup page. |
+| Phase       | Page template        | Use it when                                                                                                                                              |
+| ----------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Find**    | Lookup page          | The user starts from one ID.                                                                                                                             |
+|             | Browse page          | The user starts from a large set and narrows it with filters.                                                                                            |
+|             | List page            | The set is small enough for a plain table (the identities held by one security provider).                                                                |
+| **Inspect** | Browse page          | A quick read of one item, in a modal with its own URL over the results.                                                                                  |
+|             | Detail page          | The item has several related views (relationships of a security identity).                                                                               |
+|             | No page template yet | The item is the result of a lookup: the steps of a query or the turns of a conversation. Keep the ID in the URL and offer a way back to the Lookup page. |
 
 ## Related
 
