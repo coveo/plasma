@@ -7,7 +7,8 @@ import {plasmaMarkdownOverrides} from './plasmaMarkdownOverrides.js';
 /**
  * Renders a pattern spec from `packages/llms/src/patterns/<Name>.md`, so Storybook and the LLM docs share one source.
  *
- * A pattern spec is one `# Title` followed by `## ` sections, and ends with a link to its Storybook page for agents.
+ * A pattern spec is one `# Title` followed by `## ` sections, and ends with a "Full Plasma documentation" link for agents,
+ * which the page leaves out.
  * The page shows every section, in two parts placed around its wireframe:
  * - `PatternIntro`: the `## Summary`, and any section before `## When to use`.
  * - `PatternGuidelines`: `## When to use` and every section after it.
@@ -44,7 +45,7 @@ const parseSpec = (name: string): Array<[string, string]> => {
     if (raw === undefined) {
         throw new Error(`No pattern spec found at packages/llms/src/patterns/${name}.md`);
     }
-    const body = raw.replace(FRONTMATTER, '').replace(/\n---\n[^\n]*\n*$/, '\n');
+    const body = raw.replace(FRONTMATTER, '').replace(/\n---\n\s*\[Full Plasma documentation\][^\n]*\s*$/, '\n');
     const sections: Array<[string, string]> = [];
     let inFence = false;
     for (const line of body.split('\n')) {
