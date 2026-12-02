@@ -30,11 +30,11 @@ A page can split its content into up to three layers: the page itself, horizonta
 
 ## Rules
 
-- Sub-tabs MUST only appear inside a tab. A page MUST NOT go from its title straight to vertical tabs.
-- Each layer MUST have its own URL, as a path segment, so a tab or a sub-tab can be linked to and the browser's back button works.
-- One tab and one sub-tab MUST be the default, so the bare URL of the page opens them.
-- A tab the user or the license does not allow MUST NOT be shown.
-- A page MUST NOT have more than three layers.
+- **Sub-tabs only appear inside a tab.** A page never goes from its title straight to vertical tabs.
+- **Each layer has its own URL**, as a path segment, so a tab or a sub-tab can be linked to and the browser's back button works.
+- **One tab and one sub-tab are the default**, so the bare URL of the page opens them.
+- **A tab the user or the license does not allow is never shown.**
+- **Three layers at most.**
 
 ## Common anti-patterns
 

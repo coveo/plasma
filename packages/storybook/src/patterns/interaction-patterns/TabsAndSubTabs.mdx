@@ -1,279 +1,65 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {
-    Box,
-    Button,
-    Group,
-    Header,
-    InfoToken,
-    MantineTable,
-    MantineThemeProvider,
-    plasmaCSSVariablesResolver,
-    Stack,
-    Tabs,
-    Text,
-    useMantineTheme,
-} from '@coveord/plasma-mantine';
-
-export const WireframeTheme = ({children}) => {
-    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
-    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
-    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
-    const {variables, light} = plasmaCSSVariablesResolver(theme);
-    return (
-        <MantineThemeProvider theme={theme}>
-            <Box
-                data-mantine-color-scheme="light"
-                c="var(--mantine-color-text)"
-                style={{
-                    ...variables,
-                    ...light,
-                    colorScheme: 'light',
-                    // Quieter type than the docs page: the wireframe only supports the guidance.
-                    '--mantine-font-size-xs': '11px',
-                    '--mantine-font-size-sm': '13px',
-                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
-                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
-                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
-                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
-                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
-                }}
-            >
-                {children}
-            </Box>
-        </MantineThemeProvider>
-    );
-};
-
-export const layers = [
-    ['Page', 'The page, with its title'],
-    ['Tabs', 'Horizontal tabs that split the page into groups'],
-    ['Sub-tabs', 'Vertical tabs that split one tab into smaller groups'],
-];
-
-export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
-
-export const line = 'var(--mantine-color-default-border)';
-
-export const Bar = ({w, h = 8, c = line, radius = 4}) => (
-    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
-);
-
-export const rows = [
-    ['28%', '18%', '14%', '10%'],
-    ['24%', '20%', '11%', '12%'],
-    ['30%', '15%', '13%', '9%'],
-    ['22%', '19%', '12%', '11%'],
-    ['26%', '16%', '14%', '10%'],
-];
-
-export const SchematicSideBar = () => (
-    <Stack
-        w="18%"
-        gap={8}
-        p="sm"
-        style={{
-            flex: 'none',
-            background:
-                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
-        }}
-    >
-        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
-        {[3, 3, 2].map((count, section) => (
-            <Stack key={section} gap={8} mt="xs">
-                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
-                {Array.from({length: count}, (_, i) =>
-                    section === 0 && i === 1 ? (
-                        <Box
-                            key={i}
-                            p={6}
-                            mx={-6}
-                            style={{
-                                borderRadius: 6,
-                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
-                            }}
-                        >
-                            <Bar w="60%" c="var(--mantine-color-new-3)" />
-                        </Box>
-                    ) : (
-                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
-                    ),
-                )}
-            </Stack>
-        ))}
-    </Stack>
-);
-
-export const SchematicTable = () => (
-    <Box style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden'}}>
-        {[rows[0], ...rows].map((widths, i) => (
-            <Group
-                key={i}
-                gap="5%"
-                wrap="nowrap"
-                px="sm"
-                py={8}
-                bg={i === 0 ? 'var(--mantine-color-default-hover)' : undefined}
-                style={{borderTop: i ? `1px solid ${line}` : undefined}}
-            >
-                {widths.map((w, j) => (
-                    <Bar key={j} w={w} h={6} c={i === 0 ? 'var(--mantine-color-dimmed)' : line} />
-                ))}
-            </Group>
-        ))}
-    </Box>
-);
+import {Button, Group, Header, InfoToken, Stack, Tabs, Text} from '@coveord/plasma-mantine';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, SchematicTable, Wireframe, wireframeHeaderStyles} from '../Wireframe';
 
 export const LayersDemo = () => (
-    <Box
-        my="md"
-        p="lg"
-        style={{
-            border: `1px solid ${line}`,
-            borderRadius: 8,
-            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
-            backgroundColor: 'var(--mantine-color-gray-0)',
-            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
-            backgroundSize: '18px 18px',
-        }}
-    >
-        <Group
-            role="img"
-            aria-label="A page with three layers: its title, horizontal tabs, and vertical sub-tabs on the left inside the selected tab, with a list on the right."
-            gap={0}
-            align="stretch"
-            wrap="nowrap"
-            bg="var(--mantine-color-body)"
-            maw={560}
-            mx="auto"
-            style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden', aspectRatio: '4 / 3'}}
-        >
-            <SchematicSideBar />
-            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
-                <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
-                    <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
-                    <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
-                </Group>
-                <Stack gap="sm" px="md" py="sm">
-                    <Header
-                        p={0}
-                        variant="secondary"
-                        styles={wireframeHeaderStyles}
-                        description={<Bar w={160} h={6} />}
-                    >
-                        <Group gap={6} component="span">
-                            Title
-                            <InfoToken.Question />
-                        </Group>
-                        <Header.Right>
-                            <Button.Primary size="xs">Action</Button.Primary>
-                        </Header.Right>
-                    </Header>
-                    <Tabs defaultValue="tab-1">
+    <Wireframe label="A page with three layers: its title, horizontal tabs, and vertical sub-tabs on the left inside the selected tab, with a list on the right.">
+        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+            <Group gap={6} component="span">
+                Title
+                <InfoToken.Question />
+            </Group>
+            <Header.Right>
+                <Button.Primary size="xs">Action</Button.Primary>
+            </Header.Right>
+        </Header>
+        <Tabs defaultValue="tab-1">
+            <Tabs.List>
+                {[1, 2, 3].map((n) => (
+                    <Tabs.Tab key={n} value={`tab-${n}`} fz="xs" py={6}>
+                        Tab
+                    </Tabs.Tab>
+                ))}
+            </Tabs.List>
+            {[1, 2, 3].map((n) => (
+                <Tabs.Panel key={n} value={`tab-${n}`} pt="sm">
+                    <Tabs orientation="vertical" defaultValue="sub-tab-1">
                         <Tabs.List>
-                            {[1, 2, 3].map((n) => (
-                                <Tabs.Tab key={n} value={`tab-${n}`} fz="xs" py={6}>
-                                    Tab
+                            {[1, 2, 3].map((m) => (
+                                <Tabs.Tab key={m} value={`sub-tab-${m}`} fz="xs" py={6}>
+                                    Sub-tab
                                 </Tabs.Tab>
                             ))}
                         </Tabs.List>
-                        {[1, 2, 3].map((n) => (
-                            <Tabs.Panel key={n} value={`tab-${n}`} pt="sm">
-                                <Tabs orientation="vertical" defaultValue="sub-tab-1">
-                                    <Tabs.List>
-                                        {[1, 2, 3].map((m) => (
-                                            <Tabs.Tab key={m} value={`sub-tab-${m}`} fz="xs" py={6}>
-                                                Sub-tab
-                                            </Tabs.Tab>
-                                        ))}
-                                    </Tabs.List>
-                                    {[1, 2, 3].map((m) => (
-                                        <Tabs.Panel key={m} value={`sub-tab-${m}`} pl="md">
-                                            <Stack gap="sm">
-                                                <Group justify="space-between">
-                                                    <Text size="xs" fw={500}>
-                                                        Section title
-                                                    </Text>
-                                                    <Button.Secondary size="xs">Add</Button.Secondary>
-                                                </Group>
-                                                <SchematicTable />
-                                            </Stack>
-                                        </Tabs.Panel>
-                                    ))}
-                                </Tabs>
+                        {[1, 2, 3].map((m) => (
+                            <Tabs.Panel key={m} value={`sub-tab-${m}`} pl="md">
+                                <Stack gap="sm">
+                                    <Group justify="space-between">
+                                        <Text size="xs" fw={500}>
+                                            Section title
+                                        </Text>
+                                        <Button.Secondary size="xs">Add</Button.Secondary>
+                                    </Group>
+                                    <SchematicTable rowCount={5} />
+                                </Stack>
                             </Tabs.Panel>
                         ))}
                     </Tabs>
-                </Stack>
-            </Stack>
-        </Group>
-    </Box>
+                </Tabs.Panel>
+            ))}
+        </Tabs>
+    </Wireframe>
 );
 
 <Meta title="Patterns/Interaction patterns/Tabs and sub-tabs" id="patterns-tabs-and-sub-tabs" />
 
-<Header p={0} description="Split a page into groups the user visits one at a time.">
-    Tabs and sub-tabs
-</Header>
+# Tabs and sub-tabs
 
-## Summary
-
-A page can split its content into up to three layers: the page itself, horizontal tabs, and vertical sub-tabs inside a
-tab.
-
-## The three layers
+<PatternIntro of="TabsAndSubTabs" />
 
 <Unstyled>
-    <MantineTable withTableBorder withColumnBorders layout="auto" my="sm">
-        <MantineTable.Thead>
-            <MantineTable.Tr>
-                <MantineTable.Th>Layer</MantineTable.Th>
-                <MantineTable.Th>What it is</MantineTable.Th>
-            </MantineTable.Tr>
-        </MantineTable.Thead>
-        <MantineTable.Tbody>
-            {layers.map(([layer, description]) => (
-                <MantineTable.Tr key={layer}>
-                    <MantineTable.Td>
-                        <Text size="sm" fw={500}>
-                            {layer}
-                        </Text>
-                    </MantineTable.Td>
-                    <MantineTable.Td>
-                        <Text size="sm">{description}</Text>
-                    </MantineTable.Td>
-                </MantineTable.Tr>
-            ))}
-        </MantineTable.Tbody>
-    </MantineTable>
+    <LayersDemo />
 </Unstyled>
 
-<Unstyled>
-    <WireframeTheme>
-        <LayersDemo />
-    </WireframeTheme>
-</Unstyled>
-
-## When to use
-
-- Use tabs when the content of a page falls into groups the user visits one at a time.
-- Use sub-tabs when one of those tabs still holds several groups, such as **Access** > **Groups** and **API keys** on a
-  group, or **Organization** > **Details**, **Single sign-on** and **Encryption keys** in Settings.
-
-## When not to use
-
-- Everything fits on one page: don't add tabs for one group.
-- The user fills in the groups in order: use the Form page with steps.
-- A fourth layer would be needed: split the page, or open the deepest part as its own page.
-
-## Rules
-
-- **Sub-tabs only appear inside a tab.** A page doesn't go from its title straight to vertical tabs.
-- **Each layer has its own URL**, as a path segment, so a tab or a sub-tab can be linked to and the browser's back
-  button works.
-- **One tab and one sub-tab are the default**, so the bare URL of the page opens them.
-- **A tab the user or the license doesn't allow isn't shown.**
-- **Three layers at most.**
-
-## Related
-
-Components: `Tabs`, `Header`.
+<PatternGuidelines of="TabsAndSubTabs" />
