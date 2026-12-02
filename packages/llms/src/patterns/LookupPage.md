@@ -21,8 +21,8 @@ The user gives one identifier, such as a search ID or a conversation ID, to open
 
 The result is not part of this page template. The two lookup tools show it differently: the Conversation Inspector opens a separate page with a table of turns and a setup card, and the Relevance Inspector stays on the same page with the execution steps beside the results. Two rules hold in both:
 
-- The result MUST have the identifier in its URL, so it can be reloaded and shared.
-- The result MUST offer a way back to the landing: a breadcrumb in the Conversation Inspector, an "Inspect new query" button in the Relevance Inspector.
+- The result has the identifier in its URL, so it can be reloaded and shared.
+- The result offers a way back to the landing: a breadcrumb in the Conversation Inspector, an "Inspect new query" button in the Relevance Inspector.
 
 ## Common anti-patterns
 
