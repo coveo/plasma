@@ -51,10 +51,10 @@ import {Header, Tabs} from '@coveord/plasma-mantine';
 
 // Page > Tabs > Sub-tabs. Each layer is a path segment:
 // /groups/:groupId/:tab/:subTab, for example /groups/marketing/access/api-keys.
-// `tab` and `subTab` come from the router; the bare page URL opens the default tab and sub-tab.
+// `tab` and `subTab` come from the router; on the bare page URL they are undefined, so the default tab and sub-tab open.
 <>
     <Header>Marketing</Header>
-    <Tabs value={tab} onChange={(value) => navigate(`/groups/${groupId}/${value}`)}>
+    <Tabs value={tab ?? 'configuration'} onChange={(value) => navigate(`/groups/${groupId}/${value}`)}>
         <Tabs.List>
             <Tabs.Tab value="configuration">Configuration</Tabs.Tab>
             <Tabs.Tab value="access">Access</Tabs.Tab>
@@ -63,7 +63,7 @@ import {Header, Tabs} from '@coveord/plasma-mantine';
         <Tabs.Panel value="access">
             <Tabs
                 orientation="vertical"
-                value={subTab}
+                value={subTab ?? 'groups'}
                 onChange={(value) => navigate(`/groups/${groupId}/access/${value}`)}
             >
                 <Tabs.List>
