@@ -17,7 +17,6 @@
 
     &::before {
         content: '';
-        z-index: 0;
         position: absolute;
         inset: 0;
         border: 1px solid var(--mantine-color-default-border);
@@ -37,14 +36,24 @@
         display: none;
     }
 
+    /* Rounded header surface and border, painted behind the cells */
     &::before {
         content: '';
         position: absolute;
-        overflow: hidden;
         inset: 0;
+        z-index: -1;
+        background-color: var(--coveo-app-background);
         border: 1px solid var(--mantine-color-default-border);
-        border-top-left-radius: var(--mantine-radius-default);
-        border-top-right-radius: var(--mantine-radius-default);
+        border-radius: var(--mantine-radius-default) var(--mantine-radius-default) 0 0;
+    }
+
+    /* Square page-colored backdrop hiding rows that scroll behind the rounded corners while sticking */
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-color: var(--coveo-app-background);
     }
 }
 
@@ -141,7 +150,6 @@
     color: var(--mantine-color-text);
     font-weight: var(--coveo-fw-bold);
     font-size: var(--mantine-font-size-sm);
-    background-color: var(--coveo-app-background);
 
     &[data-control='true'] {
         @mixin hover {
@@ -177,16 +185,25 @@
     align-items: center;
     gap: var(--mantine-spacing-xxs) var(--mantine-spacing-md);
     padding: var(--mantine-spacing-sm);
-    background-color: var(--mantine-color-default);
 
-    /* Overlaps the last row's border so it isn't doubled, but stays visible while sticking */
+    /* Rounded footer surface and border, overlapping the last row's border so it isn't doubled */
     &::before {
         content: '';
         position: absolute;
-        left: 0;
-        right: 0;
-        top: -1px;
-        border-top: 1px solid var(--mantine-color-default-border);
+        inset: -1px 0 0;
+        z-index: -1;
+        background-color: var(--mantine-color-default);
+        border: 1px solid var(--mantine-color-default-border);
+        border-radius: 0 0 var(--mantine-radius-default) var(--mantine-radius-default);
+    }
+
+    /* Square page-colored backdrop hiding rows that scroll behind the rounded corners while sticking */
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-color: var(--coveo-app-background);
     }
 
     /* Hide the footer when its controls render nothing (e.g. a single page) */
