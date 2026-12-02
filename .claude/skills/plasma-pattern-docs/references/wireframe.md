@@ -15,7 +15,7 @@ Administration Console screen, not a realistic one.
 | Size        | Frame `maw={560}`, `aspectRatio: '4 / 3'`, centered on a dotted background.                                                                                                                                                                                                                                     |
 | Type        | Small and quiet: inside the wireframe `xs` is 11 px and `sm` is 13 px (set by `WireframeTheme`). The page title is 13 px at weight 500, never bold (`styles={wireframeHeaderStyles}` on `Header variant="secondary"`). Tabs `fz="xs"`, buttons `size="xs"`, section and group titles `Text size="xs" fw={500}`. |
 | Actions     | The page's primary action, in the `Header`, is `Button.Primary`. Actions deeper in the content are `Button.Secondary`.                                                                                                                                                                                          |
-| Colors      | Tokens, not the Storybook primary (blue): wrap the demo in `WireframeTheme`.                                                                                                                                                                                                                                    |
+| Colors      | Tokens, not the Storybook primary (blue): `Wireframe` applies `WireframeTheme`.                                                                                                                                                                                                                                 |
 | Theme       | Always light. The products have no dark mode, so the wireframe stays light when the docs switch to dark.                                                                                                                                                                                                        |
 | A11y        | The frame has `role="img"` and an `aria-label` that describes the drawing in one sentence.                                                                                                                                                                                                                      |
 
@@ -43,161 +43,23 @@ component, check it with the docs in dark mode: a component with dark-only CSS r
 
 ## Building blocks
 
-Copy these exports into the `.mdx` file, after the imports. Import `Box`, `Group`, `Stack`, `MantineThemeProvider`,
-`plasmaCSSVariablesResolver` and `useMantineTheme` from `@coveord/plasma-mantine`.
+The blocks live in `packages/storybook/src/patterns/Wireframe.tsx`. Import them from there (`'../Wireframe'` in a
+group folder) instead of declaring them in the page; when a second page needs a new block, add it to that file.
 
-```jsx
-export const WireframeTheme = ({children}) => {
-    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
-    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
-    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
-    const {variables, light} = plasmaCSSVariablesResolver(theme);
-    return (
-        <MantineThemeProvider theme={theme}>
-            <Box
-                data-mantine-color-scheme="light"
-                c="var(--mantine-color-text)"
-                style={{
-                    ...variables,
-                    ...light,
-                    colorScheme: 'light',
-                    // Quieter type than the docs page: the wireframe only supports the guidance.
-                    '--mantine-font-size-xs': '11px',
-                    '--mantine-font-size-sm': '13px',
-                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
-                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
-                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
-                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
-                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
-                }}
-            >
-                {children}
-            </Box>
-        </MantineThemeProvider>
-    );
-};
+| Export                         | What it draws                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `Wireframe`                    | The frame: dotted background, a 4:3 screen with the sidebar, the top bar and a padded content area, in `WireframeTheme` |
+| `WireframeCaption`             | The caption under the frame, in the docs theme                                                                          |
+| `WireframeTheme`               | The light, teal theme. `Wireframe` applies it; use it directly only for a drawing without the frame                     |
+| `wireframeHeaderStyles`        | The quiet page title for `Header variant="secondary"`                                                                   |
+| `line`, `Bar`                  | The border color, and a placeholder bar for text or content                                                             |
+| `SchematicSideBar`             | The navy side navigation with one highlighted item                                                                      |
+| `SchematicTable`               | A table as rows of bars, with `rowCount` and an optional `selected` row                                                 |
+| `SchematicField`               | A form field: a label bar over an input                                                                                 |
+| `ReadOnlyCard`, `EditableCard` | A titled group of read-only values or of fields                                                                         |
 
-export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
-
-export const line = 'var(--mantine-color-default-border)';
-
-export const Bar = ({w, h = 8, c = line, radius = 4}) => (
-    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
-);
-
-export const rows = [
-    ['28%', '18%', '14%', '10%'],
-    ['24%', '20%', '11%', '12%'],
-    ['30%', '15%', '13%', '9%'],
-    ['22%', '19%', '12%', '11%'],
-    ['26%', '16%', '14%', '10%'],
-];
-
-export const SchematicSideBar = () => (
-    <Stack
-        w="18%"
-        gap={8}
-        p="sm"
-        style={{
-            flex: 'none',
-            background:
-                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
-        }}
-    >
-        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
-        {[3, 3, 2].map((count, section) => (
-            <Stack key={section} gap={8} mt="xs">
-                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
-                {Array.from({length: count}, (_, i) =>
-                    section === 0 && i === 1 ? (
-                        <Box
-                            key={i}
-                            p={6}
-                            mx={-6}
-                            style={{
-                                borderRadius: 6,
-                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
-                            }}
-                        >
-                            <Bar w="60%" c="var(--mantine-color-new-3)" />
-                        </Box>
-                    ) : (
-                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
-                    ),
-                )}
-            </Stack>
-        ))}
-    </Stack>
-);
-
-export const SchematicTable = () => (
-    <Box style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden'}}>
-        {[rows[0], ...rows].map((widths, i) => (
-            <Group
-                key={i}
-                gap="5%"
-                wrap="nowrap"
-                px="sm"
-                py={8}
-                bg={i === 0 ? 'var(--mantine-color-default-hover)' : undefined}
-                style={{borderTop: i ? `1px solid ${line}` : undefined}}
-            >
-                {widths.map((w, j) => (
-                    <Bar key={j} w={w} h={6} c={i === 0 ? 'var(--mantine-color-dimmed)' : line} />
-                ))}
-            </Group>
-        ))}
-    </Box>
-);
-
-// The frame: dotted background, then a 4:3 screen with the sidebar, the top bar and the page.
-export const Wireframe = ({label, withSideBar = true, withTopBar = true, children}) => (
-    <Box
-        my="md"
-        p="lg"
-        style={{
-            border: `1px solid ${line}`,
-            borderRadius: 8,
-            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
-            backgroundColor: 'var(--mantine-color-gray-0)',
-            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
-            backgroundSize: '18px 18px',
-        }}
-    >
-        <Group
-            role="img"
-            aria-label={label}
-            gap={0}
-            align="stretch"
-            wrap="nowrap"
-            bg="var(--mantine-color-body)"
-            maw={560}
-            mx="auto"
-            style={{
-                border: `1px solid ${line}`,
-                borderRadius: 8,
-                overflow: 'hidden',
-                aspectRatio: '4 / 3',
-                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
-                transform: 'translateZ(0)',
-            }}
-        >
-            {withSideBar && <SchematicSideBar />}
-            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
-                {withTopBar && (
-                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
-                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
-                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
-                    </Group>
-                )}
-                <Stack gap="sm" px="md" py="sm">
-                    {children}
-                </Stack>
-            </Stack>
-        </Group>
-    </Box>
-);
-```
+`Wireframe` props: `label` (required, the `aria-label`), `withSideBar` and `withTopBar` (default `true`), `footer`
+(for a sticky footer at the bottom of the frame), and `bare` (renders the children without the padded content area).
 
 ## Page header inside the frame
 
@@ -216,13 +78,14 @@ export const Wireframe = ({label, withSideBar = true, withTopBar = true, childre
 ## Rendering it
 
 ```jsx
+export const BrowsePageDemo = () => (
+    <Wireframe label="A page with … (one sentence describing the drawing).">{/* header, then the pattern */}</Wireframe>
+);
+
 <Unstyled>
-    <WireframeTheme>
-        <Wireframe label="A page with … (one sentence describing the drawing).">
-            {/* header, then the pattern */}
-        </Wireframe>
-    </WireframeTheme>
-</Unstyled>
+    <BrowsePageDemo />
+    <WireframeCaption>One sentence on what the drawing shows.</WireframeCaption>
+</Unstyled>;
 ```
 
 Hide the sidebar (`withSideBar={false}`) for screens the product shows without navigation, such as a full-page
