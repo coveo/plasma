@@ -28,7 +28,7 @@ The internal (Coveo Only) resources follow the same three phases: indexes, organ
 
 - **The thing exists once per organization and has no list** (organization name, single sign-on, internal event filters): use Configure organization settings (later milestone).
 - **The resource is an end-user interface, and the work is in its rules.** Query pipelines, search pages and Insight Panels are resources in the documentation, and they are browsed, created and deleted this way. But the user's real work is adding and tuning the rules or the interface under them: use [Manage end-user interfaces]({{BASE_URL}}/llms/patterns/ManageEndUserInterfaces.md) for that part.
-- **The page only shows numbers or logs and nothing can be created**: use Monitor health and usage (later milestone) or Troubleshooting. Reports are resources in the documentation, but reading one is monitoring.
+- **The page only shows numbers or logs and nothing can be created**: use Monitor health and usage (later milestone) or [Troubleshooting]({{BASE_URL}}/llms/patterns/Troubleshooting.md). Reports are resources in the documentation, but reading one is monitoring.
 
 ## How it unfolds
 
