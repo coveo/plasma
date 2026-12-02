@@ -1,5 +1,5 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {Box, Button, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
+import {Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconArrowRight, IconChevronDown} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
 import {
@@ -109,15 +109,15 @@ export const phases = [
 
 export const PhasesDemo = () => (
     <WireframeCanvas>
-        <Group gap="xs" align="flex-start" wrap="nowrap">
+        <Flex direction={{base: 'column', sm: 'row'}} gap={{base: 'lg', sm: 'xs'}} align="flex-start">
             {phases.flatMap(({name, Frame, text}, i) => [
                 i > 0 && (
-                    <Box key={`arrow-${name}`} mt={48} c="dimmed" style={{flex: 'none'}}>
+                    <Box key={`arrow-${name}`} visibleFrom="sm" mt={48} c="dimmed" style={{flex: 'none'}}>
                         <IconArrowRight size={16} aria-hidden />
                     </Box>
                 ),
-                <Stack key={name} gap={6} style={{flex: 1, minWidth: 0}}>
-                    {/* Each frame is drawn at full size and scaled down, so the three page templates fit side by side. */}
+                <Stack key={name} gap={6} w="100%" style={{flex: 1, minWidth: 0}}>
+                    {/* Each frame is drawn at full size and scaled down, so the three page templates fit side by side. On a narrow page they stack. */}
                     <Box style={{zoom: 0.45}}>
                         <Frame />
                     </Box>
@@ -129,7 +129,7 @@ export const PhasesDemo = () => (
                     </Text>
                 </Stack>,
             ])}
-        </Group>
+        </Flex>
     </WireframeCanvas>
 );
 
