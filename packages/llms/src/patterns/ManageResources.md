@@ -68,12 +68,6 @@ Manage is the broadest phase, so it is split into six parts. Every resource has 
 | **Reuse**          | Taking the resource somewhere else or starting another one from it: duplicating it, copying its identifier, or moving it to another organization.                                                 |
 | **Remove**         | Getting rid of the resource: deleting it, or revoking it when it grants something.                                                                                                                |
 
-## Common anti-patterns
-
-- A resource created in a modal when its form is more than a short, lightweight one. Full pages are the newer approach.
-- A setting that exists once per organization given a list and its own Create phase.
-- The rules under an end-user interface managed as standalone resources, away from the interface they shape.
-
 ## Related
 
 - Components: `Header`, `Table`, `Tabs`, `Modal`, `StickyFooter`.
