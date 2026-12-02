@@ -58,12 +58,6 @@ Managing an end-user interface and tuning it are done from the same place: the e
 | **Change settings**      | Changing what the end-user interface itself is: its name, its targets, its configuration.                            |
 | **Keep track**           | Seeing who changed the end-user interface and when, and moving its rules in or out.                                  |
 
-## Common anti-patterns
-
-- An end-user interface with rules managed as a plain resource, with its rules on pages of their own instead of tabs of its own page.
-- A Preview tab added to the end-user interface's page.
-- Numbers about the whole organization or a whole product shown on one end-user interface's page.
-
 ## Related
 
 - Components: `Header`, `Table`, `Tabs`, `StickyFooter`.
