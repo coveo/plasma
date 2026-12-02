@@ -30,8 +30,8 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Provide a stable `getRowId` when rows can be selected or reordered.
 - Pass `data={null}` for the initial load, then use `loading` for later refreshes.
 - Keep essential record identity in visible columns and use expansion for supporting detail.
-- Place item-specific actions on rows and table-wide actions in the header or footer.
-- Place filters inside `Table.Header` or `Table.Toolbar`. Use `Facet` or the table filter sub-components when users need to narrow data.
+- Place item-specific actions on rows and table-wide actions in the toolbar or footer.
+- Place filters inside `Table.Toolbar`. The text filter always sits on the left, and the other controls sit on the right in the order you add them. Use `Facet` or the table filter sub-components when users need to narrow data.
 - Place `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` inside `Table.Footer`. The footer shows the range and last update on the left, pagination in the center, and per page on the right, and stays pinned to the bottom of the scroll area.
 - When selection is enabled, users can press Escape to clear it unless selection is forced.
 
@@ -61,7 +61,7 @@ Important states include:
 
 - `enableRowSelection` MAY be a predicate when only some rows should be selectable. Rows rejected by the predicate are displayed at 50% opacity, do not render a selection checkbox, cannot be selected through their surface, do not trigger `onRowDoubleClick`, and are skipped by select-all and range selection.
 - `enableMultiRowSelection` MAY be a predicate when some rows should only support single selection. Rows rejected by the predicate do not render a selection checkbox and are skipped by select-all and range selection, but remain selectable through their surface and continue to trigger `onRowDoubleClick`. Selecting one clears the current selection, and selecting another row afterward clears the single-select-only row.
-- When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Header` selected-count control stays hidden while only such rows are selected.
+- When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Toolbar` selected-count control stays hidden while only such rows are selected.
 - When multi-row selection is enabled, users MAY click a row, card, or its checkbox and then Shift-click another selection target to select all selectable rows between them on the displayed page. Existing selections outside the range are preserved.
 
 ## Props
@@ -78,7 +78,7 @@ Important states include:
 **`layouts`** `TableLayout[]` · optional · default: `[Table.Layouts.Rows]` — Available layouts. This prop MAY be used to expose layout switching.
 **`layoutProps`** `{onRowDoubleClick?: (selectedRow: TData, index: number, row: Row<TData>) => void} & Record<string, unknown>` · optional · default: `{}` — Props passed down to the active layout Header and Body components.
 **`loading`** `boolean` · optional · default: `false` — Whether the table is loading or not. This prop MAY be used to show loading states.
-**`children`** `ReactNode` · optional · default: `undefined` — Children can include sub-components like `Table.Toolbar`, `Table.Header`, `Table.Footer`, and `Table.NoData`. `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` MUST be placed inside `Table.Footer`. Filter controls (`Table.Filter`, `Table.Predicate`, `Table.DateRangePicker`) MUST be placed inside `Table.Header` or `Table.Toolbar`.
+**`children`** `ReactNode` · optional · default: `undefined` — Children can include sub-components like `Table.Toolbar`, `Table.Footer`, and `Table.NoData`. `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` MUST be placed inside `Table.Footer`. Filter controls (`Table.Filter`, `Table.Predicate`, `Table.DateRangePicker`) MUST be placed inside `Table.Toolbar`.
 **`additionalRootNodes`** `Array<HTMLElement | null | undefined>` · optional · default: `[]` — Nodes that are considered inside the table. Rows normally get unselected when clicking outside the table, but the component can have difficulty guessing what is inside or outside, for example when using modals. You MAY use this prop to force the table to consider some nodes to be inside the table. `null` and `undefined` entries (for example the ref of an unmounted modal) are ignored.
 **`options`** `Omit<Partial<TableOptions<TData>>, 'initialState' | 'data' | 'columns' | 'manualPagination' | 'enableMultiRowSelection' | 'getRowId' | 'getRowCanExpand' | 'enableRowSelection' | 'onRowSelectionChange'>` · optional · default: `{}` — Additional options MAY be passed to the table with this prop.
 
@@ -99,7 +99,6 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 - `Table.DateRangePicker`
 - `Table.Filter`
 - `Table.Footer`
-- `Table.Header`
 - `Table.LastUpdated`
 - `Table.Layouts`
 - `Table.Loading`
@@ -112,20 +111,19 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 
 ### Table.Toolbar
 
-Use `Table.Toolbar` to render `Table.Filter`, `Table.Predicate`, and `Table.DateRangePicker` outside of the `Table.Header` grid layout. The toolbar renders above the table layout. Components inside `Table.Toolbar` are not wrapped in `Grid.Col` (unlike when placed in `Table.Header`). You MAY use `renderRoot` to provide a flex container (e.g., `renderRoot={(props) => <Group {...props} />}`) and/or customize styles via standard Box props.
+`Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The selected-rows count, the row actions of the selection, and the layout switch are also rendered on the right. `Table.Toolbar` renders nothing when it has no content to show.
 
 ```tsx
 <Table store={store} columns={columns} data={data}>
     <Table.Toolbar>
-        <Table.Filter />
+        <Table.Filter placeholder="Filter by name" />
         <Table.Predicate id="status" data={[...]} label="Status" />
         <Table.DateRangePicker />
     </Table.Toolbar>
-    {/* Table.Header can still be used for layout controls and row selection actions */}
 </Table>
 ```
 
-You SHOULD use `Table.Toolbar` when filter components need to be rendered outside the table header grid (e.g., in a custom layout above the table). You MUST still render `Table.Toolbar` inside the `<Table>` component because it requires `useTableContext`.
+Children of `Table.Toolbar` MUST NOT be `Grid.Col` elements: the toolbar is a flex container, not a `Grid`.
 
 ### Table.Footer
 
@@ -163,7 +161,6 @@ These type-only aliases are available for annotations and do not add runtime sta
 - `Table.DateRangePicker.{Props, StylesNames, Factory}`
 - `Table.Filter.{Props, StylesNames, Factory}`
 - `Table.Footer.{Props, StylesNames, Factory}`
-- `Table.Header.{Props, StylesNames, Factory}`
 - `Table.LastUpdated.{Props, StylesNames, Factory}`
 - `Table.Loading.Props`
 - `Table.NoData.Props`
