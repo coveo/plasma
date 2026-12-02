@@ -1,154 +1,8 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {
-    Anchor,
-    Box,
-    Button,
-    Group,
-    Header,
-    InfoToken,
-    MantineTable,
-    MantineThemeProvider,
-    plasmaCSSVariablesResolver,
-    Stack,
-    Tabs,
-    Text,
-    useMantineTheme,
-} from '@coveord/plasma-mantine';
+import {Button, Group, Header, InfoToken, Stack, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconChevronDown} from '@coveord/plasma-react-icons';
-
-export const WireframeTheme = ({children}) => {
-    // The products have no dark mode, so the wireframe always uses the light theme variables, whatever the docs theme.
-    // Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
-    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6};
-    const {variables, light} = plasmaCSSVariablesResolver(theme);
-    return (
-        <MantineThemeProvider theme={theme}>
-            <Box
-                data-mantine-color-scheme="light"
-                c="var(--mantine-color-text)"
-                style={{
-                    ...variables,
-                    ...light,
-                    colorScheme: 'light',
-                    // Quieter type than the docs page: the wireframe only supports the guidance.
-                    '--mantine-font-size-xs': '11px',
-                    '--mantine-font-size-sm': '13px',
-                    '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
-                    '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
-                    '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
-                    '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
-                    '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
-                }}
-            >
-                {children}
-            </Box>
-        </MantineThemeProvider>
-    );
-};
-
-export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
-
-export const line = 'var(--mantine-color-default-border)';
-
-export const Bar = ({w, h = 8, c = line, radius = 4}) => (
-    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
-);
-
-export const SchematicSideBar = () => (
-    <Stack
-        w="18%"
-        gap={8}
-        p="sm"
-        style={{
-            flex: 'none',
-            background:
-                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
-        }}
-    >
-        <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
-        {[3, 3, 2].map((count, section) => (
-            <Stack key={section} gap={8} mt="xs">
-                <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
-                {Array.from({length: count}, (_, i) =>
-                    section === 0 && i === 1 ? (
-                        <Box
-                            key={i}
-                            p={6}
-                            mx={-6}
-                            style={{
-                                borderRadius: 6,
-                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
-                            }}
-                        >
-                            <Bar w="60%" c="var(--mantine-color-new-3)" />
-                        </Box>
-                    ) : (
-                        <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
-                    ),
-                )}
-            </Stack>
-        ))}
-    </Stack>
-);
-
-export const Wireframe = ({label, withSideBar = true, children}) => (
-    <Box
-        my="md"
-        p="lg"
-        style={{
-            border: `1px solid ${line}`,
-            borderRadius: 8,
-            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
-            backgroundColor: 'var(--mantine-color-gray-0)',
-            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
-            backgroundSize: '18px 18px',
-        }}
-    >
-        <Group
-            role="img"
-            aria-label={label}
-            gap={0}
-            align="stretch"
-            wrap="nowrap"
-            bg="var(--mantine-color-body)"
-            maw={560}
-            mx="auto"
-            style={{
-                border: `1px solid ${line}`,
-                borderRadius: 8,
-                overflow: 'hidden',
-                aspectRatio: '4 / 3',
-                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
-                transform: 'translateZ(0)',
-            }}
-        >
-            {withSideBar && <SchematicSideBar />}
-            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
-                <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
-                    <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
-                    <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
-                </Group>
-                <Stack gap="sm" px="md" py="sm">
-                    {children}
-                </Stack>
-            </Stack>
-        </Group>
-    </Box>
-);
-
-export const ReadOnlyCard = ({values}) => (
-    <Stack gap="xs" p="sm" style={{flex: 1, minWidth: 0, border: `1px solid ${line}`, borderRadius: 8}}>
-        <Text size="xs" fw={500}>
-            Group title
-        </Text>
-        {values.map((w, i) => (
-            <Stack key={i} gap={4}>
-                <Bar w={60} h={5} c="var(--mantine-color-dimmed)" />
-                <Bar w={w} h={6} />
-            </Stack>
-        ))}
-    </Stack>
-);
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, ReadOnlyCard, Wireframe, WireframeCaption, wireframeHeaderStyles} from '../Wireframe';
 
 export const DetailPageDemo = () => (
     <Wireframe label="Detail page with tabs: side navigation, breadcrumb, title, actions menu, three tabs, and read-only content in two groups.">
@@ -198,83 +52,18 @@ export const DetailPageDemo = () => (
     </Wireframe>
 );
 
-export const interactionPatterns = [
-    {
-        name: 'Tabs and sub-tabs',
-        href: './?path=/docs/patterns-tabs-and-sub-tabs--docs',
-        use: 'The content of the item falls into groups. A tab can hold sub-tabs.',
-    },
-    {
-        name: 'Modal with its own URL',
-        href: './?path=/docs/patterns-modal-with-its-own-url--docs',
-        use: 'A short action opens over the page, such as reading the history of the item or its JSON.',
-    },
-];
-
 <Meta title="Patterns/Page templates/Detail page" id="patterns-detail-page" />
 
-<Header p={0} description="Read one item, with tabs when its content falls into groups.">
-    Detail page
-</Header>
+# Detail page
 
-## Summary
-
-The user opens one item, such as a resource, an end-user interface or the detail behind a number, and reads what is
-known about it. When its content falls into groups, the page has tabs. To change the item, the user opens its [Edit page](./?path=/docs/patterns-edit-page--docs).
+<PatternIntro of="DetailPage" />
 
 <Unstyled>
-    <WireframeTheme>
-        <DetailPageDemo />
-    </WireframeTheme>
-    <Text size="sm" c="dimmed" ta="center" mb="md">
+    <DetailPageDemo />
+    <WireframeCaption>
         The side navigation stays, and the actions menu holds Edit, which opens the Edit page, and the other actions.
         Tabs are optional: leave them out when the content doesn't fall into groups.
-    </Text>
+    </WireframeCaption>
 </Unstyled>
 
-## When to use
-
-Use this for one item the user opened from a list, a dashboard or another page. The page shows the item and doesn't
-change it. When the user can change the item, Edit in the actions menu opens its [Edit page](./?path=/docs/patterns-edit-page--docs). Tabs are optional: add them
-when the content falls into groups, which is the usual case for a resource or an end-user interface. A small item, such
-as the detail behind one number or one issue, needs no tabs.
-
-## When not to use
-
-- The user changes the item: use the [Edit page](./?path=/docs/patterns-edit-page--docs).
-- Everything fits in one form the user fills in: use the Form page.
-- The page shows several lists or views under tabs instead of one item, such as Raw Data: use a
-  [List page](./?path=/docs/patterns-list-page--docs) with tabs.
-
-## Interaction patterns
-
-The interaction patterns this page can use, and when.
-
-<Unstyled>
-    <MantineTable withTableBorder withColumnBorders layout="auto" my="sm">
-        <MantineTable.Thead>
-            <MantineTable.Tr>
-                <MantineTable.Th>Interaction pattern</MantineTable.Th>
-                <MantineTable.Th>On this page</MantineTable.Th>
-            </MantineTable.Tr>
-        </MantineTable.Thead>
-        <MantineTable.Tbody>
-            {interactionPatterns.map(({name, href, use}) => (
-                <MantineTable.Tr key={name}>
-                    <MantineTable.Td>
-                        <Anchor href={href} size="sm">
-                            {name}
-                        </Anchor>
-                    </MantineTable.Td>
-                    <MantineTable.Td>
-                        <Text size="sm">{use}</Text>
-                    </MantineTable.Td>
-                </MantineTable.Tr>
-            ))}
-        </MantineTable.Tbody>
-    </MantineTable>
-</Unstyled>
-
-## Related
-
-Components: `Header`, `Tabs`, `Menu`.
+<PatternGuidelines of="DetailPage" />
