@@ -1,13 +1,5 @@
-import {
-    Box,
-    MantineThemeProvider,
-    plasmaCSSVariablesResolver,
-    Group,
-    Stack,
-    Text,
-    useMantineTheme,
-} from '@coveord/plasma-mantine';
-import type {CSSProperties, ReactNode} from 'react';
+import {Box, Group, Stack, Text} from '@coveord/plasma-mantine';
+import type {ReactNode} from 'react';
 
 /**
  * Building blocks of the schematic wireframes on the pattern pages in `src/patterns/`.
@@ -19,42 +11,8 @@ import type {CSSProperties, ReactNode} from 'react';
 /** The color of the frame borders and of the placeholder bars. */
 export const line = 'var(--mantine-color-default-border)';
 
-/** Quiet page title for a `Header variant="secondary"` inside a wireframe: 13px, weight 500, never bold. */
+/** Quiet page title for a `Header variant="secondary"` inside a wireframe: `sm`, weight 500, never bold. */
 export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
-
-/**
- * The theme of every wireframe. The products have no dark mode, so the wireframe always uses the light theme variables,
- * whatever the docs theme. Its primary color is `new`, the accent teal of @coveord/plasma-tokens, at shade 6.
- */
-export const WireframeTheme = ({children}: {children: ReactNode}) => {
-    const theme = {...useMantineTheme(), primaryColor: 'new', primaryShade: 6 as const};
-    const {variables, light} = plasmaCSSVariablesResolver(theme);
-    return (
-        <MantineThemeProvider theme={theme}>
-            <Box
-                data-mantine-color-scheme="light"
-                c="var(--mantine-color-text)"
-                style={
-                    {
-                        ...variables,
-                        ...light,
-                        colorScheme: 'light',
-                        // Quieter type than the docs page: the wireframe only supports the guidance.
-                        '--mantine-font-size-xs': '11px',
-                        '--mantine-font-size-sm': '13px',
-                        '--mantine-color-new-filled': 'var(--mantine-color-new-6)',
-                        '--mantine-color-new-filled-hover': 'var(--mantine-color-new-7)',
-                        '--mantine-primary-color-filled': 'var(--mantine-color-new-6)',
-                        '--mantine-primary-color-filled-hover': 'var(--mantine-color-new-7)',
-                        '--coveo-color-text-primary': 'var(--mantine-color-new-6)',
-                    } as CSSProperties
-                }
-            >
-                {children}
-            </Box>
-        </MantineThemeProvider>
-    );
-};
 
 interface BarProps {
     w: number | string;
@@ -68,7 +26,7 @@ export const Bar = ({w, h = 8, c = line, radius = 4}: BarProps) => (
     <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
 );
 
-/** The product's side navigation: navy, with a teal glow and one highlighted item. */
+/** The product's side navigation: navy, with a glow of the primary color and one highlighted item. */
 export const SchematicSideBar = () => (
     <Stack
         w="18%"
@@ -77,7 +35,7 @@ export const SchematicSideBar = () => (
         style={{
             flex: 'none',
             background:
-                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-color-new-6) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
+                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-primary-color-filled) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
         }}
     >
         <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
@@ -92,10 +50,10 @@ export const SchematicSideBar = () => (
                             mx={-6}
                             style={{
                                 borderRadius: 6,
-                                background: 'color-mix(in srgb, var(--mantine-color-new-5) 40%, transparent)',
+                                background: 'color-mix(in srgb, var(--mantine-primary-color-filled) 40%, transparent)',
                             }}
                         >
-                            <Bar w="60%" c="var(--mantine-color-new-3)" />
+                            <Bar w="60%" c="var(--mantine-primary-color-3)" />
                         </Box>
                     ) : (
                         <Bar key={i} w={`${85 - i * 12}%`} c="rgb(255 255 255 / 30%)" />
@@ -106,24 +64,22 @@ export const SchematicSideBar = () => (
     </Stack>
 );
 
-/** The dotted background a wireframe sits on, in the wireframe theme. Holds one frame, or several side by side. */
+/** The dotted background a wireframe sits on. Holds one frame, or several side by side. */
 export const WireframeCanvas = ({children}: {children: ReactNode}) => (
-    <WireframeTheme>
-        <Box
-            my="md"
-            p="lg"
-            style={{
-                border: `1px solid ${line}`,
-                borderRadius: 8,
-                // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
-                backgroundColor: 'var(--mantine-color-gray-0)',
-                backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
-                backgroundSize: '18px 18px',
-            }}
-        >
-            {children}
-        </Box>
-    </WireframeTheme>
+    <Box
+        my="md"
+        p="lg"
+        style={{
+            border: `1px solid ${line}`,
+            borderRadius: 8,
+            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
+            backgroundColor: 'var(--mantine-color-default-hover)',
+            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+        }}
+    >
+        {children}
+    </Box>
 );
 
 interface WireframeProps {
@@ -140,7 +96,7 @@ interface WireframeProps {
     children: ReactNode;
 }
 
-/** A 4:3 frame of a product page on a dotted background, in the wireframe theme. */
+/** A 4:3 frame of a product page on a dotted background, in the theme picked in Storybook. */
 export const Wireframe = ({
     label,
     withSideBar = true,
@@ -188,10 +144,10 @@ export const Wireframe = ({
             </Stack>
         </Group>
     );
-    return withCanvas ? <WireframeCanvas>{frame}</WireframeCanvas> : <WireframeTheme>{frame}</WireframeTheme>;
+    return withCanvas ? <WireframeCanvas>{frame}</WireframeCanvas> : frame;
 };
 
-/** The caption under a wireframe, in the docs theme. */
+/** The caption under a wireframe. */
 export const WireframeCaption = ({children}: {children: ReactNode}) => (
     <Text size="sm" c="dimmed" ta="center" mb="md">
         {children}
@@ -230,7 +186,7 @@ export const SchematicTable = ({rowCount = 6, selected}: SchematicTableProps) =>
                         i === 0
                             ? 'var(--mantine-color-default-hover)'
                             : i === selected
-                              ? 'var(--mantine-color-new-0)'
+                              ? 'var(--mantine-primary-color-light)'
                               : undefined
                     }
                     style={{borderTop: i ? `1px solid ${line}` : undefined}}

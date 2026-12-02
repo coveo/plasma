@@ -22,13 +22,11 @@ Typical requests:
 
 Signs that something is a resource: there can be several of it, each has a name and its own settings, and it has its own privilege domain. Many types can also be grouped in a [project](https://docs.coveo.com/en/n7ef0517/) or copied in a [resource snapshot](https://docs.coveo.com/en/3239/), but neither list covers every type yet.
 
-The internal (Coveo Only) resources follow the same three phases: indexes, organizations, global groups and announcements.
-
 ## When not to use
 
-- **The thing exists once per organization and has no list** (organization name, single sign-on, internal event filters): use Configure organization settings (later milestone).
+- **The thing exists once per organization and has no list** (organization name, single sign-on): it is an organization setting, not a resource, so there is nothing to browse or create.
 - **The resource is an end-user interface, and the work is in its rules.** Query pipelines, search pages and Insight Panels are resources in the documentation, and they are browsed, created and deleted this way. But the user's real work is adding and tuning the rules or the interface under them: use [Manage end-user interfaces]({{BASE_URL}}/llms/patterns/ManageEndUserInterfaces.md) for that part.
-- **The page only shows numbers or logs and nothing can be created**: use Monitor health and usage (later milestone) or Troubleshooting. Reports are resources in the documentation, but reading one is monitoring.
+- **The page only shows numbers or logs and nothing can be created**: the user monitors or investigates instead of managing. To look into one item, query or log entry, use Troubleshooting. Reports are resources in the documentation, but reading one is monitoring.
 
 ## How it unfolds
 
@@ -38,22 +36,24 @@ The internal (Coveo Only) resources follow the same three phases: indexes, organ
 | **2. Create** | From the list, the user adds a new resource of this type, sometimes by duplicating an existing one.                                                                                                                                                                                                          | Form page, List page                         |
 | **3. Manage** | From the list or the resource's own page, the user looks after one existing resource over time: they read and change its settings, adjust who can access it, check who changed it and when, run actions on it such as rebuilding a source or applying a snapshot, and delete it when it is no longer needed. | Detail page, Edit page, Form page, List page |
 
+The Browse phase uses the List page, not the Browse page: the Browse page is for records the platform produces, such as logs and indexed items.
+
 Manage has six parts: Configure, Control access, Operate, Keep track, Reuse and Remove. Each is described under "Parts of Manage" below.
 
 ## Choosing a page template
 
-Where a phase lists several page templates, this is when to use each one. It describes how the product uses them today, so it is guidance, not a rule your team has confirmed.
+Where a phase lists several page templates, this is when to use each one.
 
-| Phase      | Page template | Use it when                                                                                                                                                                                                                                         |
-| ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Create** | Form page     | By default. Use one form when everything fits in it, and steps when the user makes several decisions in order.                                                                                                                                      |
-|            | List page     | Only for a lightweight creation, in a modal with its own URL over the list: a short form where the user benefits from keeping the list in view. What counts as lightweight is not defined yet, and older pages use the modal more widely than this. |
-| **Manage** | Detail page   | The resource's own page, when its settings fall into groups such as configuration, privileges and access. The user reads them here.                                                                                                                 |
-|            | Edit page     | The user changes a resource that has a Detail page. It opens from Edit in the actions menu, keeps the same tabs, and one Save covers them all. Configuring the resource and controlling access to it happen here.                                   |
-|            | Form page     | The resource has no Detail page and everything fits in one form. It is the create page, filled in. Use steps for a long action that validates before it commits.                                                                                    |
-|            | List page     | The user acts from the list without opening the resource, in a modal with its own URL: history of changes, statistics, a JSON editor, a short operation. The same modals can open from the resource's own page.                                     |
+| Phase      | Page template | Use it when                                                                                                                                                                                                       |
+| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Create** | Form page     | By default. Use one form when everything fits in it, and steps when the user makes several decisions in order.                                                                                                    |
+|            | List page     | Only for a lightweight creation, in a modal with its own URL over the list: a short form where the user benefits from keeping the list in view.                                                                   |
+| **Manage** | Detail page   | The resource's own page, when its settings fall into groups such as configuration, privileges and access. The user reads them here.                                                                               |
+|            | Edit page     | The user changes a resource that has a Detail page. It opens from Edit in the actions menu, keeps the same tabs, and one Save covers them all. Configuring the resource and controlling access to it happen here. |
+|            | Form page     | The resource has no Detail page and everything fits in one form. It is the create page, filled in. Use steps for a long action that validates before it commits.                                                  |
+|            | List page     | The user acts from the list without opening the resource, in a modal with its own URL: history of changes, statistics, a JSON editor, a short operation. The same modals can open from the resource's own page.   |
 
-In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it? Of the 147 Manage pages, 65 are modals that open over the list or over the resource's own page. They are counted under the page they open from.
+In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it?
 
 ## Parts of Manage
 
