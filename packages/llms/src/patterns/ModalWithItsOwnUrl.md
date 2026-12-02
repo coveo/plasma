@@ -15,7 +15,7 @@ A modal that opens over a page and has its own address, so it can be linked to a
 
 ## When not to use
 
-- The user creates a resource: the newer way is a full page, so use the Form page. Creating in a modal may come back for lightweight cases; that rule is not written yet.
+- The user creates a resource: the newer way is a full page, so use the Form page.
 - The user creates an end-user interface: use the Form page.
 - The user imports, exports or reads the activity of an end-user interface: this belongs on its Detail page.
 - The form is long or has several steps: use the Form page.
