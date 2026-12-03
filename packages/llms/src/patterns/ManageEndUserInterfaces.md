@@ -13,8 +13,6 @@ The user builds an end-user interface, looks after it, and tunes it over time by
 
 This experience is about controlling what end users get through rules that belong to a parent. Typical requests: "let merchandisers pin products on a listing page", "add a new rule type to query pipelines", "configure facets for search", "show how a listing page performs". The parent has a page of its own that acts as a hub, and the rules are listed inside it by type.
 
-It covers query pipelines in the Administration Console; Product Listings, Search, Recommendations, Facets and Badges in the Merchandising Hub; Case Assist and Insight Panel configurations; and the search page and in-product experience builders.
-
 ## When not to use
 
 - The thing has settings but no rules under it (an API key, a field): use [Manage resources]({{BASE_URL}}/llms/patterns/ManageResources.md).
@@ -36,16 +34,16 @@ Manage has six parts, described under "Parts of Manage" below.
 
 Where a phase lists several page templates, this is when to use each one.
 
-| Phase      | Page template        | Use it when                                                                                                                                                                                                                                                         |
-| ---------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Browse** | List page            | In the Administration Console. The page lists the end-user interfaces and nothing else.                                                                                                                                                                             |
-|            | List page, with tabs | In the Merchandising Hub. The first tab lists the end-user interfaces and the others list the rules across all end-user interfaces, one tab per rule type. See Tabs and sub-tabs.                                                                                   |
-| **Create** | Form page            | By default. Use steps when the end-user interface needs several decisions in order.                                                                                                                                                                                 |
-|            | Live editor page     | The end-user interface is itself a visual interface, or its result can be shown while it is set up. Only in the Merchandising Hub for now. The search page, in-product experience and Insight Panel builders do the same job in a separate application.             |
-| **Manage** | Detail page          | By default. It is the end-user interface's own page, with its performance and its rules by type as tabs. On a query pipeline, a listing page and a recommendation slot, its settings are a tab too.                                                                 |
-|            | Live editor page     | Adding or changing a rule, or the configuration of an end-user interface, when the effect can be shown while editing. Only in the Merchandising Hub for now. In the Administration Console the Case Assist and Insight Panel edit pages are older, legacy versions. |
-|            | Form page            | Adding or changing a rule that is a form of its own. Use steps when creating the rule has distinct parts.                                                                                                                                                           |
-|            | Edit page            | Changing a rule whose settings fall into groups, with one tab per group (ranking weight rules of a query pipeline).                                                                                                                                                 |
+| Phase      | Page template        | Use it when                                                                                                                                                                                                  |
+| ---------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Browse** | List page            | By default. The page lists the end-user interfaces and nothing else.                                                                                                                                         |
+|            | List page, with tabs | When the user also browses the rules across end-user interfaces. The first tab lists the end-user interfaces and the others list the rules across all of them, one tab per rule type. See Tabs and sub-tabs. |
+| **Create** | Form page            | By default. Use steps when the end-user interface needs several decisions in order.                                                                                                                          |
+|            | Live editor page     | The end-user interface is itself a visual interface, or its result can be shown while it is set up.                                                                                                          |
+| **Manage** | Detail page          | By default. It is the end-user interface's own page, with its performance and its rules by type as tabs. On a query pipeline, a listing page and a recommendation slot, its settings are a tab too.          |
+|            | Live editor page     | Adding or changing a rule, or the configuration of an end-user interface, when the effect can be shown while editing.                                                                                        |
+|            | Form page            | Adding or changing a rule that is a form of its own. Use steps when creating the rule has distinct parts.                                                                                                    |
+|            | Edit page            | Changing a rule whose settings fall into groups, with one tab per group (ranking weight rules of a query pipeline).                                                                                          |
 
 ## Parts of Manage
 
