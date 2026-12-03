@@ -1,6 +1,6 @@
 ---
 name: Form page
-description: Page template for creating an item, or editing one that has no Detail page, with a form on a full page; in one piece or split into steps, and when to use a Live editor page, an Edit page or a modal with its own URL instead.
+description: Page template for creating an item, or editing one that has no Detail page, with a form on a full page; in one piece or split into steps, and when to use a Live editor page, an Edit page or a routed modal instead.
 ---
 
 # Form page
@@ -19,7 +19,7 @@ The user fills in a form to create or change something, on a full page with noth
 
 - The user needs to see the effect while editing: use the Live editor page.
 - The user changes an item that has a [Detail page]({{BASE_URL}}/llms/patterns/DetailPage.md), with its settings in tabs: use the [Edit page]({{BASE_URL}}/llms/patterns/EditPage.md).
-- It is a short operation on something the user is already looking at, such as reading its history: use a [modal with its own URL]({{BASE_URL}}/llms/patterns/ModalWithItsOwnUrl.md) over that page.
+- It is a short operation on something the user is already looking at, such as reading its history: use a [routed modal]({{BASE_URL}}/llms/patterns/RoutedModal.md) over that page.
 
 ## Common anti-patterns
 
@@ -31,7 +31,7 @@ The user fills in a form to create or change something, on a full page with noth
 ## Related
 
 - Components: `Header`, `Stepper`, `StickyFooter`, `Button`.
-- Page templates: Detail page, Edit page, Live editor page. Patterns: Modal with its own URL.
+- Page templates: Detail page, Edit page, Live editor page. Patterns: Routed modal.
 
 ---
 
