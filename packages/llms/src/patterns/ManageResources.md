@@ -47,11 +47,11 @@ Where a phase lists several page templates, this is when to use each one.
 | Phase      | Page template | Use it when                                                                                                                                                                                                       |
 | ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Create** | Form page     | By default. Use one form when everything fits in it, and steps when the user makes several decisions in order.                                                                                                    |
-|            | List page     | Only for a lightweight creation, in a modal with its own URL over the list: a short form where the user benefits from keeping the list in view.                                                                   |
+|            | List page     | Only for a lightweight creation, in a routed modal over the list: a short form where the user benefits from keeping the list in view.                                                                             |
 | **Manage** | Detail page   | The resource's own page, when its settings fall into groups such as configuration, privileges and access. The user reads them here.                                                                               |
 |            | Edit page     | The user changes a resource that has a Detail page. It opens from Edit in the actions menu, keeps the same tabs, and one Save covers them all. Configuring the resource and controlling access to it happen here. |
 |            | Form page     | The resource has no Detail page and everything fits in one form. It is the create page, filled in. Use steps for a long action that validates before it commits.                                                  |
-|            | List page     | The user acts from the list without opening the resource, in a modal with its own URL: history of changes, statistics, a JSON editor, a short operation. The same modals can open from the resource's own page.   |
+|            | List page     | The user acts from the list without opening the resource, in a routed modal: history of changes, statistics, a JSON editor, a short operation. The same modals can open from the resource's own page.             |
 
 In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it?
 
@@ -71,7 +71,7 @@ Manage is the broadest phase, so it is split into six parts. Every resource has 
 ## Related
 
 - Components: `Header`, `Table`, `Tabs`, `Modal`, `StickyFooter`.
-- Page templates: List page, Form page, Detail page, Edit page. Patterns: Modal with its own URL, Tabs and sub-tabs.
+- Page templates: List page, Form page, Detail page, Edit page. Patterns: Routed modal, Tabs and sub-tabs.
 
 ---
 
