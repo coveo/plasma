@@ -27,8 +27,8 @@ When the form is split into steps, every step lives in one form, under one `Step
 
 ### Footer
 
-- Cancel (tertiary) on the left. Previous (secondary) and Next (primary) on the right.
-- Step 1 has no Previous button. It appears from step 2.
+- Cancel (tertiary) on the left. Back (secondary) and Next (primary) on the right.
+- Step 1 has no Back button. It appears from step 2.
 - On the last step, Next becomes the final action, labeled with its verb and object, such as "Create API key". Never "Next" or "Finish".
 
 ### Moving through the steps
@@ -38,19 +38,20 @@ When the form is split into steps, every step lives in one form, under one `Step
 | Clicks Next, or presses Enter in a single-line field                    | Only the current step is validated. If it's valid, the next step opens. If not, errors show in this step and focus moves to the first invalid field.           |
 | Presses Enter on the last step                                          | Same as the final action.                                                                                                                                      |
 | Presses Enter in a textarea, or while a Select or Combobox list is open | The field handles it. The form doesn't move or submit.                                                                                                         |
-| Clicks Previous, or a completed step in the `Stepper`                   | That step opens with every value kept. Nothing is validated.                                                                                                   |
+| Clicks Back, or a completed step in the `Stepper`                       | That step opens with every value kept. Nothing is validated.                                                                                                   |
 | Clicks an upcoming step in the `Stepper`                                | Nothing. Upcoming steps can't be selected.                                                                                                                     |
 | Clicks Cancel                                                           | If they entered anything, they confirm leaving with unsaved changes. Then they go back to where they came from, or to the list when there is no previous page. |
 | Completes the final action                                              | They leave the form for the item or the list, and a notification confirms the outcome.                                                                         |
 
 ### Rules
 
-- You MUST validate only the current step when the user moves forward. You MUST NOT show errors on steps the user hasn't reached.
-- You MUST make Enter in a single-line field act like Next on every step but the last, and submit on the last.
-- If the final action fails because of a field on an earlier step, you MUST open the first step in error and show the error there. The `Stepper` has no error state, so the step's content shows it.
-- If the user first picks a type that changes the steps that follow, that choice MUST be step 1 of the form, not a screen before it.
-- You SHOULD keep to five steps or fewer.
-- You MAY end with a review step. It isn't required.
+- Validate only the current step when the user moves forward. Never show errors on steps the user hasn't reached.
+- Enter in a single-line field acts like Next on every step but the last, and submits on the last.
+- Completed steps can be clicked to go back. Upcoming steps never can: the `Stepper` makes them clickable by default, so handle `onStepClick` and ignore steps after the current one.
+- When the final action fails because of a field on an earlier step, open the first step in error and show the error there. The `Stepper` has no error state, so the step's content shows it.
+- When the user first picks a type that changes the steps that follow, that choice is step 1 of the form, never a screen before it.
+- Keep to five steps or fewer.
+- A review step at the end is optional.
 
 ## Common anti-patterns
 
@@ -60,7 +61,7 @@ When the form is split into steps, every step lives in one form, under one `Step
 - Hiding the form from a user who cannot edit, instead of showing it read-only.
 - Submitting the whole form when the user presses Enter on an early step, which shows errors on steps they haven't reached yet.
 - Ignoring Enter on every step but the last, so keyboard users have to tab to Next.
-- A Previous button on step 1, or a type picker before the form that step 1 goes back to.
+- A Back button on step 1, or a type picker before the form that step 1 goes back to.
 
 ## Related
 
