@@ -144,6 +144,7 @@ const defaultProps = {
     additionalRootNodes: [],
     options: {},
     getRowActions: () => [],
+    density: 'normal',
 } satisfies Partial<TableProps<unknown>>;
 
 export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElement>}) => {
@@ -162,6 +163,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         additionalRootNodes,
         options,
         ref,
+        density,
 
         // Style props
         style,
@@ -258,7 +260,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
     const hasRows = table.getRowModel().rows.length > 0;
 
     return (
-        <Box ref={mergedRef} {...others} {...getStyles('root')}>
+        <Box ref={mergedRef} mod={{density}} {...others} {...getStyles('root')}>
             <TableProvider<T>
                 value={{
                     getStyles,
@@ -272,6 +274,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     handleRowSelection,
                     handlePageSelection,
                     setToolbarHeight,
+                    density,
                 }}
             >
                 <Layout>
@@ -338,7 +341,7 @@ Table.AccordionColumn = TableAccordionColumn;
  */
 Table.ActionsColumn = TableActionsColumn;
 /**
- * A cell wrapper that handles text overflow: ellipsis (default), word wrap, line clamping, or expandable "Show more".
+ * A cell wrapper that truncates text with an ellipsis after the lines the table density allows, or adds an expandable "Show more".
  */
 Table.Cell = TableCell;
 /**

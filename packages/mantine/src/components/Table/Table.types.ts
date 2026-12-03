@@ -35,8 +35,20 @@ export interface TableLayout {
      */
     Body: <TData>(props: TableLayoutProps<TData>) => ReactElement;
 }
+/**
+ * Row density of the table.
+ *
+ * @default 'normal'
+ */
+export type TableDensity = 'compact' | 'normal' | 'large';
 
 export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableFactory> {
+    /**
+     * Row density of the table
+     *
+     * @default 'normal'
+     */
+    density?: TableDensity;
     store: TableStore<TData>;
     /**
      * Data to display in the table. Use `null` when the table is initially loading.

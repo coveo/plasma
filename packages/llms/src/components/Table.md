@@ -27,6 +27,8 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 
 ## Best practices
 
+- Keep the default `normal` density. Use `density="compact"` for dense data where users scan many rows, and `density="large"` when cells hold a label with a description.
+- In `compact` density, keep every cell to a single line. In `normal` and `large` density, keep cell content to two lines at most. Wrap text in `Table.Cell`: it shows as many lines as the density allows, truncates the rest with an ellipsis, and shows the full text in a tooltip.
 - Provide a stable `getRowId` when rows can be selected or reordered.
 - Pass `data={null}` for the initial load, then use `loading` for later refreshes.
 - Keep essential record identity in visible columns and use expansion for supporting detail.
@@ -63,6 +65,10 @@ Important states include:
 - `enableMultiRowSelection` MAY be a predicate when some rows should only support single selection. Rows rejected by the predicate do not render a selection checkbox and are skipped by select-all and range selection, but remain selectable through their surface and continue to trigger `onRowDoubleClick`. Selecting one clears the current selection, and selecting another row afterward clears the single-select-only row.
 - When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Toolbar` selected-count control stays hidden while only such rows are selected.
 - When multi-row selection is enabled, users MAY click a row, card, or its checkbox and then Shift-click another selection target to select all selectable rows between them on the displayed page. Existing selections outside the range are preserved.
+- Rows highlight on hover, except rows rejected by the `enableRowSelection` predicate. Selected rows are shown by their checked checkbox, not by a background color.
+- Expanded content renders below its row on a gray background, and the row and its content share one bottom border.
+- Sortable column headers show the sort icon after the label: a double arrow when unsorted, an up arrow when ascending, and a down arrow when descending.
+- `Table.Cell` follows the table density: it shows 1 line in `compact` and up to 2 lines in `normal` and `large`, then truncates with an ellipsis. It has no `lineClamp` prop. An `expandable` cell shows 1 line of text in `normal` and `large`, because its **Show more** toggle takes the second line. In `compact`, `expandable` is ignored and the cell shows a single line with an ellipsis. Outside of a `Table`, it shows a single line, and an `expandable` cell collapses to 2 lines.
 
 ## Props
 
@@ -78,6 +84,7 @@ Important states include:
 **`layouts`** `TableLayout[]` · optional · default: `[Table.Layouts.Rows]` — Available layouts. This prop MAY be used to expose layout switching.
 **`layoutProps`** `{onRowDoubleClick?: (selectedRow: TData, index: number, row: Row<TData>) => void} & Record<string, unknown>` · optional · default: `{}` — Props passed down to the active layout Header and Body components.
 **`loading`** `boolean` · optional · default: `false` — Whether the table is loading or not. This prop MAY be used to show loading states.
+**`density`** `'compact' | 'normal' | 'large'` · optional · default: `'normal'` — Row density. `compact` renders 40px rows for dense, single-line data. `normal` renders 56px rows. `large` renders 72px rows, for cells with a label and a description. Cell content is vertically centered in every density.
 **`children`** `ReactNode` · optional · default: `undefined` — Children can include sub-components like `Table.Toolbar`, `Table.Footer`, and `Table.NoData`. `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` MUST be placed inside `Table.Footer`. Filter controls (`Table.Filter`, `Table.Predicate`, `Table.DateRangePicker`) MUST be placed inside `Table.Toolbar`.
 **`additionalRootNodes`** `Array<HTMLElement | null | undefined>` · optional · default: `[]` — Nodes that are considered inside the table. Rows normally get unselected when clicking outside the table, but the component can have difficulty guessing what is inside or outside, for example when using modals. You MAY use this prop to force the table to consider some nodes to be inside the table. `null` and `undefined` entries (for example the ref of an unmounted modal) are ignored.
 **`options`** `Omit<Partial<TableOptions<TData>>, 'initialState' | 'data' | 'columns' | 'manualPagination' | 'enableMultiRowSelection' | 'getRowId' | 'getRowCanExpand' | 'enableRowSelection' | 'onRowSelectionChange'>` · optional · default: `{}` — Additional options MAY be passed to the table with this prop.

@@ -3,6 +3,7 @@ export {type TablePredicateProps} from './components/Table/table-predicate/Table
 export {Table, type PlasmaTableFactory} from './components/Table/Table.js';
 export {
     type TableAction,
+    type TableDensity,
     type TableLayout,
     type TableLayoutProps,
     type TableProps,
