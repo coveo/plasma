@@ -1,0 +1,83 @@
+.canvas {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+
+    /* Not the `bg` prop: it sets the `background` shorthand, which would remove the dots. */
+    background-color: var(--mantine-color-default-hover);
+    background-image: radial-gradient(var(--mantine-color-default-border) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.frame {
+    max-width: 560px;
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+
+    /* Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it. */
+    transform: translateZ(0);
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+}
+
+.topBar {
+    border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.bar {
+    flex: none;
+}
+
+.sideBar {
+    flex: none;
+    background:
+        linear-gradient(
+            161deg,
+            color-mix(in srgb, var(--mantine-primary-color-filled) 45%, transparent),
+            transparent 45%
+        ),
+        var(--mantine-color-navy-9);
+}
+
+.sideBarActiveItem {
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--mantine-primary-color-filled) 40%, transparent);
+}
+
+.table {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tableRow + .tableRow {
+    border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.field {
+    align-items: center;
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 4px;
+}
+
+.card {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+}
+
+/* Quiet page title. `[data-order]` makes this outrank the `Title` font size, which comes from a single class. */
+.headerTitle[data-order] {
+    font-size: var(--mantine-font-size-md);
+    font-weight: 500;
+}
