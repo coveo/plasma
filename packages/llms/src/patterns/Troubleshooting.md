@@ -35,14 +35,14 @@ Where a phase lists several page templates, this is when to use each one.
 | **Find**    | Lookup page          | The user starts from one ID.                                                                                                                             |
 |             | Browse page          | The user starts from a large set and narrows it with filters.                                                                                            |
 |             | List page            | The set is small enough for a plain table (the identities held by one security provider).                                                                |
-| **Inspect** | Browse page          | A quick read of one item, in a modal with its own URL over the results.                                                                                  |
+| **Inspect** | Browse page          | A quick read of one item, in a routed modal over the results.                                                                                            |
 |             | Detail page          | The item has several related views (relationships of a security identity).                                                                               |
 |             | No page template yet | The item is the result of a lookup: the steps of a query or the turns of a conversation. Keep the ID in the URL and offer a way back to the Lookup page. |
 
 ## Related
 
 - Components: `Header`, `Table`, `Modal`.
-- Experiences: Manage resources. Page templates: Lookup page, Browse page, List page, Detail page. Patterns: Modal with its own URL.
+- Experiences: Manage resources. Page templates: Lookup page, Browse page, List page, Detail page. Patterns: Routed modal.
 
 ---
 
