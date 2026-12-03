@@ -23,10 +23,10 @@ A quick check: if each entry has its own page where it can be changed, it belong
 
 ## Interaction patterns
 
-| Interaction pattern                                                        | On this page                                                                                     |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [Tabs and sub-tabs]({{BASE_URL}}/llms/patterns/TabsAndSubTabs.md)          | The area holds several lists. Each list goes under a tab.                                        |
-| [Modal with its own URL]({{BASE_URL}}/llms/patterns/ModalWithItsOwnUrl.md) | A short action opens over the list, such as reading its history or a short operation on one row. |
+| Interaction pattern                                               | On this page                                                                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [Tabs and sub-tabs]({{BASE_URL}}/llms/patterns/TabsAndSubTabs.md) | The area holds several lists. Each list goes under a tab.                                        |
+| [Routed modal]({{BASE_URL}}/llms/patterns/RoutedModal.md)         | A short action opens over the list, such as reading its history or a short operation on one row. |
 
 ## Common anti-patterns
 
@@ -36,7 +36,7 @@ A quick check: if each entry has its own page where it can be changed, it belong
 ## Related
 
 - Components: `Header`, `Table`, `Tabs`, `Modal`.
-- Patterns: Tabs and sub-tabs, Modal with its own URL. Page templates: Browse page.
+- Patterns: Tabs and sub-tabs, Routed modal. Page templates: Browse page.
 
 ---
 
