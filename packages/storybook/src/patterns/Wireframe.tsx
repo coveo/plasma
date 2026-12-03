@@ -1,5 +1,16 @@
-import {Box, Group, Stack, Text} from '@coveord/plasma-mantine';
-import type {ReactNode} from 'react';
+import {
+    Box,
+    createTheme,
+    Group,
+    MantineProvider,
+    plasmaCSSVariablesResolver,
+    Stack,
+    Text,
+    useComputedColorScheme,
+} from '@coveord/plasma-mantine';
+import {type ReactNode, useMemo} from 'react';
+import {useDocsPrimaryColor} from '../../.storybook/DocsPrimaryColor.js';
+import classes from './Wireframe.module.css';
 
 /**
  * Building blocks of the schematic wireframes on the pattern pages in `src/patterns/`.
@@ -8,11 +19,43 @@ import type {ReactNode} from 'react';
  * is about uses real Plasma components, with generic labels. See the `plasma-pattern-docs` skill for the full recipe.
  */
 
+const WIREFRAME_CLASS = 'pattern-wireframe';
+
+/** Merged into the Plasma theme: the primary color picked in the toolbar, and a smaller scale and type. */
+const createWireframeTheme = (primaryColor: string) =>
+    createTheme({
+        primaryColor,
+        scale: 0.85,
+        components: {
+            // The page header of a wireframe: no padding, and a quiet title (`md`, weight 500, never bold).
+            PlasmaHeader: {defaultProps: {p: 0}, classNames: {title: classes.headerTitle}},
+        },
+        // `scale` only affects rem values, and the Plasma font sizes are in px.
+        fontSizes: {xxs: '9px', xs: '10px', sm: '12px', md: '14px', lg: '15px', xl: '17px'},
+    });
+
+export const WireframeTheme = ({children}: {children: ReactNode}) => {
+    const scheme = useComputedColorScheme('light');
+    const primaryColor = useDocsPrimaryColor();
+    const theme = useMemo(() => createWireframeTheme(primaryColor), [primaryColor]);
+    return (
+        <MantineProvider
+            theme={theme}
+            cssVariablesSelector={`.${WIREFRAME_CLASS}`}
+            cssVariablesResolver={plasmaCSSVariablesResolver}
+            forceColorScheme={scheme}
+            getRootElement={() => undefined}
+            withGlobalClasses={false}
+        >
+            <div className={WIREFRAME_CLASS} data-mantine-color-scheme={scheme}>
+                {children}
+            </div>
+        </MantineProvider>
+    );
+};
+
 /** The color of the frame borders and of the placeholder bars. */
 export const line = 'var(--mantine-color-default-border)';
-
-/** Quiet page title for a `Header variant="secondary"` inside a wireframe: `sm`, weight 500, never bold. */
-export const wireframeHeaderStyles = {title: {fontSize: 'var(--mantine-font-size-sm)', fontWeight: 500}};
 
 interface BarProps {
     w: number | string;
@@ -23,36 +66,19 @@ interface BarProps {
 
 /** A placeholder for text or any content the pattern is not about. */
 export const Bar = ({w, h = 8, c = line, radius = 4}: BarProps) => (
-    <Box w={w} h={h} bg={c} style={{borderRadius: radius, flex: 'none'}} />
+    <Box className={classes.bar} w={w} h={h} bg={c} bdrs={radius} />
 );
 
 /** The product's side navigation: navy, with a glow of the primary color and one highlighted item. */
 export const SchematicSideBar = () => (
-    <Stack
-        w="18%"
-        gap={8}
-        p="sm"
-        style={{
-            flex: 'none',
-            background:
-                'linear-gradient(161deg, color-mix(in srgb, var(--mantine-primary-color-filled) 45%, transparent), transparent 45%), var(--mantine-color-navy-9)',
-        }}
-    >
+    <Stack className={classes.sideBar} w="18%" gap={8} p="sm">
         <Bar w="75%" h={10} c="rgb(255 255 255 / 90%)" />
         {[3, 3, 2].map((count, section) => (
             <Stack key={section} gap={8} mt="xs">
                 <Bar w="45%" h={6} c="rgb(255 255 255 / 16%)" />
                 {Array.from({length: count}, (_, i) =>
                     section === 0 && i === 1 ? (
-                        <Box
-                            key={i}
-                            p={6}
-                            mx={-6}
-                            style={{
-                                borderRadius: 6,
-                                background: 'color-mix(in srgb, var(--mantine-primary-color-filled) 40%, transparent)',
-                            }}
-                        >
+                        <Box key={i} className={classes.sideBarActiveItem} p={6} mx={-6}>
                             <Bar w="60%" c="var(--mantine-primary-color-3)" />
                         </Box>
                     ) : (
@@ -85,55 +111,38 @@ export const Wireframe = ({
     bare = false,
     children,
 }: WireframeProps) => (
-    <Box
-        my="md"
-        p="lg"
-        style={{
-            border: `1px solid ${line}`,
-            borderRadius: 8,
-            // Not the `bg` prop: it sets the `background` shorthand, which would remove the dots.
-            backgroundColor: 'var(--mantine-color-default-hover)',
-            backgroundImage: `radial-gradient(${line} 1px, transparent 1px)`,
-            backgroundSize: '18px 18px',
-        }}
-    >
-        <Group
-            role="img"
-            aria-label={label}
-            gap={0}
-            align="stretch"
-            wrap="nowrap"
-            bg="var(--mantine-color-body)"
-            maw={560}
-            mx="auto"
-            style={{
-                border: `1px solid ${line}`,
-                borderRadius: 8,
-                overflow: 'hidden',
-                aspectRatio: '4 / 3',
-                // Makes the frame the containing block of fixed elements, so a modal and its overlay stay inside it.
-                transform: 'translateZ(0)',
-            }}
-        >
-            {withSideBar && <SchematicSideBar />}
-            <Stack gap={0} style={{flex: 1, minWidth: 0}}>
-                {withTopBar && (
-                    <Group justify="flex-end" gap="xs" px="sm" h={32} style={{borderBottom: `1px solid ${line}`}}>
-                        <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
-                        <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
-                    </Group>
-                )}
-                {bare ? (
-                    children
-                ) : (
-                    <Stack gap="sm" px="md" py="sm" style={{flex: 1, minHeight: 0}}>
-                        {children}
-                    </Stack>
-                )}
-                {footer}
-            </Stack>
-        </Group>
-    </Box>
+    <WireframeTheme>
+        <Box className={classes.canvas} my="md" p="lg">
+            <Group
+                className={classes.frame}
+                role="img"
+                aria-label={label}
+                gap={0}
+                align="stretch"
+                wrap="nowrap"
+                bg="var(--mantine-color-body)"
+                mx="auto"
+            >
+                {withSideBar && <SchematicSideBar />}
+                <Stack className={classes.main} gap={0}>
+                    {withTopBar && (
+                        <Group className={classes.topBar} justify="flex-end" gap="xs" px="sm" h={32}>
+                            <Bar w={90} h={12} c="var(--mantine-color-default-hover)" />
+                            <Bar w={16} h={16} c="var(--mantine-color-dimmed)" radius="50%" />
+                        </Group>
+                    )}
+                    {bare ? (
+                        children
+                    ) : (
+                        <Stack className={classes.content} gap="sm" px="md" py="sm">
+                            {children}
+                        </Stack>
+                    )}
+                    {footer}
+                </Stack>
+            </Group>
+        </Box>
+    </WireframeTheme>
 );
 
 /** The caption under a wireframe. */
@@ -163,10 +172,11 @@ interface SchematicTableProps {
 export const SchematicTable = ({rowCount = 6, selected}: SchematicTableProps) => {
     const rows = tableRows.slice(0, rowCount);
     return (
-        <Box style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden'}}>
+        <Box className={classes.table}>
             {[rows[0], ...rows].map((widths, i) => (
                 <Group
                     key={i}
+                    className={classes.tableRow}
                     gap="5%"
                     wrap="nowrap"
                     px="sm"
@@ -178,7 +188,6 @@ export const SchematicTable = ({rowCount = 6, selected}: SchematicTableProps) =>
                               ? 'var(--mantine-primary-color-light)'
                               : undefined
                     }
-                    style={{borderTop: i ? `1px solid ${line}` : undefined}}
                 >
                     {widths.map((w, j) => (
                         <Bar key={j} w={w} h={6} c={i === 0 ? 'var(--mantine-color-dimmed)' : line} />
@@ -193,14 +202,14 @@ export const SchematicTable = ({rowCount = 6, selected}: SchematicTableProps) =>
 export const SchematicField = ({w}: {w: number | string}) => (
     <Stack gap={4}>
         <Bar w={60} h={5} c="var(--mantine-color-dimmed)" />
-        <Box h={20} px={6} display="flex" style={{alignItems: 'center', border: `1px solid ${line}`, borderRadius: 4}}>
+        <Box className={classes.field} h={20} px={6} display="flex">
             <Bar w={w} h={5} />
         </Box>
     </Stack>
 );
 
 const Card = ({children}: {children: ReactNode}) => (
-    <Stack gap="xs" p="sm" style={{flex: 1, minWidth: 0, border: `1px solid ${line}`, borderRadius: 8}}>
+    <Stack className={classes.card} gap="xs" p="sm">
         <Text size="xs" fw={500}>
             Group title
         </Text>
