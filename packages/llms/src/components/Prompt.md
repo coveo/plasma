@@ -22,6 +22,7 @@ The `Prompt` asks users to confirm or acknowledge an important decision before c
 - The message can remain visible inline. Use `Alert` instead.
 - A routine, low-risk action does not need confirmation.
 - Users need to compare information on the underlying page while deciding.
+- For content that is not a confirmation and that users can dismiss freely, use `Popover`.
 
 ## Best practices
 
