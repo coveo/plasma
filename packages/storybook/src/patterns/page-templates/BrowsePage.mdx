@@ -2,7 +2,7 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Box, Group, Header, InfoToken, Stack, Text} from '@coveord/plasma-mantine';
 import {IconChevronRight} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, line, Wireframe, WireframeCaption, wireframeHeaderStyles} from '../Wireframe';
+import {Bar, line, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const FacetGroup = () => (
     <Stack gap={8}>
@@ -33,7 +33,7 @@ export const results = [
 
 export const BrowsePageDemo = () => (
     <Wireframe label="Browse page: side navigation, title, filters with counts on the left, and on the right a search box, a sort control, expandable results and pagination.">
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+        <Header description={<Bar w={160} h={6} />}>
             <Group gap={6} component="span">
                 Title
                 <InfoToken.Question />
