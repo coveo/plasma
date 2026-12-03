@@ -2,10 +2,10 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Box, Button, Group, Header, InfoToken, Stack, Stepper, StickyFooter} from '@coveord/plasma-mantine';
 import {useState} from 'react';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {EditableCard, Wireframe, WireframeCaption, wireframeHeaderStyles} from '../Wireframe';
+import {EditableCard, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const FormHeader = () => (
-    <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+    <Header>
         <Header.Breadcrumbs>
             <Header.BreadcrumbAnchor href="#" single fz="xs">
                 Breadcrumb
