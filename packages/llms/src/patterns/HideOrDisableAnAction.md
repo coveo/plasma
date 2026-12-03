@@ -34,7 +34,6 @@ When a user can't run an action, hide it or show it disabled depending on why. T
 - **A missing privilege wins.** When the user lacks the privilege and a limit also applies, hide the action.
 - **Apply the same rule on every surface.** Page headers, empty states, table rows, menus and footers all follow it.
 - **Keep the empty state.** When the user can't create, the empty state still explains the page, without its create button.
-- **Decide item by item.** When privileges differ between items, hide row actions per row, and show a header action if the user can use it on at least one item.
 
 ## Common anti-patterns
 
