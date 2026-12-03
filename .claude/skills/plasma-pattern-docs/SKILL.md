@@ -33,6 +33,9 @@ A group shows in the sidebar once it has a page. The existing `NavigateWithLinks
 - **Only agreed content.** When the source is a design artifact, take only what the team marked as agreed (for
   example a "Milestone 1" view). Do not import evidence, page counts, open questions or "In the product" content,
   and do not mention patterns planned for a later milestone: describe the situation in plain words instead.
+- **No app-specific names.** The specs reach agents working in other projects, which don't know the Administration
+  Console. Don't name its pages, tools or apps (Raw Data, the Relevance Inspector, the Merchandising Hub) to explain a
+  rule: state the rule in plain words. Generic resource types (a source, a query pipeline) are fine as examples.
 - **Links only to what exists, or will before this merges.** Link a pattern, page template or experience that is in
   the repo, or in an open PR that merges first (say so in the PR description: "Merge after #…"). Anything else is plain
   text until it lands. Specs link to `{{BASE_URL}}/llms/patterns/<PascalName>.md`; the Storybook page turns these
