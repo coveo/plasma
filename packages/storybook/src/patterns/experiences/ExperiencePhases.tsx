@@ -1,15 +1,7 @@
 import {Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconArrowRight, IconChevronDown} from '@coveord/plasma-react-icons';
 import type {ReactNode} from 'react';
-import {
-    EditableCard,
-    line,
-    ReadOnlyCard,
-    SchematicTable,
-    Wireframe,
-    WireframeCanvas,
-    wireframeHeaderStyles,
-} from '../Wireframe';
+import {EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
 
 /**
  * The drawing on an experience page: its phases side by side, each as a small frame of the page template it uses, with
@@ -17,7 +9,7 @@ import {
  */
 
 const BreadcrumbTitle = ({children}: {children?: ReactNode}) => (
-    <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+    <Header>
         <Header.Breadcrumbs>
             <Header.BreadcrumbAnchor href="#" single fz="xs">
                 Breadcrumb
@@ -31,7 +23,7 @@ const BreadcrumbTitle = ({children}: {children?: ReactNode}) => (
 /** A List page: a title with an Add button, a filter and a table. */
 export const ListFrame = ({label}: {label: string}) => (
     <Wireframe withCanvas={false} label={label}>
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+        <Header>
             Title
             <Header.Right>
                 <Button.Primary size="xs">Add</Button.Primary>
