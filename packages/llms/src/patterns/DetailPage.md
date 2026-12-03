@@ -18,8 +18,8 @@ The user opens one item, such as a resource, an end-user interface or the detail
 ## When not to use
 
 - The user changes the item: use the [Edit page]({{BASE_URL}}/llms/patterns/EditPage.md).
-- Everything fits in one form the user fills in: use the [Form page]({{BASE_URL}}/llms/patterns/FormPage.md).
-- The page shows several lists or views under tabs instead of one item, such as Raw Data: use a [List page]({{BASE_URL}}/llms/patterns/ListPage.md) with tabs.
+- The user creates an item: use the [Form page]({{BASE_URL}}/llms/patterns/FormPage.md).
+- The page shows several lists or views under tabs instead of one item: use a [List page]({{BASE_URL}}/llms/patterns/ListPage.md) with tabs.
 
 ## Interaction patterns
 
