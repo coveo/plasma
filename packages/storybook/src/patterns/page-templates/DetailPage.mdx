@@ -2,12 +2,12 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Button, Group, Header, InfoToken, Stack, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconChevronDown} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, ReadOnlyCard, Wireframe, WireframeCaption, wireframeHeaderStyles} from '../Wireframe';
+import {Bar, ReadOnlyCard, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const DetailPageDemo = () => (
     <Wireframe label="Detail page with tabs: side navigation, breadcrumb, title, actions menu, three tabs, and read-only content in two groups.">
         <Stack gap="sm" px="6%">
-            <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+            <Header>
                 <Header.Breadcrumbs>
                     <Header.BreadcrumbAnchor href="#" single fz="xs">
                         Breadcrumb
