@@ -31,7 +31,7 @@ A page can split its content into up to three layers: the page itself, horizonta
 ## Rules
 
 - **Sub-tabs only appear inside a tab.** A page never goes from its title straight to vertical tabs.
-- **Each layer has its own URL**, as a path segment, so a tab or a sub-tab can be linked to and the browser's back button works.
+- **Each layer has its own URL**, as a path segment, so a tab or a sub-tab can be linked to and the browser's back button works. For example, `/groups/:groupId/:tab/:subTab`, as in `/groups/marketing/access/api-keys`.
 - **One tab and one sub-tab are the default**, so the bare URL of the page opens them.
 - **A tab the user or the license does not allow is never shown.**
 - **Three layers at most.**
@@ -43,40 +43,6 @@ A page can split its content into up to three layers: the page itself, horizonta
 - A disabled tab for content the user or the license does not allow, instead of hiding it.
 - A fourth layer, such as tabs inside a sub-tab.
 - Tabs on a page that has only one group of content.
-
-## Examples
-
-```tsx
-import {Header, Tabs} from '@coveord/plasma-mantine';
-
-// Page > Tabs > Sub-tabs. Each layer is a path segment:
-// /groups/:groupId/:tab/:subTab, for example /groups/marketing/access/api-keys.
-// `tab` and `subTab` come from the router; on the bare page URL they are undefined, so the default tab and sub-tab open.
-<>
-    <Header>Marketing</Header>
-    <Tabs value={tab ?? 'configuration'} onChange={(value) => navigate(`/groups/${groupId}/${value}`)}>
-        <Tabs.List>
-            <Tabs.Tab value="configuration">Configuration</Tabs.Tab>
-            <Tabs.Tab value="access">Access</Tabs.Tab>
-            <Tabs.Tab value="activity">Activity</Tabs.Tab>
-        </Tabs.List>
-        <Tabs.Panel value="access">
-            <Tabs
-                orientation="vertical"
-                value={subTab ?? 'groups'}
-                onChange={(value) => navigate(`/groups/${groupId}/access/${value}`)}
-            >
-                <Tabs.List>
-                    <Tabs.Tab value="groups">Groups</Tabs.Tab>
-                    <Tabs.Tab value="api-keys">API keys</Tabs.Tab>
-                </Tabs.List>
-                <Tabs.Panel value="groups">…</Tabs.Panel>
-                <Tabs.Panel value="api-keys">…</Tabs.Panel>
-            </Tabs>
-        </Tabs.Panel>
-    </Tabs>
-</>;
-```
 
 ## Related
 
