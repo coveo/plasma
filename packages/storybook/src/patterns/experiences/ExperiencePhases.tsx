@@ -1,0 +1,129 @@
+import {Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
+import {IconArrowRight, IconChevronDown} from '@coveord/plasma-react-icons';
+import type {ReactNode} from 'react';
+import {EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
+
+/**
+ * The drawing on an experience page: its phases side by side, each as a small frame of the page template it uses, with
+ * the phase name and one sentence under it. It stands for the "At a glance" section of the pattern artifact.
+ */
+
+const BreadcrumbTitle = ({children}: {children?: ReactNode}) => (
+    <Header>
+        <Header.Breadcrumbs>
+            <Header.BreadcrumbAnchor href="#" single fz="xs">
+                Breadcrumb
+            </Header.BreadcrumbAnchor>
+        </Header.Breadcrumbs>
+        Title
+        {children}
+    </Header>
+);
+
+/** A List page: a title with an Add button, a filter and a table. */
+export const ListFrame = ({label}: {label: string}) => (
+    <Wireframe withCanvas={false} label={label}>
+        <Header>
+            Title
+            <Header.Right>
+                <Button.Primary size="xs">Add</Button.Primary>
+            </Header.Right>
+        </Header>
+        <Box w={140} h={24} style={{border: `1px solid ${line}`, borderRadius: 4}} />
+        <SchematicTable rowCount={5} />
+    </Wireframe>
+);
+
+/** A Form page: no side navigation, a breadcrumb and title, one form, and a footer with Cancel and Add. */
+export const FormFrame = ({label}: {label: string}) => (
+    <Wireframe
+        withCanvas={false}
+        withSideBar={false}
+        label={label}
+        footer={
+            <StickyFooter borderTop px="md" py={8}>
+                <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                <Button.Primary size="xs">Add</Button.Primary>
+            </StickyFooter>
+        }
+    >
+        <Stack gap="sm" px="16%">
+            <BreadcrumbTitle />
+            <EditableCard values={['55%', '75%', '40%', '65%']} />
+        </Stack>
+    </Wireframe>
+);
+
+interface DetailFrameProps {
+    label: string;
+    tabs?: string[];
+    /** Draws the Manage menu and the Edit button. Leave them out for an item the user only reads. */
+    withActions?: boolean;
+}
+
+/** A Detail page: a breadcrumb, a title, a Manage menu and an Edit button, tabs and read-only groups. */
+export const DetailFrame = ({label, tabs = ['Tab', 'Tab', 'Tab'], withActions = true}: DetailFrameProps) => (
+    <Wireframe withCanvas={false} label={label}>
+        <BreadcrumbTitle>
+            {withActions && (
+                <Header.Right>
+                    <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
+                        Manage
+                    </Button.Secondary>
+                    <Button.Primary size="xs">Edit</Button.Primary>
+                </Header.Right>
+            )}
+        </BreadcrumbTitle>
+        <Tabs defaultValue="tab-0">
+            <Tabs.List>
+                {tabs.map((tab, i) => (
+                    <Tabs.Tab key={i} value={`tab-${i}`} fz="xs" py={6}>
+                        {tab}
+                    </Tabs.Tab>
+                ))}
+            </Tabs.List>
+            {tabs.map((tab, i) => (
+                <Tabs.Panel key={i} value={`tab-${i}`} pt="sm">
+                    <Group gap="sm" align="stretch" wrap="nowrap">
+                        <ReadOnlyCard values={['55%', '75%', '40%']} />
+                        <ReadOnlyCard values={['65%', '45%', '55%']} />
+                    </Group>
+                </Tabs.Panel>
+            ))}
+        </Tabs>
+    </Wireframe>
+);
+
+export interface Phase {
+    /** The phase, numbered: "1. Browse". */
+    name: string;
+    /** A `ListFrame`, `FormFrame` or `DetailFrame`. */
+    frame: ReactNode;
+    /** One sentence on what the user does in this phase. */
+    text: string;
+}
+
+/** The phases of an experience side by side, with an arrow between them. On a narrow page they stack. */
+export const ExperiencePhases = ({phases}: {phases: Phase[]}) => (
+    <WireframeCanvas>
+        <Flex direction={{base: 'column', sm: 'row'}} gap={{base: 'lg', sm: 'xs'}} align="flex-start">
+            {phases.flatMap(({name, frame, text}, i) => [
+                i > 0 && (
+                    <Box key={`arrow-${name}`} visibleFrom="sm" mt={48} c="dimmed" style={{flex: 'none'}}>
+                        <IconArrowRight size={16} aria-hidden />
+                    </Box>
+                ),
+                <Stack key={name} gap={6} w="100%" style={{flex: 1, minWidth: 0}}>
+                    {/* Each frame is drawn at full size and scaled down, so the phases fit side by side. */}
+                    <Box style={{zoom: 0.45}}>{frame}</Box>
+                    <Text size="sm" fw={500}>
+                        {name}
+                    </Text>
+                    <Text size="xs" c="dimmed">
+                        {text}
+                    </Text>
+                </Stack>,
+            ])}
+        </Flex>
+    </WireframeCanvas>
+);

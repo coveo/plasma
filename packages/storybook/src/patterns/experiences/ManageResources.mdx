@@ -1,129 +1,31 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
-import {IconArrowRight, IconChevronDown} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
-
-export const BrowseFrame = () => (
-    <Wireframe withCanvas={false} label="Browse: a List page with a title, an Add button, a filter and a table.">
-        <Header>
-            Title
-            <Header.Right>
-                <Button.Primary size="xs">Add</Button.Primary>
-            </Header.Right>
-        </Header>
-        <Box w={140} h={24} style={{border: `1px solid ${line}`, borderRadius: 4}} />
-        <SchematicTable rowCount={5} />
-    </Wireframe>
-);
-
-export const CreateFrame = () => (
-    <Wireframe
-        withCanvas={false}
-        withSideBar={false}
-        label="Create: a Form page with no side navigation, a breadcrumb and title, one form, and a footer with Cancel and Add."
-        footer={
-            <StickyFooter borderTop px="md" py={8}>
-                <Button.Tertiary size="xs">Cancel</Button.Tertiary>
-                <Button.Primary size="xs">Add</Button.Primary>
-            </StickyFooter>
-        }
-    >
-        <Stack gap="sm" px="16%">
-            <Header>
-                <Header.Breadcrumbs>
-                    <Header.BreadcrumbAnchor href="#" single fz="xs">
-                        Breadcrumb
-                    </Header.BreadcrumbAnchor>
-                </Header.Breadcrumbs>
-                Title
-            </Header>
-            <EditableCard values={['55%', '75%', '40%', '65%']} />
-        </Stack>
-    </Wireframe>
-);
-
-export const ManageFrame = () => (
-    <Wireframe
-        withCanvas={false}
-        label="Manage: a Detail page with a breadcrumb, the resource's name, a Manage menu and an Edit button, tabs and read-only groups."
-    >
-        <Header>
-            <Header.Breadcrumbs>
-                <Header.BreadcrumbAnchor href="#" single fz="xs">
-                    Breadcrumb
-                </Header.BreadcrumbAnchor>
-            </Header.Breadcrumbs>
-            Title
-            <Header.Right>
-                <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
-                    Manage
-                </Button.Secondary>
-                <Button.Primary size="xs">Edit</Button.Primary>
-            </Header.Right>
-        </Header>
-        <Tabs defaultValue="tab-1">
-            <Tabs.List>
-                {[1, 2, 3].map((n) => (
-                    <Tabs.Tab key={n} value={`tab-${n}`} fz="xs" py={6}>
-                        Tab
-                    </Tabs.Tab>
-                ))}
-            </Tabs.List>
-            {[1, 2, 3].map((n) => (
-                <Tabs.Panel key={n} value={`tab-${n}`} pt="sm">
-                    <Group gap="sm" align="stretch" wrap="nowrap">
-                        <ReadOnlyCard values={['55%', '75%', '40%']} />
-                        <ReadOnlyCard values={['65%', '45%', '55%']} />
-                    </Group>
-                </Tabs.Panel>
-            ))}
-        </Tabs>
-    </Wireframe>
-);
-
-export const phases = [
-    {
-        name: '1. Browse',
-        Frame: BrowseFrame,
-        text: 'The user looks through the resources that exist and finds the one they need, or finds that it does not exist yet.',
-    },
-    {
-        name: '2. Create',
-        Frame: CreateFrame,
-        text: 'The user creates the resource by filling in a form, or a few steps when there are several decisions. Once created, the resource exists.',
-    },
-    {
-        name: '3. Manage',
-        Frame: ManageFrame,
-        text: 'The user looks after the resource over time: its settings, its access and its history, until they delete it.',
-    },
-];
+import {DetailFrame, ExperiencePhases, FormFrame, ListFrame} from './ExperiencePhases';
 
 export const PhasesDemo = () => (
-    <WireframeCanvas>
-        <Flex direction={{base: 'column', sm: 'row'}} gap={{base: 'lg', sm: 'xs'}} align="flex-start">
-            {phases.flatMap(({name, Frame, text}, i) => [
-                i > 0 && (
-                    <Box key={`arrow-${name}`} visibleFrom="sm" mt={48} c="dimmed" style={{flex: 'none'}}>
-                        <IconArrowRight size={16} aria-hidden />
-                    </Box>
+    <ExperiencePhases
+        phases={[
+            {
+                name: '1. Browse',
+                frame: <ListFrame label="Browse: a List page with a title, an Add button, a filter and a table." />,
+                text: 'The user looks through the resources that exist and finds the one they need, or finds that it does not exist yet.',
+            },
+            {
+                name: '2. Create',
+                frame: (
+                    <FormFrame label="Create: a Form page with no side navigation, a breadcrumb and title, one form, and a footer with Cancel and Add." />
                 ),
-                <Stack key={name} gap={6} w="100%" style={{flex: 1, minWidth: 0}}>
-                    {/* Each frame is drawn at full size and scaled down, so the three page templates fit side by side. On a narrow page they stack. */}
-                    <Box style={{zoom: 0.45}}>
-                        <Frame />
-                    </Box>
-                    <Text size="sm" fw={500}>
-                        {name}
-                    </Text>
-                    <Text size="xs" c="dimmed">
-                        {text}
-                    </Text>
-                </Stack>,
-            ])}
-        </Flex>
-    </WireframeCanvas>
+                text: 'The user creates the resource by filling in a form, or a few steps when there are several decisions. Once created, the resource exists.',
+            },
+            {
+                name: '3. Manage',
+                frame: (
+                    <DetailFrame label="Manage: a Detail page with a breadcrumb, the resource's name, a Manage menu and an Edit button, tabs and read-only groups." />
+                ),
+                text: 'The user looks after the resource over time: its settings, its access and its history, until they delete it.',
+            },
+        ]}
+    />
 );
 
 <Meta title="Patterns/Experiences/Manage resources" id="patterns-manage-resources" />
