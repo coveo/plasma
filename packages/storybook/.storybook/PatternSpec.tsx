@@ -27,7 +27,7 @@ const FIRST_GUIDELINE = 'When to use';
 
 const specName = (file: string): string => file.replace(/^.*\/(\w+)\.md$/, '$1');
 
-/** The Storybook page id of each spec, from its `name`: `Modal with its own URL` → `patterns-modal-with-its-own-url`. */
+/** The Storybook page id of each spec, from its `name`: `Routed modal` → `patterns-routed-modal`. */
 const pageIds = new Map(
     Object.entries(specs).map(([file, raw]) => {
         const name =
