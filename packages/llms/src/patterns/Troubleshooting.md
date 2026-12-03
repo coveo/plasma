@@ -21,10 +21,10 @@ Use this when the request is a diagnostic tool: "let admins inspect X", "show wh
 
 ## How it unfolds
 
-| Phase          | What the user does                                                                                                                                                                               | Page templates                      |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| **1. Find**    | From the navigation, or from a link on another page such as "Open in Content Browser", the user says what they want to look at, either by giving an ID or by narrowing a large set with filters. | Lookup page, Browse page, List page |
-| **2. Inspect** | Once they pick a result or submit the lookup, the user reads everything known about that item.                                                                                                   | Browse page, Detail page            |
+| Phase          | What the user does                                                                                                                                                                     | Page templates                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **1. Find**    | From the navigation, or from a link on another page that points to the item, the user says what they want to look at, either by giving an ID or by narrowing a large set with filters. | Lookup page, Browse page, List page |
+| **2. Inspect** | Once they pick a result or submit the lookup, the user reads everything known about that item.                                                                                         | Browse page, Detail page            |
 
 ## Choosing a page template
 
