@@ -77,7 +77,7 @@ const preview: Preview = {
                         'Experiences',
                         'Page templates',
                         'Interaction patterns',
-                        ['Navigate with links', 'Modal with its own URL'],
+                        ['Navigate with links', 'Routed modal'],
                     ],
                     'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],

@@ -1,13 +1,13 @@
 ---
-name: Modal with its own URL
-description: How to open a modal over a page with its own address, so it can be linked to and the page stays visible behind it, and when to use a full page instead.
+name: Routed modal
+description: How to open a routed modal, a modal over a page with its own URL, so it can be linked to and the page stays visible behind it, and when to use a full page instead.
 ---
 
-# Modal with its own URL
+# Routed modal
 
 ## Summary
 
-A modal that opens over a page and has its own address, so it can be linked to and the page stays visible behind it.
+A routed modal opens over a page and has its own URL, so it can be linked to and the page stays visible behind it.
 
 ## When to use
 
@@ -27,21 +27,6 @@ A modal that opens over a page and has its own address, so it can be linked to a
 - A modal opened only from component state, so a reload or a shared link loses it.
 - The import, export or activity of an end-user interface in a modal instead of on its Detail page.
 
-## Examples
-
-```tsx
-import {Modal} from '@coveord/plasma-mantine';
-
-// The list page renders the modal when the URL matches its route, for example /api-keys/:keyId/activity.
-// `keyId` comes from the router; closing the modal goes back to the list URL.
-<>
-    <ApiKeysList />
-    <Modal opened={!!keyId} onClose={() => navigate('/api-keys')} title="Activity">
-        <ActivityTable keyId={keyId} />
-    </Modal>
-</>;
-```
-
 ## Related
 
 - Components: `Modal`.
@@ -49,4 +34,4 @@ import {Modal} from '@coveord/plasma-mantine';
 
 ---
 
-[Full Plasma documentation]({{BASE_URL}}/?path=/docs/patterns-modal-with-its-own-url--docs)
+[Full Plasma documentation]({{BASE_URL}}/?path=/docs/patterns-routed-modal--docs)
