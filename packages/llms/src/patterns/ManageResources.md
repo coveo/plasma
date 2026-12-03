@@ -25,7 +25,7 @@ Signs that something is a resource: there can be several of it, each has a name 
 ## When not to use
 
 - **The thing exists once per organization and has no list** (organization name, single sign-on): it is an organization setting, not a resource, so there is nothing to browse or create.
-- **The resource is an end-user interface, and the work is in its rules.** Query pipelines, search pages and Insight Panels are resources in the documentation, and they are browsed, created and deleted this way. But the user's real work is adding and tuning the rules or the interface under them: use Manage end-user interfaces for that part.
+- **The resource is an end-user interface**, such as a query pipeline or a search page, with rules under it: use Manage end-user interfaces. It covers the end-user interface from end to end, from listing and creating it to deleting it, as well as the rules under it.
 - **The page only shows numbers or logs and nothing can be created**: the user monitors or investigates instead of managing. To look into one item, query or log entry, use Troubleshooting. Reports are resources in the documentation, but reading one is monitoring.
 
 ## How it unfolds
@@ -44,33 +44,33 @@ Manage has six parts: Configure, Control access, Operate, Keep track, Reuse and 
 
 Where a phase lists several page templates, this is when to use each one.
 
-| Phase      | Page template         | Use it when                                                                                                                                                                                                       |
-| ---------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Create** | Form page             | Always. Use one form when everything fits in it, and steps when the user makes several decisions in order.                                                                                                        |
-| **Manage** | Detail page           | The resource's own page, where the user reads its settings and what is known about it. When the settings fall into groups such as configuration, privileges and access, the page has one tab per group.           |
-|            | Edit page             | The user changes a resource that has a Detail page. It opens from Edit in the actions menu, keeps the same tabs, and one Save covers them all. Configuring the resource and controlling access to it happen here. |
-|            | Form page             | The user changes a resource that has no Detail page. It is the create page, filled in.                                                                                                                            |
-|            | Form page, with steps | A long operation on any resource, one that checks something before it commits, such as applying a snapshot.                                                                                                       |
-|            | List page             | The user acts from the list without opening the resource, in a routed modal: history of changes, statistics, reading its JSON, a short operation. The same modals can open from the resource's own page.          |
+| Phase      | Page template         | Use it when                                                                                                                                                                                                                 |
+| ---------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Create** | Form page             | Always. Use one form when everything fits in it, and steps when the user makes several decisions in order.                                                                                                                  |
+| **Manage** | Detail page           | The resource's own page, where the user reads its settings and what is known about it. When the settings fall into groups such as configuration, privileges and access, the page has one tab per group.                     |
+|            | Edit page             | The user changes a resource that has a Detail page. It opens from the Edit button on the Detail page, keeps the same tabs, and one Save covers them all. Configuring the resource and controlling access to it happen here. |
+|            | Form page             | The user changes a resource that has no Detail page. It is the create page, filled in.                                                                                                                                      |
+|            | Form page, with steps | A long operation on any resource, one that checks something before it commits, such as applying a snapshot.                                                                                                                 |
+|            | List page             | The user acts from the list without opening the resource, in a routed modal: history of changes, statistics, reading its JSON, a short operation. The same modals can open from the resource's own page.                    |
 
-In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it?
+In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it? Removing a resource needs no page template: see Remove under "Parts of Manage".
 
 ## Parts of Manage
 
 Manage is the broadest phase, so it is split into six parts. Every resource has Configure and Remove; the other four appear where they make sense for the resource type. The part names are not product or documentation terms: the documentation names each action per resource ("Deactivate an API key", "Pause a source update").
 
-| Part               | What it is for                                                                                                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Configure**      | Deciding what the resource is and how it behaves: reading its settings, changing them through the form or as JSON or code, connecting it to other resources, or going back to an earlier version. |
-| **Control access** | Deciding who can see or change the resource and what it is allowed to do, through its access, privileges and members.                                                                             |
-| **Operate**        | Making the resource do something, now or on a schedule: turning it on or off, running an operation, or setting when operations run by themselves.                                                 |
-| **Keep track**     | Finding out what happened to the resource and whether it works: its change history, its status and usage, and notifications about it.                                                             |
-| **Reuse**          | Taking the resource somewhere else or starting another one from it: duplicating it, copying its identifier, or moving it to another organization.                                                 |
-| **Remove**         | Getting rid of the resource: deleting it, or revoking it when it grants something.                                                                                                                |
+| Part               | What it is for                                                                                                                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Configure**      | Deciding what the resource is and how it behaves: reading its settings, changing them through the form or as JSON or code, connecting it to other resources, or going back to an earlier version.                                                      |
+| **Control access** | Deciding who can see or change the resource and what it is allowed to do, through its access, privileges and members.                                                                                                                                  |
+| **Operate**        | Making the resource do something, now or on a schedule: turning it on or off, running an operation, or setting when operations run by themselves.                                                                                                      |
+| **Keep track**     | Finding out what happened to the resource and whether it works: its change history, its status and usage, and notifications about it.                                                                                                                  |
+| **Reuse**          | Taking the resource somewhere else or starting another one from it: duplicating it, copying its identifier, or moving it to another organization.                                                                                                      |
+| **Remove**         | Getting rid of the resource: deleting it, or revoking it when it grants something. Delete is in the actions menu of the Detail page or in the row's actions in the list, and the user confirms it with `Prompt.Critical`. It needs no page of its own. |
 
 ## Related
 
-- Components: `Header`, `Table`, `Tabs`, `Modal`, `StickyFooter`.
+- Components: `Header`, `Table`, `Tabs`, `Modal`, `Prompt`, `StickyFooter`.
 - Page templates: List page, Form page, Detail page, Edit page. Patterns: Routed modal, Tabs and sub-tabs.
 
 ---

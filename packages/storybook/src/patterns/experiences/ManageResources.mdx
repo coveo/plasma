@@ -46,7 +46,7 @@ export const CreateFrame = () => (
 export const ManageFrame = () => (
     <Wireframe
         withCanvas={false}
-        label="Manage: a Detail page with a breadcrumb, the resource's name, a Manage menu, tabs and read-only groups."
+        label="Manage: a Detail page with a breadcrumb, the resource's name, a Manage menu and an Edit button, tabs and read-only groups."
     >
         <Header>
             <Header.Breadcrumbs>
@@ -59,6 +59,7 @@ export const ManageFrame = () => (
                 <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
                     Manage
                 </Button.Secondary>
+                <Button.Primary size="xs">Edit</Button.Primary>
             </Header.Right>
         </Header>
         <Tabs defaultValue="tab-1">
