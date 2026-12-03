@@ -23,10 +23,10 @@ The Edit page is the edit counterpart of the [Detail page]({{BASE_URL}}/llms/pat
 
 ## Interaction patterns
 
-| Interaction pattern                                                        | On this page                                                                 |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [Tabs and sub-tabs]({{BASE_URL}}/llms/patterns/TabsAndSubTabs.md)          | The item's settings fall into groups. A tab can hold sub-tabs.               |
-| [Modal with its own URL]({{BASE_URL}}/llms/patterns/ModalWithItsOwnUrl.md) | A short action opens over the page, such as reading the history of the item. |
+| Interaction pattern                                               | On this page                                                                 |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Tabs and sub-tabs]({{BASE_URL}}/llms/patterns/TabsAndSubTabs.md) | The item's settings fall into groups. A tab can hold sub-tabs.               |
+| [Routed modal]({{BASE_URL}}/llms/patterns/RoutedModal.md)         | A short action opens over the page, such as reading the history of the item. |
 
 ## Common anti-patterns
 
@@ -38,7 +38,7 @@ The Edit page is the edit counterpart of the [Detail page]({{BASE_URL}}/llms/pat
 ## Related
 
 - Components: `Header`, `Tabs`, `StickyFooter`, `Button`.
-- Page templates: Detail page, Form page, Live editor page. Patterns: Tabs and sub-tabs, Modal with its own URL.
+- Page templates: Detail page, Form page, Live editor page. Patterns: Tabs and sub-tabs, Routed modal.
 
 ---
 
