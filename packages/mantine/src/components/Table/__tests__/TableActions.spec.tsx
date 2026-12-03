@@ -27,7 +27,7 @@ describe('Table.Actions', () => {
                         },
                     ]}
                 >
-                    <Table.Header />
+                    <Table.Toolbar />
                 </Table>
             );
         };
@@ -68,7 +68,7 @@ describe('Table.Actions', () => {
                         },
                     ]}
                 >
-                    <Table.Header />
+                    <Table.Toolbar />
                 </Table>
             );
         };
@@ -103,7 +103,7 @@ describe('Table.Actions', () => {
                         },
                     ]}
                 >
-                    <Table.Header />
+                    <Table.Toolbar />
                 </Table>
             );
         };
@@ -115,7 +115,7 @@ describe('Table.Actions', () => {
         expect(screen.queryByRole('button', {name: 'Eat vegetable'})).not.toBeInTheDocument();
     });
 
-    it('does not display the action in the header when the header showActions prop is false', async () => {
+    it('does not display the action in the toolbar when the toolbar showActions prop is false', async () => {
         const user = userEvent.setup();
         const Fixture = () => {
             const store = useTable<RowData>();
@@ -131,7 +131,7 @@ describe('Table.Actions', () => {
                         },
                     ]}
                 >
-                    <Table.Header showActions={false} />
+                    <Table.Toolbar showActions={false} />
                 </Table>
             );
         };
@@ -179,7 +179,7 @@ describe('Table.Actions', () => {
                         },
                     ]}
                 >
-                    <Table.Header />
+                    <Table.Toolbar />
                 </Table>
             );
         };
@@ -213,7 +213,7 @@ describe('Table.Actions', () => {
                             },
                         ]}
                     >
-                        <Table.Header />
+                        <Table.Toolbar />
                     </Table>
                 );
             };

@@ -9,30 +9,52 @@
     border-spacing: 0;
 }
 
+.tableContainer {
+    position: relative;
+    background-color: var(--mantine-color-body);
+    overflow: clip;
+    border-radius: var(--mantine-radius-default);
+
+    &::before {
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--mantine-color-default-border);
+        border-radius: var(--mantine-radius-default);
+    }
+}
+
 .header {
     position: sticky;
-    top: 0;
+    top: var(--table-toolbar-height, 0);
     transition-property: box-shadow;
     transition-timing-function: var(--coveo-transition-function);
     transition-duration: var(--coveo-transition-duration);
     z-index: 1;
 
+    &:empty {
+        display: none;
+    }
+
+    /* Rounded header surface and border, painted behind the cells */
     &::before {
         content: '';
         position: absolute;
-        left: 0;
-        right: 0;
-        top: -1px;
-        border-top: 1px solid var(--mantine-color-default-border);
+        inset: 0;
+        z-index: -1;
+        background-color: var(--coveo-app-background);
+        border: 1px solid var(--mantine-color-default-border);
+        border-radius: var(--mantine-radius-default) var(--mantine-radius-default) 0 0;
     }
 
+    /* Square page-colored backdrop hiding rows that scroll behind the rounded corners while sticking */
     &::after {
         content: '';
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        border-bottom: 1px solid var(--mantine-color-default-border);
+        inset: 0;
+        z-index: -2;
+        background-color: var(--coveo-app-background);
     }
 }
 
@@ -90,52 +112,55 @@
     color: var(--mantine-color-dimmed);
 }
 
-/* Table.Header */
-.headerRoot {
-    border-bottom: 1px solid var(--mantine-color-default-border);
+/* Table.Toolbar */
+.toolbarRoot {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-sm);
     background-color: var(--coveo-app-background);
-    padding: var(--mantine-spacing-sm) var(--mantine-spacing-xl);
-    position: relative;
+    padding: var(--mantine-spacing-sm) 0;
+    position: sticky;
+    top: 0;
+    z-index: 2;
     min-height: 70px;
 }
 
-.headerGridInner {
-    flex-direction: row-reverse;
+/* Table.Filter is always on the left */
+.toolbarFilter {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
 }
 
-.headerCol {
+/* Every other toolbar child is on the right */
+.toolbarControls {
     display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--mantine-spacing-xs);
 }
 
 .th {
-    padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+    padding: var(--mantine-spacing-xs);
     vertical-align: middle;
     white-space: nowrap;
     text-align: left;
+    height: 36px;
     color: var(--mantine-color-text);
-    height: var(--mantine-spacing-xl);
     font-weight: var(--coveo-fw-bold);
     font-size: var(--mantine-font-size-sm);
 
-    &:first-of-type {
-        padding-left: var(--mantine-spacing-xl);
-    }
-
-    &:last-of-type {
-        padding-right: var(--mantine-spacing-xl);
-    }
-
-    background-color: var(--coveo-app-background);
-
     &[data-control='true'] {
         @mixin hover {
-            background-color: var(--mantine-color-default-hover);
+            background-color: var(--mantine-color-gray-light-hover);
         }
     }
 }
 
 .lastUpdatedLabel {
-    color: var(--mantine-color-text);
+    color: var(--mantine-color-dimmed);
 }
 
 /* Table.Predicate */
@@ -146,4 +171,81 @@
 /* Table.ColumnsSelector */
 .columnSelector {
     max-width: 100%;
+}
+
+/* Table.Footer */
+.footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+        'range center end'
+        'updated center end';
+    align-items: center;
+    gap: var(--mantine-spacing-xxs) var(--mantine-spacing-md);
+    padding: var(--mantine-spacing-sm);
+
+    /* Rounded footer surface and border, overlapping the last row's border so it isn't doubled */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -1px 0 0;
+        z-index: -1;
+        background-color: var(--mantine-color-default);
+        border: 1px solid var(--mantine-color-default-border);
+        border-radius: 0 0 var(--mantine-radius-default) var(--mantine-radius-default);
+    }
+
+    /* Square page-colored backdrop hiding rows that scroll behind the rounded corners while sticking */
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-color: var(--coveo-app-background);
+    }
+
+    /* Hide the footer when its controls render nothing (e.g. a single page) */
+    &:empty {
+        display: none;
+    }
+
+    /* Results range stacks above the last update; either one alone takes the full height */
+    & > .resultsRange {
+        grid-area: range;
+        align-self: end;
+    }
+
+    & > .lastUpdatedRoot {
+        grid-area: updated;
+        align-self: start;
+    }
+
+    &:not(:has(> .lastUpdatedRoot)) > .resultsRange,
+    &:not(:has(> .resultsRange)) > .lastUpdatedRoot {
+        grid-row: 1 / -1;
+        align-self: center;
+    }
+
+    & > .pagination {
+        grid-area: center;
+    }
+
+    & > .perPage {
+        grid-area: end;
+        justify-self: end;
+    }
+}
+
+/* Table.ResultsRange */
+.resultsRange {
+    font-weight: var(--coveo-fw-bold);
+}
+
+/* Table.PerPage */
+.perPageLabel {
+    font-weight: var(--coveo-fw-bold);
+    white-space: nowrap;
 }

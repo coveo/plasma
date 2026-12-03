@@ -16,6 +16,9 @@ export * from '@tanstack/table-core';
 // Accordion
 export {Accordion} from './components/Accordion/Accordion.js';
 
+// ActionBar
+export * from './components/ActionBar/ActionBar.js';
+
 // Action Icon - override Mantine ActionIcon
 export {ActionIcon, type ActionIconProps} from './components/ActionIcon/ActionIcon.js';
 
@@ -437,11 +440,6 @@ export {
 } from './components/Table/table-filter/TableFilter.js';
 export {type TableFooterProps} from './components/Table/table-footer/TableFooter.js';
 export {
-    type TableHeaderFactory,
-    type TableHeaderProps,
-    type TableHeaderStylesNames,
-} from './components/Table/table-header/TableHeader.js';
-export {
     type TableLastUpdatedFactory,
     type TableLastUpdatedProps,
     type TableLastUpdatedStylesNames,
@@ -455,17 +453,17 @@ export {
     type TablePredicateStylesNames,
 } from './components/Table/table-predicate/TablePredicate.js';
 export {
+    type TableResultsRange,
+    type TableResultsRangeFactory,
+    type TableResultsRangeProps,
+    type TableResultsRangeStylesNames,
+} from './components/Table/table-results-range/TableResultsRange.js';
+export {
     type TableToolbarFactory,
     type TableToolbarProps,
     type TableToolbarStylesNames,
 } from './components/Table/table-toolbar/TableToolbar.js';
-export {
-    Table,
-    TableComponentsOrder,
-    type PlasmaTableFactory,
-    type TableFactory,
-    type TableStylesNames,
-} from './components/Table/Table.js';
+export {Table, type PlasmaTableFactory, type TableFactory, type TableStylesNames} from './components/Table/Table.js';
 export {
     type TableAction,
     type TableLayout,
