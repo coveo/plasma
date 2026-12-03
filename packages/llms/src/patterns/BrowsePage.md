@@ -20,9 +20,9 @@ The user searches records the platform produces, such as indexed items, log line
 
 ## Interaction patterns
 
-| Interaction pattern    | On this page                                                        |
-| ---------------------- | ------------------------------------------------------------------- |
-| Modal with its own URL | The user opens a quick read of one result over the list of results. |
+| Interaction pattern | On this page                                                        |
+| ------------------- | ------------------------------------------------------------------- |
+| Routed modal        | The user opens a quick read of one result over the list of results. |
 
 ## Common anti-patterns
 
@@ -33,7 +33,7 @@ The user searches records the platform produces, such as indexed items, log line
 ## Related
 
 - Components: `Facet`, `Table`, `Pagination`.
-- Page templates: Lookup page, List page. Patterns: Modal with its own URL.
+- Page templates: Lookup page, List page. Patterns: Routed modal.
 
 ---
 
