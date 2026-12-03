@@ -47,7 +47,7 @@ Where a phase lists several page templates, this is when to use each one.
 
 ## Parts of Manage
 
-Managing an end-user interface and tuning it are done from the same place: the end-user interface's own page, or pages one step away from it. That is why they are one phase. The phase has seven parts, and every end-user interface has Change settings and Remove.
+Managing an end-user interface and tuning it are done from the same place: the end-user interface's own page, or pages one step away from it. That is why they are one phase. The phase has seven parts, and not every end-user interface has all of them.
 
 | Part                     | What it is for                                                                                                                                                                                                             |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
