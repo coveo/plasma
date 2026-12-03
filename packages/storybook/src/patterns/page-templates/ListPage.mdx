@@ -2,11 +2,11 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {ActionIcon, Box, Button, Group, Header, InfoToken} from '@coveord/plasma-mantine';
 import {IconChevronDown, IconHistory} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, line, SchematicTable, Wireframe, WireframeCaption, wireframeHeaderStyles} from '../Wireframe';
+import {Bar, line, SchematicTable, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const ListPageDemo = () => (
     <Wireframe label="List page: side navigation, title with description, an activity button and an Add button, a filter, a table with one selected row and its actions, and pagination.">
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+        <Header description={<Bar w={160} h={6} />}>
             <Group gap={6} component="span">
                 Title
                 <InfoToken.Question />
