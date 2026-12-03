@@ -26,7 +26,7 @@ Signs that something is a resource: there can be several of it, each has a name 
 
 - **The thing exists once per organization and has no list** (organization name, single sign-on): it is an organization setting, not a resource, so there is nothing to browse or create.
 - **The resource is an end-user interface**, such as a query pipeline or a search page, with rules under it: use [Manage end-user interfaces]({{BASE_URL}}/llms/patterns/ManageEndUserInterfaces.md). It covers the end-user interface from end to end, from listing and creating it to deleting it, as well as the rules under it.
-- **The page only shows numbers or logs and nothing can be created**: the user monitors or investigates instead of managing. To look into one item, query or log entry, use Troubleshooting. Reports are resources in the documentation, but reading one is monitoring.
+- **The page only shows numbers or logs and nothing can be created**: the user monitors or investigates instead of managing. To look into one item, query or log entry, use [Troubleshooting]({{BASE_URL}}/llms/patterns/Troubleshooting.md). Reports are resources in the documentation, but reading one is monitoring.
 
 ## How it unfolds
 

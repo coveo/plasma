@@ -1,7 +1,7 @@
-import {Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
-import {IconArrowRight, IconChevronDown} from '@coveord/plasma-react-icons';
+import {Anchor, Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
+import {IconArrowRight, IconChevronDown, IconSearch} from '@coveord/plasma-react-icons';
 import type {ReactNode} from 'react';
-import {EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
+import {Bar, EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
 
 /**
  * The drawing on an experience page: its phases side by side, each as a small frame of the page template it uses, with
@@ -94,10 +94,43 @@ export const DetailFrame = ({label, tabs = ['Tab', 'Tab', 'Tab'], withActions = 
     </Wireframe>
 );
 
+/** A Lookup page: no page header; an explanation of the ID with a help link and the ID input, an illustration beside it. */
+export const LookupFrame = ({label}: {label: string}) => (
+    <Wireframe withCanvas={false} label={label}>
+        <Group gap="lg" wrap="nowrap" align="center" px="6%" style={{flex: 1}}>
+            <Stack gap="sm" style={{flex: 3, minWidth: 0}}>
+                <Text size="sm" fw={500}>
+                    Title
+                </Text>
+                <Stack gap={6}>
+                    <Bar w="95%" h={6} />
+                    <Bar w="80%" h={6} />
+                    <Bar w="60%" h={6} />
+                </Stack>
+                <Anchor href="#" fz="xs" onClick={(event) => event.preventDefault()}>
+                    Learn more
+                </Anchor>
+                <Group gap="xs" wrap="nowrap">
+                    <Box h={28} style={{flex: 1, border: `1px solid ${line}`, borderRadius: 4}} />
+                    <Button.Primary size="xs">Inspect</Button.Primary>
+                </Group>
+            </Stack>
+            <Box
+                display="flex"
+                c="var(--mantine-primary-color-filled)"
+                bg="var(--mantine-primary-color-light)"
+                style={{flex: 2, aspectRatio: '1', borderRadius: 8, alignItems: 'center', justifyContent: 'center'}}
+            >
+                <IconSearch size={40} aria-hidden />
+            </Box>
+        </Group>
+    </Wireframe>
+);
+
 export interface Phase {
     /** The phase, numbered: "1. Browse". */
     name: string;
-    /** A `ListFrame`, `FormFrame` or `DetailFrame`. */
+    /** A frame of the page template the phase starts on, such as `ListFrame`. */
     frame: ReactNode;
     /** One sentence on what the user does in this phase. */
     text: string;
