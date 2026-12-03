@@ -11,7 +11,7 @@ The user gives one identifier, such as a search ID or a conversation ID, to open
 
 ## When to use
 
-- The user has one identifier, such as a search ID or a conversation ID, and wants to know what happened.
+- The user has a unique identifier, such as a search ID or a conversation ID, and wants to understand what happened.
 
 ## When not to use
 
@@ -19,10 +19,10 @@ The user gives one identifier, such as a search ID or a conversation ID, to open
 
 ## After the lookup
 
-The result is not part of this page template. The two lookup tools show it differently: the Conversation Inspector opens a separate page with a table of turns and a setup card, and the Relevance Inspector stays on the same page with the execution steps beside the results. Two rules hold in both:
+The result is not part of this page template. It can open on a separate page or stay on the same page beside the landing. Either way:
 
 - The result has the identifier in its URL, so it can be reloaded and shared.
-- The result offers a way back to the landing: a breadcrumb in the Conversation Inspector, an "Inspect new query" button in the Relevance Inspector.
+- The result offers a way back to the landing, such as a breadcrumb or a button.
 
 ## Common anti-patterns
 
