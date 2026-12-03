@@ -26,13 +26,13 @@ It can hold breadcrumbs, a description, a documentation link, and right-aligned 
 
 ## Best practices
 
+- Never add an `onClick` handler to the `Header.Breadcrumbs` container; only the anchors are clickable.
 - Use the `primary` variant for page headers and the `secondary` variant for lower-level sections.
 - Use the `secondary` variant, with `Header.Right` for the actions, as the header of a `Card` that has a description or actions.
-- Place only page-level actions in `Header.Right` and limit them to the most relevant commands. Never fill the header with competing actions.
+- Place only page-level actions in the `Header.Right` of a `primary` header, and limit them to the most relevant commands. Never fill the header with competing actions.
 - Use `Header.Breadcrumbs` to show hierarchy, with a link for each ancestor page. Leave the current page out of the trail; the header title already shows it.
 - With one ancestor, set `single` on `Header.BreadcrumbAnchor` to show the back arrow; it isn't added automatically.
 - Make every breadcrumb item a `Header.BreadcrumbAnchor`. Never use `Header.BreadcrumbText`, which is deprecated.
-- Never add an `onClick` handler to the `Header.Breadcrumbs` container; only the anchors are clickable.
 - Link to relevant external help through `Header.DocAnchor` on the `primary` variant. It opens the documentation, not the current page.
 
 ## Content guidelines

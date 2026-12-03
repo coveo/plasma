@@ -29,9 +29,9 @@ The default card is a static container. The hover variant signals that the entir
 ## Best practices
 
 - Always use `variant="hover"` only when the whole card is a click target, such as a results tile that navigates or toggles a selection, and the default variant for static content.
-- Never use `variant="hover"` without an `onClick` handler, because the pointer cursor implies an interaction.
+- Never use `variant="hover"` without an `onClick` handler. The pointer cursor implies an interaction that isn't there.
 - Never include buttons or links in a card with `variant="hover"`, because clicks on them also trigger the card's `onClick`: use the default variant with a `Button` for each action.
-- Never nest a `Card` inside another `Card`, and use layout primitives such as `Stack` instead.
+- Never nest a `Card` inside another `Card`. Flatten the hierarchy or use layout primitives instead.
 - Give selectable cards an appropriate role, such as `role="radio"` within a `role="radiogroup"` or `role="option"`, and `aria-selected` so assistive technology announces their state.
 - Communicate a disabled state with `aria-disabled="true"`, not only with visual styling.
 - Use a border and no shadow for a static card, and a shadow only for a card with `variant="hover"`, because the shadow signals that the whole card is clickable.
@@ -51,14 +51,12 @@ The default card is a static container. The hover variant signals that the entir
 ## Variants
 
 - **`undefined`** (default) — static bordered surface with no hover behaviour. Use for informational containers.
-- **`hover`** — adds a box-shadow on hover, a selection border when `data-selected` is set, and pointer-cursor. Use for clickable tiles.
+- **`hover`** — adds a box-shadow on hover and pointer-cursor. Use for clickable tiles.
 
 ## States
 
-Relevant to `variant="hover"` only:
-
 - **Normal** — the theme's `xs` shadow.
-- **Hover** — elevated box-shadow signals interactivity.
+- **Hover** — with `variant="hover"`, elevated box-shadow signals interactivity.
 - **Selected** — primary-colour border communicates active selection.
 - **Disabled** — pointer events removed; visually inert.
 
@@ -78,10 +76,6 @@ Relevant to `variant="hover"` only:
 **`variant`** `'hover' | undefined` · optional · default: `undefined` — When set to `'hover'`, the card gains hover shadow and supports selected/disabled data attributes.
 
 **`mod`** `{selected?: boolean; disabled?: boolean}` · optional — Data attributes used to apply selection border (`data-selected`) and disable pointer events (`data-disabled`). Only meaningful when `variant="hover"`.
-
-## Sub-components
-
-- `Card.Section` — full-bleed area that overrides the card's padding; set `inheritPadding` to keep it.
 
 ## Usage
 
