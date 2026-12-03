@@ -6,21 +6,22 @@ Administration Console screen, not a realistic one.
 
 ## Look
 
-| Aspect      | Rule                                                                                                                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Style       | Schematic. Chrome and content are gray placeholder bars, not real data.                                                                                                                                                        |
-| Components  | Only what the pattern is about is a real Plasma component (for example `Header`, `Tabs`, `Button`), clickable.                                                                                                                 |
-| Labels      | Generic: "Title", "Tab", "Sub-tab", "Section title", "Action", "Add". No product data.                                                                                                                                         |
-| Interaction | Only what the pattern itself does: tabs switch, a modal opens and closes, steps advance. No extra controls (sliders, toggles) added just to animate the drawing: they add visual noise.                                        |
-| Size        | Frame `maw={560}`, `aspectRatio: '4 / 3'`, centered on a dotted background.                                                                                                                                                    |
-| Type        | Small and quiet. The page title is `sm` at weight 500, never bold (`styles={wireframeHeaderStyles}` on `Header variant="secondary"`). Tabs `fz="xs"`, buttons `size="xs"`, section and group titles `Text size="xs" fw={500}`. |
-| Actions     | The page's primary action, in the `Header`, is `Button.Primary`. Actions deeper in the content are `Button.Secondary`.                                                                                                         |
-| A11y        | The frame has `role="img"` and an `aria-label` that describes the drawing in one sentence.                                                                                                                                     |
+| Aspect      | Rule                                                                                                                                                                                                                                                                             |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Style       | Schematic. Chrome and content are gray placeholder bars, not real data.                                                                                                                                                                                                          |
+| Components  | Only what the pattern is about is a real Plasma component (for example `Header`, `Tabs`, `Button`), clickable.                                                                                                                                                                   |
+| Labels      | Generic: "Title", "Tab", "Sub-tab", "Section title", "Action", "Add". No product data.                                                                                                                                                                                           |
+| Interaction | Only what the pattern itself does: tabs switch, a modal opens and closes, steps advance. No extra controls (sliders, toggles) added just to animate the drawing: they add visual noise.                                                                                          |
+| Size        | Frame `maw={560}`, `aspectRatio: '4 / 3'`, centered on a dotted background.                                                                                                                                                                                                      |
+| Type        | Small and quiet: `WireframeTheme` scales the wireframe down (`scale: 0.85`, smaller font sizes) and gives the `Header` a quiet title, weight 500, never bold. Use the default `Header`. Tabs `fz="xs"`, buttons `size="xs"`, section and group titles `Text size="xs" fw={500}`. |
+| Actions     | The page's primary action, in the `Header`, is `Button.Primary`. Actions deeper in the content are `Button.Secondary`.                                                                                                                                                           |
+| A11y        | The frame has `role="img"` and an `aria-label` that describes the drawing in one sentence.                                                                                                                                                                                       |
 
 ## Colors
 
-The wireframe follows the theme picked in the Storybook toolbar, light or dark, like the rest of the docs page. Use the
-theme's variables, never a hard-coded palette, so the drawing changes with it:
+`Wireframe` draws in `WireframeTheme`, which takes the primary color picked in the Storybook toolbar (teal, blue, violet…)
+and the docs color scheme, light or dark. Use the theme's variables, never a hard-coded palette, so the drawing changes
+with them:
 
 | Element                        | Variable                                                                                    |
 | ------------------------------ | ------------------------------------------------------------------------------------------- |
@@ -34,18 +35,19 @@ theme's variables, never a hard-coded palette, so the drawing changes with it:
 ## Building blocks
 
 The blocks live in `packages/storybook/src/patterns/Wireframe.tsx`. Import them from there (`'../Wireframe'` in a
-group folder) instead of declaring them in the page; when a second page needs a new block, add it to that file.
+group folder) instead of declaring them in the page; when a second page needs a new block, add it to that file. Their
+styles live in `Wireframe.module.css`: put new ones there, not in inline `style` objects.
 
-| Export                         | What it draws                                                                                      |
-| ------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `Wireframe`                    | The frame: dotted background, a 4:3 screen with the sidebar, the top bar and a padded content area |
-| `WireframeCaption`             | The caption under the frame                                                                        |
-| `wireframeHeaderStyles`        | The quiet page title for `Header variant="secondary"`                                              |
-| `line`, `Bar`                  | The border color, and a placeholder bar for text or content                                        |
-| `SchematicSideBar`             | The navy side navigation with one highlighted item                                                 |
-| `SchematicTable`               | A table as rows of bars, with `rowCount` and an optional `selected` row                            |
-| `SchematicField`               | A form field: a label bar over an input                                                            |
-| `ReadOnlyCard`, `EditableCard` | A titled group of read-only values or of fields                                                    |
+| Export                         | What it draws                                                                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `Wireframe`                    | The frame: dotted background, a 4:3 screen with the sidebar, the top bar and a padded content area                               |
+| `WireframeCaption`             | The caption under the frame                                                                                                      |
+| `WireframeTheme`               | The smaller theme with the toolbar's primary color. `Wireframe` applies it; use it directly only for a drawing without the frame |
+| `line`, `Bar`                  | The border color, and a placeholder bar for text or content                                                                      |
+| `SchematicSideBar`             | The navy side navigation with one highlighted item                                                                               |
+| `SchematicTable`               | A table as rows of bars, with `rowCount` and an optional `selected` row                                                          |
+| `SchematicField`               | A form field: a label bar over an input                                                                                          |
+| `ReadOnlyCard`, `EditableCard` | A titled group of read-only values or of fields                                                                                  |
 
 `Wireframe` props: `label` (required, the `aria-label`), `withSideBar` and `withTopBar` (default `true`), `footer`
 (for a sticky footer at the bottom of the frame), and `bare` (renders the children without the padded content area).
@@ -53,7 +55,7 @@ group folder) instead of declaring them in the page; when a second page needs a 
 ## Page header inside the frame
 
 ```jsx
-<Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+<Header description={<Bar w={160} h={6} />}>
     <Group gap={6} component="span">
         Title
         <InfoToken.Question />
