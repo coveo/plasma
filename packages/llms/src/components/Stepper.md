@@ -92,10 +92,8 @@ function Example() {
                 <Stepper.Completed>All done! Check your inbox.</Stepper.Completed>
             </Stepper>
             <Group justify="center" mt="xl">
-                <Button variant="default" onClick={prev}>
-                    Back
-                </Button>
-                <Button onClick={next}>Next step</Button>
+                {active > 0 && <Button.Secondary onClick={prev}>Previous</Button.Secondary>}
+                {active < 3 && <Button.Primary onClick={next}>Next</Button.Primary>}
             </Group>
         </>
     );
