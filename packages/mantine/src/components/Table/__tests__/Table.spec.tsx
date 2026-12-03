@@ -6,6 +6,7 @@ import {useState} from 'react';
 import {Modal} from '../../Modal/Modal.js';
 import {Table} from '../Table.js';
 import {TableLayout} from '../Table.types.js';
+import {useTableContext} from '../TableContext.js';
 import {useTable} from '../use-table.js';
 
 type RowData = {id: string; firstName: string; lastName?: string};
@@ -79,6 +80,53 @@ describe('Table', () => {
             expect(screen.getByTestId('table-footer')).toBeVisible();
             expect(screen.getByTestId('filtered-empty-state')).toBeVisible();
             expect(screen.queryByTestId('empty-state')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('density', () => {
+        it('uses the normal density by default', () => {
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table store={store} data={[{id: '1', firstName: 'Ash'}]} columns={columns} data-testid="root" />
+                );
+            };
+            render(<Fixture />);
+            expect(screen.getByTestId('root')).toHaveAttribute('data-density', 'normal');
+        });
+
+        it.each(['compact', 'normal', 'large'] as const)('exposes the %s density on the table root', (density) => {
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table
+                        store={store}
+                        density={density}
+                        data={[{id: '1', firstName: 'Ash'}]}
+                        columns={columns}
+                        data-testid="root"
+                    />
+                );
+            };
+            render(<Fixture />);
+            expect(screen.getByTestId('root')).toHaveAttribute('data-density', density);
+        });
+
+        it('shares its density with the cells it renders', () => {
+            const DensityProbe = () => <span>density: {useTableContext().density}</span>;
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table
+                        store={store}
+                        density="compact"
+                        data={[{id: '1', firstName: 'Ash'}]}
+                        columns={[columnHelper.display({id: 'probe', cell: () => <DensityProbe />})]}
+                    />
+                );
+            };
+            render(<Fixture />);
+            expect(screen.getByText('density: compact')).toBeVisible();
         });
     });
 
