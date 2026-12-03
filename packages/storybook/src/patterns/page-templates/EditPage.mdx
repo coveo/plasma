@@ -2,7 +2,7 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Box, Button, Group, Header, InfoToken, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconChevronDown} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, EditableCard, Wireframe, WireframeCaption, wireframeHeaderStyles} from '../Wireframe';
+import {Bar, EditableCard, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const UnsavedDot = () => (
     <Box w={6} h={6} bg="var(--mantine-color-warning-6)" style={{borderRadius: '50%'}} aria-label="Unsaved changes" />
@@ -20,7 +20,7 @@ export const EditPageDemo = () => (
         }
     >
         <Stack gap="sm" px="10%">
-            <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+            <Header>
                 <Header.Breadcrumbs>
                     <Header.BreadcrumbAnchor href="#" single fz="xs">
                         Breadcrumb
