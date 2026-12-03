@@ -113,9 +113,9 @@ Search only the shared packages in the top-level `components/` workspace, in thi
 
 | Tier                  | Packages                                                                       | Hint label                               |
 | --------------------- | ------------------------------------------------------------------------------ | ---------------------------------------- |
-| Shared UI             | `components/mantine`, `components/page`, `components/empty-states`             | Reuse hint                               |
+| Shared UI             | `components/design-system`, `components/empty-states`                          | Reuse hint                               |
 | Business              | `components/business-system`, `components/resource-identity`                   | Reuse with care, includes business logic |
-| Other shared packages | the remaining `components/<pkg>` (projects, navigation, conditions, charts, …) | Reuse with care, feature-oriented        |
+| Other shared packages | the remaining `components/<pkg>` (projects, navigation, conditions, fields, …) | Reuse with care, feature-oriented        |
 
 Don't search `pages/*`, `apps/*`, or `packages/*` (legacy jsadmin and v2). Together they hold thousands of feature-specific components, so matches there are mostly noise.
 
@@ -123,7 +123,7 @@ Don't search `pages/*`, `apps/*`, or `packages/*` (legacy jsadmin and v2). Toget
 
 Start with what each package says it exports, not with a folder scan:
 
-1. **Barrels:** `components/<pkg>/src/index.ts` lists each package's public components. A component that isn't exported isn't meant for reuse; don't suggest it.
+1. **Barrels:** `components/<pkg>/src/index.ts` lists each package's public components. A component that isn't exported isn't meant for reuse; don't suggest it. `components/design-system` re-exports all of `@coveo-platform/ff-components-mantine` with one `export *` line, so those names aren't listed in its barrel: read them from that package's `.d.ts` files in admin-ui's `node_modules`, and if it isn't installed, say in the report header that those components weren't compared.
 2. **READMEs:** `components/<pkg>/README.md` describes what the package and its components are for. `components/business-system/README.md` has per-component docs and admission criteria; use them to judge fit.
 3. **Stories:** a co-located `*.stories.tsx` shows intended usage and variants. Prefer components that have one.
 
@@ -139,7 +139,7 @@ Add the tier label from step 2 to every hint.
 
 ### 5. Don't suggest these
 
-- **Same-name wrappers of Plasma components** in `components/mantine`: `Anchor`, `Modal`, `EmptyState`, `Status`. Point to the Plasma component instead.
+- **Same-name wrappers of Plasma components** exported by `components/design-system`, which re-exports the components admin-ui shares (it's where admin-ui imports Mantine from). When its export has the same name as a Plasma component, point to the Plasma component instead.
 - **Customized components:** an admin-ui component that's mostly a Plasma component plus a `.module.css` overriding its look. These are discouraged, so they're never a reuse hint.
 
 ### 6. Report
