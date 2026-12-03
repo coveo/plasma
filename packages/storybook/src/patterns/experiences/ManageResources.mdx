@@ -2,19 +2,11 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconArrowRight, IconChevronDown} from '@coveord/plasma-react-icons';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {
-    EditableCard,
-    line,
-    ReadOnlyCard,
-    SchematicTable,
-    Wireframe,
-    WireframeCanvas,
-    wireframeHeaderStyles,
-} from '../Wireframe';
+import {EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
 
 export const BrowseFrame = () => (
     <Wireframe withCanvas={false} label="Browse: a List page with a title, an Add button, a filter and a table.">
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+        <Header>
             Title
             <Header.Right>
                 <Button.Primary size="xs">Add</Button.Primary>
@@ -38,7 +30,7 @@ export const CreateFrame = () => (
         }
     >
         <Stack gap="sm" px="16%">
-            <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+            <Header>
                 <Header.Breadcrumbs>
                     <Header.BreadcrumbAnchor href="#" single fz="xs">
                         Breadcrumb
@@ -56,7 +48,7 @@ export const ManageFrame = () => (
         withCanvas={false}
         label="Manage: a Detail page with a breadcrumb, the resource's name, a Manage menu, tabs and read-only groups."
     >
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+        <Header>
             <Header.Breadcrumbs>
                 <Header.BreadcrumbAnchor href="#" single fz="xs">
                     Breadcrumb
