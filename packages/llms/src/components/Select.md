@@ -52,7 +52,7 @@ Important states include:
 
 ## Interaction notes
 
-- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`, because a portaled list closes the popover on pick.
+- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`.
 
 ## Props
 

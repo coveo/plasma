@@ -24,17 +24,17 @@ description: Floating panel (popup, flyout, dropdown panel) opened by clicking a
 ## Best practices
 
 - Always open a popover from a `Button` or an `ActionIcon`, not from a `Badge` or plain text.
-- Don't include content the user needs to finish the task in a popover; use inline content or a `Modal`, because an outside click closes it and discards input.
-- Do not open another `Popover` or a `Modal` from a popover, because stacked overlays lose focus and dismissal order. Use a `Modal` in place of the popover.
+- Don't include content the user needs to finish the task in a popover, and use inline content or a `Modal` instead, because an outside click closes it and discards input.
+- Do not open another `Popover` or a `Modal` from a popover, and use a `Modal` in place of the popover, because stacked overlays lose focus and dismissal order.
 - Add a `CloseButton` when the dropdown holds inputs or buttons.
 
 # API reference
 
 ## Interaction notes
 
-- `Popover` MUST have `trapFocus` when its dropdown includes inputs or buttons, because the portaled dropdown sits outside the tab order.
+- `Popover` MUST have `trapFocus` when its dropdown includes inputs or buttons, because its portaled dropdown is out of tab order.
+- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`.
 - `Popover` SHOULD have `returnFocus` when it has `trapFocus`.
-- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`, because a portaled list closes the popover on pick.
 - `Popover` closes on Escape and on a click outside its target and dropdown.
 
 ## Props
