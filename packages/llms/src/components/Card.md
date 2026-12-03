@@ -81,6 +81,7 @@ The default card is a static container. The hover variant signals that the entir
 
 ```tsx
 import {Card, createColumnHelper, Stack, Table, Text, Title, useTable} from '@coveord/plasma-mantine';
+import {useEffect} from 'react';
 
 // Static content container
 function InfoCard() {
@@ -132,6 +133,12 @@ const columns = [columnHelper.accessor('name', {header: 'Name'}), columnHelper.a
 
 function ProjectsCard({projects}: {projects: Project[]}) {
     const store = useTable<Project>({initialState: {totalEntries: projects.length}});
+    const {setTotalEntries} = store;
+
+    // `initialState` is read once: keep the count in step when projects arrive later.
+    useEffect(() => {
+        setTotalEntries(projects.length);
+    }, [projects.length, setTotalEntries]);
 
     return (
         <Card>
