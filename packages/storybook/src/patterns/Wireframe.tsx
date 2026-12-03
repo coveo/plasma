@@ -114,7 +114,7 @@ interface WireframeProps {
     children: ReactNode;
 }
 
-/** A 4:3 frame of a product page on a dotted background, in the wireframe theme. */
+/** A 4:3 frame of a product page on a dotted background, in the theme picked in Storybook. */
 export const Wireframe = ({
     label,
     withSideBar = true,
