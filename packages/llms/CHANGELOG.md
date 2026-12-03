@@ -1,5 +1,41 @@
 # @coveord/plasma-llms
 
+## 60.6.0
+
+### Minor Changes
+
+- Add the Manage resources experience pattern [#4753](https://github.com/coveo/plasma/pull/4753)
+
+  The new `ManageResources` pattern spec describes how users browse, create, manage and delete the resources of one type. It lists the page template each phase uses, when to choose each one, and the six parts of the Manage phase.
+
+- Add the Troubleshooting experience pattern [#4755](https://github.com/coveo/plasma/pull/4755)
+
+  The new `Troubleshooting` pattern spec describes diagnostic tools, where users find one item by its ID or by narrowing a large set with filters, then read everything known about it. It lists the page template each phase uses and when to choose each one. The `ManageResources` spec now links to it.
+
+- Add the Form page template to the LLM documentation [#4740](https://github.com/coveo/plasma/pull/4740)
+
+  The Form page is where the user creates an item, or edits one that has no Detail page, with a form on a full page, in one piece or split into steps. It explains when to use a Live editor page, an Edit page or a routed modal instead, and how a form in steps behaves: the footer, what Enter does on each step, validating one step at a time, and where Cancel goes. The Detail page and the Edit page now link to it. Agents can read it at `llms/patterns/FormPage.md`, and through the `list_patterns` and `get_pattern` tools of `@coveord/plasma-mcp-server`.
+
+- Add the Edit page template to the LLM documentation [#4739](https://github.com/coveo/plasma/pull/4739)
+
+  The Edit page is the edit counterpart of the Detail page: the same tabs shown as fields, with the side navigation hidden and one footer that saves every tab. It explains when to use a Detail page, a Form page or a Live editor page instead, and which interaction patterns it uses. The Detail page now links to it. Agents can read it at `llms/patterns/EditPage.md`, and through the `list_patterns` and `get_pattern` tools of `@coveord/plasma-mcp-server`.
+
+- Add the Detail page template to the LLM documentation [#4738](https://github.com/coveo/plasma/pull/4738)
+
+  The Detail page is where the user reads one item they opened, such as a resource, an end-user interface or the detail behind a number, with tabs when its content falls into groups. It explains when to use an Edit page, a Form page or a List page instead, and which interaction patterns it uses. Agents can read it at `llms/patterns/DetailPage.md`, and through the `list_patterns` and `get_pattern` tools of `@coveord/plasma-mcp-server`.
+
+- Add the Manage end-user interfaces experience pattern [#4754](https://github.com/coveo/plasma/pull/4754)
+
+  The new `ManageEndUserInterfaces` pattern spec describes how users build, look after and tune an end-user interface, such as a query pipeline, a listing page or a search page, with rules. It lists the page template each phase uses, when to choose each one, and the six parts of the Manage phase. The `ManageResources` spec now links to it.
+
+### Patch Changes
+
+- Split every component spec into Guidelines, shared with Storybook, and an API reference [#4728](https://github.com/coveo/plasma/pull/4728)
+
+  Component guidance now has a single source. The usage guidance that each spec and its Storybook page kept separately is merged into the spec's `# Guidelines` section (Overview, When to use, When not to use, Best practices, Content guidelines), which the Storybook Docs page renders. Props, sub-components and code examples move under `# API reference`, unchanged.
+
+  In `llms-full.txt`, both sections now stay nested under their component's heading instead of `API reference` appearing as a sibling of the components.
+
 ## 60.5.0
 
 ### Minor Changes
