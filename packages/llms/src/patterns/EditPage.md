@@ -18,7 +18,7 @@ The Edit page is the edit counterpart of the [Detail page]({{BASE_URL}}/llms/pat
 ## When not to use
 
 - The user only reads the item: use the [Detail page]({{BASE_URL}}/llms/patterns/DetailPage.md).
-- The user creates an item, or changes an item that has no Detail page: use the Form page.
+- The user creates an item, or changes an item that has no Detail page: use the [Form page]({{BASE_URL}}/llms/patterns/FormPage.md).
 - The user needs to see the result change while editing: use the Live editor page.
 
 ## Interaction patterns
