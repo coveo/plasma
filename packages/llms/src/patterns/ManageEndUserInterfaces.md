@@ -1,6 +1,6 @@
 ---
 name: Manage end-user interfaces
-description: Experience pattern for an end-user interface (a query pipeline, a listing page, a search page, a recommendation slot) that the user builds, looks after and tunes with rules; its three phases, the page template each phase uses, and the six parts of Manage.
+description: Experience pattern for an end-user interface (a query pipeline, a listing page, a search page, a recommendation slot) that the user builds, looks after and tunes with rules; its three phases, the page template each phase uses, and the seven parts of Manage.
 ---
 
 # Manage end-user interfaces
@@ -20,15 +20,15 @@ This experience is about controlling what end users get through rules that belon
 
 ## How it unfolds
 
-| Phase         | What the user does                                                                                                                                                                                                                    | Page templates                                      |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| **1. Browse** | From the navigation, the user sees which end-user interfaces exist and finds the one to work on, or finds that it does not exist yet.                                                                                                 | List page                                           |
-| **2. Create** | From the list, the user creates the end-user interface, such as a product listing page, a recommendation slot or a search page. It starts with no rules.                                                                              | Form page, Live editor page                         |
-| **3. Manage** | From the end-user interface's own page, the user checks how it performs, reviews its rules by type, adds or changes rules to improve what end users get, and looks after the end-user interface itself: its settings and its history. | Detail page, Form page, Live editor page, Edit page |
+| Phase         | What the user does                                                                                                                                                                                                                                          | Page templates                                      |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| **1. Browse** | From the navigation, the user sees which end-user interfaces exist and finds the one to work on, or finds that it does not exist yet.                                                                                                                       | List page                                           |
+| **2. Create** | From the list, the user creates the end-user interface, such as a product listing page, a recommendation slot or a search page. It starts with no rules.                                                                                                    | Form page, Live editor page                         |
+| **3. Manage** | From the end-user interface's own page, the user checks how it performs, reviews its rules by type, adds or changes rules to improve what end users get, and looks after the end-user interface itself: its settings and its history, until they delete it. | Detail page, Form page, Live editor page, Edit page |
 
 The Browse phase uses the List page, not the Browse page: the Browse page is for records the platform produces, such as logs and indexed items.
 
-Manage has six parts, described under "Parts of Manage" below.
+Manage has seven parts, described under "Parts of Manage" below.
 
 ## Choosing a page template
 
@@ -47,20 +47,21 @@ Where a phase lists several page templates, this is when to use each one.
 
 ## Parts of Manage
 
-Managing an end-user interface and tuning it are done from the same place: the end-user interface's own page, or pages one step away from it. That is why they are one phase. The phase has six parts, and not every end-user interface has all six.
+Managing an end-user interface and tuning it are done from the same place: the end-user interface's own page, or pages one step away from it. That is why they are one phase. The phase has seven parts, and every end-user interface has Change settings and Remove.
 
-| Part                     | What it is for                                                                                                       |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| **Check performance**    | Seeing how one end-user interface performs over a period, to decide what to adjust.                                  |
-| **Review rules**         | Seeing which rules apply to the end-user interface, by type, with their status.                                      |
-| **Add or change a rule** | Creating a rule of one type under the end-user interface, or changing an existing one, then saving or publishing it. |
-| **Test a change**        | Trying a change on real traffic and comparing the result before keeping it. Unlike a preview, real end users see it. |
-| **Change settings**      | Changing what the end-user interface itself is: its name, its targets, its configuration.                            |
-| **Keep track**           | Seeing who changed the end-user interface and when, and moving its rules in or out.                                  |
+| Part                     | What it is for                                                                                                                                                                                                             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Check performance**    | Seeing how one end-user interface performs over a period, to decide what to adjust.                                                                                                                                        |
+| **Review rules**         | Seeing which rules apply to the end-user interface, by type, with their status.                                                                                                                                            |
+| **Add or change a rule** | Creating a rule of one type under the end-user interface, or changing an existing one, then saving or publishing it.                                                                                                       |
+| **Test a change**        | Trying a change on real traffic and comparing the result before keeping it. Unlike a preview, real end users see it.                                                                                                       |
+| **Change settings**      | Changing what the end-user interface itself is: its name, its targets, its configuration.                                                                                                                                  |
+| **Keep track**           | Seeing who changed the end-user interface and when, and moving its rules in or out.                                                                                                                                        |
+| **Remove**               | Deleting the end-user interface and the rules under it. Delete is in the actions menu of its own page or in the row's actions in the list, and the user confirms it with `Prompt.Critical`, which names what goes with it. |
 
 ## Related
 
-- Components: `Header`, `Table`, `Tabs`, `StickyFooter`.
+- Components: `Header`, `Table`, `Tabs`, `Prompt`, `StickyFooter`.
 - Experiences: Manage resources. Page templates: List page, Form page, Live editor page, Detail page, Edit page. Patterns: Tabs and sub-tabs.
 
 ---
