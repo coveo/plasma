@@ -1,0 +1,73 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {ActionIcon, Box, Button, Group, Header, InfoToken} from '@coveord/plasma-mantine';
+import {DotsSize16Px} from '@coveord/plasma-react-icons';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, Wireframe, WireframeCaption, line} from '../Wireframe';
+
+export const rows = [
+    {widths: ['28%', '18%', '14%'], canEdit: true},
+    {widths: ['22%', '20%', '12%'], canEdit: true},
+    {widths: ['30%', '14%', '16%'], canEdit: false},
+    {widths: ['24%', '18%', '10%'], canEdit: true},
+    {widths: ['26%', '16%', '14%'], canEdit: false},
+];
+
+export const HideOrDisableDemo = () => (
+    <Wireframe label="A list page whose Add action is disabled with a tooltip because a limit is reached, and whose rows show an actions menu only on the items the user can change.">
+        <Header description={<Bar w={160} h={6} />}>
+            <Group gap={6} component="span">
+                Title
+                <InfoToken.Question />
+            </Group>
+            <Header.Right>
+                <Button.Primary
+                    size="xs"
+                    disabled
+                    disabledTooltip="You've reached the limit. Delete an item to add a new one."
+                >
+                    Add
+                </Button.Primary>
+            </Header.Right>
+        </Header>
+        <Box style={{border: `1px solid ${line}`, borderRadius: 4}}>
+            {rows.map(({widths, canEdit}, i) => (
+                <Group
+                    key={i}
+                    justify="space-between"
+                    wrap="nowrap"
+                    px="sm"
+                    h={34}
+                    style={{borderTop: i === 0 ? undefined : `1px solid ${line}`}}
+                >
+                    <Group gap="5%" wrap="nowrap" style={{flex: 1}}>
+                        {widths.map((w, j) => (
+                            <Bar key={j} w={w} h={6} />
+                        ))}
+                    </Group>
+                    {canEdit && (
+                        <ActionIcon.Quaternary size="sm" aria-label="Actions">
+                            <DotsSize16Px height={14} />
+                        </ActionIcon.Quaternary>
+                    )}
+                </Group>
+            ))}
+        </Box>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Interaction patterns/Hide or disable an action" id="patterns-hide-or-disable-an-action" />
+
+# Hide or disable an action
+
+<PatternIntro of="HideOrDisableAnAction" />
+
+<Unstyled>
+    <HideOrDisableDemo />
+    <WireframeCaption>
+        {
+            "Add is disabled because a limit is reached, and its tooltip says why. Rows the user can't change have no actions menu."
+        }
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="HideOrDisableAnAction" />
