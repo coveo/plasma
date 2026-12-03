@@ -23,11 +23,12 @@ The `Tabs` let users switch between categories of the same view without leaving 
 
 ## Best practices
 
+- Never mix tab-level and page-level navigation in the same `Tabs.List`.
 - Use uncontrolled tabs with `defaultValue` unless routing or external state, such as the URL hash, must determine the active panel.
 - When the active tab is reflected in the URL, wire `value` to the router so the active tab doesn't reset on refresh.
 - Use vertical orientation when the tab list and panels belong side by side, typically in a two-column layout.
 - Keep every panel useful. Show a loading or empty state rather than an empty panel.
-- Never mix tab-level and page-level navigation in the same `Tabs.List`.
+- Use a full-bleed `Card.Section` for the tabs inside a `Card`, with each panel padded like the card.
 - Avoid nesting tab sets with the same orientation. If nesting is unavoidable, use a different orientation for the inner set, such as vertical inside horizontal.
 
 ## Content guidelines

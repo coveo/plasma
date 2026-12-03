@@ -28,37 +28,46 @@ The default card is a static container. The hover variant signals that the entir
 
 ## Best practices
 
-- Use the default variant for static content and `variant="hover"` only when the entire card is a clickable target, such as a results tile that navigates or toggles a selection.
+- Always use `variant="hover"` only when the whole card is a click target, such as a results tile that navigates or toggles a selection, and the default variant for static content.
 - Never use `variant="hover"` without an `onClick` handler. The pointer cursor implies an interaction that isn't there.
-- Manage the selected and disabled states yourself and pass them through `mod`, such as `mod={{selected: true}}`. Never pass `selected` or `disabled` as top-level props.
-- Give interactive cards keyboard support so users can activate them with Enter or Space. Add `tabIndex={0}` and an `onKeyDown` handler alongside `onClick` if needed.
+- Never include buttons or links in a card with `variant="hover"`, because clicks on them also trigger the card's `onClick`: use the default variant with a `Button` for each action.
+- Never nest a `Card` inside another `Card`. Flatten the hierarchy or use layout primitives instead.
 - Give selectable cards an appropriate role, such as `role="radio"` within a `role="radiogroup"` or `role="option"`, and `aria-selected` so assistive technology announces their state.
 - Communicate a disabled state with `aria-disabled="true"`, not only with visual styling.
-- Avoid nested interactive controls, such as buttons or links, in a hover card. Clicks on inner elements also trigger the card's `onClick` unless you manage the events carefully.
-- Never nest a `Card` inside another `Card`. Flatten the hierarchy or use layout primitives instead.
+- Use a border and no shadow for a static card, and a shadow only for a card with `variant="hover"`, because the shadow signals that the whole card is clickable.
+- Use a `Header` with `variant="secondary"` when the card has a description or actions, with `Header.Right` for those actions, and a `Title` when it has only a title.
+- Use the order title, supporting content, metadata, actions for the content.
+- Use a `Stack` with `gap="sm"` between groups and `gap="xs"` within a group, not margins on each element.
 
 ## Content guidelines
 
 - Keep each card focused on one subject, and never mix unrelated content in one card.
 - Use the same content structure across cards in a collection, with the same types of information in the same positions.
 - Keep content concise enough to identify the item at a glance.
-- Limit each card to one or two actions. If you need more, reconsider the layout.
+- Give each card at most 2 actions, and put any more in a `Menu`.
 
 # API reference
 
 ## Variants
 
 - **`undefined`** (default) — static bordered surface with no hover behaviour. Use for informational containers.
-- **`hover`** — adds a box-shadow on hover, a selection border when `data-selected` is set, and pointer-cursor. Use for clickable tiles.
+- **`hover`** — adds a box-shadow on hover and pointer-cursor. Use for clickable tiles.
 
 ## States
 
-Relevant to `variant="hover"` only:
-
-- **Normal** — no shadow.
-- **Hover** — elevated box-shadow signals interactivity.
+- **Normal** — the theme's `xs` shadow.
+- **Hover** — with `variant="hover"`, elevated box-shadow signals interactivity.
 - **Selected** — primary-colour border communicates active selection.
 - **Disabled** — pointer events removed; visually inert.
+
+## Interaction notes
+
+- `Card` MUST be activated by Enter or Space when it is interactive, with `tabIndex={0}` and an `onKeyDown` handler.
+- `Card` MUST use the `mod` prop for `selected` and `disabled`, such as `mod={{selected: true}}`, rather than top-level props.
+- `Card` MUST use `Card.Section` to embed a `Table`, because the table then runs edge to edge.
+- `Card.Section` SHOULD hold full-bleed content such as media, tables and dividers, because it defaults to overriding the `Card` padding.
+- `Card.Section` SHOULD use `inheritPadding` when it creates sections of text within the `Card`.
+- `Card` SHOULD have its `Tabs` in a full-bleed `Card.Section`, with each panel padded like the card.
 
 ## Props
 
@@ -71,7 +80,8 @@ Relevant to `variant="hover"` only:
 ## Usage
 
 ```tsx
-import {Card, Text} from '@coveord/plasma-mantine';
+import {Card, createColumnHelper, Stack, Table, Text, Title, useTable} from '@coveord/plasma-mantine';
+import {useEffect} from 'react';
 
 // Static content container
 function InfoCard() {
@@ -82,11 +92,62 @@ function InfoCard() {
     );
 }
 
-// Disabled tile
-function DisabledTile() {
+// Clickable tile: the whole card opens the result, by mouse or keyboard
+type ResultTileProps = {title: string; summary: string; disabled?: boolean; onOpen: () => void};
+
+function ResultTile({title, summary, disabled = false, onOpen}: ResultTileProps) {
+    const open = () => {
+        if (!disabled) {
+            onOpen();
+        }
+    };
+
     return (
-        <Card variant="hover" mod={{disabled: true}}>
-            <Text>This option is unavailable.</Text>
+        <Card
+            variant="hover"
+            mod={{disabled}}
+            role="button"
+            tabIndex={disabled ? -1 : 0}
+            aria-disabled={disabled}
+            onClick={open}
+            onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    open();
+                }
+            }}
+        >
+            <Stack gap="xs">
+                <Title order={4}>{title}</Title>
+                <Text>{summary}</Text>
+            </Stack>
+        </Card>
+    );
+}
+
+// Table in a card: a full-bleed Card.Section runs it edge to edge
+type Project = {id: string; name: string; owner: string};
+
+const columnHelper = createColumnHelper<Project>();
+const columns = [columnHelper.accessor('name', {header: 'Name'}), columnHelper.accessor('owner', {header: 'Owner'})];
+
+function ProjectsCard({projects}: {projects: Project[]}) {
+    const store = useTable<Project>({initialState: {totalEntries: projects.length}});
+    const {setTotalEntries} = store;
+
+    // `initialState` is read once: keep the count in step when projects arrive later.
+    useEffect(() => {
+        setTotalEntries(projects.length);
+    }, [projects.length, setTotalEntries]);
+
+    return (
+        <Card>
+            <Card.Section inheritPadding py="sm">
+                <Title order={4}>Projects</Title>
+            </Card.Section>
+            <Card.Section>
+                <Table<Project> store={store} columns={columns} data={projects} getRowId={({id}) => id} />
+            </Card.Section>
         </Card>
     );
 }
