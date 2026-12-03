@@ -77,7 +77,7 @@ const preview: Preview = {
                         'Experiences',
                         'Page templates',
                         'Interaction patterns',
-                        ['Navigate with links'],
+                        ['Navigate with links', 'Hide or disable an action'],
                     ],
                     'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
