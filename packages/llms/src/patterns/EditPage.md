@@ -12,7 +12,7 @@ The Edit page is the edit counterpart of the [Detail page]({{BASE_URL}}/llms/pat
 ## When to use
 
 - The user changes an item that has a [Detail page]({{BASE_URL}}/llms/patterns/DetailPage.md).
-- The user chooses Edit in the actions menu, changes fields in one or several tabs, and saves once.
+- The user clicks Edit on the Detail page, changes fields in one or several tabs, and saves once.
 - Tabs are optional and follow the Detail page.
 
 ## When not to use
