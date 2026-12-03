@@ -54,7 +54,7 @@ relevance). Then, in this order, keeping the sections that apply:
 4. `## Rules`: bold lead-ins with plain advice (**Sub-tabs only appear inside a tab.**), using "Always" or "Never"
    for a firm rule. No RFC 2119 keywords (MUST, SHOULD), as in the component guidelines.
 5. `## Common anti-patterns`: restate rules as concrete mistakes. Do not add new rules here.
-6. `## Examples`: one `tsx` block importing only from `@coveord/plasma-mantine` and `@coveord/plasma-react-icons`.
+6. `## Examples`: one `tsx` block importing only from `@coveord/plasma-mantine` and `@coveord/plasma-react-icons`. Leave the section out when the code depends on the app, such as its router: an example that differs between apps would mislead agents.
 7. `## Related`: components, then other patterns.
 8. Footer: `---`, then `[Full Plasma documentation]({{BASE_URL}}/?path=/docs/patterns-<kebab-name>--docs)`. It is for
    agents only, and the Storybook page leaves it out.
