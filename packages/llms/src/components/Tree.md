@@ -85,17 +85,15 @@ function FieldNode({node, expanded, hasChildren, elementProps, tree}: RenderTree
     const checked = tree.isNodeChecked(node.value);
     return (
         <Group gap="xs" {...elementProps}>
-            <Checkbox.Indicator
+            {/* A labelled checkbox exposes the checked and mixed state; the tree item keeps focus and Space. */}
+            <Checkbox
+                aria-label={String(node.label)}
+                tabIndex={-1}
                 checked={checked}
                 indeterminate={tree.isNodeIndeterminate(node.value)}
-                onClick={(event) => {
-                    event.stopPropagation();
-                    if (checked) {
-                        tree.uncheckNode(node.value);
-                    } else {
-                        tree.checkNode(node.value);
-                    }
-                }}
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={(event) => event.code === 'Space' && event.stopPropagation()}
+                onChange={() => (checked ? tree.uncheckNode(node.value) : tree.checkNode(node.value))}
             />
             <span>{node.label}</span>
             {hasChildren && <IconChevronDown size={16} style={{transform: expanded ? 'rotate(180deg)' : undefined}} />}
