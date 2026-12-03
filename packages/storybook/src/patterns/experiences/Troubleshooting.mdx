@@ -1,6 +1,6 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {BrowseFrame, ExperiencePhases, LookupFrame} from './ExperiencePhases';
+import {DetailFrame, ExperiencePhases, LookupFrame} from './ExperiencePhases';
 
 export const PhasesDemo = () => (
     <ExperiencePhases
@@ -15,7 +15,7 @@ export const PhasesDemo = () => (
             {
                 name: '2. Inspect',
                 frame: (
-                    <BrowseFrame label="Inspect: a Browse page with a header, facets with counts on the left, and search, results and pagination on the right." />
+                    <DetailFrame label="Inspect: a Detail page with a breadcrumb, the item's name, tabs and read-only groups." />
                 ),
                 text: 'The user reads everything known about the selected item: the steps a query went through, the turns of a conversation, the properties of an item.',
             },

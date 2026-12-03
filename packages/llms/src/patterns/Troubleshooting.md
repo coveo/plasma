@@ -7,7 +7,7 @@ description: Experience pattern for a diagnostic tool (an inspector, a content o
 
 ## Summary
 
-The user wants to know why something happened: why an item is or is not in the index, why a query returned these results, why an answer was generated, who changed a setting. They browse a large log or look up one thing by its ID and inspect it.
+The user wants to know why something happened: why an item is or is not in the index, why a query returned these results, why an answer was generated, what happened across the organization in the audit logs. They browse a large log or look up one thing by its ID and inspect it.
 
 ## When to use
 
@@ -17,7 +17,7 @@ Use this when the request is a diagnostic tool: "let admins inspect X", "show wh
 
 - The user configures the thing being inspected, such as a security identity provider: use [Manage resources]({{BASE_URL}}/llms/patterns/ManageResources.md).
 - The user watches aggregated numbers over time: that is monitoring, outside this experience.
-- The log is the change history of one resource: that is the activity modal inside [Manage resources]({{BASE_URL}}/llms/patterns/ManageResources.md).
+- The log is the change history of one resource: that is the history of changes, in the Keep track part of [Manage resources]({{BASE_URL}}/llms/patterns/ManageResources.md).
 
 ## How it unfolds
 

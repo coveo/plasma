@@ -117,50 +117,6 @@ export const LookupFrame = ({label}: {label: string}) => (
     </Wireframe>
 );
 
-/** A Browse page: a header, facets with counts on the left, and search, results and pagination on the right. */
-export const BrowseFrame = ({label}: {label: string}) => (
-    <Wireframe withCanvas={false} label={label}>
-        <Header description="Description">Title</Header>
-        <Group gap="sm" align="stretch" wrap="nowrap" style={{flex: 1, minHeight: 0}}>
-            <Stack gap="md" w="28%" style={{flex: 'none'}}>
-                {[4, 3].map((count, facet) => (
-                    <Stack key={facet} gap={8}>
-                        <Bar w="55%" h={6} c="var(--mantine-color-dimmed)" />
-                        {Array.from({length: count}, (_, i) => (
-                            <Group key={i} gap={6} wrap="nowrap">
-                                <Box
-                                    w={10}
-                                    h={10}
-                                    style={{flex: 'none', border: `1px solid ${line}`, borderRadius: 2}}
-                                />
-                                <Bar w={`${60 - i * 8}%`} h={5} />
-                                <Bar w={12} h={5} c="var(--mantine-color-dimmed)" />
-                            </Group>
-                        ))}
-                    </Stack>
-                ))}
-            </Stack>
-            <Stack gap="xs" style={{flex: 1, minWidth: 0}}>
-                <Group gap="xs" wrap="nowrap">
-                    <Box h={24} style={{flex: 1, border: `1px solid ${line}`, borderRadius: 4}} />
-                    <Box w={70} h={24} style={{border: `1px solid ${line}`, borderRadius: 4}} />
-                </Group>
-                {['70%', '55%', '65%', '50%'].map((w, i) => (
-                    <Stack key={i} gap={6} py={6} style={{borderBottom: `1px solid ${line}`}}>
-                        <Bar w={w} h={6} c="var(--mantine-primary-color-3)" />
-                        <Bar w="90%" h={5} />
-                    </Stack>
-                ))}
-                <Group gap={6} justify="flex-end" mt="auto">
-                    {[0, 1, 2].map((i) => (
-                        <Bar key={i} w={14} h={14} c={i === 0 ? 'var(--mantine-primary-color-3)' : line} />
-                    ))}
-                </Group>
-            </Stack>
-        </Group>
-    </Wireframe>
-);
-
 export interface Phase {
     /** The phase, numbered: "1. Browse". */
     name: string;
