@@ -15,7 +15,10 @@ export const PhasesDemo = () => (
             {
                 name: '2. Inspect',
                 frame: (
-                    <DetailFrame label="Inspect: a Detail page with a breadcrumb, the item's name, tabs and read-only groups." />
+                    <DetailFrame
+                        withActions={false}
+                        label="Inspect: a Detail page with a breadcrumb, the item's name, tabs and read-only groups."
+                    />
                 ),
                 text: 'The user reads everything known about the selected item: the steps a query went through, the turns of a conversation, the properties of an item.',
             },

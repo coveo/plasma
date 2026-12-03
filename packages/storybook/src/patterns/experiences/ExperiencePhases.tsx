@@ -54,15 +54,25 @@ export const FormFrame = ({label}: {label: string}) => (
     </Wireframe>
 );
 
-/** A Detail page: a breadcrumb, a title, a Manage menu, tabs and read-only groups. */
-export const DetailFrame = ({label, tabs = ['Tab', 'Tab', 'Tab']}: {label: string; tabs?: string[]}) => (
+interface DetailFrameProps {
+    label: string;
+    tabs?: string[];
+    /** Draws the Manage menu and the Edit button. Leave them out for an item the user only reads. */
+    withActions?: boolean;
+}
+
+/** A Detail page: a breadcrumb, a title, a Manage menu and an Edit button, tabs and read-only groups. */
+export const DetailFrame = ({label, tabs = ['Tab', 'Tab', 'Tab'], withActions = true}: DetailFrameProps) => (
     <Wireframe withCanvas={false} label={label}>
         <BreadcrumbTitle>
-            <Header.Right>
-                <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
-                    Manage
-                </Button.Secondary>
-            </Header.Right>
+            {withActions && (
+                <Header.Right>
+                    <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
+                        Manage
+                    </Button.Secondary>
+                    <Button.Primary size="xs">Edit</Button.Primary>
+                </Header.Right>
+            )}
         </BreadcrumbTitle>
         <Tabs defaultValue="tab-0">
             <Tabs.List>
