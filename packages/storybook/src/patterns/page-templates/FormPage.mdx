@@ -47,7 +47,7 @@ export const StepsDemo = () => {
     const last = active === steps.length - 1;
     return (
         <Wireframe
-            label="Form page with steps: no side navigation, breadcrumb and title, a stepper, the current step as a form, and a footer with Cancel, Previous and Next."
+            label="Form page with steps: no side navigation, breadcrumb and title, a stepper, the current step as a form, and a footer with Cancel, Previous from step 2, and Next."
             withSideBar={false}
             footer={
                 <StickyFooter borderTop px="md" py={8} justify="space-between">
@@ -55,13 +55,11 @@ export const StepsDemo = () => {
                         Cancel
                     </Button.Tertiary>
                     <Group gap="xs">
-                        <Button.Secondary
-                            size="xs"
-                            disabled={active === 0}
-                            onClick={() => setActive((step) => step - 1)}
-                        >
-                            Previous
-                        </Button.Secondary>
+                        {active > 0 && (
+                            <Button.Secondary size="xs" onClick={() => setActive((step) => step - 1)}>
+                                Previous
+                            </Button.Secondary>
+                        )}
                         <Button.Primary size="xs" onClick={() => setActive((step) => (last ? 0 : step + 1))}>
                             {last ? 'Add' : 'Next'}
                         </Button.Primary>
@@ -96,7 +94,8 @@ export const StepsDemo = () => {
     <WireframeCaption>With one form. The side navigation is hidden and the footer is always visible.</WireframeCaption>
     <StepsDemo />
     <WireframeCaption>
-        With steps. The footer moves the user backward and forward, and the last step holds the final action.
+        With steps. The footer moves the user backward and forward, Previous appears from step 2, and the last step holds
+        the final action.
     </WireframeCaption>
 </Unstyled>
 

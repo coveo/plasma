@@ -21,12 +21,46 @@ The user fills in a form to create or change something, on a full page with noth
 - The user changes an item that has a [Detail page]({{BASE_URL}}/llms/patterns/DetailPage.md), with its settings in tabs: use the [Edit page]({{BASE_URL}}/llms/patterns/EditPage.md).
 - It is a short operation on something the user is already looking at, such as reading its history: use a [routed modal]({{BASE_URL}}/llms/patterns/RoutedModal.md) over that page.
 
+## Steps
+
+When the form is split into steps, every step lives in one form, under one `Stepper`, with one footer.
+
+### Footer
+
+- Cancel (tertiary) on the left. Previous (secondary) and Next (primary) on the right.
+- Step 1 has no Previous button. It appears from step 2.
+- On the last step, Next becomes the final action, labeled with its verb and object, such as "Create API key". Never "Next" or "Finish".
+
+### Moving through the steps
+
+| The user                                                                | What happens                                                                                                                                                   |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clicks Next, or presses Enter in a single-line field                    | Only the current step is validated. If it's valid, the next step opens. If not, errors show in this step and focus moves to the first invalid field.           |
+| Presses Enter on the last step                                          | Same as the final action.                                                                                                                                      |
+| Presses Enter in a textarea, or while a Select or Combobox list is open | The field handles it. The form doesn't move or submit.                                                                                                         |
+| Clicks Previous, or a completed step in the `Stepper`                   | That step opens with every value kept. Nothing is validated.                                                                                                   |
+| Clicks an upcoming step in the `Stepper`                                | Nothing. Upcoming steps can't be selected.                                                                                                                     |
+| Clicks Cancel                                                           | If they entered anything, they confirm leaving with unsaved changes. Then they go back to where they came from, or to the list when there is no previous page. |
+| Completes the final action                                              | They leave the form for the item or the list, and a notification confirms the outcome.                                                                         |
+
+### Rules
+
+- You MUST validate only the current step when the user moves forward. You MUST NOT show errors on steps the user hasn't reached.
+- You MUST make Enter in a single-line field act like Next on every step but the last, and submit on the last.
+- If the final action fails because of a field on an earlier step, you MUST open the first step in error and show the error there. The `Stepper` has no error state, so the step's content shows it.
+- If the user first picks a type that changes the steps that follow, that choice MUST be step 1 of the form, not a screen before it.
+- You SHOULD keep to five steps or fewer.
+- You MAY end with a review step. It isn't required.
+
 ## Common anti-patterns
 
 - Creating an item in a modal instead of on a Form page.
 - A Form page to edit an item that has a Detail page, instead of its Edit page.
 - Steps for a form that fits in one piece, or one long form for decisions the user makes in order.
 - Hiding the form from a user who cannot edit, instead of showing it read-only.
+- Submitting the whole form when the user presses Enter on an early step, which shows errors on steps they haven't reached yet.
+- Ignoring Enter on every step but the last, so keyboard users have to tab to Next.
+- A Previous button on step 1, or a type picker before the form that step 1 goes back to.
 
 ## Related
 
