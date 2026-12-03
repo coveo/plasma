@@ -45,17 +45,19 @@ import {useState} from 'react';
 
 type Range = [string | null, string | null];
 
-// The date `daysAgo` days before today, as YYYY-MM-DD.
+// The local date `daysAgo` days before today, as YYYY-MM-DD. `toISOString` would give the UTC date.
 const day = (daysAgo: number) => {
     const date = new Date();
     date.setDate(date.getDate() - daysAgo);
-    return date.toISOString().slice(0, 10);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 };
 
-const presets: Record<string, DateRangePickerPreset> = {
+// Built on each render, so the presets follow the current date in a long-lived page.
+const getPresets = (): Record<string, DateRangePickerPreset> => ({
     today: {label: 'Today', range: [`${day(0)} 00:00:00`, `${day(0)} 23:59:59`]},
     lastWeek: {label: 'Last 7 days', range: [`${day(6)} 00:00:00`, `${day(0)} 23:59:59`]},
-};
+});
 
 // Filter a log view by a time window, with presets for recent periods.
 function LogFilter({onFilter}: {onFilter: (range: Range) => void}) {
@@ -64,7 +66,7 @@ function LogFilter({onFilter}: {onFilter: (range: Range) => void}) {
     return (
         <DateTimeRangePicker
             value={range}
-            presets={presets}
+            presets={getPresets()}
             onChange={(next) => {
                 setRange(next);
                 onFilter(next);
