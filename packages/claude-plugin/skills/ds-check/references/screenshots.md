@@ -28,8 +28,8 @@ For each component row, pick **one** representative instance (the first listed i
 1. **Open the route:** `browser_navigate` to the row's route as a real URL. Fill route params with values from the prototype's mock data (for example a real catalog ID), and add the query params the row mentions (`?tab=…`, `?fieldAccess=0`).
 2. **Find the element:** `browser_snapshot` returns the page's elements, each with a ref. Pick the instance by, in this order: a `data-*` attribute the prototype uses to label components (for example `data-pc="Field table"`), its role and accessible name, then its visible text.
 3. **Reach the state** when the element isn't visible on load: `browser_click` the button that opens a modal or a stepper step, or `browser_hover` a tooltip trigger, then take a new snapshot. Keep it to a few simple actions. If it needs more (a key-and-mouse combination, a multi-step form, special data), skip it and write _No screenshot: <why>_ in the row.
-4. **Outline it:** `browser_evaluate` on the element with `(el) => { el.scrollIntoView({block: 'center'}); el.style.outline = '2px solid #e5484d'; el.style.outlineOffset = '2px'; }`.
-5. **Capture it with some context:** `browser_take_screenshot` with `target` set to the element's **parent** (the row, field, card or section around it), so the reviewer sees where it sits. For a large element (a table, a modal), target the element itself. Set `filename` to `ds-check-reports/<run>/images/<slug>.png`, where `<run>` is the folder named in step 1 of the skill and `<slug>` is the row name in kebab-case. The path is relative to the prototype repo.
+4. **Outline it and tag its parent:** `browser_evaluate` on the element with `(el) => { el.scrollIntoView({block: 'center'}); el.style.outline = '2px solid #e5484d'; el.style.outlineOffset = '-2px'; el.parentElement.dataset.dsCheck = '<slug>'; }`, where `<slug>` is the row name in kebab-case. The outline sits just inside the element, so it isn't cut off when the screenshot targets the element itself. The snapshot has no ref for wrapper elements, so the tag is how you target the parent in the next step.
+5. **Capture it with some context:** `browser_take_screenshot` with `target` set to the parent you tagged (`[data-ds-check="<slug>"]`), so the reviewer sees where the element sits. For a large element (a table, a modal), target the element itself by its ref. Set `filename` to `ds-check-reports/<run>/images/<slug>.png`, where `<run>` is the folder named in step 1 of the skill. The path is relative to the prototype repo.
 
 ## 5. Use what you see
 
@@ -40,4 +40,4 @@ Look at each screenshot before writing the report:
 
 ## 6. Clean up
 
-Call `browser_close` and stop the dev server.
+Call `browser_close` and stop the dev server. Then delete the `.playwright-mcp/` folder the Playwright server leaves at the repo root (its page snapshots and console logs), so it doesn't end up in the designer's commits.
