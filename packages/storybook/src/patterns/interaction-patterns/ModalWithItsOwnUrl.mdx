@@ -2,13 +2,13 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Box, Button, Group, Header, InfoToken, Modal, Stack, Text} from '@coveord/plasma-mantine';
 import {useState} from 'react';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, line, SchematicField, SchematicTable, Wireframe, wireframeHeaderStyles} from '../Wireframe';
+import {Bar, line, SchematicField, SchematicTable, Wireframe} from '../Wireframe';
 
 export const ModalDemo = () => {
     const [opened, setOpened] = useState(true);
     return (
         <Wireframe label="A modal open over a list page: a title with a close button, a short form, and a footer with Cancel and Save. The list stays visible behind it.">
-            <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+            <Header description={<Bar w={160} h={6} />}>
                 <Group gap={6} component="span">
                     Title
                     <InfoToken.Question />
