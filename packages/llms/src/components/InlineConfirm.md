@@ -15,7 +15,7 @@ description: In-place confirmation (confirm inline, two-step delete) that swaps 
 
 ## When not to use
 
-- If the action is bulk or irreversible, use `Prompt`, because an inline question has no room for the consequences.
+- If the action is bulk, or its consequences need explaining, use `Prompt`, because an inline question has no room for them.
 - If the action can be undone, use a `Button` with no confirmation, because confirming undoable actions trains users to click through.
 
 ## Best practices
