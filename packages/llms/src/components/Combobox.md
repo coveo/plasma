@@ -15,11 +15,11 @@ description: Building blocks for a custom dropdown picker (combobox, listbox, se
 
 ## When not to use
 
+- When `Select` or `MultiSelect` covers the need, use that field instead, because it carries the label, error and read-only handling.
 - If the floating panel holds content that is not a list of options, use `Popover`.
 
 ## Best practices
 
-- Don't use `Combobox` when `Select` or `MultiSelect` covers the need; use `Select` or `MultiSelect`, because they carry the label, error and read-only handling.
 - Always make the dropdown at least as wide as its `Button` or `ActionIcon` target.
 - Always mark the current value with `active` on its `Combobox.Option`.
 - Add `Combobox.Search` when the options overflow the dropdown.
@@ -31,7 +31,7 @@ description: Building blocks for a custom dropdown picker (combobox, listbox, se
 ## Interaction notes
 
 - `Combobox` MUST have a `store` from `useCombobox`, because the target opens and closes the dropdown only through it.
-- `Combobox.Target` MUST have `targetType="button"` when its child is a `Button` or `ActionIcon`, because Space and Enter open the dropdown only with it.
+- `Combobox.Target` MUST have `targetType="button"` when its child is a `Button` or `ActionIcon`, because Space and Enter need it to open.
 
 ## Props
 
