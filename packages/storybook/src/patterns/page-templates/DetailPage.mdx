@@ -5,7 +5,7 @@ import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
 import {Bar, ReadOnlyCard, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const DetailPageDemo = () => (
-    <Wireframe label="Detail page with tabs: side navigation, breadcrumb, title, actions menu, three tabs, and read-only content in two groups.">
+    <Wireframe label="Detail page with tabs: side navigation, breadcrumb, title, an actions menu and an Edit button, three tabs, and read-only content in two groups.">
         <Stack gap="sm" px="6%">
             <Header>
                 <Header.Breadcrumbs>
@@ -21,6 +21,7 @@ export const DetailPageDemo = () => (
                     <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
                         Actions
                     </Button.Secondary>
+                    <Button.Primary size="xs">Edit</Button.Primary>
                 </Header.Right>
             </Header>
             <Tabs defaultValue="tab-1">
@@ -61,8 +62,8 @@ export const DetailPageDemo = () => (
 <Unstyled>
     <DetailPageDemo />
     <WireframeCaption>
-        The side navigation stays, and the actions menu holds Edit, which opens the Edit page, and the other actions.
-        Tabs are optional: leave them out when the content doesn't fall into groups.
+        The side navigation stays. Edit opens the Edit page, and the actions menu holds the other actions. Tabs are
+        optional: leave them out when the content doesn't fall into groups.
     </WireframeCaption>
 </Unstyled>
 
