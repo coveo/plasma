@@ -1,11 +1,11 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Button, Group, Header, InfoToken, Stack, Tabs, Text} from '@coveord/plasma-mantine';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, SchematicTable, Wireframe, wireframeHeaderStyles} from '../Wireframe';
+import {Bar, SchematicTable, Wireframe} from '../Wireframe';
 
 export const LayersDemo = () => (
     <Wireframe label="A page with three layers: its title, horizontal tabs, and vertical sub-tabs on the left inside the selected tab, with a list on the right.">
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description={<Bar w={160} h={6} />}>
+        <Header description={<Bar w={160} h={6} />}>
             <Group gap={6} component="span">
                 Title
                 <InfoToken.Question />
