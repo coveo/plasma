@@ -75,6 +75,7 @@ const preview: Preview = {
                         // Same order as the pattern artifact: experiences use page templates, which use interaction
                         // patterns. A group shows up once it has a page.
                         'Experiences',
+                        ['Manage resources'],
                         'Page templates',
                         ['List page', 'Detail page', 'Edit page', 'Form page'],
                         'Interaction patterns',
