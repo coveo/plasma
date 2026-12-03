@@ -12,7 +12,7 @@
     "dependencies": {
         "@coveord/plasma-mantine": "workspace:*",
         "@coveord/plasma-react-icons": "workspace:*",
-        "@figma/code-connect": "1.5.3",
+        "@figma/code-connect": "2.1.1",
         "react": "19.3.1"
     },
     "devDependencies": {
