@@ -1,0 +1,92 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {MantineTable as Table} from '@coveord/plasma-mantine';
+import {Layer, PageFooter} from '../doc-blocks/DocBlocks.js';
+
+<Meta title="Get started/How it works" id="overview-how-it-works" />
+
+# How it works
+
+How Plasma is organised, and which word means what.
+Learn whether something is a pattern, a guideline or a component.
+
+## Components
+
+**Purpose** says what kind of component it is.
+**Library origin** says where its code came from.
+
+<Unstyled>
+    <Layer term="Core component">
+        A general-purpose, product-agnostic building block — Button, Input, Dropdown, Checkbox, Modal, Tabs. These live
+        in Plasma. <em>If a component assumes Coveo data or a Coveo-specific concept, it isn't a core component.</em>
+    </Layer>
+    <Layer term="Product component">
+        A reusable solution built on top of core components that understands Coveo concepts or data — a project selector
+        connected to Coveo data, a privileges table, a source configuration module. These live in the Administration
+        Console for now.
+    </Layer>
+    <Layer term="Library origin" muted>
+        Where the component comes from: <strong>Mantine</strong>, or <strong>Plasma-specific</strong> — created for
+        Plasma rather than inherited. Most Plasma components are based on Mantine. This is what decides where the
+        documentation lives: Plasma documents what it builds, and points to Mantine for what it re-exports unchanged.
+    </Layer>
+</Unstyled>
+
+## Patterns
+
+Which kind you are looking at decides where it lives and how big a decision it settles.
+
+<Unstyled>
+    <Layer term="Experience pattern">
+        A repeatable sequence of steps that helps a user complete a larger goal, spanning multiple pages, states and
+        decisions — creating a source, configuring a source, multi-step setup.
+    </Layer>
+    <Layer term="Page pattern">
+        A reusable page-level structure and information architecture — overview pages, detail pages, settings pages,
+        dashboards, form pages. A <strong>template</strong> is the reusable page structure a page pattern is based on.
+    </Layer>
+    <Layer term="Interaction pattern">
+        A repeatable solution to a localized interface problem, combining components with behavior, content and product
+        logic — destructive-action confirmation, empty states, table filtering, inline validation.
+    </Layer>
+</Unstyled>
+
+## Where to look for what
+
+<Unstyled>
+    <Table withTableBorder withColumnBorders>
+        <Table.Thead>
+            <Table.Tr>
+                <Table.Th w="50%">You are asking</Table.Th>
+                <Table.Th>Go to</Table.Th>
+            </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+            {[
+                ['Which component do I use, and how?', 'Components', './?path=/docs/components-overview--docs'],
+                [
+                    'How do these components go together on a screen?',
+                    'Patterns',
+                    './?path=/docs/patterns-overview--docs',
+                ],
+                ['What colour, spacing or size is correct?', 'Foundations', './?path=/docs/colors--docs'],
+                ['What should this text say?', 'Content', './?path=/docs/content-about--docs'],
+                [
+                    'Who maintains this, and what happens if I ask for a change?',
+                    'Collaboration and contact',
+                    './?path=/docs/get-started-collaboration-and-contact--docs',
+                ],
+            ].map(([question, destination, href]) => (
+                <Table.Tr key={question}>
+                    <Table.Td>{question}</Table.Td>
+                    <Table.Td>
+                        <a href={href}>{destination}</a>
+                    </Table.Td>
+                </Table.Tr>
+            ))}
+        </Table.Tbody>
+    </Table>
+</Unstyled>
+
+<Unstyled>
+    <PageFooter editUrl="https://github.com/coveo/plasma/edit/master/packages/storybook/src/overview/HowItWorks.mdx" />
+</Unstyled>
