@@ -23,10 +23,10 @@ The user opens one item, such as a resource, an end-user interface or the detail
 
 ## Interaction patterns
 
-| Interaction pattern                                                        | On this page                                                                             |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Tabs and sub-tabs]({{BASE_URL}}/llms/patterns/TabsAndSubTabs.md)          | The content of the item falls into groups. A tab can hold sub-tabs.                      |
-| [Modal with its own URL]({{BASE_URL}}/llms/patterns/ModalWithItsOwnUrl.md) | A short action opens over the page, such as reading the history of the item or its JSON. |
+| Interaction pattern                                               | On this page                                                                             |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Tabs and sub-tabs]({{BASE_URL}}/llms/patterns/TabsAndSubTabs.md) | The content of the item falls into groups. A tab can hold sub-tabs.                      |
+| [Routed modal]({{BASE_URL}}/llms/patterns/RoutedModal.md)         | A short action opens over the page, such as reading the history of the item or its JSON. |
 
 ## Common anti-patterns
 
@@ -37,7 +37,7 @@ The user opens one item, such as a resource, an end-user interface or the detail
 ## Related
 
 - Components: `Header`, `Tabs`, `Menu`.
-- Page templates: List page, Edit page, Form page. Patterns: Tabs and sub-tabs, Modal with its own URL.
+- Page templates: List page, Edit page, Form page. Patterns: Tabs and sub-tabs, Routed modal.
 
 ---
 
