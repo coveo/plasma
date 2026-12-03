@@ -38,12 +38,15 @@ const TRAILING_PULL_REQUEST = / *\[#\d+\]\([^)]*\) *$/;
  *
  *       A longer explanation, indented, when the author wrote one.
  *
- * Breaking changes are written differently, by hand, and the difference matters. Each one is a
- * `####` heading with a body below it, and that body holds the migration steps as bullets — plus
- * code fences whose diff lines also open with `-`. Reading bullets inside a `### Major Changes`
- * section would therefore turn "Upgrade all `@mantine/*` packages" and stray lines of a diff into
- * entries of their own. So the two shapes are read separately: headings under Major, bullets
- * under Minor and Patch, and nothing at all inside a fence.
+ * An entry comes in one of two shapes, and `.changeset/changelog.cjs` picks between them by
+ * whether the changeset body carries headings — not by the bump. A patch written with a `## Usage`
+ * section is published as a `####` heading just like a breaking change, so the shape cannot be
+ * inferred from the section it sits under.
+ *
+ * Both are therefore read everywhere: a `####` heading is always an entry, and a `- ` bullet is an
+ * entry only while no `####` has opened above it in the same section. That second half is what
+ * keeps a breaking change's migration steps out — they are bullets inside a heading's body, next
+ * to code fences whose diff lines also open with `-`. Nothing inside a fence is read at all.
  *
  * Only the entry's own line is kept. The Welcome page shows one line per change; the paragraphs
  * below it belong on the changelog page, which the page links to.
@@ -58,6 +61,7 @@ export const readLatestChanges = (changelog: string, limit: number): Change[] =>
     let version = '';
     let kind: ChangeKind | undefined;
     let insideFence = false;
+    let insideEntryBody = false;
 
     const add = (text: string) => {
         changes.push({version, kind: kind!, summary: text.replace(TRAILING_PULL_REQUEST, '')});
@@ -77,12 +81,14 @@ export const readLatestChanges = (changelog: string, limit: number): Change[] =>
             version = versionMatch[1];
             // A release always restates its own section headings, so the bump cannot carry over.
             kind = undefined;
+            insideEntryBody = false;
             continue;
         }
 
         const sectionMatch = SECTION.exec(line);
         if (sectionMatch) {
             kind = KINDS[sectionMatch[1].toLowerCase()];
+            insideEntryBody = false;
             continue;
         }
 
@@ -90,12 +96,12 @@ export const readLatestChanges = (changelog: string, limit: number): Change[] =>
             continue;
         }
 
-        if (kind === 'breaking') {
-            const headingMatch = HEADING.exec(line);
-            if (headingMatch) {
-                add(headingMatch[1]);
-            }
-        } else {
+        const headingMatch = HEADING.exec(line);
+        if (headingMatch) {
+            // Everything under this heading belongs to it, including its migration bullets.
+            insideEntryBody = true;
+            add(headingMatch[1]);
+        } else if (!insideEntryBody) {
             const bulletMatch = BULLET.exec(line);
             // Nested bullets are indented, so `^- ` only ever matches a change of its own.
             if (bulletMatch && !bulletMatch[1].startsWith('Updated dependencies')) {

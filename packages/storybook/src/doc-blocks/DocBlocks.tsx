@@ -1,6 +1,6 @@
-import {ActionIcon, Badge, Group, SimpleGrid, Stack, Text} from '@coveord/plasma-mantine';
-import {IconBug, IconPencil, IconThumbDown, IconThumbUp} from '@coveord/plasma-react-icons';
-import type {PropsWithChildren, ReactNode} from 'react';
+import {Badge, Stack} from '@coveord/plasma-mantine';
+import {IconBug, IconPencil} from '@coveord/plasma-react-icons';
+import type {PropsWithChildren} from 'react';
 import classes from './DocBlocks.module.css';
 
 /**
@@ -16,14 +16,6 @@ export const Rule = ({children}: PropsWithChildren) => <div className={classes.r
 
 /** An aside that qualifies the rule above it. `.note` in the blueprint. */
 export const Note = ({children}: PropsWithChildren) => <div className={classes.note}>{children}</div>;
-
-/** Something the team still has to decide or write. `.todo` in the blueprint. */
-export const Todo = ({title, children}: PropsWithChildren<{title: string}>) => (
-    <div className={classes.todo}>
-        <b className={classes.todoTitle}>{title}</b>
-        {children}
-    </div>
-);
 
 /** How the reader knows the step worked. `.worked` in the blueprint. */
 export const Worked = ({children}: PropsWithChildren) => (
@@ -48,31 +40,6 @@ export const Step = ({children}: PropsWithChildren) => (
     <div className={classes.step}>
         <span className={classes.stepNumber} />
         <div>{children}</div>
-    </div>
-);
-
-/** Paired guidance. `.dd` in the blueprint. */
-export const DoDont = ({
-    doLabel = 'Do',
-    dontLabel = "Don't",
-    children,
-}: PropsWithChildren<{doLabel?: string; dontLabel?: string}>) => (
-    <div className={classes.doDont} data-do-label={doLabel} data-dont-label={dontLabel}>
-        {children}
-    </div>
-);
-
-export const Do = ({children}: PropsWithChildren) => (
-    <div className={classes.doDontCell}>
-        <div className={`${classes.doDontHead} ${classes.doHead}`}>Do</div>
-        <div className={classes.doDontBody}>{children}</div>
-    </div>
-);
-
-export const Dont = ({children}: PropsWithChildren) => (
-    <div className={classes.doDontCell}>
-        <div className={`${classes.doDontHead} ${classes.dontHead}`}>Don't</div>
-        <div className={classes.doDontBody}>{children}</div>
     </div>
 );
 
@@ -110,13 +77,6 @@ export const Tag = ({children, tone}: {children: string; tone?: keyof typeof TON
     </Badge>
 );
 
-/** The entry cards on the Welcome page. `.cards` in the blueprint. */
-export const CardGrid = ({children, min = 215}: PropsWithChildren<{min?: number}>) => (
-    <SimpleGrid cols={{base: 1, sm: 2}} spacing="sm" mt="sm" style={{'--min': `${min}px`}}>
-        {children}
-    </SimpleGrid>
-);
-
 /** A labelled list of outbound links. `.lnkgrp` in the blueprint. */
 export const LinkGroup = ({title, children}: PropsWithChildren<{title: string}>) => (
     <Stack gap="xxs">
@@ -127,13 +87,6 @@ export const LinkGroup = ({title, children}: PropsWithChildren<{title: string}>)
 
 /** Small dimmed text under a block. `.cap` in the blueprint. */
 export const Caption = ({children}: PropsWithChildren) => <div className={classes.caption}>{children}</div>;
-
-/** Where the sentence came from, when harvesting existing docs. `.src` in the blueprint. */
-export const Source = ({children}: PropsWithChildren) => (
-    <Text span size="xs" c="dimmed" fw={700}>
-        {children}
-    </Text>
-);
 
 /**
  * The Plasma Slack channel, as a link.
@@ -164,16 +117,6 @@ export const PageFooter = ({
     reportUrl?: string;
 }) => (
     <div className={classes.pageFooter}>
-        <Group gap="xxs">
-            <span>Was this page helpful?</span>
-            <ActionIcon.Tertiary aria-label="Yes, this page was helpful" size="md">
-                <IconThumbUp size={16} />
-            </ActionIcon.Tertiary>
-            <ActionIcon.Tertiary aria-label="No, this page was not helpful" size="md">
-                <IconThumbDown size={16} />
-            </ActionIcon.Tertiary>
-        </Group>
-        <span>·</span>
         {editUrl ? (
             <a href={editUrl} className={classes.footerLink}>
                 Edit this page
@@ -186,37 +129,4 @@ export const PageFooter = ({
             <IconBug size={14} aria-hidden="true" />
         </a>
     </div>
-);
-
-/** A numbered section heading, as `## 01 In code` renders in the blueprint. */
-export const SectionNumber = ({children}: {children: ReactNode}) => (
-    <span className={classes.sectionNumber}>{children}</span>
-);
-
-/**
- * A page that exists in the proposed structure but has not been written yet.
- * Mirrors the blueprint's own placeholder: it names the template the page will follow
- * rather than inventing content for it.
- */
-const SECTION_TEMPLATES: Record<string, string> = {
-    Component:
-        'Demo → Anatomy → Usage → Variants and states → Content and copy → Accessibility → Props → Related → Changelog',
-    Pattern: 'The right answer (visual) → The rule, in one sentence → Why → Built from',
-    Foundation: 'What it is → The scale, with values → Figma ↔ code → What not to do',
-    Governance: 'What we commit to → What you do → What happens next',
-    Content: 'What the rule is → Where it applies → Examples → What not to do',
-};
-
-export const PlannedPage = ({type}: {type: keyof typeof SECTION_TEMPLATES}) => (
-    <>
-        <div className={classes.todo}>
-            <b className={classes.todoTitle}>Not written yet</b>
-            This page exists in the proposed structure and has not been written. It is listed here so the shape of the
-            documentation is reviewable before the writing starts.
-        </div>
-        <div className={classes.layer}>
-            <strong className={classes.layerTerm}>{type} template</strong>
-            <span className={classes.layerBody}>{SECTION_TEMPLATES[type]}</span>
-        </div>
-    </>
 );

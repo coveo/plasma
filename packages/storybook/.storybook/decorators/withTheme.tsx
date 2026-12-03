@@ -16,7 +16,7 @@ export const withTheme: Decorator = (Story, context) => {
     const selectedTheme = createTheme({primaryColor: selectedColor});
 
     return (
-        <Plasmantine theme={selectedTheme}>
+        <Plasmantine theme={selectedTheme} forceColorScheme="light">
             <Notifications position="top-center" />
             <Story />
         </Plasmantine>

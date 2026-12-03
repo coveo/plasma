@@ -8,8 +8,7 @@ import '@mantine/notifications/styles.layer.css';
 import './styles/headings.css';
 
 import type {Preview} from '@storybook/react-vite';
-import {backgroundOptions, getPreferredColorScheme} from './backgroundOptions.js';
-import {useColorScheme} from './decorators/useColorScheme.js';
+import {backgroundOptions} from './backgroundOptions.js';
 import {themes, withTheme} from './decorators/withTheme.js';
 import {ThemedDocsContainer} from './ThemedDocsContainer.js';
 import {plasmaDocsComponents} from './plasmaMarkdownOverrides.js';
@@ -28,7 +27,7 @@ const preview: Preview = {
     },
     initialGlobals: {
         primaryColor: 'teal',
-        backgrounds: {value: getPreferredColorScheme()},
+        backgrounds: {value: 'light'},
     },
     parameters: {
         backgrounds: {
@@ -79,7 +78,7 @@ const preview: Preview = {
             },
         },
     },
-    decorators: [useColorScheme, withTheme],
+    decorators: [withTheme],
 };
 
 export default preview;

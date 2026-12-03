@@ -25,26 +25,6 @@
     font-size: var(--mantine-font-size-sm);
 }
 
-.todo {
-    border: 1px dashed var(--coveo-color-input-border);
-    border-radius: var(--mantine-radius-md);
-    background: var(--coveo-app-background);
-    padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
-    margin-top: var(--mantine-spacing-sm);
-    font-size: var(--mantine-font-size-sm);
-    color: var(--mantine-color-dimmed);
-}
-
-.todoTitle {
-    color: var(--mantine-color-text);
-    font-weight: var(--coveo-fw-bold);
-    display: block;
-    margin-bottom: var(--mantine-spacing-xxs);
-    font-size: var(--mantine-font-size-xxs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
 .worked {
     display: flex;
     gap: var(--mantine-spacing-xs);
@@ -128,51 +108,6 @@
     content: counter(blueprint-step);
 }
 
-.doDont {
-    display: grid;
-    gap: var(--mantine-spacing-xs);
-    grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
-    margin-top: var(--mantine-spacing-sm);
-}
-
-.doDontCell {
-    border: 1px solid var(--mantine-color-default-border);
-    border-radius: var(--mantine-radius-md);
-    overflow: hidden;
-}
-
-.doDontHead {
-    font-weight: var(--coveo-fw-bold);
-    font-size: var(--mantine-font-size-xxs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: var(--mantine-spacing-xxs) var(--mantine-spacing-xs);
-}
-
-.doHead {
-    background: var(--mantine-color-green-0);
-    color: var(--mantine-color-green-8);
-}
-
-.dontHead {
-    background: var(--mantine-color-red-0);
-    color: var(--mantine-color-red-8);
-}
-
-.doDontBody {
-    padding: var(--mantine-spacing-sm) var(--mantine-spacing-xs);
-    display: flex;
-    flex-direction: column;
-    gap: var(--mantine-spacing-xs);
-    align-items: flex-start;
-}
-
-.doDontBody small {
-    color: var(--mantine-color-dimmed);
-    font-size: var(--mantine-font-size-xs);
-    line-height: 1.5;
-}
-
 .pageFooter {
     margin-top: calc(var(--mantine-spacing-lg) + var(--mantine-spacing-xxs));
     border-top: 1px solid var(--mantine-color-default-border);
@@ -183,14 +118,6 @@
     align-items: center;
     font-size: var(--mantine-font-size-sm);
     color: var(--mantine-color-dimmed);
-}
-
-.sectionNumber {
-    color: var(--mantine-color-dimmed);
-    font-size: var(--mantine-font-size-xs);
-    font-weight: var(--coveo-fw-bold);
-    font-variant-numeric: tabular-nums;
-    margin-right: var(--mantine-spacing-xs);
 }
 
 .caption {

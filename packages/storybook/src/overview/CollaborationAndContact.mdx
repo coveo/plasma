@@ -1,15 +1,6 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {Table} from '@mantine/core';
-import {Button, List} from '@coveord/plasma-mantine';
-import {
-    Note,
-    PageFooter,
-    SLACK_CHANNEL,
-    SLACK_CHANNEL_URL,
-    SlackChannel,
-    Step,
-    Steps,
-} from '../doc-blocks/DocBlocks.js';
+import {List, MantineTable as Table} from '@coveord/plasma-mantine';
+import {Note, PageFooter, SlackChannel, Step, Steps} from '../doc-blocks/DocBlocks.js';
 
 <Meta title="Get started/Collaboration and contact" id="get-started-collaboration-and-contact" />
 
@@ -43,7 +34,9 @@ Choose the option below that best reflects your needs or the stage of your idea.
             <Table.Tr>
                 <Table.Td>Add a component, change one, or report a bug</Table.Td>
                 <Table.Td>
-                    <a href="https://url.coveo.com/plasma-request">The request form</a>
+                    <a href="https://url.coveo.com/plasma-request" target="_blank" rel="noopener">
+                        The request form
+                    </a>
                 </Table.Td>
                 <Table.Td>Opens a ticket for the Design System team.</Table.Td>
             </Table.Tr>
@@ -58,13 +51,7 @@ Choose the option below that best reflects your needs or the stage of your idea.
     </Table>
 </Unstyled>
 
-## Start with a question
-
-<Unstyled>
-    <Button.Primary component="a" href={SLACK_CHANNEL_URL} target="_blank" rel="noopener" mb="sm">
-        {`#${SLACK_CHANNEL} Slack channel`}
-    </Button.Primary>
-</Unstyled>
+## Reach out to us
 
 The <SlackChannel /> Slack channel is the easiest way to connect with the Design System team and get guidance before submitting a formal request.
 
@@ -77,21 +64,14 @@ The channel is also used to share Design System updates, release announcements, 
 
 ## Open a request
 
-<Unstyled>
-    <Button.Primary component="a" href="https://url.coveo.com/plasma-request" mb="sm">
-        Request form
-    </Button.Primary>
-</Unstyled>
-
-When you do need something from the team, the form opens in Jira with the **Design System** project and the right issue type already selected.
+When you do need something from the team, <a href="https://url.coveo.com/plasma-request" target="_blank" rel="noopener">the request form</a> opens in Jira with the **Design System** project and the right issue type already selected.
 You only fill in what the request is.
 
 - **Request a component, a change or a bug fix** — Something is missing, something should work differently, or something is broken in a component. You do not have to decide which — we classify it in triage.
 - **Report a problem in the documentation** — The page is wrong, unclear or out of date, and the component is fine. A request carrying the `documentation` tag is triaged as a docs fix rather than a code change.
-- **Fix the documentation yourself** — A typo, a wrong example, a stale link. The **Edit this page** link in any page footer opens the source on GitHub in your browser and turns your edit into a pull request — no local setup, no ticket.
 
 Found it on a specific page?
-The **Report a problem** link in that page's footer opens the form already tagged `documentation`, and already carrying the page it came from.
+The **Report a problem** link in that page's footer opens the form already tagged `documentation`.
 
 ### Before you open it
 
@@ -109,7 +89,7 @@ None of these disqualify a request — they change what we do with it, and most 
         <Table.Tbody>
             {[
                 [
-                    'Will more than one team or one screen use it?',
+                    'Will more than one team or one screen use this component?',
                     'Build it in your product and tell us anyway. When a second team needs the same thing, it becomes a Plasma candidate.',
                 ],
                 [
@@ -117,12 +97,12 @@ None of these disqualify a request — they change what we do with it, and most 
                     'Name the closest one in the ticket and say what is missing. That is usually a change request, not a new component.',
                 ],
                 [
-                    'Does the component page link out to Mantine?',
-                    'Then check Mantine’s documentation first — we do not add Coveo guidance to components we re-export unchanged. Ask us to take one on if it has become load-bearing.',
+                    'Does Plasma document this component itself, rather than re-exporting it from Mantine?',
+                    'Check Mantine’s documentation first — we do not add Coveo guidance to components we re-export unchanged. Ask us to take one on if it has become load-bearing.',
                 ],
                 [
-                    'Is it the documentation that is wrong, rather than the component?',
-                    'Use the second or third option above. The docs tag routes it away from the component backlog, and fixing it yourself skips triage entirely.',
+                    'Is it the component that is wrong, rather than the page describing it?',
+                    'Use the second option above. The documentation tag routes it away from the component backlog.',
                 ],
             ].map(([check, ifNo]) => (
                 <Table.Tr key={check}>

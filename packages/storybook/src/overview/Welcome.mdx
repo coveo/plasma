@@ -14,7 +14,7 @@ Coveo's design system: the foundations, components, patterns and content rules t
     <SimpleGrid cols={{base: 1, sm: 2}} spacing="sm" mb="xl">
         {[
             {
-                title: 'I use an AI assistant',
+                title: 'AI assistants',
                 body: "llms.txt, the per-component markdown and the MCP server — what they cover and what they don't.",
                 links: [
                     {
@@ -24,7 +24,15 @@ Coveo's design system: the foundations, components, patterns and content rules t
                 ],
             },
             {
-                title: 'I design in Figma',
+                title: 'Code setup',
+                body: 'Install, the Plasmantine provider, component APIs, and what is Plasma versus plain Mantine.',
+                links: [
+                    {label: 'Install the packages', href: './?path=/docs/overview-install-and-setup--docs#in-code'},
+                    {label: 'Components overview', href: './?path=/docs/components-overview--docs'},
+                ],
+            },
+            {
+                title: 'Figma setup',
                 body: 'Turn on the libraries and the token collection, then work from Foundations.',
                 links: [
                     {
@@ -36,15 +44,7 @@ Coveo's design system: the foundations, components, patterns and content rules t
                 ],
             },
             {
-                title: 'I write code',
-                body: 'Install, the Plasmantine provider, component APIs, and what is Plasma versus plain Mantine.',
-                links: [
-                    {label: 'Install and setup', href: './?path=/docs/overview-install-and-setup--docs#in-code'},
-                    {label: 'Components overview', href: './?path=/docs/components-overview--docs'},
-                ],
-            },
-            {
-                title: 'I write UI text',
+                title: 'UI text',
                 body: 'Voice, mechanics and product vocabulary.',
                 links: [
                     {label: 'Content section', href: './?path=/docs/content-about--docs'},
@@ -86,44 +86,46 @@ Coveo's design system: the foundations, components, patterns and content rules t
 
 ## Where things are
 
-- **[Components](./?path=/docs/components-overview--docs)** — one list by job, with the library each one comes from.
-- **[Content](./?path=/docs/content-about--docs)** — voice, mechanics and vocabulary.
-- **[Foundations](./?path=/docs/colors--docs)** — tokens, colour, type, spacing, iconography, accessibility.
-- **[Patterns](./?path=/docs/patterns-overview--docs)** — how components go together, and what the combination has to get right.
+<Unstyled>
+    <SimpleGrid cols={{base: 1, sm: 2}} spacing="sm">
+        {[
+            {
+                name: 'Components',
+                href: './?path=/docs/components-overview--docs',
+                body: 'One list by job, with the library each one comes from.',
+            },
+            {
+                name: 'Content',
+                href: './?path=/docs/content-about--docs',
+                body: 'Voice, mechanics and vocabulary.',
+            },
+            {
+                name: 'Foundations',
+                href: './?path=/docs/colors--docs',
+                body: 'Tokens, colour, type, spacing, iconography, accessibility.',
+            },
+            {
+                name: 'Patterns',
+                href: './?path=/docs/patterns-overview--docs',
+                body: 'How components go together, and what the combination has to get right.',
+            },
+        ].map(({name, href, body}) => (
+            <Card key={name} withBorder>
+                <Title order={5}>
+                    <a href={href}>{name}</a>
+                </Title>
+                <Text size="sm" c="dimmed" mt="xxs">
+                    {body}
+                </Text>
+            </Card>
+        ))}
+    </SimpleGrid>
+</Unstyled>
 
 ## Where everything else lives
 
 <Unstyled>
     <SimpleGrid cols={{base: 1, sm: 2}} spacing="lg">
-        <LinkGroup title="Figma libraries">
-            <Text size="sm">
-                <a
-                    href="https://www.figma.com/design/FIkUthFdwxiJKSBE06qjY0/Plasma---Components?node-id=2666-2134"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    {'Plasma Components library'}
-                </a>
-            </Text>
-            <Text size="sm">
-                <a
-                    href="https://www.figma.com/design/BhAFI9OawH8E77uEqAxNDq/Plasma---Styles?node-id=0-1"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    {'Plasma Styles library'}
-                </a>
-            </Text>
-            <Text size="sm">
-                <a
-                    href="https://www.figma.com/design/IjYiaHK8FWr69I4Xlvu8p3/Plasma---Icons---Illustrations?node-id=2064-7"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    {'Plasma Icons & Illustrations library'}
-                </a>
-            </Text>
-        </LinkGroup>
         <LinkGroup title="Icons">
             <Text size="sm">
                 <a href="https://tabler.io/icons" target="_blank" rel="noopener">

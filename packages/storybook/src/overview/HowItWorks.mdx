@@ -1,6 +1,6 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {Table} from '@mantine/core';
-import {Caption, Layer, Note, PageFooter} from '../doc-blocks/DocBlocks.js';
+import {MantineTable as Table} from '@coveord/plasma-mantine';
+import {Layer, PageFooter} from '../doc-blocks/DocBlocks.js';
 
 <Meta title="Get started/How it works" id="overview-how-it-works" />
 
@@ -9,41 +9,33 @@ import {Caption, Layer, Note, PageFooter} from '../doc-blocks/DocBlocks.js';
 How Plasma is organised, and which word means what.
 Learn whether something is a pattern, a guideline or a component.
 
-## Components: two questions, not one scale
+## Components
 
-A component is classified twice, and the two answers are independent.
-**Purpose** says what kind of thing it is; **library origin** says where the code came from.
+**Purpose** says what kind of component it is.
+**Library origin** says where its code came from.
 
 <Unstyled>
     <Layer term="Core component">
-        A general-purpose, product-agnostic building block — Button, Input, Dropdown, Checkbox, Modal, Tabs.{' '}
-        <em>If a component assumes Coveo data or a Coveo-specific concept, it isn't a core component.</em>
+        A general-purpose, product-agnostic building block — Button, Input, Dropdown, Checkbox, Modal, Tabs. These live
+        in Plasma. <em>If a component assumes Coveo data or a Coveo-specific concept, it isn't a core component.</em>
     </Layer>
     <Layer term="Product component">
-        A reusable, product-specific solution built on top of core components. Product components understand Coveo
-        concepts or data — a project selector connected to Coveo data, a privileges table, a source configuration
-        module.
+        A reusable solution built on top of core components that understands Coveo concepts or data — a project selector
+        connected to Coveo data, a privileges table, a source configuration module. These live in the Administration
+        Console for now.
     </Layer>
     <Layer term="Library origin" muted>
         Where the component comes from: <strong>Mantine</strong>, or <strong>Plasma-specific</strong> — created for
-        Plasma rather than inherited. Most Plasma components are based on Mantine.
+        Plasma rather than inherited. Most Plasma components are based on Mantine. This is what decides where the
+        documentation lives: Plasma documents what it builds, and points to Mantine for what it re-exports unchanged.
     </Layer>
-    <Caption>
-        So a Mantine-based Button is a <strong>core</strong> component with a <strong>Mantine</strong> origin. Facet is
-        a <strong>product</strong> component, <strong>Plasma-specific</strong>. The two answers never substitute for
-        each other.
-    </Caption>
 </Unstyled>
 
-## Patterns: three kinds
+## Patterns
 
 Which kind you are looking at decides where it lives and how big a decision it settles.
 
 <Unstyled>
-    <Layer term="Interaction pattern">
-        A repeatable solution to a localized interface problem, combining components with behavior, content and product
-        logic — destructive-action confirmation, empty states, table filtering, inline validation.
-    </Layer>
     <Layer term="Experience pattern">
         A repeatable sequence of steps that helps a user complete a larger goal, spanning multiple pages, states and
         decisions — creating a source, configuring a source, multi-step setup.
@@ -52,11 +44,10 @@ Which kind you are looking at decides where it lives and how big a decision it s
         A reusable page-level structure and information architecture — overview pages, detail pages, settings pages,
         dashboards, form pages. A <strong>template</strong> is the reusable page structure a page pattern is based on.
     </Layer>
-    <Note>
-        <strong>And a guideline is none of these.</strong> A pattern is a page; a guideline is a sentence. An
-        interaction pattern is <em>made of</em> guidelines — the title is this long, the body is one sentence, there is
-        exactly one action. Component pages carry guidelines too, without being patterns.
-    </Note>
+    <Layer term="Interaction pattern">
+        A repeatable solution to a localized interface problem, combining components with behavior, content and product
+        logic — destructive-action confirmation, empty states, table filtering, inline validation.
+    </Layer>
 </Unstyled>
 
 ## Where to look for what

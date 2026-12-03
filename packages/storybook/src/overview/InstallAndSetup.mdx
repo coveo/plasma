@@ -1,5 +1,5 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {Table} from '@mantine/core';
+import {MantineTable as Table} from '@coveord/plasma-mantine';
 import {Accordion} from '@coveord/plasma-mantine';
 import {Note, PageFooter, Rule, Step, Steps, Worked} from '../doc-blocks/DocBlocks.js';
 
@@ -76,6 +76,15 @@ For the best results, install the Plasma skill and configure both MCP servers in
     <Accordion.Item value="claude-code">
         <Accordion.Control>Claude Code</Accordion.Control>
         <Accordion.Panel>
+            Install the [`coveo-frontend` plugin](https://github.com/coveo/plasma/tree/master/packages/claude-plugin), which ships the Plasma skill and both MCP servers:
+
+            ```text
+            /plugin marketplace add coveo/ai-tools
+            /plugin install coveo-frontend@ai-tools
+            ```
+
+            Or set them up by hand:
+
             **Step 1: Install the Plasma skill.** Save [`plasma-skill.md`](/plasma-skill.md) as `~/.claude/skills/plasma/SKILL.md` so it is available in all your projects. Alternatively, save it as `.claude/skills/plasma/SKILL.md` in your project to share it with your team.
 
             **Step 2: Configure the MCP servers.** Add both servers at the user scope so they are available in all your projects:
@@ -243,7 +252,7 @@ npm install @coveord/plasma-mantine @mantine/core @mantine/hooks react react-dom
 Add the optional Mantine packages only when your application uses their components.
 
 ```bash
-npm install @mantine/carousel @mantine/code-highlight @mantine/dates @mantine/form @mantine/modals @mantine/notifications
+npm install @mantine/carousel embla-carousel-react @mantine/code-highlight @mantine/dates @mantine/form @mantine/modals @mantine/notifications
 ```
 
 Wrap the application once in the `Plasmantine` provider, and import the base stylesheet.
@@ -291,7 +300,13 @@ import '@mantine/notifications/styles.css';
         <Table.Tbody>
             <Table.Tr>
                 <Table.Td>
-                    <a href="https://github.com/coveo/plasma/tree/master/packages/mantine">@coveord/plasma-mantine</a>
+                    <a
+                        href="https://github.com/coveo/plasma/tree/master/packages/mantine"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        @coveord/plasma-mantine
+                    </a>
                 </Table.Td>
                 <Table.Td>
                     Plasma-themed Mantine components and custom components. This is the only one you install directly —
@@ -300,13 +315,23 @@ import '@mantine/notifications/styles.css';
             </Table.Tr>
             <Table.Tr>
                 <Table.Td>
-                    <a href="https://github.com/coveo/plasma/tree/master/packages/tokens">@coveord/plasma-tokens</a>
+                    <a
+                        href="https://github.com/coveo/plasma/tree/master/packages/tokens"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        @coveord/plasma-tokens
+                    </a>
                 </Table.Td>
                 <Table.Td>Design tokens for colours, spacing, typography and icons.</Table.Td>
             </Table.Tr>
             <Table.Tr>
                 <Table.Td>
-                    <a href="https://github.com/coveo/plasma/tree/master/packages/react-icons">
+                    <a
+                        href="https://github.com/coveo/plasma/tree/master/packages/react-icons"
+                        target="_blank"
+                        rel="noopener"
+                    >
                         {'@coveord/plasma-react-icons'}
                     </a>
                 </Table.Td>
@@ -314,13 +339,19 @@ import '@mantine/notifications/styles.css';
             </Table.Tr>
             <Table.Tr>
                 <Table.Td>
-                    <a href="https://github.com/coveo/plasma/tree/master/packages/llms">@coveord/plasma-llms</a>
+                    <a href="https://github.com/coveo/plasma/tree/master/packages/llms" target="_blank" rel="noopener">
+                        @coveord/plasma-llms
+                    </a>
                 </Table.Td>
                 <Table.Td>LLM-friendly component and content documentation.</Table.Td>
             </Table.Tr>
             <Table.Tr>
                 <Table.Td>
-                    <a href="https://github.com/coveo/plasma/tree/master/packages/mcp-server">
+                    <a
+                        href="https://github.com/coveo/plasma/tree/master/packages/mcp-server"
+                        target="_blank"
+                        rel="noopener"
+                    >
                         {'@coveord/plasma-mcp-server'}
                     </a>
                 </Table.Td>
@@ -336,13 +367,27 @@ import '@mantine/notifications/styles.css';
     <Steps>
         <Step>
             Enable the{' '}
-            <a href="https://www.figma.com/design/FIkUthFdwxiJKSBE06qjY0/Plasma---Components">
+            <a
+                href="https://www.figma.com/design/FIkUthFdwxiJKSBE06qjY0/Plasma---Components"
+                target="_blank"
+                rel="noopener"
+            >
                 Plasma Components library
             </a>
             , the{' '}
-            <a href="https://www.figma.com/design/BhAFI9OawH8E77uEqAxNDq/Plasma---Styles">Plasma Styles library</a> and
-            the{' '}
-            <a href="https://www.figma.com/design/IjYiaHK8FWr69I4Xlvu8p3/Plasma---Icons---Illustrations">
+            <a
+                href="https://www.figma.com/design/BhAFI9OawH8E77uEqAxNDq/Plasma---Styles"
+                target="_blank"
+                rel="noopener"
+            >
+                Plasma Styles library
+            </a>{' '}
+            and the{' '}
+            <a
+                href="https://www.figma.com/design/IjYiaHK8FWr69I4Xlvu8p3/Plasma---Icons---Illustrations"
+                target="_blank"
+                rel="noopener"
+            >
                 Plasma Icons &amp; Illustrations library
             </a>{' '}
             in your file, under <strong>Assets → Manage libraries → Your organization</strong>.
