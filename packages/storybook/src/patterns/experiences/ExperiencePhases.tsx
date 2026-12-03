@@ -1,16 +1,7 @@
 import {Anchor, Box, Button, Flex, Group, Header, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
 import {IconArrowRight, IconChevronDown, IconSearch} from '@coveord/plasma-react-icons';
 import type {ReactNode} from 'react';
-import {
-    Bar,
-    EditableCard,
-    line,
-    ReadOnlyCard,
-    SchematicTable,
-    Wireframe,
-    WireframeCanvas,
-    wireframeHeaderStyles,
-} from '../Wireframe';
+import {Bar, EditableCard, line, ReadOnlyCard, SchematicTable, Wireframe, WireframeCanvas} from '../Wireframe';
 
 /**
  * The drawing on an experience page: its phases side by side, each as a small frame of the page template it uses, with
@@ -18,7 +9,7 @@ import {
  */
 
 const BreadcrumbTitle = ({children}: {children?: ReactNode}) => (
-    <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+    <Header>
         <Header.Breadcrumbs>
             <Header.BreadcrumbAnchor href="#" single fz="xs">
                 Breadcrumb
@@ -32,7 +23,7 @@ const BreadcrumbTitle = ({children}: {children?: ReactNode}) => (
 /** A List page: a title with an Add button, a filter and a table. */
 export const ListFrame = ({label}: {label: string}) => (
     <Wireframe withCanvas={false} label={label}>
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles}>
+        <Header>
             Title
             <Header.Right>
                 <Button.Primary size="xs">Add</Button.Primary>
@@ -129,9 +120,7 @@ export const LookupFrame = ({label}: {label: string}) => (
 /** A Browse page: a header, facets with counts on the left, and search, results and pagination on the right. */
 export const BrowseFrame = ({label}: {label: string}) => (
     <Wireframe withCanvas={false} label={label}>
-        <Header p={0} variant="secondary" styles={wireframeHeaderStyles} description="Description">
-            Title
-        </Header>
+        <Header description="Description">Title</Header>
         <Group gap="sm" align="stretch" wrap="nowrap" style={{flex: 1, minHeight: 0}}>
             <Stack gap="md" w="28%" style={{flex: 'none'}}>
                 {[4, 3].map((count, facet) => (
