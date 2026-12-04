@@ -1,0 +1,88 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Box, Button, Group, Header, InfoToken, Stack, StickyFooter, Tabs, Text} from '@coveord/plasma-mantine';
+import {IconChevronDown} from '@coveord/plasma-react-icons';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, EditableCard, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const UnsavedDot = () => (
+    <Box w={6} h={6} bg="var(--mantine-color-warning-6)" style={{borderRadius: '50%'}} aria-label="Unsaved changes" />
+);
+
+export const EditPageDemo = () => (
+    <Wireframe
+        label="Edit page with tabs: no side navigation, breadcrumb, title, actions menu, three tabs, a form in two groups, and a footer with Cancel and Save."
+        withSideBar={false}
+        footer={
+            <StickyFooter borderTop px="md" py={8}>
+                <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                <Button.Primary size="xs">Save</Button.Primary>
+            </StickyFooter>
+        }
+    >
+        <Stack gap="sm" px="10%">
+            <Header>
+                <Header.Breadcrumbs>
+                    <Header.BreadcrumbAnchor href="#" single fz="xs">
+                        Breadcrumb
+                    </Header.BreadcrumbAnchor>
+                </Header.Breadcrumbs>
+                <Group gap={6} component="span">
+                    Title
+                    <InfoToken.Question />
+                </Group>
+                <Header.Right>
+                    <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
+                        Actions
+                    </Button.Secondary>
+                </Header.Right>
+            </Header>
+            <Tabs defaultValue="tab-1">
+                <Tabs.List>
+                    {[1, 2, 3].map((n) => (
+                        <Tabs.Tab
+                            key={n}
+                            value={`tab-${n}`}
+                            fz="xs"
+                            py={6}
+                            rightSection={n === 2 ? <UnsavedDot /> : undefined}
+                        >
+                            Tab
+                        </Tabs.Tab>
+                    ))}
+                </Tabs.List>
+                {[1, 2, 3].map((n) => (
+                    <Tabs.Panel key={n} value={`tab-${n}`} pt="sm">
+                        <Stack gap="sm">
+                            <Stack gap={6}>
+                                <Text size="xs" fw={500}>
+                                    Section title
+                                </Text>
+                                <Bar w="46%" h={6} />
+                            </Stack>
+                            <Group gap="sm" align="stretch" wrap="nowrap">
+                                <EditableCard values={['55%', '75%', '40%']} />
+                                <EditableCard values={['65%', '45%', '55%']} />
+                            </Group>
+                        </Stack>
+                    </Tabs.Panel>
+                ))}
+            </Tabs>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Edit page" id="patterns-edit-page" />
+
+# Edit page
+
+<PatternIntro of="EditPage" />
+
+<Unstyled>
+    <EditPageDemo />
+    <WireframeCaption>
+        The side navigation is hidden, a tab with unsaved changes is marked, and one footer saves all tabs. Tabs are
+        optional and follow the Detail page.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="EditPage" />
