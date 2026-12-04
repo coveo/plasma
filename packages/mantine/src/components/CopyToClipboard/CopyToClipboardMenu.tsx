@@ -69,10 +69,16 @@ export const CopyToClipboardMenu = ({
                             size={size}
                             disabled={disabled}
                             {...targetProps}
+                            // Keeps clicks away from a clickable parent, such as a selectable table row
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                return targetProps?.onClick?.(event);
+                            }}
                         />
                     </Menu.Target>
                 </Tooltip>
-                <Menu.Dropdown>{children}</Menu.Dropdown>
+                {/* The dropdown is in a portal, but React still bubbles its clicks to the trigger's parents */}
+                <Menu.Dropdown onClick={(event) => event.stopPropagation()}>{children}</Menu.Dropdown>
             </Menu>
         </CopyToClipboardMenuProvider>
     );

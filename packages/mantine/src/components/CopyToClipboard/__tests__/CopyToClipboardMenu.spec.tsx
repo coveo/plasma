@@ -92,6 +92,28 @@ describe('CopyToClipboard.Menu', () => {
         expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     });
 
+    it('keeps its clicks from reaching a clickable parent, such as a selectable table row', async () => {
+        const onParentClick = vi.fn();
+        const onTargetClick = vi.fn();
+        const user = userEvent.setup();
+        render(
+            <div onClick={onParentClick}>
+                <CopyToClipboard.Menu targetProps={{onClick: onTargetClick}}>
+                    <CopyToClipboard.MenuItem value="source-id-123">
+                        Copy source ID to clipboard
+                    </CopyToClipboard.MenuItem>
+                </CopyToClipboard.Menu>
+            </div>,
+        );
+
+        await user.click(screen.getByRole('button', {name: 'Copy to clipboard'}));
+        await user.click(await screen.findByRole('menuitem', {name: 'Copy source ID to clipboard'}));
+
+        await expect(navigator.clipboard.readText()).resolves.toBe('source-id-123');
+        expect(onTargetClick).toHaveBeenCalledTimes(1);
+        expect(onParentClick).not.toHaveBeenCalled();
+    });
+
     it('uses tooltipLabelCopy as the accessible name of the trigger', () => {
         render(
             <CopyToClipboard.Menu tooltipLabelCopy="Copy source details">
