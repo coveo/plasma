@@ -1,39 +1,36 @@
-import {type TreeNodeData, useTree} from '@mantine/core';
-import {render, screen, userEvent} from '@test-utils';
-import {Tree, type TreeProps} from '../Tree.js';
+import {useTree} from '@mantine/core';
+import {act, render, screen, userEvent} from '@test-utils';
+import {Tree} from '../Tree.js';
 
-const data: TreeNodeData[] = [
+const data: Tree.NodeData[] = [
     {
         label: 'src',
         value: 'src',
         children: [
             {label: 'index.ts', value: 'src/index.ts'},
             {label: 'Tree.tsx', value: 'src/Tree.tsx'},
+            {label: 'legacy.ts', value: 'src/legacy.ts', nodeProps: {disabled: true}},
         ],
     },
     {label: 'package.json', value: 'package.json'},
     {label: 'README.md', value: 'README.md', nodeProps: {disabled: true}},
 ];
 
-const Fixture = (props: Omit<TreeProps, 'data' | 'tree'>) => {
+const Fixture = (props: Omit<Tree.Props, 'data' | 'tree'>) => {
     const tree = useTree({initialExpandedState: {src: true}});
     return (
         <>
             <Tree data={data} tree={tree} selectOnClick {...props} />
             <output aria-label="selected">{tree.selectedState.join(',')}</output>
-            <output aria-label="checked">
-                {tree
-                    .getCheckedNodes()
-                    .filter(({checked}) => checked)
-                    .map(({value}) => value)
-                    .join(',')}
-            </output>
+            <output aria-label="checked">{tree.checkedState.join(',')}</output>
         </>
     );
 };
 
 const getNode = (name: string) => screen.getByRole('treeitem', {name: new RegExp(`^${name.replace('.', '\\.')}`)});
 const getRow = (name: string) => screen.getByText(name).parentElement as HTMLElement;
+const getCheckbox = (name: string) => getRow(name).querySelector('.mantine-CheckboxIndicator-indicator') as HTMLElement;
+const getStatus = (name: 'selected' | 'checked') => screen.getByRole('status', {name});
 
 describe('Tree', () => {
     it('renders the label of each node', () => {
@@ -47,42 +44,66 @@ describe('Tree', () => {
     it('expands and collapses a node with children from its chevron without selecting it', async () => {
         const user = userEvent.setup();
         render(<Fixture expandOnClick={false} />);
-        const src = getNode('src');
-        expect(src).toHaveAttribute('aria-expanded', 'true');
+        expect(getNode('src')).toHaveAttribute('aria-expanded', 'true');
 
         await user.click(getRow('src').querySelector('.tabler-icon-chevron-right')!);
 
-        expect(src).toHaveAttribute('aria-expanded', 'false');
+        expect(getNode('src')).toHaveAttribute('aria-expanded', 'false');
         expect(screen.queryByText('index.ts')).not.toBeInTheDocument();
-        expect(screen.getByRole('status', {name: 'selected'})).toHaveTextContent('');
+        expect(getStatus('selected')).toHaveTextContent('');
     });
 
     it('does not show checkboxes by default', () => {
         render(<Fixture />);
 
-        expect(getRow('package.json').querySelector('.mantine-CheckboxIndicator-indicator')).toBeNull();
+        expect(getCheckbox('package.json')).toBeNull();
+        expect(getNode('package.json')).not.toHaveAttribute('aria-checked');
     });
 
-    it('checks a node and its children when clicking its checkbox, without selecting it', async () => {
+    it('checks the enabled children of a node when clicking its checkbox, without selecting it', async () => {
         const user = userEvent.setup();
         render(<Fixture withCheckbox />);
 
-        await user.click(getRow('src').querySelector('.mantine-CheckboxIndicator-indicator')!);
+        await user.click(getCheckbox('src'));
 
-        expect(screen.getByRole('status', {name: 'checked'})).toHaveTextContent('src/index.ts,src/Tree.tsx');
-        expect(screen.getByRole('status', {name: 'selected'})).toHaveTextContent('');
-        expect(getRow('src').querySelector('.mantine-CheckboxIndicator-indicator')).toHaveAttribute('data-checked');
+        expect(getStatus('checked')).toHaveTextContent(/^src\/index\.ts,src\/Tree\.tsx$/);
+        expect(getStatus('selected')).toHaveTextContent('');
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'true');
+        expect(getNode('legacy.ts')).toHaveAttribute('aria-checked', 'false');
     });
 
-    it('shows a parent as indeterminate when only some of its children are checked', async () => {
+    it('unchecks the enabled children of a node when clicking its checkbox again', async () => {
         const user = userEvent.setup();
         render(<Fixture withCheckbox />);
 
-        await user.click(getRow('index.ts').querySelector('.mantine-CheckboxIndicator-indicator')!);
+        await user.click(getCheckbox('src'));
+        await user.click(getCheckbox('src'));
 
-        const parentCheckbox = getRow('src').querySelector('.mantine-CheckboxIndicator-indicator')!;
-        expect(parentCheckbox.querySelector('.tabler-icon-minus')).not.toBeNull();
-        expect(screen.getByRole('status', {name: 'checked'})).toHaveTextContent('src/index.ts');
+        expect(getStatus('checked')).toHaveTextContent(/^$/);
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'false');
+    });
+
+    it('shows a parent as mixed when only some of its children are checked', async () => {
+        const user = userEvent.setup();
+        render(<Fixture withCheckbox />);
+
+        await user.click(getCheckbox('index.ts'));
+
+        expect(getCheckbox('src').querySelector('.tabler-icon-minus')).not.toBeNull();
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'mixed');
+        expect(getNode('index.ts')).toHaveAttribute('aria-checked', 'true');
+        expect(getStatus('checked')).toHaveTextContent(/^src\/index\.ts$/);
+    });
+
+    it('checks the focused node with the Space key when checkboxes are shown, without collapsing it', async () => {
+        const user = userEvent.setup();
+        render(<Fixture withCheckbox />);
+
+        act(() => getNode('src').focus());
+        await user.keyboard('[Space]');
+
+        expect(getStatus('checked')).toHaveTextContent(/^src\/index\.ts,src\/Tree\.tsx$/);
+        expect(getNode('src')).toHaveAttribute('aria-expanded', 'true');
     });
 
     it('renders the icon returned by renderIcon for each node', () => {
@@ -103,11 +124,33 @@ describe('Tree', () => {
         render(<Fixture withCheckbox />);
 
         await user.click(screen.getByText('README.md'));
-        expect(screen.getByRole('status', {name: 'selected'})).toHaveTextContent('');
+        expect(getStatus('selected')).toHaveTextContent('');
 
-        await user.click(getRow('README.md').querySelector('.mantine-CheckboxIndicator-indicator')!);
-        expect(screen.getByRole('status', {name: 'checked'})).toHaveTextContent('');
-        expect(getRow('README.md')).toHaveAttribute('aria-disabled', 'true');
+        await user.click(getCheckbox('README.md'));
+        expect(getStatus('checked')).toHaveTextContent('');
+        expect(getNode('README.md')).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('does not check a disabled node with the Space key', async () => {
+        const user = userEvent.setup();
+        render(<Fixture withCheckbox checkOnSpace />);
+
+        act(() => getNode('README.md').focus());
+        await user.keyboard('[Space]');
+
+        expect(getStatus('checked')).toHaveTextContent('');
+    });
+
+    it('leaves disabled nodes out of a Shift range selection', async () => {
+        const user = userEvent.setup();
+        render(<Fixture />);
+
+        await user.click(screen.getByText('index.ts'));
+        await user.keyboard('{Shift>}');
+        await user.click(screen.getByText('README.md'));
+        await user.keyboard('{/Shift}');
+
+        expect(getStatus('selected')).toHaveTextContent(/^src\/index\.ts,src\/Tree\.tsx,package\.json$/);
     });
 
     it('selects an enabled node on click', async () => {
@@ -116,7 +159,7 @@ describe('Tree', () => {
 
         await user.click(screen.getByText('package.json'));
 
-        expect(screen.getByRole('status', {name: 'selected'})).toHaveTextContent('package.json');
+        expect(getStatus('selected')).toHaveTextContent('package.json');
         expect(getNode('package.json')).toHaveAttribute('aria-selected', 'true');
     });
 
