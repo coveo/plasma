@@ -31,8 +31,8 @@ const getEnabledLeaves = (node: TreeNodeData): string[] => {
 /**
  * Wraps a tree controller so disabled nodes can't be selected or checked, whatever the input:
  * a click, the Space key with `checkOnSpace`, or a Shift range selection.
- * Checking a parent skips its disabled descendants, and a parent shows as checked when all the
- * descendants users can check are checked.
+ * Checking a parent skips its disabled descendants. The checked state stays Mantine's, so the rows
+ * and the controller's `isNodeChecked` and `getCheckedNodes` always agree.
  */
 export const useDisabledTreeController = (controller: TreeController, data: TreeNodeData[]): TreeController => {
     const nodes = useMemo(() => indexNodes(data), [data]);
@@ -56,22 +56,8 @@ export const useDisabledTreeController = (controller: TreeController, data: Tree
         return getEnabledLeaves(node);
     };
 
-    const isNodeChecked = (value: string) => {
-        const leaves = getCheckableLeaves(value);
-        if (controller.checkStrictly || leaves.length === 0) {
-            return controller.isNodeChecked(value);
-        }
-        return leaves.every((leaf) => controller.checkedState.includes(leaf));
-    };
-
-    const isNodeIndeterminate = (value: string) => {
-        const leaves = getCheckableLeaves(value);
-        if (controller.checkStrictly || leaves.length === 0) {
-            return controller.isNodeIndeterminate(value);
-        }
-        const checkedCount = leaves.filter((leaf) => controller.checkedState.includes(leaf)).length;
-        return checkedCount > 0 && checkedCount < leaves.length;
-    };
+    const uncheckLeaves = (leaves: string[]) =>
+        controller.setCheckedState(controller.checkedState.filter((checked) => !leaves.includes(checked)));
 
     return {
         ...controller,
@@ -86,16 +72,18 @@ export const useDisabledTreeController = (controller: TreeController, data: Tree
                 return;
             }
             const leaves = getCheckableLeaves(value);
+            // A parent stays unchecked while a disabled descendant is unchecked. Once all the leaves users can
+            // check are checked, checking it again unchecks them, so the parent never gets stuck.
+            if (leaves.length > 0 && leaves.every((leaf) => controller.checkedState.includes(leaf))) {
+                uncheckLeaves(leaves);
+                return;
+            }
             controller.setCheckedState(Array.from(new Set([...controller.checkedState, ...leaves])));
         },
         uncheckNode: (value) => {
-            if (isDisabled(value)) {
-                return;
+            if (!isDisabled(value)) {
+                uncheckLeaves(getCheckableLeaves(value));
             }
-            const leaves = getCheckableLeaves(value);
-            controller.setCheckedState(controller.checkedState.filter((checked) => !leaves.includes(checked)));
         },
-        isNodeChecked,
-        isNodeIndeterminate,
     };
 };

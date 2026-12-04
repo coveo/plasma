@@ -50,14 +50,14 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 - **Hover** — Rows show the default hover background. Disabled and selected rows don't change on hover.
 - **Selected** — Rows show the primary light background, with the label, icon and chevron in the primary text color. Selection needs `selectOnClick` or the `tree` controller. It is separate from the checked state: selecting a row doesn't check it, and checking a row doesn't select it.
-- **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox, and its tree item gets `aria-disabled`. Neither a click, the Space key nor a Shift range selection selects or checks it, but a click still expands it when `expandOnClick` is on. Checking a parent leaves its disabled descendants as they are, and the parent shows as checked when all the descendants users can check are checked.
+- **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox, and its tree item gets `aria-disabled="true"` (`"false"` on the others, so the enabled children of a disabled node stay enabled for assistive technologies). Neither a click, the Space key nor a Shift range selection selects or checks it, but a click still expands it when `expandOnClick` is on. Checking a parent leaves its disabled descendants as they are. A parent with an unchecked disabled descendant stays indeterminate, as the tree controller reports it; checking it again unchecks its enabled descendants.
 - **Expanded** — The chevron points down when the node is expanded and right when it is collapsed.
 
 ## Interaction notes
 
 - Clicking a row toggles its expansion (`expandOnClick`, default `true`) and selects it when `selectOnClick` is set.
 - Clicking the chevron only toggles the expansion. Use it with `expandOnClick={false}` so clicking a row only selects it.
-- Clicking a checkbox only checks or unchecks the node. With `withCheckbox`, the Space key checks the focused node instead of expanding it (`checkOnSpace` and `expandOnSpace` default to `true` and `false`), and the arrow keys still expand and collapse it. Each tree item exposes its state with `aria-checked`.
+- Clicking a checkbox only checks or unchecks the node. With `withCheckbox` and the default row, the Space key checks the focused node instead of expanding it (`checkOnSpace` and `expandOnSpace` default to `true` and `false`; a custom `renderNode` keeps Mantine's defaults), and the arrow keys still expand and collapse it. Each tree item exposes its state with `aria-checked`.
 - The keyboard behavior is Mantine's: arrow keys move the focus and expand or collapse nodes, and Shift with a click or an arrow key selects a range.
 - Search is not a `Tree` prop. Filter the data with `filterTreeData`, expand the results with `getTreeExpandedState`, and wrap the labels in `Highlight`, as shown in the usage below.
 - Drag and drop and async loading are not designed in Plasma. They work as in Mantine.
@@ -120,14 +120,7 @@ function FilePicker() {
 }
 
 // Search: filter the data, expand the results and highlight the matches
-import {
-    filterTreeData,
-    getTreeExpandedState,
-    Highlight,
-    Stack,
-    TextInput,
-    type TreeNodeData,
-} from '@coveord/plasma-mantine';
+import {filterTreeData, getTreeExpandedState, Highlight, Stack, TextInput} from '@coveord/plasma-mantine';
 import {IconSearch} from '@coveord/plasma-react-icons';
 import {useEffect, useMemo, useState} from 'react';
 
