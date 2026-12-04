@@ -30,6 +30,7 @@ It can also show a description below the title and a help link in the header.
 - Put modal actions in `Modal.Footer`.
 - Never stack modals. Resolve the current task before opening another.
 - Preserve or discard entered data according to the workflow, not as an accidental effect of closing.
+- When the user closes a modal with unsaved changes, follow the Leave with unsaved changes pattern: Cancel, the close button, Esc and a click outside all show its prompt.
 
 ## Content guidelines
 
