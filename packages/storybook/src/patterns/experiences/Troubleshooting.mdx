@@ -1,0 +1,39 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {DetailFrame, ExperiencePhases, LookupFrame} from './ExperiencePhases';
+
+export const PhasesDemo = () => (
+    <ExperiencePhases
+        phases={[
+            {
+                name: '1. Find',
+                frame: (
+                    <LookupFrame label="Find: a Lookup page with no page header, an explanation of the ID with a help link and the ID input, and an illustration beside it." />
+                ),
+                text: 'The user says what they want to look at, by giving an ID or by narrowing a large set with filters.',
+            },
+            {
+                name: '2. Inspect',
+                frame: (
+                    <DetailFrame
+                        withActions={false}
+                        label="Inspect: a Detail page with a breadcrumb, the item's name, tabs and read-only groups."
+                    />
+                ),
+                text: 'The user reads everything known about the selected item: the steps a query went through, the turns of a conversation, the properties of an item.',
+            },
+        ]}
+    />
+);
+
+<Meta title="Patterns/Experiences/Troubleshooting" id="patterns-troubleshooting" />
+
+# Troubleshooting
+
+<PatternIntro of="Troubleshooting" />
+
+<Unstyled>
+    <PhasesDemo />
+</Unstyled>
+
+<PatternGuidelines of="Troubleshooting" />
