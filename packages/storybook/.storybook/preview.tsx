@@ -79,7 +79,7 @@ const preview: Preview = {
                         'Page templates',
                         ['List page', 'Detail page', 'Edit page', 'Form page'],
                         'Interaction patterns',
-                        ['Navigate with links'],
+                        ['Navigate with links', 'Tabs and sub-tabs'],
                     ],
                     'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
