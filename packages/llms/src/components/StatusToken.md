@@ -1,37 +1,39 @@
 ---
 name: StatusToken
-description: Status indicator with semantic color coding.
+description: Compact icon that communicates an object's semantic status.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `StatusToken` gives users a compact visual indicator for an object's state, health, progress, or recency.
+The `StatusToken` helps users scan state, health, progress, or recency in dense interfaces such as tables and lists.
 
-## When to use it
+Its color and shape support nearby status text rather than replacing it.
 
-Use `StatusToken` when:
+## When to use
 
-- a small status marker is enough to support nearby text
-- space is constrained, such as in tables or dense lists
-- the status has a known semantic category
-- users can understand the status from adjacent labels, columns, or legends
+- A compact marker supports a nearby status label.
+- Space is constrained in a table, list, or similar dense layout.
+- The status maps to a supported semantic variant.
 
-## When not to use it
+## When not to use
 
-Do not use `StatusToken` when:
+- When the status text needs to be visible, use a `Badge`.
+- When users need an explanation or recovery action, use an `Alert`.
+- For a semantic cue attached to explanatory text, use an `InfoToken`.
+- When the status is the main content of the item and needs a full label, use a `Badge` or text.
+- When the token would appear without adjacent context, such as a label, a column heading, or a legend.
+- Never use a status token as an interactive control.
 
-- the status text itself must be visible; use `Badge`
-- users need an explanation or recovery action; use `Alert`
-- the status is the main content of the item and needs a full label
-- the meaning would be unclear without a legend or nearby text
+## Best practices
 
-## Decision-making guidance
+- Match the variant to the state it represents.
+- Use the same variant consistently for the same meaning, and never use similar colors for different meanings in the same view.
+- Provide nearby text, a table heading, a legend, or an accessible label so the meaning is clear.
+- Never rely on color or icon shape alone for critical meaning.
 
-- Use `StatusToken` for compact status marking.
-- Use `Badge` for readable status labels.
-- Use `InfoToken` for semantic cues attached to explanatory text.
+# API reference
 
 ## Variants
 
@@ -41,19 +43,6 @@ Do not use `StatusToken` when:
 - Use `waiting` for pending or in-progress states.
 - Use `disabled` for unavailable states.
 - Use `edited` or `new` for recently changed or newly created items.
-
-## Accessibility expectations
-
-- Status meaning SHOULD be available through adjacent text, table headers, or accessible labels.
-- Do not communicate critical status through color alone.
-
-## Common anti-patterns
-
-- Using a token without any text context.
-- Treating `StatusToken` as an interactive control.
-- Using similar colors for different meanings in the same view.
-
-# API reference
 
 ## Props
 

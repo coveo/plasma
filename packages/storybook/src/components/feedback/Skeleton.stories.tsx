@@ -2,7 +2,7 @@ import {Skeleton} from '@coveord/plasma-mantine/components/Skeleton';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 
 const meta: Meta<typeof Skeleton> = {
-    title: '@components/Feedback/Skeleton',
+    title: 'Components/Feedback/Skeleton',
     id: 'Skeleton',
     component: Skeleton,
     parameters: {
@@ -57,5 +57,6 @@ export default meta;
 type Story = StoryObj<typeof Skeleton>;
 
 export const Demo: Story = {
+    name: 'Skeleton',
     render: (props: any) => <Skeleton {...props} />,
 };

@@ -47,25 +47,41 @@ const preview: Preview = {
         },
         options: {
             storySort: {
+                // Sections and groups are ordered explicitly; everything else — the
+                // components inside each group — falls back to alphabetical.
+                method: 'alphabetical',
                 order: [
-                    '@overview',
+                    'Get started',
                     ['Getting Started', 'Using LLMs'],
-                    '@foundation',
-                    ['Overview', 'Colors', 'Iconography', 'Radii', 'Shadows', 'Spacings', 'Typography'],
-                    '@components',
+                    'Foundations',
+                    ['Colors', 'Typography', 'Spacings', 'Radii', 'Shadows', 'Iconography', 'Variables'],
+                    'Components',
+                    [
+                        // Overview is the section index, so it stays on top. The groups
+                        // below it are alphabetical, as are the components inside them.
+                        'Overview',
+                        'Buttons',
+                        'Combobox',
+                        'Data display',
+                        'Feedback',
+                        'Inputs',
+                        'Layout',
+                        'Navigation',
+                        'Overlays',
+                    ],
+                    'Patterns',
                     [
                         'Overview',
-                        'Call to action',
-                        'Forms and inputs',
-                        'Feedback',
-                        'Layout',
-                        'Data display',
-                        'Typography',
-                        'Miscellaneous',
+                        // Same order as the pattern artifact: experiences use page templates, which use interaction
+                        // patterns. A group shows up once it has a page.
+                        'Experiences',
+                        ['Manage resources', 'Manage end-user interfaces', 'Troubleshooting'],
+                        'Page templates',
+                        ['List page', 'Detail page', 'Edit page', 'Form page'],
+                        'Interaction patterns',
+                        ['Navigate with links'],
                     ],
-                    '@patterns',
-                    ['Overview', 'Navigate with links'],
-                    '@content',
+                    'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
                     '*',
                     'changelogs',

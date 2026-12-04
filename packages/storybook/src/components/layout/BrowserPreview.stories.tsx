@@ -18,7 +18,7 @@ const Placeholder = () => (
 Placeholder.displayName = 'Placeholder';
 
 const meta: Meta<typeof BrowserPreview> = {
-    title: '@components/Layout/BrowserPreview',
+    title: 'Components/Data display/BrowserPreview',
     id: 'BrowserPreview',
     component: BrowserPreview,
     parameters: {
@@ -34,6 +34,7 @@ export default meta;
 type Story = StoryObj<typeof BrowserPreview>;
 
 export const Demo: Story = {
+    name: 'BrowserPreview',
     args: {
         title: 'Preview Title',
         headerTooltip: 'Tooltip',

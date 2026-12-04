@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 import {ReactNode} from 'react';
 
 const meta: Meta<typeof Tabs> = {
-    title: '@components/Layout/Tabs',
+    title: 'Components/Navigation/Tabs',
     id: 'Tabs',
     component: Tabs,
     parameters: {
@@ -42,6 +42,7 @@ const ExampleContainer = (props: {children: ReactNode}) => (
 ExampleContainer.displayName = 'ExampleContainer';
 
 export const Demo: Story = {
+    name: 'Tabs',
     render: (props: any) => (
         <Tabs defaultValue="tab1" {...props}>
             <Tabs.List>

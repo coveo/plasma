@@ -22,7 +22,7 @@ interface CollectionStoryArgs extends BaseInputStoryArgs, InputWrapperStoryArgs 
 }
 
 const meta = {
-    title: '@components/Forms and inputs/array/Collection',
+    title: 'Components/Inputs/Collection',
     id: 'Collection',
     parameters: {
         layout: 'centered',
@@ -65,6 +65,7 @@ interface DemoStoryProps extends CollectionStoryArgs {
  * ```
  */
 export const Demo: StoryObj<DemoStoryProps> = {
+    name: 'Collection',
     args: {
         layout: 'Horizontal',
         showHeaders: true,

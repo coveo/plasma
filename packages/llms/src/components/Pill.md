@@ -1,40 +1,49 @@
 ---
 name: Pill
-description: Compact tag-style element used to display a selected value or token, optionally with a remove button for multi-value inputs.
+description: Compact token that represents a selected value and can include a remove action.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Pill` represents a discrete selected value within a multi-value input or a tag list. It provides a contained, visually distinct token that can optionally be removed by the user, making it the correct building block for tag inputs, multiselect fields, and filter chips within an input field.
+`Pill` makes individual values distinct inside a multi-value input or tag list.
 
-## When to use it
+It is the building block for tag inputs, multiselect fields, and filter chips inside an input. It can show a remove button when users are allowed to remove that value.
 
-Use `Pill` when:
+## When to use
 
-- rendering selected values inside a `PillsInput` or multiselect field
-- displaying removable tags or tokens where each item represents a discrete selection
-- building a custom multi-value input that requires individual item removal
+- Show selected values inside a `PillsInput` or multi-value field.
+- Represent removable tags or tokens in a custom input, where each item is a discrete selection.
 
-## When not to use it
+## When not to use
 
-Do not use `Pill` when:
+- For read-only status or category metadata outside an input, use a `Badge`.
+- For choosing between options, use a `Chip` or `Select`.
+- For a single selected value, use a simpler input control such as `Select` or `TextInput`.
+- For navigation or action triggers, use a `Chip` or `Button`.
+- For tags that need their own color or icon, use a `Badge` or `Chip`.
 
-- the value is a read-only label or category indicator not associated with an input; use `Badge` instead
-- the user is choosing between options (not removing them); use `Chip` or `Select`
-- a single selected value is sufficient; a plain `Select` or `TextInput` is simpler
+## Best practices
 
-## Decision-making guidance
+- Prefer `MultiSelect` over a hand-built `PillsInput` when users choose values from a known list.
+- Show the remove button only when users can remove the value. Never show it in read-only or display-only contexts.
+- Always connect `onRemove` when `withRemoveButton` is enabled, so the button isn't a no-op.
+- Give keyboard and screen reader users another way to remove a value. The remove button is hidden from assistive technologies and skipped by Tab, so an `aria-label` on it has no effect. `TagsInput` and `MultiSelect` remove the last value on Backspace; a custom `PillsInput` needs the same behavior.
 
-- Prefer a ready-made `MultiSelect` over hand-building a `PillsInput` with `Pill` children whenever the values come from a known list.
-- Use `withRemoveButton` only when the user can remove the value. Do not show the remove button on read-only or display-only contexts.
-- Prefer `size="sm"` (the default) for inline use within `PillsInput`. Use `size="md"` when `Pill` is displayed outside of a dense input context.
-- `Pill` is intentionally minimal. If you need rich styling (colour, icon) per tag, consider whether `Badge` or `Chip` better fits the use case.
+## Content guidelines
+
+- Use the selected value as the label.
+- Keep labels short and avoid sentences.
+
+# API reference
 
 ## Variants
 
 `Pill` does not expose semantic variants. It inherits Mantine's theming and displays consistently as a neutral tag. For colour-coded tags, use `Badge`.
+
+- Use `size="sm"` (the default) for inline use within `PillsInput`.
+- Use `size="md"` when `Pill` is displayed outside of a dense input context.
 
 ## States
 
@@ -44,19 +53,6 @@ Do not use `Pill` when:
 ## Interaction notes
 
 When `withRemoveButton` is set, clicking the `×` triggers the `onRemove` callback. The remove action SHOULD immediately remove the item from the selection and return focus to the surrounding input.
-
-## Accessibility expectations
-
-- When `withRemoveButton` is used, the remove button MUST have an accessible label — Mantine sets this via `removeButtonProps`. Override it when the default label is not descriptive enough (e.g. use "Remove Python" instead of just "Remove").
-- `Pill` elements within an input SHOULD be keyboard-reachable, typically via `Tab` or focus management handled by the parent `PillsInput`.
-
-## Common anti-patterns
-
-- Using `Pill` as a status badge or category label outside an input context — use `Badge` instead.
-- Rendering a `Pill` with `withRemoveButton` but no `onRemove` handler, making the button a no-op.
-- Using `Pill` for navigation or action triggers — use `Chip` or `Button`.
-
-# API reference
 
 ## Props
 

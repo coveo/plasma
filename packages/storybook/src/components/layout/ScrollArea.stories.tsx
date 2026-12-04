@@ -6,7 +6,7 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 faker.seed(42);
 
 const meta: Meta<typeof ScrollArea> = {
-    title: '@components/Layout/ScrollArea',
+    title: 'Components/Layout/ScrollArea',
     id: 'ScrollArea',
     component: ScrollArea,
     parameters: {
@@ -37,5 +37,6 @@ export default meta;
 type Story = StoryObj<typeof ScrollArea>;
 
 export const Demo: Story = {
+    name: 'ScrollArea',
     render: (props: any) => <ScrollArea {...props}>{faker.lorem.paragraph(30)}</ScrollArea>,
 };

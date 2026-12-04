@@ -7,7 +7,7 @@ import {withLabelContextualHelpProps} from '../ContextualHelpArgs.js';
 type SliderInputStoryArgs = ComponentProps<typeof SliderInput> & Pick<InputWrapperStoryArgs, 'contextualHelp'>;
 
 const meta = {
-    title: '@components/Forms and inputs/number/SliderInput',
+    title: 'Components/Inputs/SliderInput',
     id: 'SliderInput',
     component: SliderInput,
     decorators: [
@@ -115,6 +115,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'SliderInput',
     render: ({inputLabel, contextualHelp, ...props}) => (
         <SliderInput {...props} inputLabel={withLabelContextualHelpProps({label: inputLabel, contextualHelp}).label} />
     ),

@@ -49,7 +49,7 @@ type StoryArgs = TableProps<Person> & {
 };
 
 const meta: Meta<StoryArgs> = {
-    title: '@components/Data display/Table',
+    title: 'Components/Data display/Table',
     id: 'Table',
     component: Table,
     parameters: {
@@ -102,6 +102,7 @@ const datePickerPresets: Record<string, DateRangePickerPreset> = {
 };
 
 export const Demo: Story = {
+    name: 'Table',
     args: {
         loading: false,
         withFilter: false,

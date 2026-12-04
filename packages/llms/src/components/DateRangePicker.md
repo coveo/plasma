@@ -3,15 +3,18 @@ name: DateRangePicker
 description: Deprecated date range picker with an input trigger, inline calendar, presets, and optional URL synchronization; do not use it in new implementations.
 ---
 
+# Guidelines
+
 ## Deprecation
 
-`DateRangePicker` is deprecated and MUST NOT be used in new implementations. Existing usages SHOULD be migrated away from it.
+- `DateRangePicker` is deprecated. Never use it in new implementations.
+- Migrate existing usages away from it.
 
-# Usage guidance
+## Overview
 
-## What problem does it solve?
+The `DateRangePicker` lets users select a start and end date from a popover calendar, with optional presets and controlled or uncontrolled state.
 
-`DateRangePicker` lets users select a start and end date from a popover calendar while retaining optional presets and controlled or uncontrolled state.
+# API reference
 
 ## Props
 

@@ -10,7 +10,7 @@ import {
 import type {Meta, StoryObj} from '@storybook/react-vite';
 
 const meta: Meta<typeof Notification> = {
-    title: '@components/Feedback/Notification',
+    title: 'Components/Feedback/Notification',
     id: 'Notification',
     component: Notification,
     parameters: {
@@ -52,6 +52,7 @@ export default meta;
 type Story = StoryObj<typeof Notification>;
 
 export const Demo: Story = {
+    name: 'Notification',
     argTypes: {
         loading: {
             control: 'boolean',

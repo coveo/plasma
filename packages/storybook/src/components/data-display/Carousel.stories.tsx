@@ -9,7 +9,7 @@ type CarouselStoryArgs = CarouselProps & {
 const slides = [{value: 'Slide 1'}, {value: 'Slide 2'}, {value: 'Slide 3'}, {value: 'Slide 4'}, {value: 'Slide 5'}];
 
 const meta: Meta<CarouselStoryArgs> = {
-    title: '@components/Data display/Carousel',
+    title: 'Components/Data display/Carousel',
     id: 'Carousel',
     component: Carousel,
     parameters: {
@@ -74,6 +74,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'Carousel',
     render: ({loop, ...props}: CarouselStoryArgs) => (
         <Carousel {...props} emblaOptions={{loop}} w={500}>
             {slides.map(({value}) => (

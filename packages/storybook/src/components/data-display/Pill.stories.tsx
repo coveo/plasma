@@ -6,7 +6,7 @@ type PillStoryArgs = Omit<PillProps, 'children'> & {
 };
 
 const meta: Meta<PillStoryArgs> = {
-    title: '@components/Data display/Pill',
+    title: 'Components/Data display/Pill',
     id: 'Pill',
     component: Pill,
     parameters: {
@@ -57,6 +57,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'Pill',
     render: ({size, withRemoveButton, label, onRemove}) => (
         <Pill
             size={size}

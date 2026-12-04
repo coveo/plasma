@@ -13,7 +13,7 @@ interface PasswordInputStoryArgs {
 }
 
 const meta: Meta<PasswordInputStoryArgs> = {
-    title: '@components/Forms and inputs/string/PasswordInput',
+    title: 'Components/Inputs/PasswordInput',
     id: 'PasswordInput',
     parameters: {
         layout: 'centered',
@@ -42,5 +42,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'PasswordInput',
     render: (props) => <PasswordInput {...props} />,
 };

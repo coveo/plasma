@@ -1,55 +1,53 @@
 ---
 name: Tooltip
-description: Non-interactive popover that reveals supplementary text when a user hovers or focuses its trigger element.
+description: Non-interactive popover that reveals brief supplementary text on hover or focus.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Tooltip` surfaces contextual information on demand without cluttering the UI with persistent explanatory text, keeping layouts clean while still making details available to users who need them.
+The `Tooltip` provides optional context without adding persistent text to a compact interface, keeping layouts clean while details stay available to users who need them.
 
-## When to use it
+It is available to pointer and keyboard users when its trigger can receive focus.
 
-- Labelling icon-only buttons where a text label would take too much space (e.g. toolbar actions, `ActionIcon` controls).
-- Providing additional contextual information about a UI element without cluttering the interface.
-- Providing a short elaboration on a truncated label or an abbreviation.
-- Showing a full value when an `EllipsisText` component has truncated content.
+## When to use
 
-## When not to use it
+- Label an icon-only action, such as a toolbar `ActionIcon`, while keeping an accessible name on the trigger.
+- Add brief context to a UI element.
+- Show the full value of truncated text, such as an `EllipsisText`, or explain an abbreviation.
 
-- When the information is critical for the user to complete their task — critical guidance MUST be visible at all times; use `description` on the form field or inline text instead.
-- When the content requires interaction (links, buttons, form elements) — a tooltip dismisses on mouse-out, making interactive content inside it inaccessible. Use a `Popover` instead.
-- When the content is longer than two short sentences — tooltips are for brief labels, not paragraphs. Use a `Popover` or a drawer for richer content.
+## When not to use
 
-## Decision-making guidance
+- For information users need to complete a task, show visible text, such as a form field `description` or inline text. If everyone needs it, show it inline.
+- For links, buttons, or other interactive content, use a `Popover`. A tooltip closes when the pointer leaves the trigger, so users can't reach its content.
+- For content longer than two short sentences, use a more suitable surface, such as a `Popover` or a drawer.
+- Never nest a tooltip inside another tooltip. Redesign the interaction instead.
 
-- Keep `label` to a single short phrase or sentence; if you need more space, reconsider whether a `Popover` or adjacent text is more appropriate.
-- Let the tooltip manage its own position by default; only set `position` to fix a specific placement issue (clipping against viewport edges or overlapping nearby UI).
-- Do not use `opened={true}` as a permanent substitute for visible text in production; it is a development/debugging affordance only.
+## Best practices
+
+- Always use a focusable trigger, such as a `button`, a link, or an element with `tabIndex={0}`, so keyboard users can open the tooltip.
+- Always give icon-only triggers an accessible name, such as `aria-label`, independent of the tooltip.
+- Make custom triggers forward their ref for positioning.
+- Let placement adjust automatically unless a specific `position` solves clipping or overlap.
+- Never keep a tooltip permanently open with `opened` as a substitute for visible text. Reserve it for development and debugging.
+
+## Content guidelines
+
+- Write one short phrase or sentence.
+- Add context instead of repeating visible text.
+- Keep essential instructions visible outside the tooltip.
+
+# API reference
 
 ## Interaction notes
 
 - The tooltip appears on hover (pointer devices) and on keyboard focus of the trigger element.
 - It disappears when the pointer leaves the trigger or focus moves away.
-- The tooltip is non-interactive: users cannot move the pointer into the tooltip itself to click a link. Use `Popover` if any interaction inside the floating content is needed.
+- The tooltip is non-interactive: users cannot move the pointer into the tooltip itself to click a link.
 - Setting `opened` to `true` pins the tooltip visible regardless of hover state, useful during development to inspect styling.
-
-## Accessibility expectations
-
-- The trigger element MUST be focusable (e.g. a `button`, an `a`, or an element with `tabIndex={0}`) so keyboard users can access the tooltip.
-- Mantine's `Tooltip` uses `aria-describedby` to associate the tooltip text with the trigger, ensuring screen readers announce it on focus.
-- Do not place the only label for an unlabelled icon entirely inside a tooltip for screen readers — the trigger element itself MUST have an accessible name (e.g. `aria-label`) independently of the tooltip.
+- Mantine's `Tooltip` uses `aria-describedby` to associate the tooltip text with the trigger, so screen readers announce it on focus.
 - Custom trigger components MUST use `forwardRef` to pass the ref required for tooltip positioning.
-
-## Common anti-patterns
-
-- Wrapping a non-focusable element (e.g. a plain `<div>` or `<span>`) without adding `tabIndex={0}` — keyboard users will never see the tooltip.
-- Putting actionable content (links, buttons) inside `label` — the tooltip hides before users can interact with it.
-- Using a tooltip to show required information that only some users will discover — if everyone needs it, show it inline.
-- Nesting a tooltip inside another tooltip — this creates confusing layering; redesign the interaction.
-
-# API reference
 
 ## Props
 

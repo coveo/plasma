@@ -13,7 +13,7 @@ import {
 type MultiSelectStoryArgs = ComponentProps<typeof MultiSelect> & BaseInputStoryArgs & InputWrapperStoryArgs;
 
 const meta = {
-    title: '@components/Forms and inputs/array/MultiSelect',
+    title: 'Components/Combobox/MultiSelect',
     id: 'MultiSelect',
     component: MultiSelect,
     parameters: {
@@ -46,5 +46,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'MultiSelect',
     render: (props) => <MultiSelect {...withLabelContextualHelpProps(props)} w={300} />,
 };

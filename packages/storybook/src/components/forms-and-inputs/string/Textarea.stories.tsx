@@ -13,7 +13,7 @@ import {
 type TextareaStoryArgs = ComponentProps<typeof Textarea> & BaseInputStoryArgs & InputWrapperStoryArgs;
 
 const meta = {
-    title: '@components/Forms and inputs/string/Textarea',
+    title: 'Components/Inputs/Textarea',
     id: 'Textarea',
     component: Textarea,
     parameters: {
@@ -93,5 +93,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'Textarea',
     render: (props) => <Textarea {...withLabelContextualHelpProps(props)} />,
 };

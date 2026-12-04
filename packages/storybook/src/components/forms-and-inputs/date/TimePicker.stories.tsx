@@ -13,7 +13,7 @@ import {
 type TimePickerStoryArgs = ComponentProps<typeof TimePicker> & BaseInputStoryArgs & InputWrapperStoryArgs;
 
 const meta = {
-    title: '@components/Forms and inputs/date/TimePicker',
+    title: 'Components/Inputs/TimePicker',
     id: 'TimePicker',
     component: TimePicker,
     parameters: {
@@ -72,5 +72,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'TimePicker',
     render: (props) => <TimePicker {...withLabelContextualHelpProps(props)} />,
 };

@@ -9,7 +9,7 @@ type PromptStoryArgs = PromptProps & {
 };
 
 const meta: Meta<PromptStoryArgs> = {
-    title: '@components/Layout/Prompt',
+    title: 'Components/Overlays/Prompt',
     id: 'Prompt',
     component: Prompt.Information,
     args: {
@@ -28,6 +28,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'Prompt',
     render: ({type, ...args}) => {
         const [{opened}, updateArgs] = useArgs();
         const close = () => updateArgs({opened: false});

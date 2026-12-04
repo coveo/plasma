@@ -19,7 +19,7 @@ type TextInputStoryArgs = Omit<ComponentProps<typeof TextInput>, 'leftSection' |
     };
 
 const meta = {
-    title: '@components/Forms and inputs/string/TextInput',
+    title: 'Components/Inputs/TextInput',
     id: 'TextInput',
     component: TextInput,
     parameters: {
@@ -73,6 +73,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'TextInput',
     render: ({leftSection, rightSection, ...props}) => (
         <TextInput
             rightSection={rightSection ? <IconX size={16} /> : undefined}

@@ -3,7 +3,7 @@ import {IconApple, IconAvocado, IconCherry, IconLemon} from '@coveord/plasma-rea
 import {Meta, StoryObj} from '@storybook/react-vite';
 
 const meta: Meta<typeof Accordion> = {
-    title: '@components/Layout/Accordion',
+    title: 'Components/Layout/Accordion',
     id: 'Accordion',
     component: Accordion,
     parameters: {
@@ -45,6 +45,7 @@ export default meta;
 type Story = StoryObj<typeof Accordion>;
 
 export const Demo: Story = {
+    name: 'Accordion',
     render: (props) => {
         const data = [
             {

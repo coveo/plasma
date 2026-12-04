@@ -9,7 +9,7 @@ import {withLabelContextualHelpProps} from '../ContextualHelpArgs.js';
 type RadioCardStoryArgs = ComponentProps<typeof RadioCard> & InlineInputStoryArgs;
 
 const meta = {
-    title: '@components/Forms and inputs/string/RadioCard',
+    title: 'Components/Inputs/RadioCard',
     id: 'RadioCard',
     component: RadioCard,
     parameters: {
@@ -51,6 +51,7 @@ export default meta;
 
 type Story = StoryObj<RadioCardStoryArgs>;
 export const Demo: Story = {
+    name: 'RadioCard',
     render: (props) => {
         const [{checked}, updateArgs] = useArgs<RadioCardStoryArgs>();
         const onClick = () => updateArgs({checked: !checked});

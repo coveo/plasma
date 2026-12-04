@@ -26,7 +26,7 @@ const navigationColors: Record<string, CSSProperties> = {
 };
 
 const meta: Meta<typeof Navigation> = {
-    title: '@components/Layout/Navigation',
+    title: 'Components/Navigation/Navigation',
     id: 'Navigation',
     component: Navigation,
     parameters: {
@@ -81,6 +81,7 @@ interface DemoArgs {
 }
 
 export const Demo: Story = {
+    name: 'Navigation',
     argTypes: {
         activeLink: {
             control: 'select',

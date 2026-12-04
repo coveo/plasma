@@ -3,7 +3,7 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 import {useArgs} from 'storybook/preview-api';
 
 const meta: Meta<typeof Chip> = {
-    title: '@components/Forms and inputs/array/Chip',
+    title: 'Components/Inputs/Chip',
     id: 'Chip',
     component: Chip,
     parameters: {
@@ -25,6 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'Chip',
     render: (props) => {
         const [{checked}, updateArgs] = useArgs();
         return <Chip {...props} checked={checked} onChange={(newValue) => updateArgs({checked: newValue})} />;

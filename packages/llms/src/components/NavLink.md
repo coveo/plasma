@@ -3,35 +3,42 @@ name: NavLink
 description: Navigation link component for sidebars and menus that supports active state, icons, badges, and nested child links.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`NavLink` renders a styled navigation item that communicates the current location within an application. It supports left icons, right sections (such as badges), active highlighting, disabled state, and nesting — all in a consistent interactive target.
+The `NavLink` renders a navigation item that communicates the current location within an application.
 
-## When to use it
+It gives icons, badges, active highlighting, disabled states, and one level of nested links a consistent interactive target.
 
-Use `NavLink` when:
+## When to use
 
-- building a sidebar or vertical navigation menu
-- you need to indicate which section of the application the user is currently viewing
-- a navigation item has child items that expand beneath it
-- you want to decorate a navigation entry with a status badge or icon
+- To build a sidebar or vertical navigation menu.
+- To identify the section that users are viewing.
+- To group one level of child navigation links that expand beneath a parent.
+- To add a helpful route icon or status badge.
 
-## When not to use it
+## When not to use
 
-Do not use `NavLink` when:
+- For links within prose, use an `Anchor`.
+- For commands, form submissions, or data changes, use a `Button`.
+- For flat horizontal navigation, use tabs or another navigation pattern.
 
-- the link is inline within prose; use `Anchor` instead
-- the action triggers a command rather than navigation; use `Button`
-- a flat, horizontal navigation structure is needed; use tabs or a custom nav bar
+## Best practices
 
-## Decision-making guidance
+- Mark only the link for the current route as `active`. Never mark several items active at once, and never mark a parent active when one of its children is.
+- Always set `href` when the item navigates to a destination, so it works with the keyboard and the browser's link menu.
+- Use the left section for route icons, so users can scan the menu quickly, and the right section for contextual badges, such as an unread count or **New**. Fill both only when each has a clear purpose.
+- Keep nested navigation to one level. Deeper hierarchies are hard to navigate.
+- Remove unavailable destinations instead of relying on disabled links alone. A disabled link is never the only way to reach a destination.
 
-- Use `active` only on the item that exactly matches the current route; do not apply it to parent items when a child is active.
-- Use `leftSection` for route-identifying icons so users can scan the menu quickly.
-- Use `rightSection` for contextual badges (e.g. unread count, "New") — do not overload both sections simultaneously without a clear purpose.
-- For nested menus, keep the nesting depth to one level. Deeper hierarchies become hard to navigate.
+## Content guidelines
+
+- Give each item a short, specific navigation label.
+- Use title case for navigation menu items.
+- Keep labels distinct enough to scan quickly.
+
+# API reference
 
 ## Variants
 
@@ -40,7 +47,7 @@ Mantine's `NavLink` supports `variant` values (`filled`, `light`, `subtle`). Pla
 ## States
 
 - **Default** — unvisited, not active
-- **Active** — current page; apply `active` prop
+- **Active** — current page; apply `active` prop. It only changes the visual state (`data-active`); it does not set `aria-current`.
 - **Hover** — automatic via CSS
 - **Disabled** — prevents interaction and dims the link
 - **With children (collapsed/expanded)** — chevron indicates toggleable children; defaults to collapsed
@@ -49,20 +56,7 @@ Mantine's `NavLink` supports `variant` values (`filled`, `light`, `subtle`). Pla
 
 Clicking a NavLink with children toggles its expanded state rather than navigating. Navigation only occurs when `href` resolves to a real destination. If using a client-side router, pass the router's `Link` component via the `component` prop.
 
-## Accessibility expectations
-
-- `NavLink` renders as an anchor (`<a>`) by default. Ensure `href` is always set when used for navigation.
-- The `active` state SHOULD correspond to the current page so screen-reader users receive correct `aria-current` semantics (Mantine sets this automatically).
-- Disabled nav links MUST NOT be the only way to reach a destination; remove them from the tree if the route is genuinely unavailable.
-
-## Common anti-patterns
-
-- Marking multiple items `active` at the same time.
-- Using `NavLink` for form submission or destructive actions.
-- Nesting more than one level deep in a sidebar.
-- Omitting `href` when the link is expected to be keyboard- or right-click-navigable.
-
-# API reference
+`NavLink` renders as an anchor (`<a>`) by default.
 
 ## Props
 

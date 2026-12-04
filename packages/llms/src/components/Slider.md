@@ -1,30 +1,39 @@
 ---
 name: Slider
-description: Range input that lets users select a numeric value by dragging a thumb along a track.
+description: Range control for choosing a numeric value by moving a thumb along a track.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Slider` gives users a direct-manipulation way to pick a value within a bounded numeric range, making the relative position of the value immediately visible.
+The `Slider` makes a value's position within a bounded range visible and directly adjustable.
 
-## When to use it
+It supports stepped values, reference marks, hover labels, and keyboard interaction.
 
-- The value has a continuous or stepped numeric range with a clear minimum and maximum.
-- The exact number matters less than the relative position (e.g., volume, confidence threshold, budget allocation).
-- Marks on the track help orient users to meaningful points in the range.
+## When to use
 
-## When not to use it
+- Users choose within a clear minimum and maximum.
+- Relative position matters as much as the exact value, such as for a volume, a confidence threshold, or a budget allocation.
+- A few meaningful points can be shown as marks.
 
-- The user needs to type an exact value; use `NumberInput` instead.
-- The range is unbounded or very large (thousands of discrete steps); a `NumberInput` is more precise.
+## When not to use
 
-## Decision-making guidance
+- For exact values or fine decimal precision, use a `NumberInput`.
+- For an unbounded or very large range, such as thousands of discrete steps, use a `NumberInput`.
+- For an on or off choice, use a `Switch`.
+- When the slider needs a visible field label, description, or error message, use a `SliderInput`.
 
-- Use `marks` to annotate meaningful breakpoints (e.g., 25 %, 50 %, 75 %) so users can land on them intentionally.
-- Keep `showLabelOnHover` at its default `true` unless a surrounding label already makes the current value obvious.
-- Use `labelAlwaysOn` only when the value must be visible at all times, such as in a settings panel where the current value is the focal point.
+## Best practices
+
+- Set `min`, `max`, and `step` to match the real domain. Never rely on the implicit 0 to 100 range when it doesn't match.
+- Add marks only at meaningful reference points, such as 25%, 50%, and 75%, so users can land on them intentionally.
+- Keep the hover label available unless the current value is already clear nearby.
+- Use `labelAlwaysOn` only when the exact value needs continuous emphasis, such as in a settings panel where the current value is the focal point.
+- Provide `thumbLabel` so assistive technology can identify the control.
+- Provide `thumbValueText` when the displayed value uses units, currency, or a transformed scale.
+
+# API reference
 
 ## States
 
@@ -36,20 +45,8 @@ description: Range input that lets users select a numeric value by dragging a th
 
 - Keyboard: arrow keys move the thumb by one step; `Home`/`End` jump to min/max.
 - The tooltip label appears above the thumb while hovering or dragging.
-
-## Accessibility expectations
-
 - The underlying `<input type="range">` receives focus and is keyboard-navigable out of the box.
-- You SHOULD provide a visible label via the Mantine `label` prop or an associated `<label>` so screen readers announce the field name.
-- Marks with labels improve landmark orientation for low-vision users but are decorative for assistive technology.
-
-## Common anti-patterns
-
-- Omitting `min`/`max` when the implicit 0–100 default does not match the domain.
-- Using a slider for binary choices (on/off); use `Switch` instead.
-- Using a slider when the user needs to type a precise value with many decimal places.
-
-# API reference
+- Mark labels help sighted users orient themselves but are decorative for assistive technology.
 
 ## Props
 

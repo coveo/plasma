@@ -13,7 +13,7 @@ import {
 type MonthPickerInputStoryArgs = ComponentProps<typeof MonthPickerInput> & BaseInputStoryArgs & InputWrapperStoryArgs;
 
 const meta = {
-    title: '@components/Forms and inputs/date/MonthPickerInput',
+    title: 'Components/Inputs/MonthPickerInput',
     id: 'MonthPickerInput',
     component: MonthPickerInput,
     parameters: {
@@ -51,5 +51,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+    name: 'MonthPickerInput',
     render: (props) => <MonthPickerInput {...withLabelContextualHelpProps(props)} />,
 };
