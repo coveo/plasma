@@ -1,6 +1,6 @@
 import {createSafeContext, MantineSize, MenuProps, Tooltip} from '@mantine/core';
 import {useClipboard} from '@mantine/hooks';
-import {MouseEventHandler, ReactNode, useState} from 'react';
+import {MouseEventHandler, ReactNode, SyntheticEvent, useState} from 'react';
 import {ActionIconProps} from '../ActionIcon/ActionIcon.js';
 import {Menu, MenuItemProps} from '../Menu/Menu.js';
 import {CopyToClipboardActionIcon} from './CopyToClipboardActionIcon.js';
@@ -8,6 +8,9 @@ import {CopyToClipboardActionIcon} from './CopyToClipboardActionIcon.js';
 interface CopyToClipboardMenuContextValue {
     onItemCopy: (value: string, tooltipLabelCopied: string) => void;
 }
+
+// Keeps events away from a clickable parent, such as a selectable table row
+const stopPropagation = (event: SyntheticEvent) => event.stopPropagation();
 
 const [CopyToClipboardMenuProvider, useCopyToClipboardMenuContext] = createSafeContext<CopyToClipboardMenuContextValue>(
     'CopyToClipboard.MenuItem must be rendered inside a CopyToClipboard.Menu',
@@ -69,16 +72,24 @@ export const CopyToClipboardMenu = ({
                             size={size}
                             disabled={disabled}
                             {...targetProps}
-                            // Keeps clicks away from a clickable parent, such as a selectable table row
                             onClick={(event) => {
-                                event.stopPropagation();
+                                stopPropagation(event);
                                 return targetProps?.onClick?.(event);
                             }}
+                            onDoubleClick={stopPropagation}
                         />
                     </Menu.Target>
                 </Tooltip>
-                {/* The dropdown is in a portal, but React still bubbles its clicks to the trigger's parents */}
-                <Menu.Dropdown onClick={(event) => event.stopPropagation()}>{children}</Menu.Dropdown>
+                {/* React bubbles the portaled dropdown's events to the trigger's parents. Stopping mousedown also
+                keeps a single-selection table from treating it as a click outside and clearing its selected row */}
+                <Menu.Dropdown
+                    onClick={stopPropagation}
+                    onDoubleClick={stopPropagation}
+                    onMouseDown={stopPropagation}
+                    onTouchStart={stopPropagation}
+                >
+                    {children}
+                </Menu.Dropdown>
             </Menu>
         </CopyToClipboardMenuProvider>
     );
