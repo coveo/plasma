@@ -56,7 +56,7 @@ const meta: Meta<TreeStoryArgs> = {
         withLines: true,
         withCheckbox: true,
         withIcon: true,
-        selectOnClick: true,
+        selectOnClick: false,
     },
     argTypes: {
         withLines: {

@@ -25,7 +25,8 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 ## Best practices
 
 - Set the display options on `Tree`, never on single nodes. Checkboxes, icons and lines show on every row or on none, so the rows stay aligned.
-- Show checkboxes when users act on several items at once. Checking a parent checks all its children, and a parent shows as indeterminate when only some of its children are checked.
+- Use selection or checkboxes, rarely both. Select a row (`selectOnClick`) when users pick one item to open or view, such as a tree that drives a detail panel. Show checkboxes when users choose several items to act on at once. Selection and checks are separate states, so showing both makes users wonder which one an action applies to.
+- Checking a parent checks all its children, and a parent shows as indeterminate when only some of its children are checked.
 - Show icons only when they help tell items apart, such as folders and files. Use a folder icon for the rows that have children.
 - Turn on `withLines` when the tree is deep or long, so users can follow which children belong to which parent.
 - Disable a node when users can see it but not select or check it. A disabled row keeps its selected background, and it still expands so its children stay reachable.
@@ -48,7 +49,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 ## States
 
 - **Hover** — Rows show the default hover background. Disabled and selected rows don't change on hover.
-- **Selected** — Rows show the primary light background, with the label, icon and chevron in the primary text color. Selection needs `selectOnClick` or the `tree` controller.
+- **Selected** — Rows show the primary light background, with the label, icon and chevron in the primary text color. Selection needs `selectOnClick` or the `tree` controller. It is separate from the checked state: selecting a row doesn't check it, and checking a row doesn't select it.
 - **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox. Clicking it doesn't select or check it, but still expands it when `expandOnClick` is on.
 - **Expanded** — The chevron points down when the node is expanded and right when it is collapsed.
 
