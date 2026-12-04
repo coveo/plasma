@@ -26,7 +26,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 - Set the display options on `Tree`, never on single nodes. Checkboxes, icons and lines show on every row or on none, so the rows stay aligned.
 - Use selection or checkboxes, rarely both. Select a row (`selectOnClick`) when users pick one item to open or view, such as a tree that drives a detail panel. Show checkboxes when users choose several items to act on at once. Selection and checks are separate states, so showing both makes users wonder which one an action applies to.
-- Checking a parent checks all its children, and a parent shows as indeterminate when only some of its children are checked.
+- Checking a parent checks all its children except the disabled ones, and a parent shows as indeterminate when only some of its children are checked.
 - Show icons only when they help tell items apart, such as folders and files. Use a folder icon for the rows that have children.
 - Turn on `withLines` when the tree is deep or long, so users can follow which children belong to which parent.
 - Disable a node when users can see it but not select or check it. A disabled row keeps its selected background, and it still expands so its children stay reachable.
@@ -50,14 +50,14 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 - **Hover** — Rows show the default hover background. Disabled and selected rows don't change on hover.
 - **Selected** — Rows show the primary light background, with the label, icon and chevron in the primary text color. Selection needs `selectOnClick` or the `tree` controller. It is separate from the checked state: selecting a row doesn't check it, and checking a row doesn't select it.
-- **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox. Clicking it doesn't select or check it, but still expands it when `expandOnClick` is on.
+- **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox, and its tree item gets `aria-disabled`. Neither a click, the Space key nor a Shift range selection selects or checks it, but a click still expands it when `expandOnClick` is on. Checking a parent leaves its disabled descendants as they are, and the parent shows as checked when all the descendants users can check are checked.
 - **Expanded** — The chevron points down when the node is expanded and right when it is collapsed.
 
 ## Interaction notes
 
 - Clicking a row toggles its expansion (`expandOnClick`, default `true`) and selects it when `selectOnClick` is set.
 - Clicking the chevron only toggles the expansion. Use it with `expandOnClick={false}` so clicking a row only selects it.
-- Clicking a checkbox only checks or unchecks the node. Set `checkOnSpace` so keyboard users can check the focused node with the Space key; it SHOULD come with `expandOnSpace={false}`.
+- Clicking a checkbox only checks or unchecks the node. With `withCheckbox`, the Space key checks the focused node instead of expanding it (`checkOnSpace` and `expandOnSpace` default to `true` and `false`), and the arrow keys still expand and collapse it. Each tree item exposes its state with `aria-checked`.
 - The keyboard behavior is Mantine's: arrow keys move the focus and expand or collapse nodes, and Shift with a click or an arrow key selects a range.
 - Search is not a `Tree` prop. Filter the data with `filterTreeData`, expand the results with `getTreeExpandedState`, and wrap the labels in `Highlight`, as shown in the usage below.
 - Drag and drop and async loading are not designed in Plasma. They work as in Mantine.
@@ -66,7 +66,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 > Extends: `TreeProps` from `@mantine/core`. Only Plasma-specific props are listed below; refer to Mantine documentation for inherited props.
 
-**`withCheckbox`** `boolean` · optional · default: `false` — Shows a checkbox in each row, bound to the checked state of the tree controller. Clicking it checks or unchecks the node and its children. Ignored when `renderNode` is set.
+**`withCheckbox`** `boolean` · optional · default: `false` — Shows a checkbox in each row, bound to the checked state of the tree controller. Clicking it checks or unchecks the node and its children. The Space key checks the focused node, unless `checkOnSpace` is set. Ignored when `renderNode` is set.
 **`renderIcon`** `(payload: RenderTreeNodePayload) => ReactNode` · optional · default: `undefined` — Renders the leading icon of each row, for example a folder for nodes with children. Rows show no icon when it is not set. Ignored when `renderNode` is set.
 
 Key Mantine props relevant to Plasma usage patterns:
@@ -76,6 +76,17 @@ Key Mantine props relevant to Plasma usage patterns:
 **`withLines`** `boolean` · optional · default: `false` — Draws lines that connect each child to its parent.
 **`selectOnClick`** `boolean` · optional · default: `false` — Selects a node when its row is clicked.
 **`renderNode`** `(payload: RenderTreeNodePayload) => ReactNode` · optional · default: Plasma row — Replaces the Plasma row. SHOULD NOT be used for a design that `withCheckbox` and `renderIcon` already cover. When used, `elementProps` MUST be spread on the row element so it keeps the Plasma row styles.
+
+## TypeScript namespace aliases
+
+These type-only aliases are available for annotations and do not add runtime static properties.
+
+- `Tree.Props`
+- `Tree.StylesNames`
+- `Tree.CssVariables`
+- `Tree.Factory`
+- `Tree.NodeData`
+- `Tree.RenderNodePayload`
 
 ## Usage
 
@@ -131,6 +142,8 @@ function SearchableTree() {
     const [query, setQuery] = useState('');
     const tree = useTree();
     const filteredData = useMemo(() => filterTreeData(data, query), [query]);
+    // Memoize the data passed to Tree: a new array on every render resets the tree in a loop.
+    const highlightedData = useMemo(() => highlightLabels(filteredData, query), [filteredData, query]);
 
     useEffect(() => {
         if (query) {
@@ -146,7 +159,7 @@ function SearchableTree() {
                 value={query}
                 onChange={(event) => setQuery(event.currentTarget.value)}
             />
-            <Tree data={highlightLabels(filteredData, query)} tree={tree} />
+            <Tree data={highlightedData} tree={tree} />
         </Stack>
     );
 }
