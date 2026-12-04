@@ -90,6 +90,16 @@ export const SchematicSideBar = () => (
     </Stack>
 );
 
+/**
+ * The dotted background a wireframe sits on. Holds one frame, or several side by side. It stays in the docs theme, so
+ * text placed on it next to the frames reads like the rest of the page.
+ */
+export const WireframeCanvas = ({children}: {children: ReactNode}) => (
+    <Box className={classes.canvas} my="md" p="lg">
+        {children}
+    </Box>
+);
+
 interface WireframeProps {
     /** Describes the drawing for screen readers. */
     label: string;
@@ -99,6 +109,8 @@ interface WireframeProps {
     footer?: ReactNode;
     /** Renders the children as they are, without the padded content area. */
     bare?: boolean;
+    /** Draws the frame alone, for several frames placed together in one `WireframeCanvas`. */
+    withCanvas?: boolean;
     children: ReactNode;
 }
 
@@ -109,10 +121,11 @@ export const Wireframe = ({
     withTopBar = true,
     footer,
     bare = false,
+    withCanvas = true,
     children,
-}: WireframeProps) => (
-    <WireframeTheme>
-        <Box className={classes.canvas} my="md" p="lg">
+}: WireframeProps) => {
+    const frame = (
+        <WireframeTheme>
             <Group
                 className={classes.frame}
                 role="img"
@@ -141,9 +154,10 @@ export const Wireframe = ({
                     {footer}
                 </Stack>
             </Group>
-        </Box>
-    </WireframeTheme>
-);
+        </WireframeTheme>
+    );
+    return withCanvas ? <WireframeCanvas>{frame}</WireframeCanvas> : frame;
+};
 
 /** The caption under a wireframe. */
 export const WireframeCaption = ({children}: {children: ReactNode}) => (
