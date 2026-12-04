@@ -1,0 +1,100 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Box, Button, Group, Header, InfoToken, Modal, Stack, Text} from '@coveord/plasma-mantine';
+import {useState} from 'react';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, line, SchematicField, SchematicTable, Wireframe} from '../Wireframe';
+
+export const ModalDemo = () => {
+    const [opened, setOpened] = useState(true);
+    return (
+        <Wireframe label="A modal open over a list page: a title with a close button, a short form, and a footer with Cancel and Save. The list stays visible behind it.">
+            <Header description={<Bar w={160} h={6} />}>
+                <Group gap={6} component="span">
+                    Title
+                    <InfoToken.Question />
+                </Group>
+                <Header.Right>
+                    <Button.Primary size="xs">Add</Button.Primary>
+                </Header.Right>
+            </Header>
+            <Group justify="space-between">
+                <Box w={140} h={24} style={{border: `1px solid ${line}`, borderRadius: 4}} />
+                <Button.Secondary size="xs" onClick={() => setOpened(true)}>
+                    Action
+                </Button.Secondary>
+            </Group>
+            <SchematicTable selected={2} />
+            <Group justify="space-between">
+                <Bar w={80} h={6} />
+                <Group gap={4}>
+                    {[1, 2, 3].map((n) => (
+                        <Box
+                            key={n}
+                            w={14}
+                            h={14}
+                            style={{
+                                border: `1px solid ${n === 1 ? 'var(--mantine-primary-color-filled)' : line}`,
+                                borderRadius: 3,
+                            }}
+                        />
+                    ))}
+                </Group>
+            </Group>
+            {/* Built from its parts so the title isn't a heading in the docs page's table of contents. */}
+            <Modal.Root
+                opened={opened}
+                onClose={() => setOpened(false)}
+                size={280}
+                centered
+                withinPortal={false}
+                trapFocus={false}
+                returnFocus={false}
+                lockScroll={false}
+                closeOnEscape={false}
+                transitionProps={{duration: 0}}
+                xOffset={16}
+                yOffset={16}
+                // The inner layer is fixed with no `left`, so without this it starts where the modal sits in the page
+                // flow, after the sidebar, and the modal isn't centered in the frame.
+                styles={{inner: {left: 0, right: 0}}}
+            >
+                <Modal.Overlay />
+                <Modal.Content aria-label="Title">
+                    <Modal.Header>
+                        <Text size="sm" fw={500}>
+                            Title
+                        </Text>
+                        <Modal.CloseButton />
+                    </Modal.Header>
+                    <Modal.Body>
+                        <Stack gap="sm">
+                            <SchematicField w="50%" />
+                            <SchematicField w="70%" />
+                            <SchematicField w="40%" />
+                        </Stack>
+                        <Modal.Footer>
+                            <Button.Tertiary size="xs" onClick={() => setOpened(false)}>
+                                Cancel
+                            </Button.Tertiary>
+                            <Button.Primary size="xs" onClick={() => setOpened(false)}>
+                                Save
+                            </Button.Primary>
+                        </Modal.Footer>
+                    </Modal.Body>
+                </Modal.Content>
+            </Modal.Root>
+        </Wireframe>
+    );
+};
+
+<Meta title="Patterns/Interaction patterns/Routed modal" id="patterns-routed-modal" />
+
+# Routed modal
+
+<PatternIntro of="RoutedModal" />
+
+<Unstyled>
+    <ModalDemo />
+</Unstyled>
+
+<PatternGuidelines of="RoutedModal" />
