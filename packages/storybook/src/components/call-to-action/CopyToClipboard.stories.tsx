@@ -1,4 +1,4 @@
-import {CopyToClipboard} from '@coveord/plasma-mantine';
+import {CopyToClipboard, type CopyToClipboardMenuProps, Group, Text} from '@coveord/plasma-mantine';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 
 const meta: Meta<typeof CopyToClipboard> = {
@@ -43,4 +43,39 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
     name: 'CopyToClipboard',
+};
+
+type MenuStoryArgs = Pick<CopyToClipboardMenuProps, 'size' | 'disabled' | 'tooltipLabelCopy'>;
+type MenuStory = StoryObj<MenuStoryArgs>;
+
+export const Menu: MenuStory = {
+    name: 'Menu',
+    argTypes: {
+        value: {table: {disable: true}},
+        tooltipLabelCopied: {table: {disable: true}},
+        disabled: {
+            control: 'boolean',
+            description: 'Disables the copy action and keeps the menu closed.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+        },
+    } as MenuStory['argTypes'],
+    args: {
+        size: 'md',
+        disabled: false,
+        tooltipLabelCopy: 'Copy to clipboard',
+    },
+    // Meta args such as value also reach this story, so pass only the menu args.
+    render: ({size, disabled, tooltipLabelCopy}) => (
+        <Group gap="xs">
+            <Text>Product catalog</Text>
+            <CopyToClipboard.Menu size={size} disabled={disabled} tooltipLabelCopy={tooltipLabelCopy}>
+                <CopyToClipboard.MenuItem value="Product catalog" tooltipLabelCopied="Source name copied">
+                    Copy source name to clipboard
+                </CopyToClipboard.MenuItem>
+                <CopyToClipboard.MenuItem value="productcatalogxyz123" tooltipLabelCopied="Source ID copied">
+                    Copy source ID to clipboard
+                </CopyToClipboard.MenuItem>
+            </CopyToClipboard.Menu>
+        </Group>
+    ),
 };
