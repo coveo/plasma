@@ -59,9 +59,9 @@ const TreeNodeRow = ({payload, withCheckbox, renderIcon}: TreeNodeRowProps) => {
         if (withCheckbox) {
             treeItem.setAttribute('aria-checked', indeterminate ? 'mixed' : String(checked));
         }
-        if (disabled) {
-            treeItem.setAttribute('aria-disabled', 'true');
-        }
+        // Mantine nests child items inside their parent item: set it on every item so a disabled
+        // parent doesn't make its enabled children look disabled to assistive technologies.
+        treeItem.setAttribute('aria-disabled', String(disabled));
         return () => {
             treeItem.removeAttribute('aria-checked');
             treeItem.removeAttribute('aria-disabled');
@@ -111,6 +111,7 @@ export const Tree = factory<TreeFactory>((_props) => {
     );
     const defaultController = useTree();
     const controller = useDisabledTreeController(tree ?? defaultController, others.data);
+    const showsCheckbox = !!withCheckbox && !renderNode;
 
     const renderDefaultNode = (payload: RenderTreeNodePayload) => (
         <TreeNodeRow payload={payload} withCheckbox={withCheckbox} renderIcon={renderIcon} />
@@ -121,8 +122,8 @@ export const Tree = factory<TreeFactory>((_props) => {
             {...others}
             tree={controller}
             // With checkboxes, Space checks the focused node; the arrow keys still expand and collapse it.
-            checkOnSpace={checkOnSpace ?? withCheckbox}
-            expandOnSpace={expandOnSpace ?? !withCheckbox}
+            checkOnSpace={checkOnSpace ?? showsCheckbox}
+            expandOnSpace={expandOnSpace ?? !showsCheckbox}
             renderNode={renderNode ?? renderDefaultNode}
         />
     );
