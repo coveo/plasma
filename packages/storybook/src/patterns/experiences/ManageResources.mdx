@@ -1,0 +1,41 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {DetailFrame, ExperiencePhases, FormFrame, ListFrame} from './ExperiencePhases';
+
+export const PhasesDemo = () => (
+    <ExperiencePhases
+        phases={[
+            {
+                name: '1. Browse',
+                frame: <ListFrame label="Browse: a List page with a title, an Add button, a filter and a table." />,
+                text: 'The user looks through the resources that exist and finds the one they need, or finds that it does not exist yet.',
+            },
+            {
+                name: '2. Create',
+                frame: (
+                    <FormFrame label="Create: a Form page with no side navigation, a breadcrumb and title, one form, and a footer with Cancel and Add." />
+                ),
+                text: 'The user creates the resource by filling in a form, or a few steps when there are several decisions. Once created, the resource exists.',
+            },
+            {
+                name: '3. Manage',
+                frame: (
+                    <DetailFrame label="Manage: a Detail page with a breadcrumb, the resource's name, a Manage menu and an Edit button, tabs and read-only groups." />
+                ),
+                text: 'The user looks after the resource over time: its settings, its access and its history, until they delete it.',
+            },
+        ]}
+    />
+);
+
+<Meta title="Patterns/Experiences/Manage resources" id="patterns-manage-resources" />
+
+# Manage resources
+
+<PatternIntro of="ManageResources" />
+
+<Unstyled>
+    <PhasesDemo />
+</Unstyled>
+
+<PatternGuidelines of="ManageResources" />
