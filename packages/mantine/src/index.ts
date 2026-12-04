@@ -517,8 +517,8 @@ export * from './components/Tooltip/Tooltip.js';
 // Transition
 export * from './components/Transition/Transition.js';
 
-// Tree
-export * from './components/Tree/Tree.js';
+// Tree - override Mantine Tree
+export {Tree, type TreeFactory, type TreeProps} from './components/Tree/Tree.js';
 
 // Typography
 export * from './components/Typography/Typography.js';

@@ -1,0 +1,41 @@
+.chevron {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: rem(16px);
+    height: rem(16px);
+}
+
+.chevronIcon {
+    transition: transform var(--coveo-transition-duration) var(--coveo-transition-function);
+
+    &[data-expanded] {
+        transform: rotate(90deg);
+    }
+
+    @mixin rtl {
+        transform: scaleX(-1);
+
+        &[data-expanded] {
+            transform: rotate(90deg);
+        }
+    }
+}
+
+.icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: rem(16px);
+    height: rem(16px);
+}
+
+.labelText {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
