@@ -61,7 +61,7 @@ Once copied, the button shows a copy-check icon in the `success` color, without 
 
 ## Sub-components
 
-- `CopyToClipboard.Menu` — the same button as a menu trigger. It opens a `Menu` at `bottom-start`, 8px from the button, 220px wide. After a copy, the button shows the copied state for 2 seconds with the clicked item's `tooltipLabelCopied`.
+- `CopyToClipboard.Menu` — the same button as a menu trigger. It opens a `Menu` at `bottom-start`, 8px from the button, 220px wide. After a copy, the button shows the copied state for 2 seconds with the clicked item's `tooltipLabelCopied`. Clicks on the button and its items don't reach parent elements, so it MAY sit in a selectable `Table` row without changing the selection.
 - `CopyToClipboard.MenuItem` — a `Menu.Item` that copies its `value` when clicked. It MUST be rendered inside a `CopyToClipboard.Menu`.
 
 ### `CopyToClipboard.Menu` props
