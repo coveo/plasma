@@ -11,6 +11,8 @@ import {
 } from '@coveord/plasma-react-icons';
 import {color} from '@coveord/plasma-tokens';
 import {
+    ActionBar,
+    ActionBarCloseButton,
     ActionIcon,
     Alert,
     AppShell,
@@ -34,6 +36,7 @@ import {
     InputWrapper,
     List,
     Loader,
+    Menu,
     Accordion as MantineAccordion,
     MantineThemeOverride,
     Modal,
@@ -78,6 +81,7 @@ import {InfoToken} from '../components/InfoToken/InfoToken.js';
 
 import placeholderSvg from '../images/placeholder.svg';
 import AccordionClasses from '../styles/Accordion.module.css';
+import ActionBarClasses from '../styles/ActionBar.module.css';
 import ActionIconClasses from '../styles/ActionIcon.module.css';
 import AlertClasses from '../styles/Alert.module.css';
 import AppShellClasses from '../styles/AppShell.module.css';
@@ -96,6 +100,7 @@ import DateTimePickerClasses from '../styles/DateTimePicker.module.css';
 import InputClasses from '../styles/Input.module.css';
 import InputWrapperClasses from '../styles/InputWrapper.module.css';
 import ListClasses from '../styles/List.module.css';
+import MenuClasses from '../styles/Menu.module.css';
 import ModalClasses from '../styles/Modal.module.css';
 import MonthPickerClasses from '../styles/MonthPicker.module.css';
 import NavLinkClasses from '../styles/NavLink.module.css';
@@ -193,6 +198,18 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
     components: {
         Accordion: MantineAccordion.extend({
             classNames: AccordionClasses,
+        }),
+        ActionBar: ActionBar.extend({
+            defaultProps: {
+                radius: 'md',
+                shadow: 'md',
+            },
+            classNames: ActionBarClasses,
+        }),
+        ActionBarCloseButton: ActionBarCloseButton.extend({
+            defaultProps: {
+                size: 36,
+            },
         }),
         ActionIcon: ActionIcon.extend({
             defaultProps: {
@@ -443,6 +460,7 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
             classNames: MonthPickerClasses,
         }),
         MultiSelect: MultiSelect.extend({defaultProps: {hidePickedOptions: true}}),
+        Menu: Menu.extend({classNames: MenuClasses}),
         NavLink: NavLink.extend({classNames: NavLinkClasses}),
         Notification: Notification.extend({
             classNames: NotificationClasses,

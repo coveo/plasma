@@ -19,9 +19,9 @@ describe('Table.DateRangePicker', () => {
 
             return (
                 <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                    <Table.Header>
+                    <Table.Toolbar>
                         <Table.DateRangePicker />
-                    </Table.Header>
+                    </Table.Toolbar>
                 </Table>
             );
         };
@@ -44,9 +44,9 @@ describe('Table.DateRangePicker', () => {
                 });
                 return (
                     <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.DateRangePicker />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };
@@ -70,9 +70,9 @@ describe('Table.DateRangePicker', () => {
                 });
                 return (
                     <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.DateRangePicker />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };

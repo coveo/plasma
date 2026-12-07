@@ -99,13 +99,13 @@ export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableF
      */
     loading?: boolean;
     /**
-     * Children to display in the table. They need to be wrap in either `Table.Header` or `Table.Footer`
+     * Children to display in the table. They need to be wrap in either `Table.Toolbar` or `Table.Footer`
      *
      * @example
      * <Table ...>
-     *     <Table.Header>
+     *     <Table.Toolbar>
      *         <div>Hello</div>
-     *     </Table.Header>
+     *     </Table.Toolbar>
      * </Table>
      */
     children?: ReactNode;
