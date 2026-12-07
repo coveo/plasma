@@ -29,7 +29,7 @@ It suits overflow actions, row actions, bulk actions, and command groups that ne
 - Always give the trigger a clear label or accessible name.
 - Group related actions with `Menu.Label` and `Menu.Divider`. Never mix unrelated commands in one menu without grouping.
 - Keep important and frequent actions visible outside the menu.
-- Explain a disabled item with `disabledTooltip` when its requirement or permission isn't obvious. Skip the tooltip when it wouldn't help users understand the requirement.
+- Hide items the user doesn't have the privilege for. Explain a disabled item with `disabledTooltip` when its requirement isn't obvious. Skip the tooltip when it wouldn't help users understand the requirement.
 
 ## Content guidelines
 
