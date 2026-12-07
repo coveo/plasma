@@ -1,6 +1,6 @@
 ---
 name: plasma-component-docs
-description: Write or update the Plasma component specs in `packages/llms/src/components/`, the single source of component guidance for both Storybook and AI tools. Use when adding a component, changing a component's usage guidelines (when to use, best practices, content guidelines), updating a spec after an API change, or auditing component docs. Trigger phrases include "write docs for [Component]", "update the guidelines for [Component]", "update the LLM spec for [Component]", "add [Component] to llms", "document [Component]".
+description: Write or update the Plasma component specs in `packages/llms/src/components/` and pattern specs in `packages/llms/src/patterns/`, the single source of guidance for both Storybook and AI tools. Use when adding a component or a pattern, changing a component's usage guidelines (when to use, best practices, content guidelines), writing or changing a pattern (an interaction pattern, a page template, an experience pattern), updating a spec after an API change, or auditing docs. Trigger phrases include "write docs for [Component]", "update the guidelines for [Component]", "update the LLM spec for [Component]", "add [Component] to llms", "document [Component]", "write a pattern for…", "add a guideline for when to…".
 ---
 
 Write or update per-component Markdown specs in `packages/llms/src/components/<Name>.md`. Each spec is the single source of the component's documentation:
@@ -66,3 +66,12 @@ If the component has a Storybook page, open its Docs tab and check that the guid
 ### 5. Add a changeset
 
 Spec changes are releasable changes to `@coveord/plasma-llms`. Use the `changesets-author` skill.
+
+## Pattern specs
+
+A pattern spec (`packages/llms/src/patterns/<Name>.md`) follows the same loop with a different format: see [references/patterns.md](references/patterns.md). In short:
+
+- `## Summary`, `## When to use`, `## When not to use`, then `## Rules` (interaction patterns) or the kind's own sections, then `## Common anti-patterns`.
+- A new pattern also needs its Storybook page in `packages/storybook/src/patterns/<kind>/` and its title in the `storySort` order in `packages/storybook/.storybook/preview.tsx`.
+- When the pattern changes how a component is used, add a cross-reference in that component's spec and fix any example that contradicts the pattern, in the same PR.
+- `pnpm component-docs:check` doesn't check patterns. Run `pnpm --filter @coveord/plasma-llms build` and open the pattern's Storybook page to check it.
