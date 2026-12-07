@@ -24,10 +24,11 @@ It renders a `<dl>` element with `<dt>` labels and `<dd>` values, so assistive t
 
 ## Best practices
 
-- Use the default `sm` size, which matches the font size of inputs. Use `xs` or `md` only to match the surrounding content. Never use `lg` or `xl`: Plasma designs only `xs`, `sm` and `md`.
+- Use the default `sm` size, which matches the font size of inputs. Use `xs` or `md` only to match the surrounding content. Avoid `lg` and `xl`: Plasma designs only `xs`, `sm` and `md`.
 - Use the horizontal orientation when labels are short and there is enough width. Use the vertical orientation in narrow containers or when labels are long.
+- In the horizontal orientation, a label longer than the label column widens its row and pushes its value out of line with the others. Raise `labelWidth` to fit the longest label, or switch to the vertical orientation.
 - Add a divider between items when the list is long or the values span several lines, so each pair reads as one row.
-- A value can be any node, such as a `Badge` for a status or an `Anchor` to a related page. Keep it to one element so the row stays easy to scan.
+- A value can be any node, such as a `Badge` for a status or an `Anchor` to a related page. Keep it to one element so the row stays easy to scan. A node keeps its own height, so a `Badge` makes its row taller than the text rows at `xs`.
 
 ## Content guidelines
 
@@ -53,7 +54,7 @@ Key props relevant to Plasma usage patterns:
 **`size`** `'xs' | 'sm' | 'md'` · optional · default: `'sm'` — Controls the font size and line height of labels and values.
 **`orientation`** `'horizontal' | 'vertical'` · optional · default: `'horizontal'` — Controls whether the label sits next to or above its value.
 **`withDivider`** `boolean` · optional · default: `false` — Adds a border between items.
-**`labelWidth`** `string | number` · optional · default: `'7.5rem'` — Minimum width of the labels in the horizontal orientation. MAY be raised so long labels don't wrap.
+**`labelWidth`** `string | number` · optional · default: `'7.5rem'` — Minimum width of the labels in the horizontal orientation. A longer label widens its own row instead of wrapping, which moves its value out of the column. SHOULD be raised to fit the longest label when it exceeds the default.
 
 ## Sub-components
 
