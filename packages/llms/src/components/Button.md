@@ -118,8 +118,11 @@ function AsyncExample() {
 
 function DisabledExample() {
     return (
-        <Button.Primary disabled disabledTooltip="You need edit permission to publish">
-            Publish
+        <Button.Primary
+            disabled
+            disabledTooltip="You've reached the limit of 50 sources. Delete a source to add another."
+        >
+            Add source
         </Button.Primary>
     );
 }
@@ -127,7 +130,7 @@ function DisabledExample() {
 
 - Use sub-components (`Button.Primary`, `Button.Secondary`, etc.) for semantic variants instead of passing `variant` manually.
 - Async `onClick` handlers automatically show a loading state until the promise settles.
-- Pair `disabled` with `disabledTooltip` to explain why an action is unavailable.
+- Pair `disabled` with `disabledTooltip` to explain why an action is unavailable. Hide actions the user doesn't have the privilege for instead of disabling them.
 
 ---
 
