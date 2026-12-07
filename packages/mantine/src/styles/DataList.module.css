@@ -5,8 +5,3 @@
 .itemLabel {
     font-weight: var(--coveo-fw-bold);
 }
-
-/* A value that holds a node, such as a Badge, keeps the 20px row height of the design at every size */
-.itemValue:has(> *) {
-    min-height: 20px;
-}
