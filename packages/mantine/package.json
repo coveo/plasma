@@ -59,6 +59,7 @@
             "types": "./dist/context.d.ts",
             "import": "./dist/context.js"
         },
+        "./components.json": "./dist/components.json",
         "./package.json": "./package.json"
     },
     "scripts": {

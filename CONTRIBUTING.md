@@ -80,6 +80,21 @@ Run all tests from the root with `pnpm test`. From within `packages/{name}` you 
 - Add JSDoc to exported functions and components.
 - When a component's public API or guidelines change, update its spec in `packages/llms/src/components/<ComponentName>.md`. Storybook renders the spec's `# Guidelines` section, so never write guidance in the MDX page. See the [internal agent skills](#internal-skills) for the exact workflow.
 
+### Plasma components
+
+`packages/mantine/src/components.json` lists the Plasma components. It ships as `@coveord/plasma-mantine/components.json`, and tools such as the design usage analyzer use it to tell Plasma components apart from Mantine ones.
+
+A component is a Plasma component when Plasma changes its behavior or its look. A component Plasma forwards from Mantine without changes is a Mantine component, even when Plasma re-exports it or documents it.
+
+Add a component to the manifest when Plasma:
+
+- writes its own component, or wraps a Mantine one with its own logic, or
+- styles it, directly in the theme or through a shared theme entry, such as `TextInput` through `Input` and `InputWrapper`.
+
+Every component in the manifest needs a Storybook story and an llms spec, added in the same pull request. Storybook and the llms docs can also cover Mantine components, which stay out of the manifest.
+
+The `ComponentManifest` test in `@coveord/plasma-mantine` checks what code can prove: every listed component has a story and a spec, and every component with its own code or a theme entry is listed. Internal helpers that aren't meant for product use are listed in that test as exceptions. Any other theme entry, even a single default prop, makes a component a Plasma component. Adding a component to the manifest, or removing one, changes how consumers' usage is counted: it's a `minor` change.
+
 ### Internal skills
 
 `.claude/skills/` contains agent skills that encode our documentation workflows. It is symlinked from `.agents/skills/`, `.kiro/skills/` and `.github/skills/` so Claude Code, Codex, OpenCode, Kiro and GitHub Copilot load them automatically:
