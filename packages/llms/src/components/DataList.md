@@ -28,7 +28,7 @@ It renders a `<dl>` element with `<dt>` labels and `<dd>` values, so assistive t
 - Use the horizontal orientation when labels are short and there is enough width. Use the vertical orientation in narrow containers or when labels are long.
 - In the horizontal orientation, a label longer than the label column widens its row and pushes its value out of line with the others. Raise `labelWidth` to fit the longest label, or switch to the vertical orientation.
 - Add a divider between items when the list is long or the values span several lines, so each pair reads as one row.
-- A value can be any node, such as a `Badge` for a status or an `Anchor` to a related page. Keep it to one element so the row stays easy to scan. A node keeps its own height, so a `Badge` makes its row taller than the text rows at `xs`.
+- A value can be any node, such as a `Badge` for a status or an `Anchor` to a related page. Keep it to one element so the row stays easy to scan. A row with a node value is at least 20px high, the height of a `Badge`, so it is taller than the text rows at `xs`.
 
 ## Content guidelines
 
@@ -40,7 +40,7 @@ It renders a `<dl>` element with `<dt>` labels and `<dd>` values, so assistive t
 ## Variants
 
 - **Size** — `xs`, `sm` (default) and `md` are designed in Plasma. `lg` and `xl` come from Mantine and SHOULD NOT be used.
-- **Orientation** — `horizontal` (default) puts the label next to its value; `vertical` stacks the label above its value.
+- **Orientation** — `horizontal` (default) puts the label next to its value; `vertical` stacks the label above its value, with a 4px (`xxs`) gap.
 - **Divider** — `withDivider` adds a border between items. Off by default.
 
 ## Props
