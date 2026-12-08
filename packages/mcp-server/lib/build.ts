@@ -17,15 +17,16 @@ interface IndexEntry {
     slug: string;
     name: string;
     description: string;
+    kind?: string;
 }
 
 /** Reads an index.json and loads the corresponding .md files from the same directory. */
 const readDocs = (dir: string): DocData[] => {
     const indexPath = path.join(dir, 'index.json');
     const entries: IndexEntry[] = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf-8')) : [];
-    return entries.map(({slug, name, description}) => {
+    return entries.map(({slug, name, description, kind}) => {
         const content = fs.readFileSync(path.join(dir, `${slug}.md`), 'utf-8');
-        return {name, description, content};
+        return {name, description, content, ...(kind ? {kind} : {})};
     });
 };
 

@@ -1,5 +1,6 @@
 ---
 name: Troubleshooting
+kind: experience
 description: Experience pattern for a diagnostic tool (an inspector, a content or log browser) where the user finds one item by its ID or by narrowing a large set, then reads everything known about it; its two phases and the page template each phase uses.
 ---
 

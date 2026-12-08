@@ -23,7 +23,7 @@ For a single consolidated file with all component documentation, use:
 
 ## Patterns
 
-Patterns combine components to solve a recurring user need. Check them before choosing components for that need.
+Patterns combine components to solve a recurring user need. Check them before choosing components, from the widest to the narrowest: the experience pattern a feature belongs to, the page template of each page, then the interaction patterns inside it.
 
 {{PATTERN_LIST}}
 

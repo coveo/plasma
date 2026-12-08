@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 import {pluginSkillPath, writePluginSkill} from './claude-plugin-skill.ts';
 import {generateLlmsFullTxt} from './llms-full-txt.ts';
 import {generateLlmsTxt} from './llms-txt.ts';
+import {isPatternKind, PATTERN_KINDS} from './pattern-kinds.ts';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(currentDir, '../dist');
@@ -21,6 +22,8 @@ export interface DocEntry {
     description: string;
     /** Full Markdown content (frontmatter stripped). */
     content: string;
+    /** Pattern kind, from YAML frontmatter `kind:` field (patterns only, see `pattern-kinds.ts`). */
+    kind?: string;
 }
 
 const UTF8_BOM = '\uFEFF';
@@ -53,6 +56,7 @@ const readDocs = (sourceDir: string): DocEntry[] =>
                 name: (data.name as string) ?? slug,
                 description: (data.description as string) ?? '',
                 content,
+                ...(typeof data.kind === 'string' ? {kind: data.kind} : {}),
             };
         });
 
@@ -68,7 +72,12 @@ const writeDocs = (entries: DocEntry[], outDir: string) => {
         write(path.join(outDir, `${entry.slug}.md`), entry.content);
     }
 
-    const index = entries.map(({slug, name, description}) => ({slug, name, description}));
+    const index = entries.map(({slug, name, description, kind}) => ({
+        slug,
+        name,
+        description,
+        ...(kind ? {kind} : {}),
+    }));
     write(path.join(outDir, 'index.json'), JSON.stringify(index, null, 2));
 };
 
@@ -82,6 +91,12 @@ const main = () => {
     const contentGuidelines = readDocs(path.resolve(currentDir, '../src/content'));
     const foundations = readDocs(path.resolve(currentDir, '../src/foundations'));
     const patterns = readDocs(path.resolve(currentDir, '../src/patterns'));
+
+    for (const pattern of patterns.filter((p) => !isPatternKind(p.kind))) {
+        console.warn(
+            `⚠️  ${pattern.slug}.md has no valid \`kind:\` (${PATTERN_KINDS.map(({kind}) => kind).join(', ')}); it is listed under Other patterns.`,
+        );
+    }
 
     console.log(`📄 Writing output files…\n`);
 

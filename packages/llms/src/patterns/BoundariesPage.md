@@ -1,5 +1,6 @@
 ---
 name: Boundaries page
+kind: page-template
 description: Page template for when the user cannot continue to the page they wanted (an error, missing access, or a step before entering the product), with a short message and one way forward; and why empty lists and empty search results are not boundaries pages.
 ---
 

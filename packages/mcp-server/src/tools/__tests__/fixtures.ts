@@ -40,6 +40,21 @@ export const NAVIGATE_WITH_LINKS: DocData = {
     name: 'Navigate with links',
     description: 'How to move users to another page, section, or resource with links.',
     content: `# Navigate with links\n\n## Rules\n\n- You MUST NOT use a link for an action.\n- You MUST open external links in a new tab.`,
+    kind: 'interaction',
+};
+
+export const MANAGE_RESOURCES: DocData = {
+    name: 'Manage resources',
+    description: 'Experience pattern for a feature about a resource.',
+    content: `# Manage resources\n\n## How it unfolds\n\nBrowse, create, manage.`,
+    kind: 'experience',
+};
+
+export const FORM_PAGE: DocData = {
+    name: 'Form page',
+    description: 'Page template for creating an item.',
+    content: `# Form page\n\n## Layout\n\nOne column of fields.`,
+    kind: 'page-template',
 };
 
 export const makeData = (

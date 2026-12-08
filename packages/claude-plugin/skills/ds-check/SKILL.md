@@ -32,7 +32,7 @@ It produces a **report only**. Never edit the prototype, open PRs, or create Jir
 Call once and keep the results for the whole check:
 
 - `list_components` → the set of **documented** Plasma components. Ignore the `Components` entry: it's an index page, not a component. Note which entries are described as deprecated (for example BlankSlate, DateRangePicker).
-- `list_patterns` → the documented patterns.
+- `list_patterns` → the documented patterns, grouped by kind: experience patterns, page templates and interaction patterns.
 - `list_content_guidelines` → the content guidelines.
 - `get_foundations` → token reference.
 
@@ -95,7 +95,13 @@ Only report a string when it breaks a specific rule. Name the guideline and sect
 
 ### 7. Patterns pass
 
-For each documented pattern, decide whether the prototype has the situation it covers (e.g. _Navigate with links_: any link, or a button used for navigation). If it does, check it against the pattern's decision guide and rules. Only page-level and experience-level patterns that are documented can be checked; say plainly in the report which ones aren't documented yet rather than inventing rules.
+Check the patterns from the widest to the narrowest, using the route map from step 1. Load each pattern you use with `get_pattern`.
+
+1. **Experience.** Decide which experience pattern the prototype belongs to, from what the user does in it, using the pattern's _When to use_ and _When not to use_ sections. If one fits, place each route in a phase of that experience. If none fits, say so in the report and go on with page templates. Don't force a fit: a wrong experience makes every page template finding wrong.
+2. **Page templates.** For each route, find the page template it should use: the one the experience names for that phase, using the experience's _Choosing a page template_ section when the phase names several. Without an experience, use the page template whose _When to use_ fits the page. Check the page against that template's layout and rules. When the experience says a phase has no page template yet, record the route and don't check its layout.
+3. **Interaction patterns.** For each one, decide whether the prototype has the situation it covers (e.g. _Navigate with links_: any link, or a button used for navigation). If it does, check it against the pattern's decision guide and rules.
+
+Every finding cites the pattern and its section. Check only documented patterns: when the experience or a page template names another pattern that `list_patterns` doesn't list, say plainly in the report that it isn't documented yet rather than inventing rules.
 
 ### 8. Foundations pass
 

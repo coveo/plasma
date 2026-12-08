@@ -2,6 +2,8 @@ export interface DocData {
     name: string;
     description: string;
     content: string;
+    /** Pattern kind (`experience`, `page-template` or `interaction`); patterns only. */
+    kind?: string;
 }
 
 export interface LlmsData {

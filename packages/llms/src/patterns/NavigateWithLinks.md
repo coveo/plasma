@@ -1,5 +1,6 @@
 ---
 name: Navigate with links
+kind: interaction
 description: How to move users to another page, section, or resource with links, and when to use a standalone, inline, external, or documentation link instead of a button.
 ---
 
