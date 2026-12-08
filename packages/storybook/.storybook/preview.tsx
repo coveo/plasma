@@ -77,7 +77,7 @@ const preview: Preview = {
                         'Experiences',
                         ['Manage resources', 'Manage end-user interfaces', 'Troubleshooting'],
                         'Page templates',
-                        ['List page', 'Detail page', 'Edit page', 'Form page'],
+                        ['List page', 'Detail page', 'Edit page', 'Form page', 'Boundaries page'],
                         'Interaction patterns',
                         ['Navigate with links', 'Hide or disable an action'],
                     ],
