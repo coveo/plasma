@@ -72,17 +72,6 @@ const writeDocs = (entries: DocEntry[], outDir: string) => {
     write(path.join(outDir, 'index.json'), JSON.stringify(index, null, 2));
 };
 
-/** Fails the build when a component of the `@coveord/plasma-mantine` manifest has no doc. */
-const checkManifestComponentsHaveDocs = (components: DocEntry[]) => {
-    const manifestPath = path.resolve(currentDir, '../../mantine/src/components.json');
-    const manifest: {components: Array<{name: string}>} = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
-    const documented = new Set(components.map(({slug}) => slug));
-    const missing = manifest.components.map(({name}) => name).filter((name) => !documented.has(name));
-    if (missing.length > 0) {
-        throw new Error(`These Plasma components have no doc in src/components: ${missing.join(', ')}`);
-    }
-};
-
 const main = () => {
     console.log('\n🚀 Generating Plasma LLM documentation…\n');
     console.log(`   Base URL: ${BASE_URL}\n`);
@@ -93,8 +82,6 @@ const main = () => {
     const contentGuidelines = readDocs(path.resolve(currentDir, '../src/content'));
     const foundations = readDocs(path.resolve(currentDir, '../src/foundations'));
     const patterns = readDocs(path.resolve(currentDir, '../src/patterns'));
-
-    checkManifestComponentsHaveDocs(components);
 
     console.log(`📄 Writing output files…\n`);
 

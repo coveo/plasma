@@ -101,7 +101,7 @@ When you change a component's public API or guidelines:
 
 ## Plasma components manifest
 
-`packages/mantine/src/components.json` lists the Plasma components: the ones whose behavior or look Plasma changes, directly or through a shared theme entry. Untouched Mantine forwards stay out. Every listed component needs a story and an llms spec in the same PR. See the "Plasma components" section of [CONTRIBUTING.md](CONTRIBUTING.md) for the rule, and run the `ComponentManifest` test in `packages/mantine` after adding, removing or restyling a component.
+`packages/mantine/src/components.json` lists the Plasma components by their exported name: the ones Plasma has its own code for, or a theme entry under their name. Components styled only through a shared theme entry, such as `TextInput` through `Input`, are Mantine components. Every listed component, except parts such as `ModalFooter` (`Modal.Footer`), needs a story and an llms spec in the same PR. See the "Plasma components" section of [CONTRIBUTING.md](CONTRIBUTING.md), and run the `ComponentManifest` test in `packages/mantine` after adding, removing, renaming or restyling a component.
 
 ## Contributing a pull request
 

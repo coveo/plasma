@@ -82,18 +82,13 @@ Run all tests from the root with `pnpm test`. From within `packages/{name}` you 
 
 ### Plasma components
 
-`packages/mantine/src/components.json` lists the Plasma components. It ships as `@coveord/plasma-mantine/components.json`, and tools such as the design usage analyzer use it to tell Plasma components apart from Mantine ones.
+`packages/mantine/src/components.json` lists the Plasma components, by the name `@coveord/plasma-mantine` exports them under. It ships as `@coveord/plasma-mantine/components.json`, and tools such as the design usage analyzer use it to tell Plasma components apart from Mantine ones.
 
-A component is a Plasma component when Plasma changes its behavior or its look. A component Plasma forwards from Mantine without changes is a Mantine component, even when Plasma re-exports it or documents it.
+A component is a Plasma component when Plasma has its own code for it, or a theme entry under its name, even a single default prop. Everything else is a Mantine component, even when Plasma re-exports it, documents it, or styles it through a shared theme entry, such as `TextInput` through `Input`.
 
-Add a component to the manifest when Plasma:
+The `ComponentManifest` test in `packages/mantine` checks the list against the package's exports, so run it after adding, removing, renaming or restyling a component. It also checks that every listed component has a Storybook story and an llms spec, added in the same pull request. Parts of a component don't need their own: `ModalFooter` is documented with `Modal`, since it's `Modal.Footer`. Storybook and the llms docs can also cover Mantine components.
 
-- writes its own component, or wraps a Mantine one with its own logic, or
-- styles it, directly in the theme or through a shared theme entry, such as `TextInput` through `Input` and `InputWrapper`.
-
-Every component in the manifest needs a Storybook story and an llms spec, added in the same pull request. Storybook and the llms docs can also cover Mantine components, which stay out of the manifest.
-
-The `ComponentManifest` test in `@coveord/plasma-mantine` checks what code can prove: every listed component has a story and a spec, and every component with its own code or a theme entry is listed. Internal helpers that aren't meant for product use are listed in that test as exceptions. Any other theme entry, even a single default prop, makes a component a Plasma component. Adding a component to the manifest, or removing one, changes how consumers' usage is counted: it's a `minor` change.
+Internal helpers that aren't meant for product use, and providers, stay out of the list; the test names them. Adding a component to the manifest, or removing one, changes how consumers' usage is counted: it's a `minor` change.
 
 ### Internal skills
 

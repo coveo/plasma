@@ -40,6 +40,9 @@
             "name": "Checkbox"
         },
         {
+            "name": "CheckboxIndicator"
+        },
+        {
             "name": "ChildForm"
         },
         {
@@ -61,16 +64,28 @@
             "name": "Combobox"
         },
         {
+            "name": "ComboboxChevron"
+        },
+        {
+            "name": "ComboboxSearch"
+        },
+        {
             "name": "ContextualHelp"
         },
         {
             "name": "CopyToClipboard"
         },
         {
-            "name": "DatePickerInput"
+            "name": "DateRangePicker"
         },
         {
-            "name": "DateRangePicker"
+            "name": "DateRangePickerInlineCalendar"
+        },
+        {
+            "name": "DateRangePickerPopoverCalendar"
+        },
+        {
+            "name": "DateRangePickerPresetSelect"
         },
         {
             "name": "DateTimeRangePicker"
@@ -80,6 +95,12 @@
         },
         {
             "name": "Drawer"
+        },
+        {
+            "name": "DrawerOverlay"
+        },
+        {
+            "name": "DrawerRoot"
         },
         {
             "name": "EllipsisText"
@@ -103,6 +124,12 @@
             "name": "Input"
         },
         {
+            "name": "InputLabelInfo"
+        },
+        {
+            "name": "InputWrapper"
+        },
+        {
             "name": "LastUpdated"
         },
         {
@@ -118,7 +145,13 @@
             "name": "Modal"
         },
         {
-            "name": "MonthPickerInput"
+            "name": "ModalFooter"
+        },
+        {
+            "name": "ModalOverlay"
+        },
+        {
+            "name": "ModalRoot"
         },
         {
             "name": "MultiSelect"
@@ -130,7 +163,25 @@
             "name": "Navigation"
         },
         {
+            "name": "NavigationBadge"
+        },
+        {
+            "name": "NavigationLink"
+        },
+        {
+            "name": "NavigationSection"
+        },
+        {
+            "name": "NavigationSideBar"
+        },
+        {
+            "name": "NavigationToggle"
+        },
+        {
             "name": "Notification"
+        },
+        {
+            "name": "Notifications"
         },
         {
             "name": "NumberInput"
@@ -161,6 +212,9 @@
         },
         {
             "name": "RadioCard"
+        },
+        {
+            "name": "RadioGroup"
         },
         {
             "name": "ScrollArea"
@@ -202,19 +256,10 @@
             "name": "Text"
         },
         {
-            "name": "TextInput"
-        },
-        {
-            "name": "Textarea"
-        },
-        {
             "name": "TimePicker"
         },
         {
             "name": "Tooltip"
-        },
-        {
-            "name": "YearPickerInput"
         }
     ]
 }
