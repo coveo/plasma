@@ -29,11 +29,13 @@ description: Start and end date-time inputs (time window, timeframe) with option
 **`value`** `DatesRangeValue<DateStringValue | null>` · optional · default: `undefined` — Value for controlled input
 **`defaultValue`** `DatesRangeValue<DateStringValue | null>` · optional · default: `undefined` — Default value for uncontrolled input
 **`onChange`** `(value: DatesRangeValue<DateStringValue | null>) => void` · optional · default: `undefined` — onChange value for controlled input
-**`presets`** `Record<string, DateRangePickerPreset>` · optional · default: `{}` — The presets to display
+**`presets`** `Record<string, DateRangePickerPreset>` · optional · default: `undefined` — The presets to display
 **`startProps`** `Omit<Partial<ComponentProps<typeof DateTimePicker>>, 'value' | 'onChange' | 'onFocus'>` · optional · default: `{}` — Props for the start input
 **`endProps`** `Omit<Partial<ComponentProps<typeof DateTimePicker>>, 'value' | 'onChange' | 'onFocus'>` · optional · default: `{}` — Props for the end input
 **`dateFormat`** `string` · optional · default: `undefined` — The format of the date in the input
 **`timePickerFormat`** `'12h' | '24h'` · optional · default: `'12h'` — The format of the time in the time picker, either 12h or 24h
+
+Only `styles` from `startProps` and `endProps` is applied to the inputs; other props in these objects are ignored.
 
 ## Usage
 
