@@ -85,6 +85,7 @@ const preview: Preview = {
                             'Boundaries page',
                             'Live editor page',
                             'Browse page',
+                            'Lookup page',
                         ],
                         'Interaction patterns',
                         ['Navigate with links', 'Hide or disable an action', 'Tabs and sub-tabs', 'Routed modal'],
