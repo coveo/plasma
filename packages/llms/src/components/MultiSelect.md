@@ -22,6 +22,7 @@ It keeps larger multi-selection sets compact while supporting standard form labe
 - For one selected value, use a `Select`.
 - For a small set of two to four options that benefit from being visible at once, use `Checkbox.Group` or `Chip.Group`.
 - For free-form values that aren't limited to a predefined list, use a `Collection`, which manages an array of similar grouped inputs.
+- For a picker that needs a layout or behavior a field cannot express, use a `Combobox`.
 
 ## Best practices
 
