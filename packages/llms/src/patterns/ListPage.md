@@ -1,5 +1,6 @@
 ---
 name: List page
+kind: page-template
 description: Page template for the items of one kind (resources, end-user interfaces, rules), where the user finds one and opens it, or adds a new one; when to use it instead of a Browse page, and which interaction patterns it uses.
 ---
 

@@ -6,6 +6,13 @@ export interface DocData {
     kind?: string;
 }
 
+/** One group of patterns, from `llms/patterns/kinds.json`, in the order `list_patterns` shows them. */
+export interface PatternKindData {
+    kind: string;
+    title: string;
+    intro: string;
+}
+
 export interface LlmsData {
     index: string;
     full: string;
@@ -14,6 +21,7 @@ export interface LlmsData {
     contentGuidelines: DocData[];
     foundations: DocData[];
     patterns: DocData[];
+    patternKinds: PatternKindData[];
 }
 
 export interface ToolError {

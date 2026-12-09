@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import type {DocData, LlmsData} from '../src/tools/types.ts';
+import type {DocData, LlmsData, PatternKindData} from '../src/tools/types.ts';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const llmsDistDir = path.resolve(currentDir, '../../llms/dist');
@@ -40,6 +40,9 @@ const main = () => {
     const contentGuidelines: DocData[] = readDocs(path.join(llmsDistDir, 'llms', 'content'));
     const foundations: DocData[] = readDocs(path.join(llmsDistDir, 'llms', 'foundations'));
     const patterns: DocData[] = readDocs(path.join(llmsDistDir, 'llms', 'patterns'));
+    const patternKinds: PatternKindData[] = JSON.parse(
+        fs.readFileSync(path.join(llmsDistDir, 'llms', 'patterns', 'kinds.json'), 'utf-8'),
+    );
 
     const data: LlmsData = {
         index: fs.readFileSync(path.join(llmsDistDir, 'llms.txt'), 'utf-8'),
@@ -49,6 +52,7 @@ const main = () => {
         contentGuidelines,
         foundations,
         patterns,
+        patternKinds,
     };
 
     fs.mkdirSync(distDir, {recursive: true});

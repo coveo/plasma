@@ -1,4 +1,4 @@
-import type {DocData, LlmsData} from '../types.js';
+import type {DocData, LlmsData, PatternKindData} from '../types.js';
 
 export const BUTTON: DocData = {
     name: 'Button',
@@ -57,6 +57,12 @@ export const FORM_PAGE: DocData = {
     kind: 'page-template',
 };
 
+export const PATTERN_KINDS: PatternKindData[] = [
+    {kind: 'experience', title: 'Experience patterns', intro: 'A whole feature or flow.'},
+    {kind: 'page-template', title: 'Page templates', intro: 'One page.'},
+    {kind: 'interaction', title: 'Interaction patterns', intro: 'One recurring interaction inside a page.'},
+];
+
 export const makeData = (
     components: DocData[] = [BUTTON, MODAL, ALERT],
     contentGuidelines: DocData[] = [VOICE_GUIDELINE, WRITING_MECHANICS_GUIDELINE],
@@ -70,4 +76,5 @@ export const makeData = (
     contentGuidelines,
     foundations,
     patterns,
+    patternKinds: PATTERN_KINDS,
 });
