@@ -24,6 +24,7 @@ It works best when content is secondary to the main task, grouped into clear sec
 - If sections are peer views and users choose one at a time, use `Tabs`.
 - If users need to compare substantial amounts of content at the same time, use a table, list, or cards.
 - If there are only one or two very short details, show them inline.
+- If the content is a hierarchy users browse or pick from, use `Tree`.
 - Never use an accordion to avoid designing a clearer content hierarchy.
 
 ## Best practices
