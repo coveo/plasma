@@ -7,7 +7,7 @@ description: Floating panel (popup, flyout, dropdown panel) opened by clicking a
 
 ## Overview
 
-`Popover` shows a small panel next to the button that opens it, so users reach a few controls or details without leaving the page. It closes on Escape or an outside click, which suits content users can dismiss.
+`Popover` shows a small panel next to the button that opens it, so users reach a few controls or details without leaving the page. It closes on an outside click, and on Escape when focus is inside the panel (see `trapFocus`), which suits content users can dismiss.
 
 ## When to use
 
@@ -19,13 +19,14 @@ description: Floating panel (popup, flyout, dropdown panel) opened by clicking a
 - If a hint appears on hover or focus, use `Tooltip`.
 - If an icon explains a label or a field, use `ContextualHelp`.
 - If the panel lists values to pick, use `Select` or `Combobox`.
+- If the panel is a list of commands, use `Menu`.
 - If the user confirms a destructive action, use `Prompt`.
 
 ## Best practices
 
 - Always open a popover from a `Button` or an `ActionIcon`, not from a `Badge` or plain text.
-- Don't include content the user needs to finish the task in a popover, and use inline content or a `Modal` instead, because an outside click closes it before the user is done.
-- Do not open another `Popover` or a `Modal` from a popover, and use a `Modal` in place of the popover, because stacked overlays lose focus and dismissal order.
+- Don't put content the user needs to finish the task in a popover. Use inline content or a `Modal` instead, because an outside click closes the popover before the user is done.
+- Don't open another `Popover` or a `Modal` from a popover. Use a `Modal` in place of the popover, because stacked overlays lose focus and dismissal order.
 - Add a `CloseButton` when the dropdown holds inputs or buttons.
 
 # API reference
@@ -33,9 +34,9 @@ description: Floating panel (popup, flyout, dropdown panel) opened by clicking a
 ## Interaction notes
 
 - `Popover` MUST have `trapFocus` when its dropdown includes inputs or buttons, because its portaled dropdown is out of tab order.
-- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`.
+- An input with its own dropdown inside a `Popover.Dropdown` MUST render that dropdown without a portal; otherwise a click on one of its options counts as an outside click and closes the popover. Use `comboboxProps={{withinPortal: false}}` on `Select`, `MultiSelect`, `Autocomplete` and `TagsInput`, and `popoverProps={{withinPortal: false}}` on `DatePickerInput`, `MonthPickerInput`, `YearPickerInput` and `TimePicker`.
 - `Popover` SHOULD have `returnFocus` when it has `trapFocus`.
-- `Popover` closes on Escape and on a click outside its target and dropdown.
+- `Popover` closes on a click outside its target and dropdown. It closes on Escape only when focus is inside the dropdown: a click on the target leaves focus on the target unless `trapFocus` is set.
 
 ## Props
 
@@ -47,10 +48,11 @@ All sub-components are standard Mantine.
 
 - `Popover.Target`
 - `Popover.Dropdown`
+- `Popover.ContextMenu`: a target that opens the dropdown on right-click, or on a long press on touch devices, positioned at the cursor.
 
 ## Usage
 
-A status filter opened from a toolbar button. Focus moves into the panel on open and returns to the button on close.
+A status filter opened from a toolbar button. Each checkbox change applies at once, so closing the panel loses nothing. Focus moves into the panel on open and returns to the button on close.
 
 ```tsx
 import {Button, Checkbox, CloseButton, Group, Popover, Stack, Text} from '@coveord/plasma-mantine';
@@ -58,10 +60,9 @@ import {useState} from 'react';
 
 const statuses = ['Active', 'Paused', 'Error'];
 
-// Filter panel opened from a toolbar button: focus moves into the panel on open and returns to the button on close.
-function StatusFilter({onApply}: {onApply: (statuses: string[]) => void}) {
+// The parent owns the selection, and each change applies the filter.
+function StatusFilter({value, onChange}: {value: string[]; onChange: (statuses: string[]) => void}) {
     const [opened, setOpened] = useState(false);
-    const [selected, setSelected] = useState<string[]>([]);
 
     return (
         <Popover opened={opened} onChange={setOpened} width={240} trapFocus returnFocus>
@@ -73,22 +74,13 @@ function StatusFilter({onApply}: {onApply: (statuses: string[]) => void}) {
                     <Text fw={500}>Filters</Text>
                     <CloseButton aria-label="Close filters" onClick={() => setOpened(false)} />
                 </Group>
-                <Checkbox.Group label="Status" value={selected} onChange={setSelected}>
+                <Checkbox.Group label="Status" value={value} onChange={onChange}>
                     <Stack gap="xs" mt="xs">
                         {statuses.map((status) => (
                             <Checkbox key={status} value={status} label={status} />
                         ))}
                     </Stack>
                 </Checkbox.Group>
-                <Button.Primary
-                    mt="sm"
-                    onClick={() => {
-                        onApply(selected);
-                        setOpened(false);
-                    }}
-                >
-                    Apply
-                </Button.Primary>
             </Popover.Dropdown>
         </Popover>
     );

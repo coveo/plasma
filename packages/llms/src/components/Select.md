@@ -52,7 +52,7 @@ Important states include:
 
 ## Interaction notes
 
-- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`.
+- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`; otherwise a click on an option counts as an outside click and closes the popover.
 
 ## Props
 

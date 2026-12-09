@@ -22,6 +22,7 @@ It suits overflow actions, row actions, bulk actions, and command groups that ne
 - If the action is primary or used frequently, keep it visible with a `Button` or `ActionIcon`.
 - If users need to compare complex options or enter information, use form controls.
 - If the choices navigate between major sections, use the navigation structure instead.
+- If the dropdown holds controls or details rather than commands, use `Popover`.
 - If hiding the actions would make the workflow hard to discover, keep them visible. Never make a menu the only path to an important action.
 
 ## Best practices
@@ -71,7 +72,7 @@ function Example() {
                 <Menu.Item onClick={() => {}}>Archive selected</Menu.Item>
                 <Menu.Item
                     disabled
-                    disabledTooltip="You MUST select at least one record before exporting"
+                    disabledTooltip="Select at least one record before exporting."
                     disabledTooltipProps={{multiline: true, w: 240}}
                 >
                     Export selected
