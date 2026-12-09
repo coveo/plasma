@@ -89,7 +89,7 @@ function Example() {
                 <Stepper.Step label="Final step" description="Get full access">
                     Step 3 content
                 </Stepper.Step>
-                <Stepper.Completed>All done! Check your inbox.</Stepper.Completed>
+                <Stepper.Completed>All steps completed. Check your inbox.</Stepper.Completed>
             </Stepper>
             <Group justify="center" mt="xl">
                 {active > 0 && <Button.Secondary onClick={prev}>Previous</Button.Secondary>}
