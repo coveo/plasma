@@ -1,38 +1,49 @@
 ---
 name: Collection
-description: Dynamic list input that can render items with column-based layouts or a legacy children render prop.
+description: Dynamic form field for adding, editing, removing, and reordering repeated items.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Collection` lets users add, remove, edit, and optionally reorder repeated form items as one structured field.
+The `Collection` manages repeated structured values as one field, such as contacts, rules, mappings, or recipients.
 
-It is useful for editable lists such as contacts, recipients, rules, conditions, mappings, or repeated configuration blocks.
+Its column-based layouts organize fields consistently while preserving form state and validation.
 
-## When to use it
+## When to use
 
-Use `Collection` when:
+- Users need to create and manage a repeatable set of structured items.
+- Each item contains one or more editable fields.
+- Adding, removing, or reordering items belongs in the same form.
+- Stable item identity matters for updates, validation, or form state.
 
-- users manage a repeatable set of structured items
-- each item has one or more editable fields
-- users need add/remove behavior in the same form context
-- stable item identity matters for updates, validation, or form state
+## When not to use
 
-## When not to use it
+- For read-only or data-heavy content, use a `Table`, cards, or a list.
+- For selecting existing options, use a `MultiSelect` or another selection control.
+- For an item that needs a dedicated workflow, use a separate page or editor.
+- For one optional nested section rather than a repeatable list, use a `ChildForm`.
+- If the repeated fields are unrelated, don't group them as one field.
 
-Do not use `Collection` when:
+## Best practices
 
-- the list is read-only data; use `Table`, cards, or a list
-- users are selecting from existing options rather than creating repeated items
-- each item is complex enough to need its own page or dedicated editor
-- the repeated fields are unrelated and should not be grouped as one form field
+- Prefer the column-based pattern for repeated fields with a consistent structure.
+- Give each item a stable identifier, especially when users can reorder items.
+- Provide a valid starting value through `newItem`.
+- Pass disabled and read-only states to the fields inside each item.
+- Use `required` when at least one item must remain.
+- Explain why users cannot add another item with `addDisabledTooltip`.
+- Validate new items so users can't pile up empty repeated items.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Table` for read-only or data-heavy tabular display.
-- Use `ChildForm` for one optional nested section, not a repeatable list.
+- Label the collection with the type of item it contains.
+- Name the item in the add action, such as **Add contact**.
+- Keep column headers short and specific.
+- Write validation messages that explain how to fix the item.
+
+# API reference
 
 ## States
 
@@ -46,24 +57,7 @@ Important states include:
 
 ## Interaction notes
 
-- `newItem` MUST create a valid starting item.
-- `required` SHOULD be used when at least one item must remain.
-- `addDisabledTooltip` SHOULD explain why adding is currently unavailable.
 - Reordering SHOULD preserve item values and validation state.
-
-## Content guidance
-
-- Labels SHOULD describe the repeated item type.
-- Add button labels SHOULD name the item being added, such as "Add contact."
-- Column headers SHOULD be short and describe the fields inside each item.
-
-## Common anti-patterns
-
-- Using `Collection` for static read-only data.
-- Omitting stable item IDs when items can be reordered.
-- Letting users add many empty repeated items without clear validation.
-
-# API reference
 
 ## Props
 

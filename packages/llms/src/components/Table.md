@@ -1,41 +1,48 @@
 ---
 name: Table
-description: Table for displaying tabular data with optional filtering, pagination, row actions, and layout switching.
+description: Structured data view with optional filtering, pagination, selection, row actions, and alternate layouts.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Table` lets users scan, compare, filter, paginate, select, and act on structured data in rows and columns.
+`Table` helps users scan and compare records across consistent columns, then narrow or act on those records. It suits operational views where users inspect many records and act on one or more of them.
 
-It is useful for operational views where users need to inspect many records and perform actions on one or more of them.
+Its store coordinates table state with filters, sorting, pagination, selection, expansion, and layout controls.
 
-## When to use it
+## When to use
 
-Use `Table` when:
+- Users need to compare several fields across many records.
+- Users need filtering, pagination, selection, row actions, or expandable details.
+- A view needs coordinated empty, loading, and pagination states.
 
-- each record has many fields which the user may need to consult
-- users need to compare values across records
-- filtering, pagination, row actions, selection, or expandable row content are needed
-- the view needs table-specific empty, loading, footer, or pagination patterns
+## When not to use
 
-## When not to use it
+- For a progression over time, use a chart.
+- For editable repeated form items, use `Collection`.
+- For a few simple items that do not need column comparison, use text or cards. A full table is also overkill when the entries are static and known in advance.
+- If the layout would hide the most important information among many columns, rethink which fields to show.
+- Never use a table only to arrange page content.
 
-Do not use `Table` when:
+## Best practices
 
-- the data shows a progression over time, use chart components instead
-- users are editing a repeatable form list; use `Collection`
-- there are only a few simple values that can be shown as text or cards
-- the number of entries is static and pre-determined — a full table is overkill when all items are already known
-- the layout would require hiding the most important information in many columns
+- Provide a stable `getRowId` when rows can be selected or reordered.
+- Pass `data={null}` for the initial load, then use `loading` for later refreshes.
+- Keep essential record identity in visible columns and use expansion for supporting detail.
+- Place item-specific actions on rows and table-wide actions in the header or footer.
+- Place filters inside `Table.Header` or `Table.Toolbar`. Use `Facet` or the table filter sub-components when users need to narrow data.
+- When selection is enabled, users can press Escape to clear it unless selection is forced.
 
-## Decision-making guidance
+## Content guidelines
 
-- Use `Table` for data display and operational record management.
-- Use `Collection` for editable repeated form items.
-- Use `Facet` or table filter sub-components when users need to narrow data.
-- Use row actions for item-specific commands and header/footer actions for table-level commands.
+- Keep column headers short and specific.
+- Distinguish between no available data and no matching results in empty states.
+- Label row actions with clear verbs and state destructive consequences.
+- Use familiar terms for filter labels and values.
+- Make the `Table.Filter` placeholder name the fields users can filter by, such as **Filter by name or email**, instead of the generic **Search by any field**.
+
+# API reference
 
 ## States
 
@@ -51,29 +58,10 @@ Important states include:
 
 ## Interaction notes
 
-- Expandable row content SHOULD add detail without replacing the row's core scannable information.
-- When row selection is enabled, pressing Escape clears the selection unless `forceSelection` is enabled.
 - `enableRowSelection` MAY be a predicate when only some rows should be selectable. Rows rejected by the predicate are displayed at 50% opacity, do not render a selection checkbox, cannot be selected through their surface, do not trigger `onRowDoubleClick`, and are skipped by select-all and range selection.
 - `enableMultiRowSelection` MAY be a predicate when some rows should only support single selection. Rows rejected by the predicate do not render a selection checkbox and are skipped by select-all and range selection, but remain selectable through their surface and continue to trigger `onRowDoubleClick`. Selecting one clears the current selection, and selecting another row afterward clears the single-select-only row.
 - When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Header` selected-count control stays hidden while only such rows are selected.
 - When multi-row selection is enabled, users MAY click a row, card, or its checkbox and then Shift-click another selection target to select all selectable rows between them on the displayed page. Existing selections outside the range are preserved.
-
-## Content guidance
-
-- Column headers SHOULD be short and describe the data clearly.
-- Empty states SHOULD explain whether there is no data or no matching data.
-- Row actions SHOULD use clear verbs and destructive labels when appropriate.
-- Filter labels SHOULD match the terms users use to understand the data.
-- The `Table.Filter` placeholder MUST indicate which fields can be filtered (e.g., "Filter by name or email"). Do not rely on the generic default "Search by any field".
-
-## Common anti-patterns
-
-- Using a table for layout instead of data.
-- Putting editable repeated form fields in a table when `Collection` is the intended pattern.
-- Omitting stable row IDs for selectable or reorderable data.
-- Hiding key record identity in expandable content instead of visible columns.
-
-# API reference
 
 ## Props
 

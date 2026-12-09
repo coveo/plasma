@@ -27,7 +27,7 @@ jobs:
         environment: production
         steps:
             - name: Harden Runner
-              uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+              uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
               with:
                   egress-policy: audit
 
@@ -90,7 +90,7 @@ jobs:
             - name: Copy LLM files into Storybook output
               run: cp -r ./packages/llms/dist/. ./packages/storybook/storybook-static/
             - name: Deploy Storybook to Chromatic
-              uses: chromaui/action@6efa19d4a40404313897de5a6d516e0333a2a787 # v18.14.5
+              uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
               with:
                   projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
                   storybookBuildDir: storybook-static

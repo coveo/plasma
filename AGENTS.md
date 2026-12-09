@@ -81,19 +81,22 @@ Formatting is enforced by **oxfmt** (see `.oxfmtrc.json`): print width 120, tab 
 
 This repo ships agent **skills** in `.claude/skills/` (symlinked from `.agents/skills/`, `.kiro/skills/` and `.github/skills/` so every supported harness loads them). Edit them in `.claude/skills/`. Use them when the task matches — they encode the exact expected format and workflow:
 
-- **`plasma-component-docs`** — write/update the LLM component specs in `packages/llms/src/components/`. Use when adding a component, updating a spec after an API change, or auditing docs.
-- **`storybook-component-docs`** — create or update human-facing component pages in `packages/storybook`. Use the specs in `packages/llms/src/components/` as read-only source material, preserve useful demos and controls, and write concise guidelines for UX designers and developers.
+- **`plasma-component-docs`** — write/update the component specs in `packages/llms/src/components/`, the single source of component guidance. Use when adding a component, changing its guidelines, updating a spec after an API change, or auditing docs.
+- **`storybook-component-docs`** — create or update a component's Storybook page: the MDX shell, the representative story and its controls. The page's text is rendered from the spec, so never write guidance in MDX.
+- **`plasma-pattern-docs`** — add or update a pattern (interaction pattern, page template or experience) in both `packages/llms/src/patterns/` and `packages/storybook/src/patterns/`, including its schematic wireframe demo in the design tokens' colors.
 - **`changesets-author`** — write or edit a changeset that follows the enforced template. Use when adding or editing a `.changeset/*.md` file. Scaffold with `pnpm changeset:new` and check with `pnpm changeset:validate`.
 
 `packages/llms/src/skill.md` is the source for the public Plasma skill served at `https://plasma.coveo.com/plasma-skill.md`. It is intended for agents using Plasma in consumer applications; agents contributing to this repository do not need to install it. Edit the source file, not the generated `packages/llms/dist/plasma-skill.md` or `packages/claude-plugin/skills/plasma/SKILL.md`, when updating the public skill. The plugin copy is committed (plugins are served straight from git): run `pnpm claude-plugin:sync` after editing the source, CI fails when it drifts.
 
 ## Component documentation
 
-When you change a component's public API:
+Each component's documentation lives in one file, `packages/llms/src/components/<ComponentName>.md`. Its `# Guidelines` section is rendered on the component's Storybook Docs page and served to agents; its `# API reference` section is served to agents only. Never write guidance in a Storybook MDX page — `pnpm component-docs:check` (run in CI) fails when a page does.
 
-1. Update the spec in `packages/llms/src/components/<ComponentName>.md` (use the `plasma-component-docs` skill).
-2. Rebuild the aggregated LLM outputs if needed (the llms package build regenerates `dist/`).
-3. Keep Storybook docs in sync (use the `storybook-component-docs` skill).
+When you change a component's public API or guidelines:
+
+1. Update the spec (use the `plasma-component-docs` skill).
+2. Update the story and controls if the demo changed (use the `storybook-component-docs` skill).
+3. Run `pnpm component-docs:check`.
 4. Update JSDoc and any affected README.
 
 ## Contributing a pull request

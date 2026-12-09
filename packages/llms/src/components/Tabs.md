@@ -1,32 +1,41 @@
 ---
 name: Tabs
-description: Navigation pattern that organises related content into labelled panels, showing one at a time.
+description: Navigation pattern that organizes related peer content into labeled panels, showing one at a time.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`Tabs` divides a page section into peer content categories so users can switch between them without leaving the page or losing scroll position in the rest of the layout.
+The `Tabs` let users switch between categories of the same view without leaving the page. One panel appears at a time while the rest of the page keeps its context and scroll position.
 
-## When to use it
+## When to use
 
-- Content belongs to parallel, peer categories of roughly equal importance (e.g., Overview / Settings / History).
-- All panels are part of the same conceptual entity (e.g., a resource's detail view).
-- The number of tabs is between two and roughly six.
+- Content belongs to parallel categories of similar importance, such as **Overview**, **Settings**, and **History**.
+- Every panel describes the same entity or view, such as a resource's detail view.
+- A small set of categories, between two and about six, can be understood at a glance.
 
-## When not to use it
+## When not to use
 
-- The categories are sequential steps; use `Stepper`.
-- Only one panel exists; the tab bar adds noise without value.
-- The panels represent separate destinations or pages; use router-level navigation (`Link`, `NavLink`) instead.
-- More than six or seven tabs are needed; consider a secondary sidebar navigation.
+- Categories are sequential steps. Use `Stepper` instead.
+- Destinations are separate pages. Use application navigation, such as a `Link` or `NavLink`, instead.
+- One panel or a large number of categories would make the tab list unnecessary or difficult to scan. For more than six or seven categories, consider a secondary sidebar navigation.
 
-## Decision-making guidance
+## Best practices
 
-- Prefer `defaultValue` (uncontrolled) unless the active tab must be driven by external state (URL hash, router).
-- Use `orientation="vertical"` when the tab list and panels sit side by side, typically in a two-column layout.
-- Tab labels MUST be short (one to three words). Do not use icons without accompanying text unless there is very limited space.
+- Use uncontrolled tabs with `defaultValue` unless routing or external state, such as the URL hash, must determine the active panel.
+- When the active tab is reflected in the URL, wire `value` to the router so the active tab doesn't reset on refresh.
+- Use vertical orientation when the tab list and panels belong side by side, typically in a two-column layout.
+- Keep every panel useful. Show a loading or empty state rather than an empty panel.
+- Never mix tab-level and page-level navigation in the same `Tabs.List`.
+- Avoid nesting tab sets with the same orientation. If nesting is unavoidable, use a different orientation for the inner set, such as vertical inside horizontal.
+
+## Content guidelines
+
+- Keep labels short, one to three words, distinct, and unique within the tab list.
+- Use text labels. Add icons only when the text remains visible.
+
+# API reference
 
 ## Variants
 
@@ -36,20 +45,7 @@ description: Navigation pattern that organises related content into labelled pan
 ## Interaction notes
 
 - Keyboard: arrow keys move focus between tabs; `Enter` or `Space` activates the focused tab.
-
-## Accessibility expectations
-
 - The component renders a `role="tablist"` with `role="tab"` items and associated `role="tabpanel"` elements, satisfying the ARIA Tabs pattern automatically.
-- Tab labels MUST be unique within the tab list.
-- Panels MUST not be empty; if a panel has no content yet, show a loading indicator or a placeholder message.
-
-## Common anti-patterns
-
-- Using tabs for navigation that changes the URL without wiring the `value` to the router, causing the active tab to reset on refresh.
-- Mixing tab-level and page-level navigation in the same `Tabs.List`.
-- Nesting tab sets of the same orientation inside one another — disorienting; if nesting is unavoidable, use a different orientation for the inner set (e.g. vertical inside horizontal).
-
-# API reference
 
 ## Props
 

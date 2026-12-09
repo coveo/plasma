@@ -1,12 +1,15 @@
 ---
 name: storybook-component-docs
-description: Create or update human-facing Storybook MDX documentation for Plasma components. Use when adding a component docs page, rewriting an existing page for UX designers and developers, improving usage guidelines, or adding a representative Storybook demo and controls. Treat component specs in packages/llms/src/components as read-only source material.
+description: Create or update the Storybook Docs page of a Plasma component — the MDX shell, the representative story, and its controls. Use when adding a component page, fixing a demo or its controls, or adding a component-specific demo section. The page's description, overview and guidelines are rendered from the component spec in packages/llms/src/components; change those with the plasma-component-docs skill, never in MDX.
 ---
 
 # Storybook component documentation
 
-Create or update component pages under `packages/storybook/src/components/` for UX designers and developers.
-Use the corresponding specification under `packages/llms/src/components/` as read-only source material, not as text to copy mechanically.
+Create or update component pages under `packages/storybook/src/components/`. For a pattern page under `packages/storybook/src/patterns/`, use the `plasma-pattern-docs` skill instead.
+
+A component page is a thin shell. Its description, Overview and Guidelines come from the component spec `packages/llms/src/components/<Name>.md`, rendered by the `ComponentIntro` and `ComponentGuidelines` blocks in `packages/storybook/.storybook/ComponentSpec.tsx`. This skill owns what the spec can't hold: the story, the Canvas demo and the Controls.
+
+To change what the page says, edit the spec with the `plasma-component-docs` skill. Never write guidance in MDX; `pnpm component-docs:check` fails on a hand-written `## Guidelines` or `## Overview`.
 
 See [references/page-structure.md](references/page-structure.md) for the canonical page shape.
 See [references/mdx-patterns.md](references/mdx-patterns.md) for Storybook MDX patterns and troubleshooting.
@@ -18,15 +21,13 @@ Complete [references/validation-checklist.md](references/validation-checklist.md
 This skill can:
 
 - Create a missing component MDX page beside its story.
-- Update an existing component MDX page while preserving valid custom content.
 - Create or adjust a story when the page needs a representative demo or useful controls.
-- Turn agent-oriented component guidance into concise decisions and best practices for humans.
+- Add a component-specific demo section, such as a second Canvas for an important sub-component.
 
 This skill does not:
 
-- Edit, move, rename, or delete files under `packages/llms/src/components/`.
-- Copy complete API references, prop inventories, namespace aliases, or generated examples into Storybook.
-- Create an intermediate converted page or intermediate commit.
+- Write descriptions, overviews, or guidelines in MDX. Those live in the spec.
+- Copy API references, prop inventories, namespace aliases, or generated examples into Storybook.
 - Edit component implementation unless the user expands the task beyond documentation.
 - Commit, push, or open a pull request unless the user explicitly requests it.
 
@@ -36,53 +37,25 @@ This skill does not:
 
 1. Read `AGENTS.md`.
 2. Run `git branch --show-current` and `git status --short`.
-3. Record existing changes to the target MDX, stories, and `packages/llms/src/components/`.
-4. Treat all existing changes and untracked files as user-owned work.
-5. Never edit on `master`.
-6. If a branch is needed, follow the Jira-based naming convention in `AGENTS.md`.
-7. Do not switch branches when uncommitted work could be overwritten. Ask the user first.
-
-A clean working tree is not required. Preserve unrelated work and verify that the final diff contains only intended changes.
+3. Treat all existing changes and untracked files as user-owned work.
+4. Never edit on `master`. If a branch is needed, follow the Jira-based naming convention in `AGENTS.md`.
+5. Do not switch branches when uncommitted work could be overwritten. Ask the user first.
 
 ### 2. Locate the component sources
 
 For `<ComponentName>`, find and read in parallel when possible:
 
-| Source                     | Path pattern                                                       |
-| -------------------------- | ------------------------------------------------------------------ |
-| Human-facing page          | `packages/storybook/src/components/**/<ComponentName>.mdx`         |
-| Storybook stories          | `packages/storybook/src/components/**/<ComponentName>.stories.tsx` |
-| Agent-facing specification | `packages/llms/src/components/<ComponentName>.md`                  |
-| Implementation             | `packages/mantine/src/**/<ComponentName>.tsx`                      |
-| Tests                      | Relevant co-located `*.spec.ts(x)` files                           |
-| Writing guidance           | `packages/llms/src/content/`                                       |
+| Source            | Path pattern                                                       |
+| ----------------- | ------------------------------------------------------------------ |
+| Storybook page    | `packages/storybook/src/components/**/<ComponentName>.mdx`         |
+| Storybook stories | `packages/storybook/src/components/**/<ComponentName>.stories.tsx` |
+| Component spec    | `packages/llms/src/components/<ComponentName>.md`                  |
+| Implementation    | `packages/mantine/src/**/<ComponentName>.tsx`                      |
+| Tests             | Relevant co-located `*.spec.ts(x)` files                           |
 
-If more than one matching story or MDX page exists, identify the authoritative target before editing.
-If the specification is missing, ask the user before relying only on stories, implementation, and tests.
+If the spec is missing or has no `# Guidelines` section, write it first with the `plasma-component-docs` skill; the page can't render without it.
 
-Read the story metadata, exports, args, arg types, parameters, and decorators.
-Prefer an existing representative `Demo` export, but select another export when it better demonstrates normal usage.
-
-### 3. Resolve source priority
-
-Use sources in this order:
-
-1. Explicit user requirements
-2. Accurate content and custom examples in the existing MDX page
-3. Story behavior and controls
-4. The read-only component specification
-5. Component implementation and tests
-6. Repository writing guidance
-
-Implementation and tests govern actual behavior.
-The component specification supplies intended usage guidance.
-Preserve existing MDX only when it remains accurate.
-Report meaningful discrepancies instead of silently choosing one source.
-
-Use repository sources first.
-Ask the user before researching external design systems or adding externally sourced guidance.
-
-### 4. Prepare a representative story
+### 3. Prepare a representative story
 
 Reuse an existing story whenever possible.
 If no story adequately demonstrates the component, create or update one using nearby stories as the pattern.
@@ -95,7 +68,6 @@ When editing stories:
 - Give every exposed arg type a clear description, documented type, and correct default.
 - Keep control values and options compatible with the story argument type.
 - Distinguish component defaults from initial values set only for the demo.
-- Use public types and component defaults for public props.
 - Name adapter-only arguments clearly and document their story types and defaults.
 - Do not fabricate args solely to make the Controls block nonempty.
 - Import Plasma components from `@coveord/plasma-mantine`.
@@ -103,98 +75,26 @@ When editing stories:
 
 Follow [references/arg-types.md](references/arg-types.md) for the required `argTypes` structure and source rules.
 
-### 5. Create or update the MDX page
-
-#### Create mode
+### 4. Create or update the MDX page
 
 1. Place `<ComponentName>.mdx` beside `<ComponentName>.stories.tsx`.
-2. Bind the page to the story metadata with `<Meta of={ComponentStories} />`.
-3. Use the component name as the H1.
-4. Write a one-sentence description and concise Overview.
-5. Add Usage with a representative Canvas and useful Controls.
-6. Add Guidelines using the canonical structure.
+2. Follow the template in [references/page-structure.md](references/page-structure.md): `Meta`, H1, `<ComponentIntro of="<Name>" />`, `## Usage` with Canvas and Controls, then `<ComponentGuidelines of="<Name>" />`.
+3. The `of` value is the spec's file name without `.md`.
+4. When updating, preserve accurate custom demo sections between Usage and Guidelines.
 
-Do not add a docs-only fallback when no representative story exists.
-Create or improve the story instead.
-
-#### Update mode
-
-1. Read the entire MDX file before editing.
-2. Preserve accurate story bindings, custom JSX, demos, and component-specific examples.
-3. Add missing canonical sections.
-4. Rewrite terse or agent-oriented prose for UX designers and developers.
-5. Remove duplicated API material when stories and controls already communicate it better.
-6. Do not replace the whole file merely to enforce a template.
-
-### 6. Write human-facing guidance
-
-The Guidelines section normally contains:
-
-- `When to use`
-- `When not to use`
-- `Best practices`
-- `Content guidelines`, only when the component contains meaningful user-facing copy
-
-Keep variants, states, accessibility inventories, props, and code samples out when Usage already communicates them.
-Preserve an essential nonvisual requirement under Best practices when a demo cannot communicate it.
-Add a component-specific section only when critical guidance does not fit the common shape.
-
-Write in active voice, plain language, sentence case, and American English.
-Address the reader as "you" when direct instruction is useful.
-Avoid agent-oriented directives such as `MUST`, `SHOULD`, and `MAY`.
-Do not use em dashes.
-Apply `packages/llms/src/content/WritingMechanics.md` to UI-copy examples.
-Treat its UX-copy length limits as guidance, not rigid limits for developer documentation.
-
-Do not invent behavior, usage rules, or content guidance.
-Do not add external citations to the MDX page.
-
-### 7. Protect MDX syntax
-
-MDX parses prose as JSX.
-Escape bare angle brackets and curly braces outside inline code and fenced code blocks.
-Do not copy YAML frontmatter or the `[Full Plasma documentation]({{BASE_URL}})` footer from component specifications.
-Do not use Markdown pipe tables because this Storybook does not configure `remark-gfm`.
-Use Plasma components for JSX tables and other UI elements.
-
-See [references/mdx-patterns.md](references/mdx-patterns.md) for exact examples.
-
-### 8. Format and validate
+### 5. Format and validate
 
 1. Format intended files with oxfmt.
-2. Run `pnpm fmt:check` from the repository root.
+2. Run `pnpm fmt:check` and `pnpm component-docs:check` from the repository root.
 3. Run `pnpm --filter @coveord/plasma-storybook build`.
-4. If a story changed, run `pnpm --filter @coveord/plasma-storybook lint`.
-5. If a story changed, verify each exposed arg type in the generated Controls table.
-6. Fix failures caused by the change and rerun the failed checks.
-7. Run `git diff --check`.
-8. Inspect the final status and diff for unexpected changes.
-9. Confirm this operation did not change `packages/llms/src/components/`.
+4. If a story changed, run `pnpm --filter @coveord/plasma-storybook lint` and verify each exposed arg type in the generated Controls table.
+5. Open the component's Docs tab and check that the intro, demo and guidelines render.
+6. Run `git diff --check` and inspect the final diff for unexpected changes.
 
 Use command exit status to determine whether a build passed.
-Do not infer success from generated file timestamps.
 
-Before a pull request, also run the full checks required by `AGENTS.md`.
+### 6. Report the result
 
-### 9. Report the result
-
-Report:
-
-- Pages and stories created or updated
-- Repository sources consulted
-- Sections added, retained, or removed
-- Validation commands and outcomes
-- Any unresolved discrepancy or guidance gap
+Report the pages and stories created or updated, the validation commands and outcomes, and any gap in the spec that the page exposed.
 
 Do not commit, push, or open a pull request without an explicit user request.
-
-## Definition of done
-
-A component page is done when:
-
-- The page follows the canonical structure where applicable.
-- Usage demonstrates the normal component experience.
-- Guidelines help UX designers and developers make decisions without duplicating Usage.
-- Existing valid work is preserved.
-- The agent-facing specification is unchanged.
-- Formatting, Storybook build, and applicable lint checks pass.

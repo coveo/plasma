@@ -17,7 +17,7 @@ jobs:
             pull-requests: write
         steps:
             - name: Harden Runner
-              uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+              uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
               with:
                   egress-policy: audit
 
@@ -46,7 +46,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Harden Runner
-              uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+              uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
               with:
                   egress-policy: audit
 
@@ -57,6 +57,10 @@ jobs:
             # Before the build, which regenerates the plugin skill and would hide drift
             - name: Check Claude Code plugin skill is in sync
               run: pnpm claude-plugin:check
+            - name: Type-check repository scripts
+              run: pnpm scripts:type-check
+            - name: Check component docs have a single source
+              run: pnpm component-docs:check
             - uses: ./.github/actions/build
             - name: Lint
               run: pnpm lint
@@ -72,7 +76,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Harden Runner
-              uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+              uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
               with:
                   egress-policy: audit
 
@@ -87,7 +91,7 @@ jobs:
             contents: read
         steps:
             - name: Harden Runner
-              uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+              uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
               with:
                   egress-policy: audit
 
@@ -98,8 +102,9 @@ jobs:
             - name: Compute Chromatic URL
               id: chromatic-url
               shell: bash
+              env:
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
               run: |
-                  BRANCH="${{ github.head_ref || github.ref_name }}"
                   # Replace slashes with dashes, lowercase, and truncate to 37 chars (Chromatic's subdomain limit)
                   CLEAN_BRANCH=$(echo "$BRANCH" | tr '/' '-' | tr '[:upper:]' '[:lower:]' | cut -c1-37)
                   echo "url=https://${CLEAN_BRANCH}--69e1126f9e24a5e560359ac2.chromatic.com" >> "$GITHUB_OUTPUT"
@@ -109,7 +114,7 @@ jobs:
             - name: Copy LLM files into Storybook output
               run: cp -r ./packages/llms/dist/. ./packages/storybook/storybook-static/
             - name: Deploy Storybook to Chromatic
-              uses: chromaui/action@6efa19d4a40404313897de5a6d516e0333a2a787 # v18.14.5
+              uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
               with:
                   projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
                   storybookBuildDir: storybook-static

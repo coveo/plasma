@@ -1,37 +1,61 @@
 ---
 name: Alert
-description: Alert callout for contextual information, advice, warnings, critical errors, and success states.
+description: Persistent callout that communicates contextual information, advice, warnings, errors, or success.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Alert` makes contextual information visible in the page layout so users can notice, read, and act on it without relying on hover or transient feedback.
+The `Alert` keeps an important message visible near the page, form, or workflow it affects, so users can notice, read, and act on it without relying on hover or transient feedback.
 
-## When to use it
+Use its semantic sub-components to give each message a consistent icon and visual treatment.
 
-Use `Alert` when:
+## When to use
 
-- a message should remain visible until the user has had a chance to read it
-- the message affects the current page, form, or workflow
-- users need context, advice, warning, error, or success feedback near related content
-- the message is more important than helper text but does not require a modal interruption
+- A message needs to remain visible in the page layout until the user has had a chance to read it.
+- Users need context, advice, or feedback near related content.
+- The message matters more than helper text but doesn't require an interruption.
+- The information is important and shouldn't depend on hover or focus, as it would in a `Tooltip`.
 
-## When not to use it
+## When not to use
 
-Do not use `Alert` when:
+- For lightweight, transient feedback, use a `Notification`.
+- For optional field clarification, use helper text or `ContextualHelp`.
+- For a blocking decision the user has to make before continuing, use a `Prompt` or `Modal`.
+- For a compact status, use a `Badge` or `StatusToken`.
 
-- feedback is lightweight and transient; use `Notification`
-- information is optional clarification for one field; use helper text or `ContextualHelp`
-- the user must confirm a blocking decision; use `Prompt` or `Modal`
-- the message is only a compact status label; use `Badge` or `StatusToken`
+## Best practices
 
-## Decision-making guidance
+- Select intent with `Alert.Information`, `Alert.Advice`, `Alert.Warning`, `Alert.Critical`, or `Alert.Success`.
+- Match the alert intent to the importance of the message. Never use `Alert.Critical` for neutral information.
+- Group related messages instead of stacking several alerts.
+- Link to supporting content instead of placing long documentation in an alert.
 
-- Use `Alert` over `Notification` when the message must remain visible in the page layout.
-- Use `Alert` over `Tooltip` when the information is important and should not depend on hover or focus.
-- Use `Prompt` for confirmation flows where the user must choose before continuing.
+## Close button
+
+The close button (`withCloseButton`) lets users hide an alert once they have read it. Offer it only when hiding the message has no consequence.
+
+| Alert                        | Close button | Why                                                              |
+| ---------------------------- | ------------ | ---------------------------------------------------------------- |
+| Information, Advice, Success | Optional     | The message is useful once and hiding it doesn't hide a problem. |
+| Warning                      | Avoid        | Users can proceed, but the risk should stay visible.             |
+| Critical                     | Never        | Closing it would hide an unresolved problem.                     |
+
+- Add a close button to a warning only if the risk stays visible somewhere else after it's closed, such as in a status or a field message.
+- Remove a critical alert when the problem is fixed, not when the user dismisses it.
+- Never make closing an alert a step users must take to continue. Closing only hides the message.
+- Don't close alerts automatically after a delay. Use a `Notification` for transient feedback.
+- Give the close button an accessible name with `closeButtonLabel`, such as "Close", and remove the alert in `onClose`.
+- Keep closing behavior consistent for the same kind of alert across the product.
+
+## Content guidelines
+
+- Write a short title that states the purpose of the message.
+- Explain the impact or next step in the body.
+- For critical alerts, make the consequence and recovery path clear.
+
+# API reference
 
 ## Variants
 
@@ -41,20 +65,6 @@ Do not use `Alert` when:
 - Use `Alert.Warning` when users can proceed but should be careful.
 - Use `Alert.Critical` for errors, failures, or blocking issues.
 - Use `Alert.Success` for persistent success states that remain relevant in context.
-
-## Content guidance
-
-- Titles SHOULD be short and state the message purpose.
-- Body text SHOULD explain the impact or next step.
-- Critical alerts SHOULD make the consequence and recovery path clear.
-
-## Common anti-patterns
-
-- Stacking several alerts instead of grouping related messages.
-- Using critical alerts for neutral information.
-- Putting long documentation inside an alert instead of linking to supporting content.
-
-# API reference
 
 ## Props
 
@@ -88,6 +98,31 @@ import {Alert} from '@coveord/plasma-mantine';
 <Alert.Information title="Note">This is an informational message.</Alert.Information>
 <Alert.Warning title="Warning">Proceed with caution.</Alert.Warning>
 <Alert.Critical title="Error">Something went wrong.</Alert.Critical>
+```
+
+```tsx
+import {Alert} from '@coveord/plasma-mantine';
+import {useState} from 'react';
+
+// Closable alert: low-impact information the user only needs once
+function NewFeatureAlert() {
+    const [visible, setVisible] = useState(true);
+
+    if (!visible) {
+        return null;
+    }
+
+    return (
+        <Alert.Information
+            title="New filters available"
+            withCloseButton
+            closeButtonLabel="Close"
+            onClose={() => setVisible(false)}
+        >
+            You can now filter results by source type.
+        </Alert.Information>
+    );
+}
 ```
 
 ---

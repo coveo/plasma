@@ -1,56 +1,56 @@
 ---
 name: Accordion
-description: Collapsible content group for progressively revealing related sections without leaving the current page.
+description: Collapsible content group that reveals related sections without leaving the current page.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-The `Accordion` lets users scan a set of related section headings and open the content they need without showing every detail at once.
+The `Accordion` helps users scan section headings and open only the details they need. It keeps secondary content available without showing every section at once.
 
-It is useful when content is secondary to the main task, grouped into clear sections, and worth keeping on the same page.
+It works best when content is secondary to the main task, grouped into clear sections, and worth keeping on the same page.
 
-## When to use it
+## When to use
 
-Use `Accordion` when:
+- Related content can be grouped under short, meaningful headings.
+- Users benefit from scanning the available sections before reading details.
+- The content belongs on the current page but does not need to remain visible.
 
-- related content can be organized into short, meaningful section labels
-- users benefit from scanning section headings before reading details
-- the content is useful in context but does not need to be visible all at once
-- one or many sections MAY be open depending on the task
+## When not to use
 
-Use `multiple` when users commonly compare information across several sections or need more than one section open while working.
+- If required fields, errors, warnings, or decisions need to stay visible, show them inline or in an `Alert`.
+- If sections represent destinations, use `Navigation` for primary navigation, and `NavLink` or `Tabs` for other pages or views. Never use an accordion for navigation between pages or views.
+- If sections are peer views and users choose one at a time, use `Tabs`.
+- If users need to compare substantial amounts of content at the same time, use a table, list, or cards.
+- If there are only one or two very short details, show them inline.
+- If the content is a hierarchy users browse or pick from, use `Tree`.
+- Never use an accordion to avoid designing a clearer content hierarchy.
 
-## When not to use it
+## Best practices
 
-Do not use `Accordion` when:
+- Keep one panel open at a time. Enable `multiple` when users need to compare sections or refer between them while working.
+- Collapse every panel on load. When one panel answers the most common need, open it with `defaultValue`.
+- Keep the default variant rather than `filled`, `separated`, `contained` or `unstyled`.
+- Keep each panel focused on the topic named by its control.
+- Never put required fields, errors or warnings in a panel; keep them visible outside the `Accordion`.
+- Use icons only as supporting cues. Labels need to stay clear on their own.
+- Use `Accordion.ControlDisabled` when a section heading belongs in the accordion structure but shouldn't be interactive.
+- Always keep the panel of an `Accordion.ControlDisabled` section open: include its value in `defaultValue` or `value`.
+- Never put buttons, links or other interactive elements in `Accordion.Control`; place them in `Accordion.Panel`.
+- Keep interactive content inside an open panel reachable by keyboard.
+- Set `order` to the heading level that fits the page outline.
+- Avoid nesting an accordion in another one unless the relationship between levels is unmistakable; use headings or `Tabs` for the outer level.
 
-- the content is required for completing the current task and should be visible without disclosure
-- the sections represent navigation destinations rather than expandable content
-- users need to compare large amounts of content side by side
-- there are only one or two very short details that could be shown inline
-- hiding the content would make errors, warnings, or required decisions easier to miss
+## Content guidelines
 
-## Decision-making guidance
+- Use short, specific labels that describe the panel content, not the action of expanding it.
+- Avoid vague labels such as **Details** or **More information**.
+- If every label needs a long sentence to be understood, the content likely needs another structure.
 
-- Use `Accordion` for progressive disclosure inside a page, not for moving between pages or major views.
-- Use `Tabs` when each section is a peer view and users choose one view at a time.
-- Use inline helper text or an `Alert` when the information is important enough to remain visible.
-- Use a table, list, or cards when users need to compare many items rather than open panels one by one.
-- Use `Accordion.ControlDisabled` when a section heading should appear in the accordion structure but should not be interactive.
-- `Accordion` SHOULD have one panel open at a time; use `multiple` when users compare content across panels.
-- `Accordion` MUST NOT be used for navigation between pages or views; use `NavLink` or `Tabs`.
-- `Accordion` SHOULD NOT be nested in another `Accordion`; use headings or `Tabs` for the outer level.
-
-## Variants
-
-- `Accordion` SHOULD use `variant="default"` rather than `filled`, `separated`, `contained` or `unstyled`.
+# API reference
 
 ## States
-
-- `Accordion` SHOULD have every panel collapsed on load; set `defaultValue` when one panel answers the most common need.
-- A section that uses `Accordion.ControlDisabled` MUST have its panel open: include its value in `defaultValue` or `value`.
 
 Important states include:
 
@@ -62,34 +62,7 @@ Important states include:
 ## Interaction notes
 
 - Each section needs a unique, consistent identifier so the accordion can track which panels are open or closed.
-- Icons next to section labels can help users recognize content faster, but the label text must always be clear enough on its own.
-- A section heading can be made non-interactive — it appears in the accordion structure but cannot be expanded or collapsed.
-- `Accordion.Control` MUST NOT include buttons, links or other interactive elements; place them in the `Accordion.Panel`.
-
-## Accessibility expectations
-
-- Each control MUST have clear text that describes the panel content.
-- Panel content SHOULD remain logically related to its control.
-- Interactive content inside panels MUST remain keyboard reachable when the panel is open.
-- `Accordion` SHOULD have `order` set to the heading level that fits the page outline.
-
-## Content guidance
-
-- Control labels SHOULD be short and specific.
-- Labels SHOULD describe the content inside the panel, not the action of expanding it.
-- `Accordion` panel content MUST NOT include required fields, errors or warnings; keep them visible outside the `Accordion`.
-- Keep panel content focused on one section topic.
-- If every panel label needs a long sentence to be understandable, the content likely needs another structure.
-
-## Common anti-patterns
-
-- Using accordions as primary navigation.
-- Hiding required form fields or critical warnings inside collapsed panels.
-- Creating many vague sections such as "Details" or "More information."
-- Using an accordion to avoid designing a clearer content hierarchy.
-- Nesting accordions unless the relationship between levels is unmistakable.
-
-# API reference
+- `Accordion.ControlDisabled` blocks the mouse only: it has no chevron and ignores clicks, but it stays in the tab order, and Enter or Space still toggles its panel.
 
 ## Props
 
@@ -109,17 +82,20 @@ Plasma exposes Mantine's compound accordion API and adds a disabled control conv
 ```tsx
 import {Accordion} from '@coveord/plasma-mantine';
 
+// `multiple` keeps the disabled section open when users open another one.
 function Example() {
     return (
-        <Accordion defaultValue="details">
+        <Accordion multiple defaultValue={['billing']}>
             <Accordion.Item value="details">
                 <Accordion.Control>Project details</Accordion.Control>
                 <Accordion.Panel>Configure the project name, description, and visibility settings.</Accordion.Panel>
             </Accordion.Item>
 
-            <Accordion.Item value="readonly">
-                <Accordion.ControlDisabled>Always visible section</Accordion.ControlDisabled>
-                <Accordion.Panel>This content is always visible and cannot be collapsed.</Accordion.Panel>
+            <Accordion.Item value="billing">
+                <Accordion.ControlDisabled>Billing (managed by your organization)</Accordion.ControlDisabled>
+                <Accordion.Panel>
+                    This panel stays open: its control has no chevron and doesn't respond to clicks.
+                </Accordion.Panel>
             </Accordion.Item>
         </Accordion>
     );

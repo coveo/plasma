@@ -3,43 +3,40 @@ name: ScrollArea
 description: Container that clips overflowing content and adds a styled scrollbar within a fixed-height or fixed-width region.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`ScrollArea` constrains a region to a fixed height (or width) and provides a consistent, theme-aware scrollbar instead of the browser's native one. It keeps surrounding layout stable when the inner content is variable in length.
+The `ScrollArea` keeps a panel, sidebar, list, or log within a stable region while its content grows. It provides scrolling inside the component instead of expanding the surrounding layout, with a consistent themed scrollbar in place of the browser's native one.
 
-## When to use it
+## When to use
 
-Use `ScrollArea` when:
+- Variable content must stay within a fixed-height or fixed-width region.
+- A panel, sidebar, list, or log needs its own scrolling boundary.
+- A consistent themed scrollbar supports the surrounding interface.
+- You need fine-grained control over scroll behavior, such as the scroll offset, scrolling an item into view, or when the scrollbar shows.
 
-- a panel, sidebar, list, or log needs to stay within a fixed viewport area while allowing the content inside to grow
-- you need fine-grained control over scroll behaviour (offset, scroll-into-view, type)
+## When not to use
 
-## When not to use it
+- The full page should scroll through normal document flow.
+- Content always fits within the available region.
+- A single line only needs truncation. Use `EllipsisText` instead.
 
-Do not use `ScrollArea` when:
+## Best practices
 
-- the full page should scroll; rely on normal document flow instead
-- the content is short enough to always fit in the allocated space
-- you only need to truncate a single line of text; use `EllipsisText`
+- Always set an explicit height or width, such as `h`, so overflow has a defined boundary. Without it, the area grows with its content and never scrolls.
+- Use `ScrollArea.Autosize` when the region should grow to a maximum before scrolling.
+- Use `type="always"` when users must always see that the content scrolls, such as in long lists or logs.
+- Keep interactive content keyboard reachable and never trap focus.
+- Add an appropriate label or landmark, such as an `aria-label`, when the scrolling boundary has a distinct meaning, such as a message thread.
 
-## Decision-making guidance
-
-- Set `h` (height) explicitly on `ScrollArea` to establish the clipping boundary; without it the area will grow with the content and never scroll.
-- Use `type="auto"` (Mantine default) to show the scrollbar only on hover/focus, keeping the UI clean.
-- Use `type="always"` when the presence of scrollable content must always be communicated, such as in long lists or logs.
+# API reference
 
 ## Interaction notes
 
 The scrollbar appears within the component's own bounds and does not affect the surrounding layout. Scrolling is keyboard-accessible; the focused element inside scrolls into view automatically.
 
-## Accessibility expectations
-
-- Content inside `ScrollArea` MUST remain keyboard-navigable; do not trap focus.
-- When the scroll region conveys a meaningful boundary (e.g. a message thread), wrap it with an appropriate landmark or `aria-label` so screen-reader users understand the context.
-
-# API reference
+The default `type` is `hover`, which shows the scrollbar only while the user hovers over the area. `type="always"` keeps it visible.
 
 ## Props
 

@@ -1,32 +1,45 @@
 ---
 name: MultiSelect
-description: Dropdown input that allows users to select multiple values from a predefined list, with optional search and clear capabilities.
+description: Compact dropdown field for selecting multiple values from a predefined list.
 ---
 
-# Usage guidance
+# Guidelines
 
-## What problem does it solve?
+## Overview
 
-`MultiSelect` lets users pick any number of values from a fixed list in a single compact form field, displaying selections as removable pills inside the input.
+The `MultiSelect` combines a searchable option list with removable pills for selected values.
 
-## When to use it
+It keeps larger multi-selection sets compact while supporting standard form labels, guidance, and validation.
 
-- Form fields where users need to select multiple values from a known list (e.g. assigning labels, selecting product categories, choosing permissions).
-- When the option list is long enough that a flat checkbox list would be unwieldy (more than ~6 options).
-- When users may want to search through options — enable `searchable` for large lists.
+## When to use
 
-## When not to use it
+- Users choose multiple values from a known list, such as labels, product categories, or permissions.
+- The option list is too long for a scannable checkbox or chip group, usually more than about six options.
+- Search helps users find options quickly.
 
-- When only a single value can be selected — use `Select` instead.
-- When the list of options is very small (2–4 items) and all options benefit from being visible simultaneously — use `Checkbox.Group` or `Chip.Group` for better scannability.
-- When the user needs to enter free-form values that are not constrained to a predefined list — use `Collection` instead, which lets users manage an array of similar grouped inputs.
+## When not to use
 
-## Decision-making guidance
+- For one selected value, use a `Select`.
+- For a small set of two to four options that benefit from being visible at once, use `Checkbox.Group` or `Chip.Group`.
+- For free-form values that aren't limited to a predefined list, use a `Collection`, which manages an array of similar grouped inputs.
+- For a picker that needs a layout or behavior a field cannot express, use a `Combobox`.
 
-- Enable `searchable` whenever the option list exceeds ~8 items, so users can filter by typing rather than scrolling.
-- Enable `clearable` whenever the field is optional, providing a single-action way to reset all selections.
-- Keep `data` items as short, scan-friendly labels. If items need descriptions or icons, consider a custom `renderOption` or a different pattern entirely.
-- Use `w` (width) to constrain the component to a sensible size — the default width expands to its container, which can be too wide in some layouts.
+## Best practices
+
+- Turn on `searchable` for longer lists, usually more than about eight options, so users can filter by typing instead of scrolling.
+- Make optional fields `clearable` so users can reset all selections at once.
+- Set a useful width with `w` within layouts where the field would otherwise expand to its container and become too wide.
+- Keep option labels short and easy to scan, so they work as pills without truncation. If options need descriptions or icons, use a custom `renderOption` or a different pattern.
+- Always give the input a visible label, with the `label` prop or an external label connected through `aria-labelledby`.
+- Use the `description` and `error` props for guidance and validation feedback, so they're rendered in accessible positions.
+
+## Content guidelines
+
+- Use a noun phrase for the label, such as **Assigned labels**, not **Select labels to assign**.
+- Use an action-oriented placeholder, such as **Pick values** or **Select categories**.
+- Write specific errors, such as **Select at least one category**, not **Invalid selection**.
+
+# API reference
 
 ## Interaction notes
 
@@ -34,28 +47,7 @@ description: Dropdown input that allows users to select multiple values from a p
 - Clicking the input opens the dropdown; typing filters the list when `searchable` is enabled.
 - Each pill has an individual remove button. The clear button (when `clearable` is enabled) removes all selections at once.
 - The dropdown closes when the user clicks outside or presses Escape.
-
-## Accessibility expectations
-
-- The input MUST have a visible label via the `label` prop or an external label connected with `aria-labelledby`.
-- `description` and `error` props SHOULD be used to provide guidance and validation feedback — these are rendered in accessible positions.
 - The component is keyboard navigable: Tab focuses the input, arrow keys navigate options, Enter/Space toggles selection, Escape closes the dropdown, Backspace removes the last selected pill.
-
-## Content guidance
-
-- Use a `placeholder` that describes the expected action, such as `"Pick values"` or `"Select categories"`.
-- Labels SHOULD be noun phrases: "Assigned labels" rather than "Select labels to assign".
-- Error messages SHOULD be specific: "Select at least one category" rather than "Invalid selection".
-- Keep individual option labels concise — truncation inside the pill is visually jarring.
-
-## Common anti-patterns
-
-- Using `MultiSelect` for a small fixed set of 2–3 options where checkboxes or chips would be more scannable.
-- Omitting `searchable` on a long list, forcing users to scroll through many options.
-- Omitting `clearable` on an optional field, leaving users with no bulk-reset affordance.
-- Providing very long option labels that truncate awkwardly when rendered as pills.
-
-# API reference
 
 ## Props
 

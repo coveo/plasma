@@ -11,6 +11,8 @@
         "changeset:version": "changeset version",
         "claude-plugin:check": "node packages/llms/src/claude-plugin-skill.ts --check",
         "claude-plugin:sync": "node packages/llms/src/claude-plugin-skill.ts",
+        "component-docs:check": "node scripts/checkComponentDocs.ts",
+        "scripts:type-check": "tsgo --project scripts",
         "clean": "pnpm --recursive --parallel run clean",
         "fmt": "oxfmt",
         "fmt:check": "oxfmt --check",
@@ -31,10 +33,10 @@
         "turbo:login": "node scripts/turboLogin.js"
     },
     "devDependencies": {
-        "@changesets/changelog-github": "0.7.0",
+        "@changesets/changelog-github": "2.0.0",
         "@changesets/cli": "2.31.1",
         "@changesets/get-github-info": "0.8.0",
-        "@types/node": "26.6.6",
+        "@types/node": "26.6.11",
         "@typescript/native-preview": "7.0.0-dev.20260707.2",
         "aws-sdk": "2.1693.0",
         "eslint": "10.13.0",
