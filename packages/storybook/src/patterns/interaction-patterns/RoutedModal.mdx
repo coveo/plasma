@@ -2,7 +2,7 @@ import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
 import {Box, Button, Group, Header, InfoToken, Modal, Stack, Text} from '@coveord/plasma-mantine';
 import {useState} from 'react';
 import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
-import {Bar, line, SchematicField, SchematicTable, Wireframe} from '../Wireframe';
+import {Bar, line, SchematicField, SchematicTable, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const ModalDemo = () => {
     const [opened, setOpened] = useState(true);
@@ -95,6 +95,10 @@ export const ModalDemo = () => {
 
 <Unstyled>
     <ModalDemo />
+    <WireframeCaption>
+        A short operation in a modal over the list. The modal has its own URL, so a reload or a shared link opens it
+        again over the same page.
+    </WireframeCaption>
 </Unstyled>
 
 <PatternGuidelines of="RoutedModal" />
