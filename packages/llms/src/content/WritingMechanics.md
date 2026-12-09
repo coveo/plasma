@@ -196,7 +196,7 @@ Don't:
 
 ### Times
 
-- Use the 12-hour clock with AM or PM, in capitals and preceded by a space.
+- Use the 12-hour clock with AM or PM, in capitals and preceded by a space. Use the 24-hour clock only in technical contexts that require it, such as cron schedules and logs.
 - Always show the minutes, even on the hour.
 
 **Example of copy text:**
@@ -246,11 +246,11 @@ Use relative time for events in the last 24 hours, then switch to the date. Use 
 - Follow the zone with a city, separated by a hyphen with a space on each side.
 - Where space is tight, abbreviate the zone in capitals.
 
-| Standard                       | Compact        |
-| ------------------------------ | -------------- |
-| Pacific Time - Vancouver       | PT - Vancouver |
-| Eastern Time - New York        | ET - New York  |
-| Central European Time - Berlin | CET - Berlin   |
+| Standard                 | Compact        |
+| ------------------------ | -------------- |
+| Pacific Time - Vancouver | PT - Vancouver |
+| Eastern Time - New York  | ET - New York  |
+| Mountain Time - Denver   | MT - Denver    |
 
 ### Numbers and currency
 
