@@ -68,7 +68,7 @@ styles live in `Wireframe.module.css`: put new ones there, not in inline `style`
 
 ## Rendering it
 
-```jsx
+```mdx
 export const BrowsePageDemo = () => (
     <Wireframe label="A page with … (one sentence describing the drawing).">{/* header, then the pattern */}</Wireframe>
 );
@@ -76,7 +76,7 @@ export const BrowsePageDemo = () => (
 <Unstyled>
     <BrowsePageDemo />
     <WireframeCaption>One sentence on what the drawing shows.</WireframeCaption>
-</Unstyled>;
+</Unstyled>
 ```
 
 Hide the sidebar (`withSideBar={false}`) for screens the product shows without navigation, such as a full-page
@@ -87,8 +87,9 @@ form. Also hide the top bar (`withTopBar={false}`) for pages outside the product
 Use the real Plasma `Modal`. The frame's `transform: 'translateZ(0)'` makes it the containing block of fixed elements,
 so with `withinPortal={false}` the modal and its overlay stay inside the drawing:
 
-```jsx
-// Built from its parts so the title isn't a heading in the docs page's table of contents.
+```mdx
+{/* Built from its parts so the title isn't a heading in the docs page's table of contents. */}
+
 <Modal.Root
     opened={opened}
     onClose={() => setOpened(false)}
