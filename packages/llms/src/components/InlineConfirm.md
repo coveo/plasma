@@ -32,8 +32,8 @@ description: In-place confirmation (confirm inline, two-step delete) that swaps 
 
 ## Interaction notes
 
-- `InlineConfirm` MUST include only the actions of one row or item, because the prompt replaces every child of its `InlineConfirm`.
-- `InlineConfirm.Prompt` MUST be a direct child of `InlineConfirm`, or be rendered by one, with its target's `inlineConfirmId`.
+- You MUST put only the actions of one row or item in an `InlineConfirm`, because the prompt replaces every child of its `InlineConfirm`.
+- You MUST place `InlineConfirm.Prompt` as a direct child of `InlineConfirm`, or render it from one, with its target's `inlineConfirmId`.
 
 ## Props
 
