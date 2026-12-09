@@ -1,5 +1,6 @@
 ---
 name: Leave with unsaved changes
+kind: interaction
 description: How to confirm when a user leaves a form, page or modal with changes they haven't saved, including when the prompt appears, its wording, and what each action does.
 ---
 
