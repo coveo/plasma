@@ -87,7 +87,7 @@ const preview: Preview = {
                             'Browse page',
                         ],
                         'Interaction patterns',
-                        ['Navigate with links', 'Hide or disable an action', 'Tabs and sub-tabs'],
+                        ['Navigate with links', 'Hide or disable an action', 'Tabs and sub-tabs', 'Routed modal'],
                     ],
                     'Content',
                     ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
