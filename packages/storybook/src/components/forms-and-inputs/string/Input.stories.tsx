@@ -69,6 +69,7 @@ export const Demo: Story = {
                     placeholder={placeholder}
                     disabled={disabled}
                     readOnly={readOnly}
+                    required={required}
                     error={!!error}
                     leftSection={leftSection ? <IconSearch size={16} /> : undefined}
                 />
