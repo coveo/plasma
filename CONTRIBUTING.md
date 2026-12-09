@@ -86,6 +86,7 @@ Run all tests from the root with `pnpm test`. From within `packages/{name}` you 
 
 - **`plasma-component-docs`** — write or update the per-component specs in `packages/llms/src/components/`, the single source for Storybook guidelines and LLM docs.
 - **`storybook-component-docs`** — create or update a component's Storybook page shell, story and controls.
+- **`plasma-pattern-docs`** — add or update a pattern in both the LLM docs and Storybook, including its schematic wireframe demo.
 - **`changesets-author`** — write or edit a changeset that follows the template documented below.
 
 `packages/llms/src/skill.md` is the source for the public Plasma skill served at [`https://plasma.coveo.com/plasma-skill.md`](https://plasma.coveo.com/plasma-skill.md). It is intended for agents using Plasma in consumer applications, so contributors do not need to install it. Edit the source file rather than the generated `packages/llms/dist/plasma-skill.md` or `packages/claude-plugin/skills/plasma/SKILL.md`, then run `pnpm claude-plugin:sync` to update the committed plugin copy (CI fails when it drifts).
