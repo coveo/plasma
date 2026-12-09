@@ -78,7 +78,7 @@ These type-only aliases are available for annotations and do not add runtime sta
 
 ```tsx
 import {ActionIcon, Button, Header} from '@coveord/plasma-mantine';
-import {SettingsSize16Px} from '@coveord/plasma-react-icons';
+import {IconSettings} from '@coveord/plasma-react-icons';
 
 // One ancestor: a single breadcrumb with a back arrow
 function SourceDetailHeader() {
@@ -105,7 +105,7 @@ function SearchPageHeader() {
             Query dashboard
             <Header.Right>
                 <ActionIcon.Tertiary aria-label="Settings">
-                    <SettingsSize16Px />
+                    <IconSettings />
                 </ActionIcon.Tertiary>
                 <Button.Secondary>Share</Button.Secondary>
                 <Button.Primary>Create report</Button.Primary>
