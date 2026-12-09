@@ -1,0 +1,64 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {ActionIcon, Box, Button, Group, Header, InfoToken} from '@coveord/plasma-mantine';
+import {IconChevronDown, IconHistory} from '@coveord/plasma-react-icons';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, line, SchematicTable, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const ListPageDemo = () => (
+    <Wireframe label="List page: side navigation, title with description, an activity button and an Add button, a filter, a table with one selected row and its actions, and pagination.">
+        <Header description={<Bar w={160} h={6} />}>
+            <Group gap={6} component="span">
+                Title
+                <InfoToken.Question />
+            </Group>
+            <Header.Right>
+                <ActionIcon.Secondary size="md" aria-label="Activity">
+                    <IconHistory size={14} />
+                </ActionIcon.Secondary>
+                <Button.Primary size="xs">Add</Button.Primary>
+            </Header.Right>
+        </Header>
+        <Group justify="space-between">
+            <Box w={140} h={24} style={{border: `1px solid ${line}`, borderRadius: 4}} />
+            <Group gap="xs">
+                <Button.Secondary size="xs">Action</Button.Secondary>
+                <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
+                    More
+                </Button.Secondary>
+            </Group>
+        </Group>
+        <SchematicTable selected={2} />
+        <Group justify="space-between">
+            <Bar w={80} h={6} />
+            <Group gap={4}>
+                {[1, 2, 3].map((n) => (
+                    <Box
+                        key={n}
+                        w={14}
+                        h={14}
+                        style={{
+                            border: `1px solid ${n === 1 ? 'var(--mantine-primary-color-filled)' : line}`,
+                            borderRadius: 3,
+                        }}
+                    />
+                ))}
+            </Group>
+        </Group>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/List page" id="patterns-list-page" />
+
+# List page
+
+<PatternIntro of="ListPage" />
+
+<Unstyled>
+    <ListPageDemo />
+    <WireframeCaption>
+        The home of one type of resource. The primary action creates one, and the actions above the table apply to the
+        selected row.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="ListPage" />
