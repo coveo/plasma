@@ -20,7 +20,7 @@ It can hold breadcrumbs, a description, a documentation link, and right-aligned 
 
 ## When not to use
 
-- If a card or small form group only needs a local heading, use a title instead. Never use page headers inside repeated cards.
+- If a card or small form group only needs a local heading, use a title instead. Never use page headers inside repeated cards. A `secondary` `Header` isn't a page header, so a card with a description or actions can use one.
 - If the surrounding page already provides its title structure, don't add another `Header`.
 - If actions belong near a form, in a modal footer, or in a sticky footer, place them there instead of in the header.
 

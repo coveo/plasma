@@ -28,16 +28,20 @@ The default card is a static container. The hover variant signals that the entir
 
 ## Best practices
 
-- Always use `variant="hover"` only when the whole card is a click target, such as a results tile that navigates or toggles a selection, and the default variant for static content.
+- Always use `variant="hover"` for a card that is entirely a click target, such as a results tile that navigates or toggles a selection, and the default variant for static content.
 - Never use `variant="hover"` without an `onClick` handler. The pointer cursor implies an interaction that isn't there.
-- Never include buttons or links in a card with `variant="hover"`, because clicks on them also trigger the card's `onClick`: use the default variant with a `Button` for each action.
+- Never include buttons or links in a card with `variant="hover"`, because clicks on them also trigger the card's `onClick`. Use the default variant with a `Button` for each action.
 - Never nest a `Card` inside another `Card`. Flatten the hierarchy or use layout primitives instead.
-- Give selectable cards an appropriate role, such as `role="radio"` within a `role="radiogroup"` or `role="option"`, and `aria-selected` so assistive technology announces their state.
+- Give selectable cards an appropriate role and state so assistive technology announces them, such as `role="radio"` with `aria-checked` within a `role="radiogroup"`, or `role="option"` with `aria-selected` within a `role="listbox"`.
 - Communicate a disabled state with `aria-disabled="true"`, not only with visual styling.
-- Use a border and no shadow for a static card, and a shadow only for a card with `variant="hover"`, because the shadow signals that the whole card is clickable.
+- Use a border and no shadow for a static card, and a shadow only for a card with `variant="hover"`, because the shadow signals that the whole card is clickable. The theme gives every card the `xs` shadow, so set `shadow="none"` on a static card.
 - Use a `Header` with `variant="secondary"` when the card has a description or actions, with `Header.Right` for those actions, and a `Title` when it has only a title.
-- Use the order title, supporting content, metadata, actions for the content.
+- Order the content as title, supporting content, metadata, then actions.
 - Use a `Stack` with `gap="sm"` between groups and `gap="xs"` within a group, not margins on each element.
+- Always put a `Table` in a `Card.Section`, so the table runs edge to edge.
+- Use a `Card.Section` for other full-bleed content, such as media and dividers, because it removes the card padding.
+- Set `inheritPadding` on a `Card.Section` that holds text, so the text keeps the card padding.
+- Put `Tabs` in a full-bleed `Card.Section`, with each panel padded like the card.
 
 ## Content guidelines
 
@@ -50,32 +54,34 @@ The default card is a static container. The hover variant signals that the entir
 
 ## Variants
 
-- **`undefined`** (default) — static bordered surface with no hover behaviour. Use for informational containers.
-- **`hover`** — adds a box-shadow on hover and pointer-cursor. Use for clickable tiles.
+- **`undefined`** (default) — static bordered surface with no hover behavior. Use for informational containers.
+- **`hover`** — adds a larger shadow and a pointer cursor on hover. Use for clickable tiles.
 
 ## States
 
-- **Normal** — the theme's `xs` shadow.
-- **Hover** — with `variant="hover"`, elevated box-shadow signals interactivity.
-- **Selected** — primary-colour border communicates active selection.
-- **Disabled** — pointer events removed; visually inert.
+- **Normal** — border and the theme's default `xs` shadow, which `shadow="none"` removes.
+- **Hover** — with `variant="hover"`, a larger `sm` shadow and a pointer cursor signal interactivity.
+- **Selected** — primary-color border communicates active selection, with any variant.
+- **Disabled** — pointer events removed, with any variant; with `variant="hover"`, the hover shadow is also removed.
 
 ## Interaction notes
 
-- `Card` MUST be activated by Enter or Space when it is interactive, with `tabIndex={0}` and an `onKeyDown` handler.
-- `Card` MUST use the `mod` prop for `selected` and `disabled`, such as `mod={{selected: true}}`, rather than top-level props.
-- `Card` MUST use `Card.Section` to embed a `Table`, because the table then runs edge to edge.
-- `Card.Section` SHOULD hold full-bleed content such as media, tables and dividers, because it defaults to overriding the `Card` padding.
-- `Card.Section` SHOULD use `inheritPadding` when it creates sections of text within the `Card`.
-- `Card` SHOULD have its `Tabs` in a full-bleed `Card.Section`, with each panel padded like the card.
+- An interactive `Card` gets no keyboard handling from Plasma: you MUST make it activate on Enter or Space, with `tabIndex={disabled ? -1 : 0}` and an `onKeyDown` handler.
+- You MUST set `selected` and `disabled` through the `mod` prop, such as `mod={{selected: true}}`, rather than as top-level props.
 
 ## Props
 
-> Extends: `CardProps` from `@mantine/core`. No additional Plasma-specific props beyond the Mantine base component; interactive behaviour is controlled via `variant` and `mod`.
+> Extends: `CardProps` from `@mantine/core`. No additional Plasma-specific props beyond the Mantine base component; interactive behavior is controlled via `variant` and `mod`.
 
-**`variant`** `'hover' | undefined` · optional · default: `undefined` — When set to `'hover'`, the card gains hover shadow and supports selected/disabled data attributes.
+**`variant`** `'hover' | undefined` · optional · default: `undefined` — When set to `'hover'`, the card gains a hover shadow and a pointer cursor.
 
-**`mod`** `{selected?: boolean; disabled?: boolean}` · optional — Data attributes used to apply selection border (`data-selected`) and disable pointer events (`data-disabled`). Only meaningful when `variant="hover"`.
+**`mod`** `{selected?: boolean; disabled?: boolean}` · optional · default: `undefined` — Data attributes that apply the selection border (`data-selected`) and remove pointer events (`data-disabled`), with any variant.
+
+## Sub-components
+
+Plasma exposes Mantine's compound card API.
+
+- `Card.Section` — full-bleed by default: it removes the card padding. Set `inheritPadding` to keep the card's horizontal padding.
 
 ## Usage
 
@@ -86,7 +92,7 @@ import {useEffect} from 'react';
 // Static content container
 function InfoCard() {
     return (
-        <Card>
+        <Card shadow="none">
             <Text>Some grouped content here.</Text>
         </Card>
     );
@@ -141,7 +147,7 @@ function ProjectsCard({projects}: {projects: Project[]}) {
     }, [projects.length, setTotalEntries]);
 
     return (
-        <Card>
+        <Card shadow="none">
             <Card.Section inheritPadding py="sm">
                 <Title order={4}>Projects</Title>
             </Card.Section>
