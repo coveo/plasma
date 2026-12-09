@@ -1,0 +1,81 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Box, Button, Group, SimpleGrid, Stack, StickyFooter, Text} from '@coveord/plasma-mantine';
+import {IconChevronLeft} from '@coveord/plasma-react-icons';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, line, SchematicField, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const ProductCard = () => (
+    <Stack gap={4} p={4} bg="var(--mantine-color-body)" style={{border: `1px solid ${line}`, borderRadius: 6}}>
+        <Box bg="var(--mantine-color-default-hover)" style={{aspectRatio: '4 / 3', borderRadius: 4}} />
+        <Bar w="80%" h={5} />
+        <Bar w="50%" h={5} c="var(--mantine-color-dimmed)" />
+    </Stack>
+);
+
+export const LiveEditorDemo = () => (
+    <Wireframe
+        label="Live editor page: no side navigation, a back link and title, a form column on the left with its own footer, and a live preview on the right."
+        withSideBar={false}
+        bare
+    >
+        <Group gap="sm" px="md" py={8} style={{borderBottom: `1px solid ${line}`}}>
+            <Group gap={2} c="var(--mantine-primary-color-filled)">
+                <IconChevronLeft size={12} />
+                <Text size="xs" c="inherit">
+                    Back
+                </Text>
+            </Group>
+            <Text size="sm" fw={500}>
+                Title
+            </Text>
+        </Group>
+        <Group gap={0} align="stretch" wrap="nowrap" style={{flex: 1, minHeight: 0}}>
+            <Stack gap={0} w="34%" style={{flex: 'none', borderRight: `1px solid ${line}`}}>
+                <Stack gap="xs" p="sm" style={{flex: 1, minHeight: 0, overflow: 'hidden'}}>
+                    <Text size="xs" fw={500}>
+                        Group title
+                    </Text>
+                    <SchematicField w="55%" />
+                    <SchematicField w="70%" />
+                    <SchematicField w="40%" />
+                    <Text size="xs" fw={500} mt={4}>
+                        Group title
+                    </Text>
+                    <SchematicField w="60%" />
+                </Stack>
+                <StickyFooter borderTop px="sm" py={6} gap="xs">
+                    <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                    <Button.Primary size="xs">Publish</Button.Primary>
+                </StickyFooter>
+            </Stack>
+            <Stack gap="sm" p="sm" bg="var(--mantine-color-default-hover)" style={{flex: 1, minWidth: 0}}>
+                <Group justify="space-between">
+                    <Text size="xs" fw={500}>
+                        Preview
+                    </Text>
+                    <Bar w={70} h={6} />
+                </Group>
+                <SimpleGrid cols={4} spacing="xs">
+                    {Array.from({length: 8}, (_, i) => (
+                        <ProductCard key={i} />
+                    ))}
+                </SimpleGrid>
+            </Stack>
+        </Group>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Live editor page" id="patterns-live-editor-page" />
+
+# Live editor page
+
+<PatternIntro of="LiveEditorPage" />
+
+<Unstyled>
+    <LiveEditorDemo />
+    <WireframeCaption>
+        The form on the left has its own footer. The preview on the right refreshes as the form changes.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="LiveEditorPage" />
