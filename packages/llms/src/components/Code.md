@@ -28,6 +28,15 @@ description: Inline code text for a field name, value, path or command inside a 
 
 _No additional props beyond the Mantine base component._
 
+## TypeScript namespace aliases
+
+These type-only aliases are available for annotations and do not add runtime static properties.
+
+- `Code.Props`
+- `Code.CssVariables`
+- `Code.Factory`
+- `Code.StylesNames`
+
 ## Usage
 
 A field name and a value inside a sentence.
