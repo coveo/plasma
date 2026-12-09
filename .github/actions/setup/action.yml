@@ -8,7 +8,7 @@ runs:
               registry-url: 'https://registry.npmjs.org'
               node-version: 26
         # Installs the pnpm version pinned in package.json#packageManager and caches the pnpm store
-        - uses: step-security/action-setup@8beec6731697ff7a074963eaa56f6d8e02e1c399 # v6.1.0
+        - uses: step-security/action-setup@63a18b8579c91d195ffdbd11e1fdf0c2b9700865 # v6.1.1
           with:
               cache: true
         - name: Install dependencies
