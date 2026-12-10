@@ -1,0 +1,16 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../.storybook/ComponentSpec';
+import * as DividerStories from './Divider.stories';
+
+<Meta of={DividerStories} tags={['!dev']} />
+
+# Divider
+
+<ComponentIntro of="Divider" />
+
+## Usage
+
+<Canvas of={DividerStories.Demo} />
+<Controls of={DividerStories.Demo} />
+
+<ComponentGuidelines of="Divider" />
