@@ -30,8 +30,8 @@ description: Building blocks for a custom dropdown picker (combobox, listbox, se
 
 ## Interaction notes
 
-- `Combobox` MUST have a `store` from `useCombobox`, because the target opens and closes the dropdown only through it.
-- `Combobox.Target` MUST have `targetType="button"` when its child is a `Button` or `ActionIcon`, because Space and Enter need it to open.
+- You MUST pass `Combobox` a `store` from `useCombobox`, because the target opens and closes the dropdown only through it.
+- You MUST set `targetType="button"` on `Combobox.Target` when its child is a `Button` or `ActionIcon`, because Space and Enter need it to open.
 
 ## Props
 
