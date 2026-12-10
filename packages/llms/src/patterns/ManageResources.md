@@ -38,7 +38,7 @@ Signs that something is a resource: there can be several of it, each has a name 
 
 The Browse phase uses the List page, not the Browse page: the Browse page is for records the platform produces, such as logs and indexed items.
 
-Manage has six parts: Configure, Control access, Operate, Keep track, Reuse and Remove. Each is described under "Parts of Manage" below.
+Manage has six parts: Configure, Control access, Operate, Keep track, Reuse and Delete. Each is described under "Parts of Manage" below.
 
 ## Choosing a page template
 
@@ -53,11 +53,11 @@ Where a phase lists several page templates, this is when to use each one.
 |            | Form page, with steps | A long operation on any resource, one that checks something before it commits, such as applying a snapshot.                                                                                                                 |
 |            | List page             | The user acts from the list without opening the resource, in a routed modal: history of changes, statistics, reading its JSON, a short operation. The same modals can open from the resource's own page.                    |
 
-In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it? Removing a resource needs no page template: see Remove under "Parts of Manage".
+In Manage the choice comes down to one question: does the user stay on the resource's own page, or act over it? Removing a resource needs no page template: see Delete under "Parts of Manage".
 
 ## Parts of Manage
 
-Manage is the broadest phase, so it is split into six parts. Every resource has Configure and Remove; the other four appear where they make sense for the resource type. The part names are not product or documentation terms: the documentation names each action per resource ("Deactivate an API key", "Pause a source update").
+Manage is the broadest phase, so it is split into six parts. Every resource has Configure and Delete; the other four appear where they make sense for the resource type. The part names are not product or documentation terms: the documentation names each action per resource ("Deactivate an API key", "Pause a source update").
 
 | Part               | What it is for                                                                                                                                                                                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -66,7 +66,7 @@ Manage is the broadest phase, so it is split into six parts. Every resource has 
 | **Operate**        | Making the resource do something, now or on a schedule: turning it on or off, running an operation, or setting when operations run by themselves.                                                                                                      |
 | **Keep track**     | Finding out what happened to the resource and whether it works: its change history, its status and usage, and notifications about it.                                                                                                                  |
 | **Reuse**          | Taking the resource somewhere else or starting another one from it: duplicating it, copying its identifier, or moving it to another organization.                                                                                                      |
-| **Remove**         | Getting rid of the resource: deleting it, or revoking it when it grants something. Delete is in the actions menu of the Detail page or in the row's actions in the list, and the user confirms it with `Prompt.Critical`. It needs no page of its own. |
+| **Delete**         | Getting rid of the resource: deleting it, or revoking it when it grants something. Delete is in the actions menu of the Detail page or in the row's actions in the list, and the user confirms it with `Prompt.Critical`. It needs no page of its own. |
 
 ## Related
 
