@@ -1,5 +1,13 @@
 # @coveord/plasma-llms
 
+## 60.7.0
+
+### Minor Changes
+
+- Add the `DataList` component spec [#4761](https://github.com/coveo/plasma/pull/4761)
+
+  The new `DataList` spec covers when to use a list of label and value pairs instead of a `Table` or form inputs, which sizes and orientations Plasma designs, and how to show a node such as a `Badge` as a value. The components overview now lists it under Data display.
+
 ## 60.6.1
 
 ### Patch Changes
