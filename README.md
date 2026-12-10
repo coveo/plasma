@@ -40,7 +40,7 @@ Each package documents its own installation and usage in its README:
 ## Compatibility
 
 - **React** — requires React **19.2** or later (`react` and `react-dom`).
-- **Mantine** — built for Mantine **9** (`@mantine/core` and `@mantine/hooks` are required peer dependencies). Optional Mantine packages (`@mantine/notifications`, `@mantine/dates`, `@mantine/form`, `@mantine/modals`, `@mantine/carousel`, `@mantine/code-highlight`) are also on the `9.x` line — install the ones you use.
+- **Mantine** — requires Mantine **9.4** or later (`@mantine/core` and `@mantine/hooks` are required peer dependencies). Optional Mantine packages (`@mantine/notifications`, `@mantine/dates`, `@mantine/form`, `@mantine/modals`, `@mantine/carousel`, `@mantine/code-highlight`) need the same version — install the ones you use.
 - **TypeScript** — ships its own type declarations; no `@types` package needed.
 - **Modules** — distributed as ES modules (`"type": "module"`); use a bundler or a Node.js version that supports ESM.
 
@@ -59,7 +59,7 @@ Use both the skill and MCP servers when the client supports them. The skill uses
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-Install the [`coveo-frontend` plugin](packages/claude-plugin/README.md), which ships the Plasma skill and both MCP servers:
+Install the [`coveo-frontend` plugin](packages/claude-plugin/README.md), which ships the Plasma skill, the DS check skill for prototypes, both documentation MCP servers, and a Playwright MCP server for DS check screenshots:
 
 ```
 /plugin marketplace add coveo/ai-tools

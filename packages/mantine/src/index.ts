@@ -157,6 +157,9 @@ export * from './components/CopyButton/CopyButton.js';
 // Copy to Clipboard
 export * from './components/CopyToClipboard/CopyToClipboard.js';
 
+// Data List
+export * from './components/DataList/DataList.js';
+
 // Date Range Picker
 export * from './components/DateRangePicker/DateRangePicker.js';
 export * from './components/DateRangePicker/DateRangePickerInlineCalendar.js';

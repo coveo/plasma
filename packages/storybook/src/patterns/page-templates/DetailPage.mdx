@@ -1,0 +1,70 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Button, Group, Header, InfoToken, Stack, Tabs, Text} from '@coveord/plasma-mantine';
+import {IconChevronDown} from '@coveord/plasma-react-icons';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, ReadOnlyCard, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const DetailPageDemo = () => (
+    <Wireframe label="Detail page with tabs: side navigation, breadcrumb, title, an actions menu and an Edit button, three tabs, and read-only content in two groups.">
+        <Stack gap="sm" px="6%">
+            <Header>
+                <Header.Breadcrumbs>
+                    <Header.BreadcrumbAnchor href="#" single fz="xs">
+                        Breadcrumb
+                    </Header.BreadcrumbAnchor>
+                </Header.Breadcrumbs>
+                <Group gap={6} component="span">
+                    Title
+                    <InfoToken.Question />
+                </Group>
+                <Header.Right>
+                    <Button.Secondary size="xs" rightSection={<IconChevronDown size={12} />}>
+                        Actions
+                    </Button.Secondary>
+                    <Button.Primary size="xs">Edit</Button.Primary>
+                </Header.Right>
+            </Header>
+            <Tabs defaultValue="tab-1">
+                <Tabs.List>
+                    {[1, 2, 3].map((n) => (
+                        <Tabs.Tab key={n} value={`tab-${n}`} fz="xs" py={6}>
+                            Tab
+                        </Tabs.Tab>
+                    ))}
+                </Tabs.List>
+                {[1, 2, 3].map((n) => (
+                    <Tabs.Panel key={n} value={`tab-${n}`} pt="sm">
+                        <Stack gap="sm">
+                            <Stack gap={6}>
+                                <Text size="xs" fw={500}>
+                                    Section title
+                                </Text>
+                                <Bar w="50%" h={6} />
+                            </Stack>
+                            <Group gap="sm" align="stretch" wrap="nowrap">
+                                <ReadOnlyCard values={['55%', '75%', '40%']} />
+                                <ReadOnlyCard values={['65%', '45%', '55%']} />
+                            </Group>
+                        </Stack>
+                    </Tabs.Panel>
+                ))}
+            </Tabs>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Detail page" id="patterns-detail-page" />
+
+# Detail page
+
+<PatternIntro of="DetailPage" />
+
+<Unstyled>
+    <DetailPageDemo />
+    <WireframeCaption>
+        The side navigation stays. Edit opens the Edit page, and the actions menu holds the other actions. Tabs are
+        optional: leave them out when the content doesn't fall into groups.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="DetailPage" />

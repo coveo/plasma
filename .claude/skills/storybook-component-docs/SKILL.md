@@ -5,7 +5,7 @@ description: Create or update the Storybook Docs page of a Plasma component — 
 
 # Storybook component documentation
 
-Create or update component pages under `packages/storybook/src/components/`.
+Create or update component pages under `packages/storybook/src/components/`. For a pattern page under `packages/storybook/src/patterns/`, use the `plasma-pattern-docs` skill instead.
 
 A component page is a thin shell. Its description, Overview and Guidelines come from the component spec `packages/llms/src/components/<Name>.md`, rendered by the `ComponentIntro` and `ComponentGuidelines` blocks in `packages/storybook/.storybook/ComponentSpec.tsx`. This skill owns what the spec can't hold: the story, the Canvas demo and the Controls.
 

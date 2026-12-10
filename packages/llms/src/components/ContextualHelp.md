@@ -22,6 +22,7 @@ The help opens on hover or keyboard focus. Use the `text` variant for plain text
 - For information users need to complete a task, show visible text instead.
 - For warnings or errors, use an `Alert` or error text.
 - For long documentation, link to the documentation instead of putting it in the help.
+- For content with controls the user acts on, use a `Popover`.
 
 ## Best practices
 

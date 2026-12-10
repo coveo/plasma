@@ -338,6 +338,7 @@ describe('CodeEditor', () => {
         await waitForElementToBeRemoved(screen.queryByRole('presentation'));
 
         const editorContainer = screen.getByTestId('editor-wrapper').parentElement;
-        expect(editorContainer).toHaveStyle({height: `calc(${minHeight / 16}rem * var(--mantine-scale))`});
+        // jsdom can't resolve var(--mantine-scale) in computed styles, so check the inline height instead
+        expect(editorContainer?.style.height).toBe(`calc(${minHeight / 16}rem * var(--mantine-scale))`);
     });
 });
