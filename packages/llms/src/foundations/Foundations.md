@@ -7,7 +7,7 @@ description: Plasma design foundations — color, typography, spacing, radii, sh
 
 Plasma's foundations are the design tokens that every component builds on: color, typography, spacing, radii, shadows, and iconography. The `Plasmantine` provider applies them as CSS variables, so you SHOULD reference the tokens (via component props such as `size`, `radius`, `c`, or via the `var(--mantine-*)` CSS variables) instead of hardcoding raw values. This keeps your UI consistent and theme-aware.
 
-Import all components from `@coveord/plasma-mantine`. Do not import from `@mantine/*` directly, except charts, which come from `@mantine/charts`.
+Import from `@coveord/plasma-mantine` everything it exports. Do not import from `@mantine/*` directly, except what Plasma does not export: charts from `@mantine/charts`, the modals manager from `@mantine/modals`, `CodeHighlight` from `@mantine/code-highlight`, and date utilities such as `DatesProvider` from `@mantine/dates`.
 
 ## Colors
 

@@ -1,8 +1,8 @@
 # @coveord/plasma-mantine
 
-The main component library of the [Plasma design system](https://plasma.coveo.com) — a Coveo-flavoured [Mantine](https://mantine.dev/) theme with custom components. It re-exports every Mantine component with Coveo's theme applied, plus Plasma-specific components and sub-components.
+The main component library of the [Plasma design system](https://plasma.coveo.com) — a Coveo-flavoured [Mantine](https://mantine.dev/) theme with custom components. It re-exports `@mantine/core`, `@mantine/hooks`, `@mantine/form`, `@mantine/notifications` and `@mantine/carousel` with Coveo's theme applied, plus Plasma-specific components and sub-components.
 
-> **Import invariant:** always import from `@coveord/plasma-mantine`, never directly from `@mantine/*`, even when Mantine's own docs were the reference source.
+> **Import invariant:** import from `@coveord/plasma-mantine` whatever it exports, even when Mantine's own docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts, the modals manager, `CodeHighlight` and `DatesProvider`.
 
 ## Installation
 
@@ -41,7 +41,7 @@ function Example() {
 
 ### Conventions
 
-- **Always import from `@coveord/plasma-mantine`**, not from `@mantine/*`. Plasma components wrap Mantine with Coveo-specific styling and behaviour.
+- **Always import from `@coveord/plasma-mantine`**, not from `@mantine/*`, for everything Plasma exports. Plasma components wrap Mantine with Coveo-specific styling and behaviour.
 - **Prefer Plasma sub-components** over raw props — e.g. use `Button.Primary` instead of `<Button variant="filled">`.
 - **The theme is already applied** through `Plasmantine`. Only add your own `MantineProvider` if you have a specific reason to.
 
