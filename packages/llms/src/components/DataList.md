@@ -28,7 +28,7 @@ It renders a `<dl>` element with `<dt>` labels and `<dd>` values, so assistive t
 - Use the horizontal orientation when labels are short and there is enough width. Use the vertical orientation in narrow containers or when labels are long.
 - In the horizontal orientation, a label longer than the label column widens its row and pushes its value out of line with the others. Raise `labelWidth` to fit the longest label, or switch to the vertical orientation.
 - Add a divider between items when the list is long or the values span several lines, so each pair reads as one row.
-- A value can be any node, such as a `Badge` for a status or an `Anchor` to a related page. Keep it to one element so the row stays easy to scan. A node keeps its own height, so a `Badge` makes its row taller than the text rows at `xs`.
+- A value can be any node, such as a `Badge` for a status or an `Anchor` to a related page. Keep it to one element so the row stays easy to scan. The row grows to fit its value, and the label lines up with the first line of text in the value. When the value starts with an element that has no text, such as an icon or an `Avatar`, the label lines up with the bottom edge of that element instead.
 
 ## Content guidelines
 

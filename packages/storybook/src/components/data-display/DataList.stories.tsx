@@ -1,4 +1,4 @@
-import {Badge, DataList, type DataListProps} from '@coveord/plasma-mantine';
+import {DataList, type DataListProps} from '@coveord/plasma-mantine';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 
 type DataListStoryArgs = Pick<DataListProps, 'size' | 'orientation' | 'withDivider'>;
@@ -54,12 +54,6 @@ export const Demo: Story = {
             <DataList.Item>
                 <DataList.ItemLabel>Name</DataList.ItemLabel>
                 <DataList.ItemValue>Product catalog</DataList.ItemValue>
-            </DataList.Item>
-            <DataList.Item>
-                <DataList.ItemLabel>Status</DataList.ItemLabel>
-                <DataList.ItemValue>
-                    <Badge.Success>Active</Badge.Success>
-                </DataList.ItemValue>
             </DataList.Item>
             <DataList.Item>
                 <DataList.ItemLabel>Created by</DataList.ItemLabel>
