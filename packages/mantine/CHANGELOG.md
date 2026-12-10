@@ -6,7 +6,7 @@
 
 - Add an optional `upload` prop to `CodeEditor` [#4719](https://github.com/coveo/plasma/pull/4719)
 
-  When `upload` is defined, the `CodeEditor` renders an upload button beside the search and copy buttons. Uploading a file replaces the editor value with the file content and calls `onChange`. Accepted file types default to the ones matching `language`, and can be overridden with `upload.accept`. Use `upload.label` to customize the button label (defaults to `Upload file`) and `upload.onUpload` to be notified with the file and its content. Binary and unreadable files are rejected with an error message under the editor, and `upload.onError` is called with the rejection reason.
+  Renders an upload button that replaces the editor value with the file content. Configure it with `upload.accept`, `upload.label`, `upload.onUpload` and `upload.onError`.
 
   ```tsx
   <CodeEditor
@@ -19,31 +19,23 @@
 
 - Add `@coveord/plasma-mantine/components.json`, the list of Plasma components [#4768](https://github.com/coveo/plasma/pull/4768)
 
-  The manifest lists the components Plasma has its own code for, or a theme entry under their name, by the name they're exported under, such as `Modal` and `ModalFooter`. Components Plasma forwards from Mantine, including the ones it only styles through a shared theme entry, such as `TextInput`, are left out. Tools that measure Plasma usage, such as the design usage analyzer, can read it from the installed package:
+  Lists the components Plasma has its own code or theme entry for, so usage tools can tell them apart from plain Mantine ones.
 
   ```ts
   import manifest from '@coveord/plasma-mantine/components.json' with {type: 'json'};
-
-  const plasmaComponents = new Set(manifest.components.map(({name}) => name));
   ```
-
-  Each entry is an object with a `name`. New fields may be added in later minor versions.
 
 ### Patch Changes
 
-- Update `monaco-editor` to 0.58.0 to fix DOMPurify XSS vulnerabilities in `CodeEditor` [#4710](https://github.com/coveo/plasma/pull/4710)
+- Fix `CodeEditor` highlighting not updating when `language` changes, and update `monaco-editor` to 0.58.0 to fix DOMPurify XSS vulnerabilities [#4719](https://github.com/coveo/plasma/pull/4719), [#4710](https://github.com/coveo/plasma/pull/4710)
 
 - Center the `Button` loading spinner when the user prefers reduced motion [#4705](https://github.com/coveo/plasma/pull/4705)
 
-- Fix `CodeEditor` syntax highlighting not updating when the `language` prop changes after mount [#4719](https://github.com/coveo/plasma/pull/4719)
-
 - Notifications can no longer be dragged or swiped sideways to dismiss them [#4702](https://github.com/coveo/plasma/pull/4702)
 
-  The Plasma theme now sets `allowDragDismiss` and `allowScrollDismiss` to `false` on `Notifications`, so toasts stay in place and can only be closed with the close button or auto close. To restore the previous behavior, pass `allowDragDismiss` or `allowScrollDismiss` to `<Notifications>`.
+  To restore the previous behavior, pass `allowDragDismiss` or `allowScrollDismiss` to `<Notifications>`.
 
 - Fix `Table` click outside when `additionalRootNodes` contains `null` [#4713](https://github.com/coveo/plasma/pull/4713)
-
-  An unmounted prompt (a `null` ref) in `additionalRootNodes` prevented clicks outside the table from resetting the row selection. `null` and `undefined` entries are now ignored.
 
 ## 61.6.2
 
