@@ -2,7 +2,7 @@
 
 The main component library of the [Plasma design system](https://plasma.coveo.com) — a Coveo-flavoured [Mantine](https://mantine.dev/) theme with custom components. It re-exports `@mantine/core`, `@mantine/hooks`, `@mantine/form`, `@mantine/notifications` and `@mantine/carousel` with Coveo's theme applied, plus Plasma-specific components and sub-components.
 
-> **Import invariant:** always import from `@coveord/plasma-mantine` everything it exports, even when Mantine's own docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts, the modals manager, `CodeHighlight` and `DatesProvider`.
+> **Import invariant:** import from `@coveord/plasma-mantine` whatever it exports, even when Mantine's own docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts, the modals manager, `CodeHighlight` and `DatesProvider`.
 
 ## Installation
 

@@ -51,7 +51,7 @@ Use the Plasma and Mantine MCP servers for on-demand documentation. MCP clients 
 
 **Step 2: Fall back to Mantine.** If Plasma does not document a component or inherited API, use the Mantine MCP server's `list_items`, `get_item_doc`, `get_item_props`, or `search_docs` tool.
 
-Even when Mantine supplies the API reference, import the component from `@coveord/plasma-mantine`.
+Even when Mantine supplies the API reference, import the component from `@coveord/plasma-mantine` when Plasma exports it. See [Import invariant](#import-invariant) for what comes from a Mantine package.
 
 ### The installed version wins
 
@@ -121,9 +121,9 @@ import {TextInput} from '@mantine/core';
 Plasma does not export these, so import them from their Mantine package:
 
 - **Charts**, from `@mantine/charts`. Plasma has no chart components. It is a separate package: follow Mantine's charts getting-started guide to install it with `recharts` and to import `@mantine/charts/styles.css` after `@mantine/core/styles.css`.
-- **The modals manager**, `ModalsProvider` and `modals.*`, from `@mantine/modals`. For a modal you render yourself, use Plasma's `Modal`.
+- **The modals manager**, `ModalsProvider` and `modals.*`, from `@mantine/modals`. For a confirmation, prefer Plasma's `Prompt`, and for another modal you render yourself, Plasma's `Modal`.
 - **Code highlighting**, `CodeHighlight`, from `@mantine/code-highlight`, with its styles.
-- **Date utilities**, such as `DatesProvider`, from `@mantine/dates`. For a date input or picker, use one that `@coveord/plasma-mantine` exports: `DatePickerInput`, `MonthPickerInput`, `YearPickerInput`, `TimePicker`, or Plasma's own `DateRangePicker` and `DateTimeRangePicker`. Import another `@mantine/dates` component, such as `DateInput`, only when none of these fits the need. Every date component needs `@mantine/dates`, an optional peer, installed and `@mantine/dates/styles.css` imported after `@mantine/core/styles.css`.
+- **Date utilities**, such as `DatesProvider`, from `@mantine/dates`. For a date input or picker, use one that `@coveord/plasma-mantine` exports: `DatePickerInput`, `MonthPickerInput`, `YearPickerInput`, `TimePicker`, or Plasma's own `DateTimeRangePicker`. Don't use `DateRangePicker`: it is deprecated. Import another `@mantine/dates` component, such as `DateInput`, only when none of these fits the need. Every date component needs `@mantine/dates` installed and `@mantine/dates/styles.css` imported after `@mantine/core/styles.css`.
 
 ```tsx
 // ✓ Plasma does not export these
@@ -133,7 +133,7 @@ import {ModalsProvider} from '@mantine/modals';
 import {DatePickerInput} from '@mantine/dates';
 ```
 
-When unsure, search the `.d.ts` files in `node_modules/@coveord/plasma-mantine/dist`. Import every name they export from `@coveord/plasma-mantine`.
+When unsure, check the package root, `node_modules/@coveord/plasma-mantine/dist/index.d.ts`: a name is exported when that file declares it by name, or when a module behind one of its `export *` lines does. A name exported only by a component's own `.d.ts` file, such as `ButtonWithDisabledTooltip`, is not.
 
 Mantine's simple compound table is not an exception. `@coveord/plasma-mantine` exports it as `MantineTable`:
 
