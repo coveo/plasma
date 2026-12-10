@@ -1,5 +1,29 @@
 # @coveord/plasma-mcp-server
 
+## 60.4.1
+
+### Patch Changes
+
+- Add LLM documentation for the `DateTimeRangePicker` component [#4746](https://github.com/coveo/plasma/pull/4746)
+
+  `DateTimeRangePicker` now has a file with guidelines and an API reference. It covers ranges that need a time of day, sends date-only ranges to `DatePickerInput` with `type="range"`, and recommends `presets` for recent time windows. The props are listed with their defaults, and the example is a log filter with two presets.
+
+- Add LLM documentation for the `Tree` component [#4742](https://github.com/coveo/plasma/pull/4742)
+
+  `Tree` now has a file with usage guidance and an API reference. It says when to use a tree and when to use `Navigation` or `Accordion` instead, and states the wiring a tree needs: `elementProps` spread in `renderNode`, a `data` array with a stable reference, an accessible name, and `checkOnSpace` with `expandOnSpace={false}` when nodes have checkboxes. The example is a field picker with checkboxes and an indeterminate state. The `Accordion` file now points to `Tree` for hierarchical content.
+
+- Add LLM documentation for the `InlineConfirm` component [#4747](https://github.com/coveo/plasma/pull/4747)
+
+  `InlineConfirm` now has a file with guidelines and an API reference. It covers confirming a destructive action on one item in place, and sends bulk actions, and actions whose consequences need explaining, to `Prompt` and undoable ones to a plain `Button`. It states that the root holds the actions of one row or item only and that `InlineConfirm.Prompt` is a direct child, or is rendered by one, with the same `inlineConfirmId` as its target. The props of the root, the target and the prompt are listed with their defaults, and the example shows the actions of a table row.
+
+- Add LLM documentation for the `Combobox` component [#4743](https://github.com/coveo/plasma/pull/4743)
+
+  `Combobox` now has a file with usage guidance and an API reference. It says when to build a custom picker and when to use `Select`, `MultiSelect` or `Popover` instead, and states the wiring a button-opened picker needs: a `store` from `useCombobox`, `targetType="button"` on `Combobox.Target`, and the current value marked `active`. The example is a sort picker opened from a button. The `Select` and `MultiSelect` files now point to `Combobox` for pickers a field cannot express.
+
+- Add LLM documentation for the `Popover` component [#4744](https://github.com/coveo/plasma/pull/4744)
+
+  `Popover` now has a file with usage guidance and an API reference. It says when to use a popover and when to use `Tooltip`, `ContextualHelp`, `Select`, `Combobox`, `Menu` or `Prompt` instead, and states what an interactive popover needs: a `Button` or `ActionIcon` target, `trapFocus` when the dropdown holds inputs or buttons, and no portal for the dropdown of an input inside it (`comboboxProps` on `Select`, `MultiSelect`, `Autocomplete` and `TagsInput`, `popoverProps` on the date pickers and `TimePicker`). It also notes that Escape closes the popover only when focus is inside it. The example is a filter panel opened from a toolbar button that applies each change at once. The `Select` file gains the same rule about popovers, and the `ContextualHelp`, `Menu`, `Prompt` and `Modal` files now point to `Popover`. The disabled tooltip in the `Menu` example no longer uses "MUST" in its copy.
+
 ## 60.4.0
 
 ### Minor Changes
