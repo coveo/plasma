@@ -99,6 +99,10 @@ When you change a component's public API or guidelines:
 3. Run `pnpm component-docs:check`.
 4. Update JSDoc and any affected README.
 
+## Plasma components manifest
+
+`packages/mantine/src/components.json` lists the Plasma components by their exported name: the ones Plasma has its own code for, or a theme entry under their name. Components styled only through a shared theme entry, such as `TextInput` through `Input`, are Mantine components. Every listed component, except parts such as `ModalFooter` (`Modal.Footer`), needs a story and an llms spec in the same PR. See the "Plasma components" section of [CONTRIBUTING.md](CONTRIBUTING.md), and run the `ComponentManifest` test in `packages/mantine` after adding, removing, renaming or restyling a component.
+
 ## Contributing a pull request
 
 1. **Branch** off `master`. Name it `<jira-ticket-number>-short-one-liner-description` (e.g., `ADUI-1234-change-something`). If you don't know the Jira ticket number, ask the user for it; if there is no related Jira ticket, use just the one-liner description (e.g., `change-something`).

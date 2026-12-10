@@ -80,6 +80,16 @@ Run all tests from the root with `pnpm test`. From within `packages/{name}` you 
 - Add JSDoc to exported functions and components.
 - When a component's public API or guidelines change, update its spec in `packages/llms/src/components/<ComponentName>.md`. Storybook renders the spec's `# Guidelines` section, so never write guidance in the MDX page. See the [internal agent skills](#internal-skills) for the exact workflow.
 
+### Plasma components
+
+`packages/mantine/src/components.json` lists the Plasma components, by the name `@coveord/plasma-mantine` exports them under. It ships as `@coveord/plasma-mantine/components.json`, and tools such as the design usage analyzer use it to tell Plasma components apart from Mantine ones.
+
+A component is a Plasma component when Plasma has its own code for it, or a theme entry under its name, even a single default prop. Everything else is a Mantine component, even when Plasma re-exports it, documents it, or styles it through a shared theme entry, such as `TextInput` through `Input`.
+
+The `ComponentManifest` test in `packages/mantine` checks the list against the package's exports, so run it after adding, removing, renaming or restyling a component. It also checks that every listed component has a Storybook story and an llms spec, added in the same pull request. Parts of a component don't need their own: `ModalFooter` is documented with `Modal`, since it's `Modal.Footer`. Storybook and the llms docs can also cover Mantine components.
+
+Internal helpers that aren't meant for product use, and providers, stay out of the list; the test names them. Adding a component to the manifest, or removing one, changes how consumers' usage is counted: it's a `minor` change.
+
 ### Internal skills
 
 `.claude/skills/` contains agent skills that encode our documentation workflows. It is symlinked from `.agents/skills/`, `.kiro/skills/` and `.github/skills/` so Claude Code, Codex, OpenCode, Kiro and GitHub Copilot load them automatically:
