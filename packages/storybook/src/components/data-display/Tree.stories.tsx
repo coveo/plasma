@@ -40,7 +40,13 @@ const TreeDemo = ({withIcon, ...args}: TreeStoryArgs) => {
     const tree = useTree({initialExpandedState: getTreeExpandedState(data, '*')});
     return (
         <Box w={280}>
-            <Tree {...args} data={data} tree={tree} renderIcon={withIcon ? renderFileIcon : undefined} />
+            <Tree
+                {...args}
+                aria-label="Project files"
+                data={data}
+                tree={tree}
+                renderIcon={withIcon ? renderFileIcon : undefined}
+            />
         </Box>
     );
 };

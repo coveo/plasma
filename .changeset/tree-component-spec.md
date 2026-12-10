@@ -1,7 +1,8 @@
 ---
-'@coveord/plasma-llms': minor
+'@coveord/plasma-llms': patch
+'@coveord/plasma-mcp-server': patch
 ---
 
-Add the `Tree` component spec
+Update the `Tree` spec for the Plasma rows, checkboxes, icons and disabled nodes
 
-The new `Tree` spec covers when to show hierarchical data in a tree, the checkbox, icon and line options set on the `Tree`, disabled nodes, and how to build a search with `TextInput`, `filterTreeData` and `Highlight`. The components overview now lists it under Data display.
+The `Tree` spec now documents the Plasma row that `Tree` renders by default, the `withCheckbox` and `renderIcon` props, disabled nodes with `nodeProps: {disabled: true}`, and a search built with `TextInput`, `filterTreeData` and `Highlight`, instead of a custom `renderNode`. It keeps the accessible name and stable `data` rules, and the components overview now lists `Tree` under Data display.

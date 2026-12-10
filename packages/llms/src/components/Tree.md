@@ -1,6 +1,6 @@
 ---
 name: Tree
-description: Displays hierarchical data as expandable rows, with optional connecting lines, checkboxes and icons.
+description: Displays hierarchical data as expandable rows, with optional connecting lines, checkboxes and icons; for an application's main menu, use Navigation.
 ---
 
 # Guidelines
@@ -20,17 +20,19 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 - For a flat list of items, use a `List`, or a `Table` when each item has several properties.
 - To navigate between pages of the application, use `NavLink` or the `Navigation` components.
+- To show and hide sections of page content, use an `Accordion`.
 - To pick a value in a form, use a `Select` or a `MultiSelect`. Reserve `Tree` for when the hierarchy matters to the choice.
 
 ## Best practices
 
+- Always give the tree an accessible name with `aria-label` or `aria-labelledby`.
 - Set the display options on `Tree`, never on single nodes. Checkboxes, icons and lines show on every row or on none, so the rows stay aligned.
 - Use selection or checkboxes, rarely both. Select a row (`selectOnClick`) when users pick one item to open or view, such as a tree that drives a detail panel. Show checkboxes when users choose several items to act on at once. Selection and checks are separate states, so showing both makes users wonder which one an action applies to.
 - Checking a parent checks all its children except the disabled ones, and a parent shows as indeterminate when only some of its children are checked.
 - Show icons only when they help tell items apart, such as folders and files. Use a folder icon for the rows that have children.
 - Turn on `withLines` when the tree is deep or long, so users can follow which children belong to which parent.
 - Disable a node when users can see it but not select or check it. A disabled row keeps its selected background, and it still expands so its children stay reachable.
-- Add a search field above large trees. Filter the nodes as the user types, keep the parents of the matches, expand them, and highlight the matching text.
+- Add a search field above trees that overflow their container. Filter the nodes as the user types, keep the parents of the matches, expand them, and highlight the matching text.
 - Avoid nesting deeper than five levels. Plasma designs the rows up to five levels.
 
 ## Content guidelines
@@ -56,7 +58,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 ## Interaction notes
 
 - Clicking a row toggles its expansion (`expandOnClick`, default `true`) and selects it when `selectOnClick` is set.
-- Clicking the chevron only toggles the expansion. Use it with `expandOnClick={false}` so clicking a row only selects it.
+- Clicking the chevron only toggles the expansion. With `selectOnClick`, you SHOULD set `expandOnClick={false}` so clicking a row only selects it and the chevron expands it.
 - Clicking a checkbox only checks or unchecks the node. With `withCheckbox` and the default row, the Space key checks the focused node instead of expanding it (`checkOnSpace` and `expandOnSpace` default to `true` and `false`; a custom `renderNode` keeps Mantine's defaults), and the arrow keys still expand and collapse it. Each tree item exposes its state with `aria-checked`.
 - The keyboard behavior is Mantine's: arrow keys move the focus and expand or collapse nodes, and Shift with a click or an arrow key selects a range.
 - Search is not a `Tree` prop. Filter the data with `filterTreeData`, expand the results with `getTreeExpandedState`, and wrap the labels in `Highlight`, as shown in the usage below.
@@ -71,7 +73,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 Key Mantine props relevant to Plasma usage patterns:
 
-**`data`** `TreeNodeData[]` · required · default: `undefined` — The nodes to render. Set `nodeProps: {disabled: true}` on a node to disable it.
+**`data`** `TreeNodeData[]` · required · default: `undefined` — The nodes to render. MUST keep a stable reference, defined outside the component or memoized: a new array on every render resets the tree in a loop. Set `nodeProps: {disabled: true}` on a node to disable it.
 **`tree`** `TreeController` · optional · default: `undefined` — Controller returned by `useTree`. MUST be provided to read or set the expanded, selected or checked state.
 **`withLines`** `boolean` · optional · default: `false` — Draws lines that connect each child to its parent.
 **`selectOnClick`** `boolean` · optional · default: `false` — Selects a node when its row is clicked.
@@ -110,6 +112,7 @@ function FilePicker() {
     const tree = useTree();
     return (
         <Tree
+            aria-label="Files to deploy"
             data={data}
             tree={tree}
             withLines
@@ -152,7 +155,7 @@ function SearchableTree() {
                 value={query}
                 onChange={(event) => setQuery(event.currentTarget.value)}
             />
-            <Tree data={highlightedData} tree={tree} />
+            <Tree aria-label="Files" data={highlightedData} tree={tree} />
         </Stack>
     );
 }
