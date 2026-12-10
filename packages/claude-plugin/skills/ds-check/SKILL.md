@@ -99,9 +99,15 @@ Check the patterns from the widest to the narrowest, using the route map from st
 
 1. **Experience.** Decide which experience pattern the prototype belongs to, from what the user does in it, using the pattern's _When to use_ and _When not to use_ sections. If one fits, place each route in a phase of that experience. If none fits, say so in the report and go on with page templates. Don't force a fit: a wrong experience makes every page template finding wrong.
 2. **Page templates.** For each route, find the page template it should use: the one the experience names for that phase, using the experience's _Choosing a page template_ section when the phase names several. Without an experience, use the page template whose _When to use_ fits the page. Check the page against that template's layout and rules. When the experience says a phase has no page template yet, record the route and don't check its layout.
+   Record how each route fits, in the report's **Fit** column:
+    - **Follows:** the page uses the page template it should.
+    - **Departs:** a page template fits, but the page doesn't follow it. Name what differs. This is a finding that asks the designer for the reason: the code can't tell whether the departure is justified.
+    - **New:** no documented page template fits. Name the closest one and how the page differs. This isn't a finding: report it as a pattern candidate for the Design System team.
 3. **Interaction patterns.** For each one, decide whether the prototype has the situation it covers (e.g. _Navigate with links_: any link, or a button used for navigation). If it does, check it against the pattern's decision guide and rules.
 
 Every finding cites the pattern and its section. Check only documented patterns: when the experience or a page template names another pattern that `list_patterns` doesn't list, say plainly in the report that it isn't documented yet rather than inventing rules.
+
+Patterns are the default, not a limit. When a pattern fits, departing from it needs a reason. When nothing fits, a new page or flow is fine: report it as new, never as a mistake, and never as an existing pattern.
 
 ### 8. Foundations pass
 

@@ -60,7 +60,13 @@ When the task is a feature, a flow or a new page, follow the patterns before pic
 2. Build each page from the page template that phase names. When a phase names several, use the experience's "Choosing a page template" section.
 3. Pick the components inside the page template, and follow every interaction pattern that applies.
 
-When no experience pattern fits, start from the page template. When no pattern fits, choose components directly and say that no pattern covers the task. Never make up a pattern.
+Patterns are the default, not a limit. At each level, use the pattern's "When to use" and "When not to use" sections to decide which case applies, and tell the designer which one it is:
+
+- **A pattern fits:** follow it, and name it. A feature that fits an experience pattern uses that experience and the page templates its phases name.
+- **A pattern fits, but the design departs from it:** name the pattern and what differs, and ask why. Keep the departure only when there's a reason the pattern doesn't cover.
+- **Nothing fits:** say so, name the closest pattern and how this is different, and treat the new part as a proposal. When no experience fits, start from the page templates; when no page template fits, choose components directly. Help the designer think the new part through, and suggest sharing it with the Design System team so it can become a pattern.
+
+Never present something new as an existing Plasma pattern.
 
 When the task is a change inside one page, such as adding a link or an action, check the interaction patterns before picking components.
 

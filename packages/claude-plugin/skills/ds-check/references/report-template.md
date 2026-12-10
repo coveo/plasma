@@ -99,13 +99,15 @@ Compared with the `dsComponents` entries in `stages.ts`, using the rule in `docs
 
 Experience: <experience pattern, or "None of the documented experience patterns fits: <why>">
 
-| Route     | Phase   | Page template                              |
-| --------- | ------- | ------------------------------------------ |
-| `<route>` | <phase> | <page template, or "No page template yet"> |
+| Route     | Phase   | Page template                                                                      | Fit                                                                          |
+| --------- | ------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `<route>` | <phase> | <page template, "None fits (closest: <page template>)", or "No page template yet"> | <Follows / Departs: <what differs> / New: <how it differs from the closest>> |
 
 | Pattern   | Kind                                       | Where     | Finding                                         |
 | --------- | ------------------------------------------ | --------- | ----------------------------------------------- |
 | <pattern> | <Experience / Page template / Interaction> | `<route>` | <what doesn't follow the pattern, and the rule> |
+
+Pattern candidates (new, for the Design System team): <routes marked New, with what they'd add, or "None">.
 
 Not checked (no documented pattern yet): <patterns the experience or a page template names that aren't documented, and any other uncovered area, or "Nothing">.
 
@@ -122,7 +124,7 @@ Not issues, but worth fixing before implementation.
 - **Mantine imports** — <n> files import from `@mantine/*`. Import from `@coveord/plasma-mantine` instead. <files> <!-- only names Plasma exports as the plain Mantine component; the others are rows under Components -->
 ````
 
-Leave out any section that has no findings, except Summary, Components, and under Patterns the Experience line, the route table and the "Not checked" line, which always appear. Leave out the pattern findings table when it has no rows.
+Leave out any section that has no findings, except Summary, Components, and under Patterns the Experience line, the route table, the "Pattern candidates" line and the "Not checked" line, which always appear. A route marked Departs also gets a row in the pattern findings table that asks for the reason. Leave out the pattern findings table when it has no rows.
 
 ## Matches column
 
