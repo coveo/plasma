@@ -25,7 +25,7 @@ function App() {
 }
 ```
 
-> **Import invariant:** always import from `@coveord/plasma-mantine`, even when Mantine docs were the reference source.
+> **Import invariant:** always import from `@coveord/plasma-mantine` everything it exports, even when Mantine docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts.
 
 Each package documents its own installation and usage in its README:
 
@@ -54,7 +54,7 @@ For the best agent experience, combine the [Plasma skill](https://plasma.coveo.c
 
 Use both the skill and MCP servers when the client supports them. The skill uses static [`@coveord/plasma-llms`](packages/llms/README.md) files only as a fallback when MCP is unavailable.
 
-> **Import invariant:** always import from `@coveord/plasma-mantine`, even when Mantine docs were the reference source.
+> **Import invariant:** always import from `@coveord/plasma-mantine` everything it exports, even when Mantine docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts.
 
 <details>
 <summary><strong>Claude Code</strong></summary>

@@ -123,7 +123,7 @@ Plasma does not export these, so import them from their Mantine package:
 - **Charts**, from `@mantine/charts`. Plasma has no chart components. It is a separate package: follow Mantine's charts getting-started guide to install it with `recharts` and to import `@mantine/charts/styles.css` after `@mantine/core/styles.css`.
 - **The modals manager**, `ModalsProvider` and `modals.*`, from `@mantine/modals`. For a modal you render yourself, use Plasma's `Modal`.
 - **Code highlighting**, `CodeHighlight`, from `@mantine/code-highlight`, with its styles.
-- **Date utilities**, such as `DatesProvider`, from `@mantine/dates`. For a date input or picker, use one that `@coveord/plasma-mantine` exports: `DatePickerInput`, `MonthPickerInput`, `YearPickerInput`, `TimePicker`, or Plasma's own `DateRangePicker` and `DateTimeRangePicker`. Import another `@mantine/dates` component, such as `DateInput`, only when none of these fits the need.
+- **Date utilities**, such as `DatesProvider`, from `@mantine/dates`. For a date input or picker, use one that `@coveord/plasma-mantine` exports: `DatePickerInput`, `MonthPickerInput`, `YearPickerInput`, `TimePicker`, or Plasma's own `DateRangePicker` and `DateTimeRangePicker`. Import another `@mantine/dates` component, such as `DateInput`, only when none of these fits the need. Every date component needs `@mantine/dates`, an optional peer, installed and `@mantine/dates/styles.css` imported after `@mantine/core/styles.css`.
 
 ```tsx
 // ✓ Plasma does not export these
