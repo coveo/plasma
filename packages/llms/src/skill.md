@@ -1,6 +1,6 @@
 ---
 name: plasma
-description: Plasma design system setup, conventions, and component documentation for `@coveord/plasma-mantine`, Coveo's Mantine-based React component library. Use when building or modifying UI in a project that uses Plasma, looking up component props or usage patterns, setting up a new Plasma project, or any task involving `@coveord/plasma-mantine` components.
+description: Plasma design system setup, conventions, and component documentation for `@coveord/plasma-mantine`, Coveo's Mantine-based React component library. Use for every UI change in a project that uses Plasma, however small, such as adding a table, a chart, a column or a form field, making text bold, changing a label or other user-facing text, or choosing which component to use. Also use when looking up component props or usage patterns, setting up a new Plasma project, or any task involving `@coveord/plasma-mantine` components. Load it before editing a React page or component in such a project, even when the request does not mention Plasma.
 ---
 
 Plasma is Coveo's design system built on top of [Mantine](https://mantine.dev/). It provides React components, a custom theme, design tokens, and icons for Coveo Cloud products.
