@@ -1,5 +1,11 @@
 # @coveord/plasma-mcp-server
 
+## 60.4.1
+
+### Patch Changes
+
+- Add LLM documentation for `Combobox`, `DateTimeRangePicker`, `InlineConfirm`, `Popover` and `Tree` [#4743](https://github.com/coveo/plasma/pull/4743), [#4746](https://github.com/coveo/plasma/pull/4746), [#4747](https://github.com/coveo/plasma/pull/4747), [#4744](https://github.com/coveo/plasma/pull/4744), [#4742](https://github.com/coveo/plasma/pull/4742)
+
 ## 60.4.0
 
 ### Minor Changes

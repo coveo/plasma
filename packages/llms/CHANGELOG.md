@@ -1,5 +1,33 @@
 # @coveord/plasma-llms
 
+## 60.6.0
+
+### Minor Changes
+
+- Add the Manage resources, Manage end-user interfaces and Troubleshooting experience patterns [#4753](https://github.com/coveo/plasma/pull/4753), [#4754](https://github.com/coveo/plasma/pull/4754), [#4755](https://github.com/coveo/plasma/pull/4755)
+
+  Each one lists the page template its phases use and when to choose each one.
+
+- Add the Boundaries, Browse, Detail, Edit, Form, List, Live editor and Lookup page templates [#4748](https://github.com/coveo/plasma/pull/4748), [#4749](https://github.com/coveo/plasma/pull/4749), [#4738](https://github.com/coveo/plasma/pull/4738), [#4739](https://github.com/coveo/plasma/pull/4739), [#4740](https://github.com/coveo/plasma/pull/4740), [#4737](https://github.com/coveo/plasma/pull/4737), [#4741](https://github.com/coveo/plasma/pull/4741), [#4751](https://github.com/coveo/plasma/pull/4751)
+
+  Available at `llms/patterns/<Name>Page.md` and through the MCP server's `get_pattern` tool.
+
+- Add the Hide or disable an action, Leave with unsaved changes, Routed modal and Tabs and sub-tabs patterns [#4759](https://github.com/coveo/plasma/pull/4759), [#4760](https://github.com/coveo/plasma/pull/4760), [#4731](https://github.com/coveo/plasma/pull/4731), [#4729](https://github.com/coveo/plasma/pull/4729)
+
+  Available under `llms/patterns/` and through the MCP server's `get_pattern` tool. The `Button`, `ActionIcon` and `Menu` guidelines now follow Hide or disable an action.
+
+- Add specs for `ColorSwatch`, `Divider`, `List`, `Paper` and `Text` [#4769](https://github.com/coveo/plasma/pull/4769)
+
+  The `DateRangePicker` spec also documents its missing props.
+
+### Patch Changes
+
+- Add LLM documentation for `Combobox`, `DateTimeRangePicker`, `InlineConfirm`, `Popover` and `Tree` [#4743](https://github.com/coveo/plasma/pull/4743), [#4746](https://github.com/coveo/plasma/pull/4746), [#4747](https://github.com/coveo/plasma/pull/4747), [#4744](https://github.com/coveo/plasma/pull/4744), [#4742](https://github.com/coveo/plasma/pull/4742)
+
+- Update the guidelines for `Alert` close buttons, `Stepper` forms in steps and `Header.Right` icon actions (`ActionIcon.Tertiary`) [#4717](https://github.com/coveo/plasma/pull/4717), [#4756](https://github.com/coveo/plasma/pull/4756), [#4711](https://github.com/coveo/plasma/pull/4711)
+
+- Split every component spec into Guidelines, shared with Storybook, and an API reference [#4728](https://github.com/coveo/plasma/pull/4728)
+
 ## 60.5.0
 
 ### Minor Changes
