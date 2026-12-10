@@ -78,6 +78,7 @@ Resources:
 
 - Badge [Mantine] — Small label for status, counts, or categories
 - Card [Mantine] — Container for grouping related information
+- DataList [Mantine] — Label and value pairs describing one item
 - Image [Mantine] — Wrapper for displaying images
 - Pill [Mantine] — Rounded visual indicator; often used in inputs
 - Table [Plasma] — Rows and columns for structured data
