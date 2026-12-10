@@ -263,10 +263,6 @@ export {
 // Input Base
 export * from './components/InputBase/InputBase.js';
 
-// Inline Confirm
-export * from './components/InlineConfirm/InlineConfirm.js';
-export * from './components/InlineConfirm/InlineConfirmContext.js';
-
 // Json Input
 export * from './components/JsonInput/JsonInput.js';
 

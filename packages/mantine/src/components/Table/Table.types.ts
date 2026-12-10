@@ -140,10 +140,9 @@ export interface TableAction {
     /**
      * Group to which the action belongs
      * $$primary is reserved for primary actions
-     * $$confirmPrompt is reserved for InlineConfirm.Prompt, it will hide other actions when prompt is opened
      * other string will be considered secondary custom group
      */
-    group: '$$primary' | '$$confirmPrompt' | (string & {});
+    group: '$$primary' | (string & {});
     /**
      * Component to render, should be either `Table.PrimaryAction` or `Table.SecondaryAction`
      */

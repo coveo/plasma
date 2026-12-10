@@ -14,7 +14,6 @@ import {
 import {MouseEventHandler, ReactNode, useState} from 'react';
 import {ActionIcon} from '../../ActionIcon/ActionIcon.js';
 import {Button} from '../../Button/Button.js';
-import {InlineConfirm} from '../../InlineConfirm/InlineConfirm.js';
 import {TableAction} from '../Table.types.js';
 import {useTableContext} from '../TableContext.js';
 import {TableActionProvider} from './TableActionContext.js';
@@ -62,7 +61,6 @@ const defaultProps = {
 
 interface ActionsDict {
     $$primary: TableAction[];
-    $$confirmPrompt: TableAction[];
     secondary: Record<string, Array<TableAction['component']>>;
 }
 
@@ -105,8 +103,6 @@ export function TableActionsList(props: TableActionsListProps) {
         (acc, action) => {
             if (action.group === '$$primary') {
                 acc.$$primary.push(action);
-            } else if (action.group === '$$confirmPrompt') {
-                acc.$$confirmPrompt.push(action);
             } else {
                 if (acc.secondary[action.group]) {
                     acc.secondary[action.group].push(action.component);
@@ -116,11 +112,10 @@ export function TableActionsList(props: TableActionsListProps) {
             }
             return acc;
         },
-        {$$primary: [], $$confirmPrompt: [], secondary: {}},
+        {$$primary: [], secondary: {}},
     );
 
     const primaryActions = actionsGroups.$$primary.map((action) => action.component);
-    const confirmPrompts = actionsGroups.$$confirmPrompt.map((confirmPromptAction) => confirmPromptAction.component);
     const secondaryActionGroups = Object.entries(actionsGroups.secondary).map(([group, groupActions]): ActionGroup => ({
         name: group,
         actions: groupActions,
@@ -128,8 +123,7 @@ export function TableActionsList(props: TableActionsListProps) {
 
     if (variant === 'split') {
         return (
-            <InlineConfirm>
-                {confirmPrompts}
+            <>
                 <TableActionProvider value={{primary: true}}>{primaryActions}</TableActionProvider>
                 {secondaryActionGroups.length > 0 ? (
                     <TableActionProvider value={{primary: false}}>
@@ -152,38 +146,32 @@ export function TableActionsList(props: TableActionsListProps) {
                         </Menu>
                     </TableActionProvider>
                 ) : null}
-            </InlineConfirm>
+            </>
         );
     }
     return (
-        <InlineConfirm>
-            {confirmPrompts}
-            <TableActionProvider value={{primary: false}}>
-                <Menu opened={controlledOpened ?? opened} onChange={onChange} {...others} keepMounted>
-                    <Menu.Target>
-                        <Tooltip label={label} {...getStyles('actionsTooltip', {styles, classNames})}>
-                            <ActionIcon.Quaternary
-                                {...getStyles('actionsTarget', {styles, classNames})}
-                                onClick={onClick}
-                            >
-                                {icon}
-                            </ActionIcon.Quaternary>
-                        </Tooltip>
-                    </Menu.Target>
-                    <Menu.Dropdown {...getStyles('actionsDropdown', {styles, classNames})}>
-                        <ActionsGroupsMenuItems
-                            classNames={classNames}
-                            styles={styles}
-                            actionGroups={
-                                primaryActions.length > 0
-                                    ? [{name: primaryGroupLabel, actions: primaryActions}, ...secondaryActionGroups]
-                                    : secondaryActionGroups
-                            }
-                        />
-                    </Menu.Dropdown>
-                </Menu>
-            </TableActionProvider>
-        </InlineConfirm>
+        <TableActionProvider value={{primary: false}}>
+            <Menu opened={controlledOpened ?? opened} onChange={onChange} {...others} keepMounted>
+                <Menu.Target>
+                    <Tooltip label={label} {...getStyles('actionsTooltip', {styles, classNames})}>
+                        <ActionIcon.Quaternary {...getStyles('actionsTarget', {styles, classNames})} onClick={onClick}>
+                            {icon}
+                        </ActionIcon.Quaternary>
+                    </Tooltip>
+                </Menu.Target>
+                <Menu.Dropdown {...getStyles('actionsDropdown', {styles, classNames})}>
+                    <ActionsGroupsMenuItems
+                        classNames={classNames}
+                        styles={styles}
+                        actionGroups={
+                            primaryActions.length > 0
+                                ? [{name: primaryGroupLabel, actions: primaryActions}, ...secondaryActionGroups]
+                                : secondaryActionGroups
+                        }
+                    />
+                </Menu.Dropdown>
+            </Menu>
+        </TableActionProvider>
     );
 }
 
