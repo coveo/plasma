@@ -1,5 +1,19 @@
 .root {
+    /* Density, see the Table `density` prop. Normal is the default. */
+    --table-cell-padding-y: var(--mantine-spacing-xs);
+    --table-cell-content-height: 40px;
+
     width: 100%;
+
+    &[data-density='compact'] {
+        --table-cell-padding-y: var(--mantine-spacing-xs);
+        --table-cell-content-height: 24px;
+    }
+
+    &[data-density='large'] {
+        --table-cell-padding-y: var(--mantine-spacing-sm);
+        --table-cell-content-height: 40px;
+    }
 }
 
 .table {

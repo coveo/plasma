@@ -462,6 +462,7 @@ export {
 export {Table, type PlasmaTableFactory, type TableFactory, type TableStylesNames} from './components/Table/Table.js';
 export {
     type TableAction,
+    type TableDensity,
     type TableLayout,
     type TableLayoutProps,
     type TableProps,

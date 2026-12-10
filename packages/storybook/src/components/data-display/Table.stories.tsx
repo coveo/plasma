@@ -103,6 +103,7 @@ const datePickerPresets: Record<string, DateRangePickerPreset> = {
 export const Demo: Story = {
     name: 'Table',
     args: {
+        density: 'normal',
         loading: false,
         withFilter: false,
         withPredicateFilter: false,
@@ -122,6 +123,15 @@ export const Demo: Story = {
         collapsibleBehavior: 'collapse',
     },
     argTypes: {
+        density: {
+            control: 'radio',
+            options: ['compact', 'normal', 'large'],
+            description: 'Sets the row density',
+            table: {
+                type: {summary: "'compact' | 'normal' | 'large'"},
+                defaultValue: {summary: "'normal'"},
+            },
+        },
         loading: {
             control: 'boolean',
             description: 'Shows loading placeholders and prevents row selection.',
@@ -206,6 +216,7 @@ export const Demo: Story = {
         },
     },
     render: ({
+        density,
         loading,
         withFilter,
         withPredicateFilter,
@@ -234,12 +245,12 @@ export const Demo: Story = {
                 columnHelper.accessor('lastName', {
                     header: 'Last name',
                     enableSorting: withSorting,
-                    cell: ({getValue}) => <Table.Cell lineClamp={2}>{getValue()}</Table.Cell>,
+                    cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('bio', {
-                    header: 'Bio (wrap)',
+                    header: 'Bio',
                     size: 200,
-                    cell: ({getValue}) => <Table.Cell wrap>{getValue()}</Table.Cell>,
+                    cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('age', {
                     header: 'Age',
@@ -247,11 +258,11 @@ export const Demo: Story = {
                     cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('lastActivity', {
-                    header: 'Activity (expandable)',
+                    header: 'Activity',
                     enableSorting: withSorting,
                     size: 200,
                     cell: ({row}) => (
-                        <Table.Cell expandable lineClamp={2}>
+                        <Table.Cell expandable>
                             {row.original.bio}, {dayjs(row.original.lastActivity).format('LLL')}
                         </Table.Cell>
                     ),
@@ -289,6 +300,7 @@ export const Demo: Story = {
         );
         return (
             <Table<Person>
+                density={density}
                 options={options}
                 columns={columns}
                 data={filteredData}

@@ -1,8 +1,8 @@
-import {createSafeContext, GetStylesApi} from '@mantine/core';
+import {GetStylesApi} from '@mantine/core';
 import {Row, Table} from '@tanstack/table-core';
-import {ReactNode, RefObject} from 'react';
+import {createContext, ReactNode, RefObject, useContext} from 'react';
 import {type PlasmaTableFactory} from './Table.js';
-import {TableAction, TableLayout} from './Table.types.js';
+import {TableAction, TableDensity, TableLayout} from './Table.types.js';
 import {TableStore} from './use-table.js';
 
 export interface TableContextValue<TData = unknown> {
@@ -20,6 +20,10 @@ export interface TableContextValue<TData = unknown> {
      * Lets Table.Toolbar report its height so the column headers stick right below it
      */
     setToolbarHeight: (height: number) => void;
+    /**
+     * Row density of the table, set by its `density` prop
+     */
+    density: TableDensity;
 }
 
 export interface TableProviderProps<T> {
@@ -27,6 +31,21 @@ export interface TableProviderProps<T> {
     children: ReactNode;
 }
 
-export const [TableProvider, useTableContext] = createSafeContext<TableContextValue>(
-    'Table component was not found in the tree',
-) as unknown as [<TData>(props: TableProviderProps<TData>) => ReactNode, <TData>() => TableContextValue<TData>];
+const TableContext = createContext<TableContextValue | null>(null);
+
+export const TableProvider = TableContext.Provider as unknown as <TData>(props: TableProviderProps<TData>) => ReactNode;
+
+export const useTableContext = <TData,>(): TableContextValue<TData> => {
+    const context = useContext(TableContext);
+    if (!context) {
+        throw new Error('Table component was not found in the tree');
+    }
+    return context as unknown as TableContextValue<TData>;
+};
+
+/**
+ * Same as `useTableContext`, but returns `undefined` outside of a Table instead of throwing.
+ * For components that also render on their own, like Table.Cell.
+ */
+export const useOptionalTableContext = <TData,>(): TableContextValue<TData> | undefined =>
+    (useContext(TableContext) ?? undefined) as TableContextValue<TData> | undefined;

@@ -3,39 +3,31 @@ import {
     type BoxProps,
     type Factory,
     polymorphicFactory,
-    Spoiler,
     type StylesApiProps,
     useProps,
     useStyles,
 } from '@mantine/core';
-import clsx from 'clsx';
-import {forwardRef, type MouseEvent, type ReactNode, useCallback, useState} from 'react';
+import {type ReactNode} from 'react';
 import {EllipsisText, type EllipsisTextProps} from '../../EllipsisText/EllipsisText.js';
+import {type TableDensity} from '../Table.types.js';
+import {TableLayouts} from '../layouts/TableLayouts.js';
+import {useOptionalTableContext} from '../TableContext.js';
 import classes from './TableCell.module.css';
+import {ExpandableCell} from './ExpandableCell.js';
 
 export type TableCellStylesNames = 'root' | 'content' | 'toggle';
 
 export interface TableCellProps extends BoxProps, Omit<StylesApiProps<TableCellFactory>, 'variant'> {
     children: ReactNode;
     /**
-     * When true, text wraps normally without any truncation.
-     * Cannot be combined with `lineClamp` or `expandable`.
-     */
-    wrap?: boolean;
-    /**
-     * Number of lines before clamping with ellipsis.
-     * When set, shows a tooltip on hover if content overflows.
-     * @default undefined (single-line ellipsis)
-     */
-    lineClamp?: number;
-    /**
      * When true, shows a "Show more" / "Show less" toggle when content overflows.
-     * Uses `lineClamp` (default 2) for the collapsed state.
+     * The collapsed text shows 2 lines, or 1 line in a `normal` or `large` Table, where the toggle takes the second line.
+     * Ignored in a `compact` Table, where cells always hold a single line.
      */
     expandable?: boolean;
     /**
      * Props forwarded to the EllipsisText tooltip.
-     * Only applies in ellipsis mode (no `wrap`, no `expandable`).
+     * Only applies in ellipsis mode (no `expandable`).
      */
     tooltipProps?: EllipsisTextProps['tooltipProps'];
 }
@@ -49,21 +41,14 @@ export type TableCellFactory = Factory<{
 
 const defaultProps = {} satisfies Partial<TableCellProps>;
 
+/**
+ * Lines a cell shows at each Table density, so cells never grow the row past its density height
+ */
+const LINES_PER_DENSITY: Record<TableDensity, number> = {compact: 1, normal: 2, large: 2};
+
 export const TableCell = polymorphicFactory<TableCellFactory>((props) => {
-    const {
-        className,
-        children,
-        style,
-        classNames,
-        styles,
-        unstyled,
-        wrap,
-        lineClamp,
-        expandable,
-        tooltipProps,
-        ref,
-        ...others
-    } = useProps('TableCell', defaultProps, props);
+    const {className, children, style, classNames, styles, unstyled, expandable, tooltipProps, ref, ...others} =
+        useProps('TableCell', defaultProps, props);
 
     const getStyles = useStyles<TableCellFactory>({
         name: 'TableCell',
@@ -76,30 +61,25 @@ export const TableCell = polymorphicFactory<TableCellFactory>((props) => {
         unstyled,
     });
 
-    // Expandable mode
-    if (expandable) {
+    const tableContext = useOptionalTableContext();
+    const layout = tableContext && (tableContext.store.state.layout ?? tableContext.layouts[0]?.displayName);
+    // Density only sizes rows: in other layouts and outside of a Table, cells show a single line, and expandable cells collapse to 2 lines
+    const density = layout === TableLayouts.Rows.displayName ? tableContext?.density : undefined;
+    const lines = density ? LINES_PER_DENSITY[density] : undefined;
+
+    // Expandable mode, the "Show more" toggle takes a line of its own
+    if (expandable && lines !== 1) {
         return (
-            <ExpandableCell ref={ref} getStyles={getStyles} lineClamp={lineClamp ?? 2} {...others}>
+            <ExpandableCell ref={ref} getStyles={getStyles} lineClamp={lines ? lines - 1 : 2} {...others}>
                 {children}
             </ExpandableCell>
-        );
-    }
-
-    // Wrap mode — no truncation
-    if (wrap) {
-        return (
-            <Box ref={ref} {...getStyles('root')} {...others}>
-                <Box {...getStyles('content')} className={clsx(getStyles('content').className, classes.wrap)}>
-                    {children}
-                </Box>
-            </Box>
         );
     }
 
     // Default: ellipsis (single-line or line-clamped)
     return (
         <Box ref={ref} {...getStyles('root')} {...others}>
-            <EllipsisText lineClamp={lineClamp} tooltipProps={tooltipProps}>
+            <EllipsisText lineClamp={lines && lines > 1 ? lines : undefined} tooltipProps={tooltipProps}>
                 {children}
             </EllipsisText>
         </Box>
@@ -107,44 +87,3 @@ export const TableCell = polymorphicFactory<TableCellFactory>((props) => {
 });
 
 TableCell.displayName = 'Table.Cell';
-
-// --- Internal ExpandableCell ---
-
-interface ExpandableCellInternalProps extends BoxProps {
-    children: ReactNode;
-    lineClamp: number;
-    getStyles: ReturnType<typeof useStyles<TableCellFactory>>;
-}
-
-const ExpandableCell = forwardRef<HTMLDivElement, ExpandableCellInternalProps>(
-    ({children, lineClamp, getStyles, ...others}, ref) => {
-        const [maxHeight, setMaxHeight] = useState(0);
-
-        const measureRef = useCallback(
-            (node: HTMLDivElement | null) => {
-                if (node) {
-                    const lineHeight = parseFloat(getComputedStyle(node).lineHeight);
-                    setMaxHeight(lineHeight * lineClamp);
-                }
-            },
-            [lineClamp],
-        );
-
-        return (
-            <Box ref={ref} {...getStyles('root')} {...others}>
-                <Spoiler
-                    maxHeight={maxHeight}
-                    showLabel="Show more"
-                    hideLabel="Show less"
-                    onClick={(e: MouseEvent) => e.stopPropagation()}
-                >
-                    <Box ref={measureRef} {...getStyles('content')}>
-                        {children}
-                    </Box>
-                </Spoiler>
-            </Box>
-        );
-    },
-);
-
-ExpandableCell.displayName = 'ExpandableCell';
