@@ -1,0 +1,62 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Anchor, Box, Button, Group, Stack, Text, TextInput} from '@coveord/plasma-mantine';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const LookupPageDemo = () => (
+    <Wireframe
+        bare
+        label="Lookup page, landing: side navigation, no page header, an empty state centered on the page: on the left, a title, a short explanation, a help link, then a label, a hint, one input and an Inspect button; on the right, an illustration."
+    >
+        <Stack justify="center" px="lg" style={{flex: 1}}>
+            <Group gap="md" wrap="nowrap" align="center">
+                <Stack gap="md" style={{flex: 1, minWidth: 0}}>
+                    <Stack gap={8}>
+                        <Text size="sm" fw={500}>
+                            Title
+                        </Text>
+                        <Bar w="90%" h={6} />
+                        <Bar w="60%" h={6} />
+                        <Anchor size="xs" component="span">
+                            Where to find the ID ›
+                        </Anchor>
+                    </Stack>
+                    <Stack gap={6}>
+                        <Bar w="25%" h={6} />
+                        <Bar w="65%" h={5} c="var(--mantine-color-default-hover)" />
+                        <Group gap="xs" wrap="nowrap">
+                            <TextInput size="xs" aria-label="ID" style={{flex: 1}} />
+                            <Button.Primary size="xs">Inspect</Button.Primary>
+                        </Group>
+                    </Stack>
+                </Stack>
+                <Box
+                    w="30%"
+                    style={{
+                        flex: 'none',
+                        aspectRatio: '1',
+                        borderRadius: 8,
+                        backgroundColor: 'var(--mantine-primary-color-light)',
+                        border: '1px solid var(--mantine-primary-color-light-hover)',
+                    }}
+                />
+            </Group>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Lookup page" id="patterns-lookup-page" />
+
+# Lookup page
+
+<PatternIntro of="LookupPage" />
+
+<Unstyled>
+    <LookupPageDemo />
+    <WireframeCaption>
+        Landing. No page header: an empty state explains what the ID is and where to find it, and holds the input. The
+        illustration sits beside the text.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="LookupPage" />

@@ -1,11 +1,15 @@
 ---
 name: plasma
-description: Plasma design system setup, conventions, and component documentation for `@coveord/plasma-mantine`, Coveo's Mantine-based React component library. Use when building or modifying UI in a project that uses Plasma, looking up component props or usage patterns, setting up a new Plasma project, or any task involving `@coveord/plasma-mantine` components.
+description: Plasma design system setup, conventions, and component documentation for `@coveord/plasma-mantine`, Coveo's Mantine-based React component library. Use for every UI change in a project that uses Plasma, however small, such as adding a table, a chart, a column or a form field, making text bold, changing a label or other user-facing text, or choosing which component to use. Also use when looking up component props or usage patterns, setting up a new Plasma project, or any task involving `@coveord/plasma-mantine` components. Load it before editing a React page or component in such a project, even when the request does not mention Plasma.
 ---
 
 Plasma is Coveo's design system built on top of [Mantine](https://mantine.dev/). It provides React components, a custom theme, design tokens, and icons for Coveo Cloud products.
 
 ## Install
+
+Install and Setup apply only when Plasma is not set up in the repo yet. Before either step, check `package.json` for `@coveord/plasma-mantine` and search the code for a `Plasmantine` provider. When the repo has both, skip to Key Conventions: install nothing and never add a second `Plasmantine`.
+
+When `package.json` does not list `@coveord/plasma-mantine`:
 
 ```bash
 pnpm add @coveord/plasma-mantine @mantine/core @mantine/hooks @mantine/notifications react react-dom
@@ -13,7 +17,7 @@ pnpm add @coveord/plasma-mantine @mantine/core @mantine/hooks @mantine/notificat
 
 ## Setup
 
-Wrap your application with the `Plasmantine` provider:
+When no `Plasmantine` provider wraps the application yet, add one at the root:
 
 ```tsx
 import {Plasmantine} from '@coveord/plasma-mantine/plasmantine';
@@ -28,8 +32,11 @@ function App() {
 ## Key Conventions
 
 - **Always import from `@coveord/plasma-mantine`**, not directly from `@mantine/*` packages. Plasma components wrap Mantine with Coveo-specific styling and behaviour.
+- **Charts are the exception.** Plasma has no chart components, so import charts from `@mantine/charts`. It is a separate package: follow Mantine's charts getting-started guide to install it with `recharts` and to import `@mantine/charts/styles.css` after `@mantine/core/styles.css`.
+- **For a small static table, use `MantineTable`** from `@coveord/plasma-mantine`. It is Mantine's simple compound table, exported since version 61.2.0, while `Table` is Plasma's data table. Import `Table` from `@mantine/core` only when the installed version does not export `MantineTable`.
 - **Prefer Plasma sub-components** over passing raw props. For example, use `Button.Primary` instead of `<Button variant="filled">`.
 - **Theme is already applied** via `Plasmantine`. Do not create a separate `MantineProvider` unless you have a specific reason.
+- **Font weights are 400 and 500 only**, through the tokens `--coveo-fw-normal` (400) and `--coveo-fw-bold` (500). Never use a heavier weight, such as `fw={600}` or `fw={700}`. Under `Plasmantine`, `<strong>` and `<b>` render at `--coveo-fw-bold`.
 
 ## Finding Component Docs
 
@@ -45,6 +52,10 @@ Use the Plasma and Mantine MCP servers for on-demand documentation. MCP clients 
 **Step 2: Fall back to Mantine.** If Plasma does not document a component or inherited API, use the Mantine MCP server's `list_items`, `get_item_doc`, `get_item_props`, or `search_docs` tool.
 
 Even when Mantine supplies the API reference, import the component from `@coveord/plasma-mantine`.
+
+### The installed version wins
+
+The MCP servers and the static documentation describe the latest release, which can be ahead of the version installed in the repo. Check `package.json` for the installed `@coveord/plasma-mantine` and `@mantine/core` versions. When the docs name a prop, component or export that the installed type definitions do not have, trust the type definitions in `node_modules` and write code for the installed version.
 
 ## Patterns
 
@@ -106,3 +117,19 @@ import {TextInput, Select, Checkbox} from '@coveord/plasma-mantine';
 // ✗ Never
 import {TextInput} from '@mantine/core';
 ```
+
+The one exception is charts, which Plasma does not provide:
+
+```tsx
+// ✓ Charts come from Mantine's charts package
+import {BarChart} from '@mantine/charts';
+```
+
+Mantine's simple compound table is not an exception. `@coveord/plasma-mantine` exports it as `MantineTable`:
+
+```tsx
+// ✓ Small static table
+import {MantineTable} from '@coveord/plasma-mantine';
+```
+
+Import `Table` from `@mantine/core` only when the installed version of `@coveord/plasma-mantine` does not export `MantineTable`.

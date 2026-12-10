@@ -25,9 +25,12 @@ Users can move forward with navigation controls and return to completed steps wh
 
 ## Best practices
 
-- Always provide **Back** and **Next** controls instead of relying only on step headers.
+- Always provide **Previous** and **Next** controls instead of relying only on step headers. Don't show Previous on the first step.
 - Let users select completed steps with `onStepClick`, but prevent them from clicking upcoming step headers to skip input or validation they still need to complete.
-- Use `Stepper.Completed` to confirm that the flow has finished. Never leave users without a confirmation after the last step.
+- Keep every value the user entered when they go back to an earlier step.
+- Validate only the current step when the user moves forward. Never show errors on steps they haven't reached.
+- Show errors inside the step's content. The Stepper has no error state, so don't color a step header to signal an error.
+- Always confirm that the flow has finished. When the steps create something on a Form page, leave the page and confirm with a notification, as the Form page template describes. Use `Stepper.Completed` only when the user stays where they are after the last step.
 - Keep the logical and keyboard focus order aligned with the visual step order.
 
 ## Content guidelines
@@ -89,10 +92,8 @@ function Example() {
                 <Stepper.Completed>All done! Check your inbox.</Stepper.Completed>
             </Stepper>
             <Group justify="center" mt="xl">
-                <Button variant="default" onClick={prev}>
-                    Back
-                </Button>
-                <Button onClick={next}>Next step</Button>
+                {active > 0 && <Button.Secondary onClick={prev}>Previous</Button.Secondary>}
+                {active < 3 && <Button.Primary onClick={next}>Next</Button.Primary>}
             </Group>
         </>
     );

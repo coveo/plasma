@@ -4,6 +4,8 @@ Plasma is Coveo's design system built on top of Mantine. It provides a curated s
 
 ## Quick Start
 
+Quick Start applies only when Plasma is not set up in the repo yet. When `package.json` lists `@coveord/plasma-mantine` and a `Plasmantine` provider wraps the app, skip it: install nothing and never add a second `Plasmantine`.
+
 ```bash
 pnpm add @coveord/plasma-mantine @mantine/core @mantine/hooks react react-dom
 ```

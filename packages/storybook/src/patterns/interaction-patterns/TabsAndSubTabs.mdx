@@ -1,0 +1,65 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Button, Group, Header, InfoToken, Stack, Tabs, Text} from '@coveord/plasma-mantine';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, SchematicTable, Wireframe} from '../Wireframe';
+
+export const LayersDemo = () => (
+    <Wireframe label="A page with three layers: its title, horizontal tabs, and vertical sub-tabs on the left inside the selected tab, with a list on the right.">
+        <Header description={<Bar w={160} h={6} />}>
+            <Group gap={6} component="span">
+                Title
+                <InfoToken.Question />
+            </Group>
+            <Header.Right>
+                <Button.Primary size="xs">Action</Button.Primary>
+            </Header.Right>
+        </Header>
+        <Tabs defaultValue="tab-1">
+            <Tabs.List>
+                {[1, 2, 3].map((n) => (
+                    <Tabs.Tab key={n} value={`tab-${n}`} fz="xs" py={6}>
+                        Tab
+                    </Tabs.Tab>
+                ))}
+            </Tabs.List>
+            {[1, 2, 3].map((n) => (
+                <Tabs.Panel key={n} value={`tab-${n}`} pt="sm">
+                    <Tabs orientation="vertical" defaultValue="sub-tab-1">
+                        <Tabs.List>
+                            {[1, 2, 3].map((m) => (
+                                <Tabs.Tab key={m} value={`sub-tab-${m}`} fz="xs" py={6}>
+                                    Sub-tab
+                                </Tabs.Tab>
+                            ))}
+                        </Tabs.List>
+                        {[1, 2, 3].map((m) => (
+                            <Tabs.Panel key={m} value={`sub-tab-${m}`} pl="md">
+                                <Stack gap="sm">
+                                    <Group justify="space-between">
+                                        <Text size="xs" fw={500}>
+                                            Section title
+                                        </Text>
+                                        <Button.Secondary size="xs">Add</Button.Secondary>
+                                    </Group>
+                                    <SchematicTable rowCount={5} />
+                                </Stack>
+                            </Tabs.Panel>
+                        ))}
+                    </Tabs>
+                </Tabs.Panel>
+            ))}
+        </Tabs>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Interaction patterns/Tabs and sub-tabs" id="patterns-tabs-and-sub-tabs" />
+
+# Tabs and sub-tabs
+
+<PatternIntro of="TabsAndSubTabs" />
+
+<Unstyled>
+    <LayersDemo />
+</Unstyled>
+
+<PatternGuidelines of="TabsAndSubTabs" />

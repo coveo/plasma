@@ -1,0 +1,265 @@
+{
+    "components": [
+        {
+            "name": "Accordion"
+        },
+        {
+            "name": "ActionIcon"
+        },
+        {
+            "name": "Alert"
+        },
+        {
+            "name": "Anchor"
+        },
+        {
+            "name": "AppShell"
+        },
+        {
+            "name": "Badge"
+        },
+        {
+            "name": "BlankSlate"
+        },
+        {
+            "name": "Breadcrumbs"
+        },
+        {
+            "name": "BrowserPreview"
+        },
+        {
+            "name": "Button"
+        },
+        {
+            "name": "Card"
+        },
+        {
+            "name": "Carousel"
+        },
+        {
+            "name": "Checkbox"
+        },
+        {
+            "name": "CheckboxIndicator"
+        },
+        {
+            "name": "ChildForm"
+        },
+        {
+            "name": "Chip"
+        },
+        {
+            "name": "CloseButton"
+        },
+        {
+            "name": "CodeEditor"
+        },
+        {
+            "name": "Collection"
+        },
+        {
+            "name": "ColorSwatch"
+        },
+        {
+            "name": "Combobox"
+        },
+        {
+            "name": "ComboboxChevron"
+        },
+        {
+            "name": "ComboboxSearch"
+        },
+        {
+            "name": "ContextualHelp"
+        },
+        {
+            "name": "CopyToClipboard"
+        },
+        {
+            "name": "DateRangePicker"
+        },
+        {
+            "name": "DateRangePickerInlineCalendar"
+        },
+        {
+            "name": "DateRangePickerPopoverCalendar"
+        },
+        {
+            "name": "DateRangePickerPresetSelect"
+        },
+        {
+            "name": "DateTimeRangePicker"
+        },
+        {
+            "name": "Divider"
+        },
+        {
+            "name": "Drawer"
+        },
+        {
+            "name": "DrawerOverlay"
+        },
+        {
+            "name": "DrawerRoot"
+        },
+        {
+            "name": "EllipsisText"
+        },
+        {
+            "name": "Facet"
+        },
+        {
+            "name": "Header"
+        },
+        {
+            "name": "Image"
+        },
+        {
+            "name": "InfoToken"
+        },
+        {
+            "name": "InlineConfirm"
+        },
+        {
+            "name": "Input"
+        },
+        {
+            "name": "InputLabelInfo"
+        },
+        {
+            "name": "InputWrapper"
+        },
+        {
+            "name": "LastUpdated"
+        },
+        {
+            "name": "List"
+        },
+        {
+            "name": "Loader"
+        },
+        {
+            "name": "Menu"
+        },
+        {
+            "name": "Modal"
+        },
+        {
+            "name": "ModalFooter"
+        },
+        {
+            "name": "ModalOverlay"
+        },
+        {
+            "name": "ModalRoot"
+        },
+        {
+            "name": "MultiSelect"
+        },
+        {
+            "name": "NavLink"
+        },
+        {
+            "name": "Navigation"
+        },
+        {
+            "name": "NavigationBadge"
+        },
+        {
+            "name": "NavigationLink"
+        },
+        {
+            "name": "NavigationSection"
+        },
+        {
+            "name": "NavigationSideBar"
+        },
+        {
+            "name": "NavigationToggle"
+        },
+        {
+            "name": "Notification"
+        },
+        {
+            "name": "Notifications"
+        },
+        {
+            "name": "NumberInput"
+        },
+        {
+            "name": "Pagination"
+        },
+        {
+            "name": "Paper"
+        },
+        {
+            "name": "PasswordInput"
+        },
+        {
+            "name": "Pill"
+        },
+        {
+            "name": "Popover"
+        },
+        {
+            "name": "PrerequisitesList"
+        },
+        {
+            "name": "Prompt"
+        },
+        {
+            "name": "Radio"
+        },
+        {
+            "name": "RadioCard"
+        },
+        {
+            "name": "RadioGroup"
+        },
+        {
+            "name": "ScrollArea"
+        },
+        {
+            "name": "SegmentedControl"
+        },
+        {
+            "name": "Select"
+        },
+        {
+            "name": "Skeleton"
+        },
+        {
+            "name": "Slider"
+        },
+        {
+            "name": "SliderInput"
+        },
+        {
+            "name": "StatusToken"
+        },
+        {
+            "name": "Stepper"
+        },
+        {
+            "name": "StickyFooter"
+        },
+        {
+            "name": "Switch"
+        },
+        {
+            "name": "Table"
+        },
+        {
+            "name": "Tabs"
+        },
+        {
+            "name": "Text"
+        },
+        {
+            "name": "TimePicker"
+        },
+        {
+            "name": "Tooltip"
+        }
+    ]
+}
