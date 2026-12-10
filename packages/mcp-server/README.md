@@ -4,7 +4,7 @@ MCP (Model Context Protocol) server for the [Plasma design system](https://plasm
 
 For installation, client configuration, and guidance on using the Plasma skill with the Plasma and Mantine MCP servers, see the canonical [AI Coding Agents guide](https://github.com/coveo/plasma#ai-coding-agents).
 
-> **Import invariant:** always import from `@coveord/plasma-mantine`, even when Mantine docs were the reference. `@coveord/plasma-mantine` re-exports all Mantine components with Coveo's theme applied.
+> **Import invariant:** always import from `@coveord/plasma-mantine`, even when Mantine docs were the reference. `@coveord/plasma-mantine` re-exports `@mantine/core`, `@mantine/hooks`, `@mantine/form`, `@mantine/notifications` and `@mantine/carousel` with Coveo's theme applied. Import from a Mantine package only what Plasma does not export, such as charts.
 
 ## Tools
 
