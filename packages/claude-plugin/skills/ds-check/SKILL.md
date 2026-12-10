@@ -26,6 +26,7 @@ It produces a **report only**. Never edit the prototype, open PRs, or create Jir
 3. Map files to pages: find the router config (e.g. `createBrowserRouter`, `<Route path=…>`, file-based routes) and record which route renders each file. If there's no router, use the file path as the location.
 4. Record the installed Plasma version from `node_modules/@coveord/plasma-mantine/package.json` (fall back to the version in `package.json`).
 5. Name the run folder once, now, and reuse it for the screenshots (step 10) and the report (step 11): get the local time with `date '+%Y-%m-%d %H:%M %Z'` and the commit with `git rev-parse --short HEAD`. The folder is `ds-check-reports/<YYYY-MM-DD-HHmm>/` at the repo root. If `git status --porcelain -- . ':!ds-check-reports' ':!.playwright-mcp'` isn't empty, note in the report header that uncommitted changes were included. Earlier reports and the Playwright server's leftover files don't count, which is why those folders are left out.
+6. Read the project's exceptions from `ds-check-exceptions.md` at the repo root, if there is one. It lists the imports and components the project is allowed to use outside Plasma's rules, each with a reason. Read `references/exceptions.md` for the format and the rules.
 
 ### 2. Load Plasma context
 
@@ -40,7 +41,7 @@ Call `get_component_doc` lazily, only for components you actually find in scope.
 
 ### 3. Component pass
 
-Inventory every UI element in scope, group identical ones, and classify each group. Read `references/classification.md` for the Type → Outcome rules and `references/detection.md` for how to recognize each case in code.
+Inventory every UI element in scope, group identical ones, and classify each group. Read `references/classification.md` for the Type → Outcome rules and `references/detection.md` for how to recognize each case in code. Then set aside the groups the project's exceptions allow (step 1.6): they get no row and no Outcome.
 
 In short, each group gets one **Type**:
 

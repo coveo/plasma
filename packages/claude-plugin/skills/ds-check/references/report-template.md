@@ -12,6 +12,8 @@ Use this structure exactly. Order component rows by attention needed: Off-system
 - **Plasma version in the prototype:** <version>
 - **Screenshots:** <"Taken from the running prototype." or "Not taken: <reason in plain words>.">
 - **Product components:** <"Compared with your local copy of admin-ui (last updated <YYYY-MM-DD>)." or "Not compared: no local copy of admin-ui.">
+- **Project exceptions:** <"Allowed by `ds-check-exceptions.md`, so not reported: <target> (<n> instances), <target> (<n> instances)." or "None: the repo has no `ds-check-exceptions.md`.">
+  <!-- if any entry has no reason, add: "Ignored, because they give no reason: <target>, <target>." -->
   <!-- if the admin-ui copy isn't on its default branch or is more than two weeks old, add: "Your admin-ui copy is out of date. Pull it for better matches." -->
 
 ## Summary
