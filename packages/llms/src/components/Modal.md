@@ -23,6 +23,7 @@ It can also show a description below the title and a help link in the header.
 - If users must compare the overlay content with the underlying page, keep the content on the page.
 - For a simple confirmation decision, use `Prompt` instead.
 - If the content is contextual and lightweight, use inline disclosure or a menu instead.
+- If a few controls belong next to the button that opens them, use `Popover` instead.
 
 ## Best practices
 
