@@ -20,7 +20,7 @@ It works best when content is secondary to the main task, grouped into clear sec
 ## When not to use
 
 - If required fields, errors, warnings, or decisions need to stay visible, show them inline or in an `Alert`.
-- If sections represent destinations, use navigation. Never use an accordion as primary navigation.
+- If sections represent destinations, use `Navigation` for primary navigation, and `NavLink` or `Tabs` for other pages or views. Never use an accordion for navigation between pages or views.
 - If sections are peer views and users choose one at a time, use `Tabs`.
 - If users need to compare substantial amounts of content at the same time, use a table, list, or cards.
 - If there are only one or two very short details, show them inline.
@@ -29,12 +29,18 @@ It works best when content is secondary to the main task, grouped into clear sec
 
 ## Best practices
 
-- Enable `multiple` when users need to compare sections or refer between them while working.
+- Outside of an always-open `Accordion.ControlDisabled` section, keep one panel open at a time. Enable `multiple` when users need to compare sections or refer between them while working.
+- Collapse every panel on load. When one panel answers the most common need, open it with `defaultValue`.
+- Keep the default variant rather than `filled`, `separated`, `contained` or `unstyled`.
 - Keep each panel focused on the topic named by its control.
+- Never put required fields, errors or warnings in a panel; keep them visible outside the `Accordion`.
 - Use icons only as supporting cues. Labels need to stay clear on their own.
 - Use `Accordion.ControlDisabled` when a section heading belongs in the accordion structure but shouldn't be interactive.
+- Open the panel of an `Accordion.ControlDisabled` section on load: include its value in `defaultValue` or `value`, and enable `multiple` so opening another section doesn't close it.
+- Never put buttons, links or other interactive elements in `Accordion.Control`; place them in `Accordion.Panel`.
 - Keep interactive content inside an open panel reachable by keyboard.
-- Avoid nesting accordions unless the relationship between levels is unmistakable.
+- Set `order` to the heading level that fits the page outline.
+- Avoid nesting an accordion in another one unless the relationship between levels is unmistakable; use headings or `Tabs` for the outer level.
 
 ## Content guidelines
 
@@ -43,13 +49,6 @@ It works best when content is secondary to the main task, grouped into clear sec
 - If every label needs a long sentence to be understood, the content likely needs another structure.
 
 # API reference
-
-## Variants
-
-- Use `default` for the standard accordion treatment.
-- Use `contained` when the accordion needs a clearer boundary from surrounding page content.
-- Use `separated` when each item should read as an independent expandable section.
-- Use `filled` when the accordion needs stronger visual weight.
 
 ## States
 
@@ -63,7 +62,7 @@ Important states include:
 ## Interaction notes
 
 - Each section needs a unique, consistent identifier so the accordion can track which panels are open or closed.
-- A section heading can be made non-interactive — it appears in the accordion structure but cannot be expanded or collapsed.
+- `Accordion.ControlDisabled` blocks the mouse only: it has no chevron and ignores clicks, but it stays in the tab order, and Enter or Space still toggles its panel.
 
 ## Props
 
@@ -83,9 +82,10 @@ Plasma exposes Mantine's compound accordion API and adds a disabled control conv
 ```tsx
 import {Accordion} from '@coveord/plasma-mantine';
 
+// `multiple` keeps the disabled section open when users open another one.
 function Example() {
     return (
-        <Accordion defaultValue="details">
+        <Accordion multiple defaultValue={['billing']}>
             <Accordion.Item value="details">
                 <Accordion.Control>Project details</Accordion.Control>
                 <Accordion.Panel>Configure the project name, description, and visibility settings.</Accordion.Panel>
@@ -94,7 +94,7 @@ function Example() {
             <Accordion.Item value="billing">
                 <Accordion.ControlDisabled>Billing (managed by your organization)</Accordion.ControlDisabled>
                 <Accordion.Panel>
-                    Users can't open this panel: its control has no chevron and doesn't respond to clicks.
+                    This panel opens on load: its control has no chevron and doesn't respond to clicks.
                 </Accordion.Panel>
             </Accordion.Item>
         </Accordion>
