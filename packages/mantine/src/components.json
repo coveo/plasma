@@ -76,6 +76,9 @@
             "name": "CopyToClipboard"
         },
         {
+            "name": "DataList"
+        },
+        {
             "name": "DateRangePicker"
         },
         {
