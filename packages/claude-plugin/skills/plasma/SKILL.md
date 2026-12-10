@@ -48,10 +48,24 @@ Even when Mantine supplies the API reference, import the component from `@coveor
 
 ## Patterns
 
-Plasma patterns describe how to combine components to solve a recurring user need, such as navigating with links. When a task matches a pattern, follow the pattern before picking components.
+Plasma patterns describe how to combine components to solve a recurring user need. There are three kinds, from the widest to the narrowest:
 
-- Use `list_patterns` to discover the available patterns.
-- Use `get_pattern` to retrieve a pattern, such as `Navigate with links`.
+- **Experience patterns** describe a whole feature or flow, such as managing a resource: its phases, and the page template each phase uses.
+- **Page templates** describe one page, such as a List page or a Form page: its layout and the components in it.
+- **Interaction patterns** describe one recurring interaction inside a page, such as navigating with links or hiding an action.
+
+When the task is a feature, a flow or a new page, follow the patterns before picking components, from the widest to the narrowest:
+
+1. Find the experience pattern the feature belongs to, using its "When to use" and "When not to use" sections, and the phase each page is in.
+2. Build each page from the page template that phase names. When a phase names several, use the experience's "Choosing a page template" section.
+3. Pick the components inside the page template, and follow every interaction pattern that applies.
+
+When no experience pattern fits, start from the page template. When no pattern fits, choose components directly and say that no pattern covers the task. Never make up a pattern.
+
+When the task is a change inside one page, such as adding a link or an action, check the interaction patterns before picking components.
+
+- Use `list_patterns` to discover the available patterns, grouped by kind.
+- Use `get_pattern` to retrieve a pattern, such as `Manage resources`, `Form page` or `Navigate with links`.
 - Use `search_docs` to find a relevant pattern by topic.
 
 ## Content Guidelines

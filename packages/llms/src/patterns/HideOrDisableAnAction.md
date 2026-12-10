@@ -1,5 +1,6 @@
 ---
 name: Hide or disable an action
+kind: interaction
 description: How to decide whether an action is hidden, disabled with a reason, or shown, based on the user's privileges and the state of what it acts on.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: Tabs and sub-tabs
+kind: interaction
 description: How to split a page into up to three layers (the page, horizontal tabs, and vertical sub-tabs inside a tab), when to use tabs or sub-tabs, and the rules for their URLs and defaults.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: Edit page
+kind: page-template
 description: Page template for changing an item that has a Detail page, with the same tabs shown as fields, the side navigation hidden and one footer that saves every tab; and when to use a Detail page, a Form page or a Live editor page instead.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: Manage end-user interfaces
+kind: experience
 description: Experience pattern for an end-user interface (a query pipeline, a listing page, a search page, a recommendation slot) that the user builds, looks after and tunes with rules; its three phases, the page template each phase uses, and the seven parts of Manage.
 ---
 

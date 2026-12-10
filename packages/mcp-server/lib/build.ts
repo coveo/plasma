@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import type {DocData, LlmsData} from '../src/tools/types.ts';
+import type {DocData, LlmsData, PatternKindData} from '../src/tools/types.ts';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const llmsDistDir = path.resolve(currentDir, '../../llms/dist');
@@ -17,15 +17,16 @@ interface IndexEntry {
     slug: string;
     name: string;
     description: string;
+    kind?: string;
 }
 
 /** Reads an index.json and loads the corresponding .md files from the same directory. */
 const readDocs = (dir: string): DocData[] => {
     const indexPath = path.join(dir, 'index.json');
     const entries: IndexEntry[] = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf-8')) : [];
-    return entries.map(({slug, name, description}) => {
+    return entries.map(({slug, name, description, kind}) => {
         const content = fs.readFileSync(path.join(dir, `${slug}.md`), 'utf-8');
-        return {name, description, content};
+        return {name, description, content, ...(kind ? {kind} : {})};
     });
 };
 
@@ -39,6 +40,9 @@ const main = () => {
     const contentGuidelines: DocData[] = readDocs(path.join(llmsDistDir, 'llms', 'content'));
     const foundations: DocData[] = readDocs(path.join(llmsDistDir, 'llms', 'foundations'));
     const patterns: DocData[] = readDocs(path.join(llmsDistDir, 'llms', 'patterns'));
+    const patternKinds: PatternKindData[] = JSON.parse(
+        fs.readFileSync(path.join(llmsDistDir, 'llms', 'patterns', 'kinds.json'), 'utf-8'),
+    );
 
     const data: LlmsData = {
         index: fs.readFileSync(path.join(llmsDistDir, 'llms.txt'), 'utf-8'),
@@ -48,6 +52,7 @@ const main = () => {
         contentGuidelines,
         foundations,
         patterns,
+        patternKinds,
     };
 
     fs.mkdirSync(distDir, {recursive: true});

@@ -1,5 +1,6 @@
 ---
 name: Browse page
+kind: page-template
 description: Page template for searching records the platform produces (indexed items, log lines, activity, visits) with filters until the user finds the one they need; nothing is created or changed, and when to use a Lookup page or a List page instead.
 ---
 

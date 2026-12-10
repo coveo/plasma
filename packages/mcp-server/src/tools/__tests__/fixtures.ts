@@ -1,4 +1,4 @@
-import type {DocData, LlmsData} from '../types.js';
+import type {DocData, LlmsData, PatternKindData} from '../types.js';
 
 export const BUTTON: DocData = {
     name: 'Button',
@@ -40,7 +40,28 @@ export const NAVIGATE_WITH_LINKS: DocData = {
     name: 'Navigate with links',
     description: 'How to move users to another page, section, or resource with links.',
     content: `# Navigate with links\n\n## Rules\n\n- You MUST NOT use a link for an action.\n- You MUST open external links in a new tab.`,
+    kind: 'interaction',
 };
+
+export const MANAGE_RESOURCES: DocData = {
+    name: 'Manage resources',
+    description: 'Experience pattern for a feature about a resource.',
+    content: `# Manage resources\n\n## How it unfolds\n\nBrowse, create, manage.`,
+    kind: 'experience',
+};
+
+export const FORM_PAGE: DocData = {
+    name: 'Form page',
+    description: 'Page template for creating an item.',
+    content: `# Form page\n\n## Layout\n\nOne column of fields.`,
+    kind: 'page-template',
+};
+
+export const PATTERN_KINDS: PatternKindData[] = [
+    {kind: 'experience', title: 'Experience patterns', intro: 'A whole feature or flow.'},
+    {kind: 'page-template', title: 'Page templates', intro: 'One page.'},
+    {kind: 'interaction', title: 'Interaction patterns', intro: 'One recurring interaction inside a page.'},
+];
 
 export const makeData = (
     components: DocData[] = [BUTTON, MODAL, ALERT],
@@ -55,4 +76,5 @@ export const makeData = (
     contentGuidelines,
     foundations,
     patterns,
+    patternKinds: PATTERN_KINDS,
 });
