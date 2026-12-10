@@ -10,6 +10,7 @@ import {
 import {type ReactNode} from 'react';
 import {EllipsisText, type EllipsisTextProps} from '../../EllipsisText/EllipsisText.js';
 import {type TableDensity} from '../Table.types.js';
+import {TableLayouts} from '../layouts/TableLayouts.js';
 import {useOptionalTableContext} from '../TableContext.js';
 import classes from './TableCell.module.css';
 import {ExpandableCell} from './ExpandableCell.js';
@@ -60,8 +61,10 @@ export const TableCell = polymorphicFactory<TableCellFactory>((props) => {
         unstyled,
     });
 
-    const density = useOptionalTableContext()?.density;
-    // Outside of a Table, cells show a single line, and expandable cells collapse to 2 lines
+    const tableContext = useOptionalTableContext();
+    const layout = tableContext && (tableContext.store.state.layout ?? tableContext.layouts[0]?.displayName);
+    // Density only sizes rows: in other layouts and outside of a Table, cells show a single line, and expandable cells collapse to 2 lines
+    const density = layout === TableLayouts.Rows.displayName ? tableContext?.density : undefined;
     const lines = density ? LINES_PER_DENSITY[density] : undefined;
 
     // Expandable mode, the "Show more" toggle takes a line of its own

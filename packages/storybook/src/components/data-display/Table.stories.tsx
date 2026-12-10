@@ -258,7 +258,7 @@ export const Demo: Story = {
                     cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('lastActivity', {
-                    header: 'Activity (expandable)',
+                    header: 'Activity',
                     enableSorting: withSorting,
                     size: 200,
                     cell: ({row}) => (

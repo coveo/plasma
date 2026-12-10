@@ -1,11 +1,17 @@
 import {act, render, screen, userEvent} from '@test-utils';
 
 import {TableCell} from '../table-cell/TableCell.js';
+import {TableLayouts} from '../layouts/TableLayouts.js';
 import {type TableDensity} from '../Table.types.js';
 import {type TableContextValue, TableProvider} from '../TableContext.js';
 
-// Table.Cell only reads the density from the table context
-const tableContext = (density: TableDensity) => ({density}) as TableContextValue;
+// Table.Cell only reads the density, the selected layout and the available layouts from the table context
+const tableContext = (density: TableDensity, layout: string | null = null) =>
+    ({
+        density,
+        store: {state: {layout}},
+        layouts: [TableLayouts.Rows, TableLayouts.Cards],
+    }) as unknown as TableContextValue;
 
 describe('Table.Cell', () => {
     it('renders children', () => {
@@ -29,6 +35,16 @@ describe('Table.Cell', () => {
             );
 
             expect(screen.getByText('Long text')).toHaveStyle({'--text-line-clamp': '2'});
+        });
+
+        it('ignores the density in the card layout', () => {
+            render(
+                <TableProvider value={tableContext('normal', TableLayouts.Cards.displayName)}>
+                    <TableCell>Long text</TableCell>
+                </TableProvider>,
+            );
+
+            expect(screen.getByText('Long text')).not.toHaveStyle({'--text-line-clamp': '2'});
         });
 
         it('shows a single line in a compact density table', () => {
@@ -158,18 +174,21 @@ describe('Table.Cell', () => {
             expect(screen.getByRole('button', {name: 'Show more'})).toBeVisible();
         });
 
-        it('keeps the collapsed text and its toggle within 2 lines in a normal density table', () => {
-            render(
-                <TableProvider value={tableContext('normal')}>
-                    <TableCell expandable>Content that overflows</TableCell>
-                </TableProvider>,
-            );
+        it.each(['normal', 'large'] as const)(
+            'keeps the collapsed text and its toggle within 2 lines in a %s density table',
+            (density) => {
+                render(
+                    <TableProvider value={tableContext(density)}>
+                        <TableCell expandable>Content that overflows</TableCell>
+                    </TableProvider>,
+                );
 
-            // The toggle takes the second line, so the text shows 1 line × 20px lineHeight = 20px maxHeight
-            triggerResize(30);
+                // The toggle takes the second line, so the text shows 1 line × 20px lineHeight = 20px maxHeight
+                triggerResize(30);
 
-            expect(screen.getByRole('button', {name: 'Show more'})).toBeVisible();
-        });
+                expect(screen.getByRole('button', {name: 'Show more'})).toBeVisible();
+            },
+        );
 
         it('stays on a single line without a toggle in a compact density table', () => {
             render(
@@ -182,6 +201,19 @@ describe('Table.Cell', () => {
 
             expect(screen.getByText('Long text that overflows')).toBeVisible();
             expect(screen.queryByRole('button', {name: /show more/i})).not.toBeInTheDocument();
+        });
+
+        it('keeps the toggle in the card layout of a compact density table', () => {
+            render(
+                <TableProvider value={tableContext('compact', TableLayouts.Cards.displayName)}>
+                    <TableCell expandable>Long text that overflows</TableCell>
+                </TableProvider>,
+            );
+
+            // Collapses to 2 lines × 20px = 40px, like outside of a table
+            triggerResize(200);
+
+            expect(screen.getByRole('button', {name: 'Show more'})).toBeVisible();
         });
 
         it('stops event propagation on toggle click', async () => {
