@@ -29,14 +29,14 @@ It works best when content is secondary to the main task, grouped into clear sec
 
 ## Best practices
 
-- Keep one panel open at a time. Enable `multiple` when users need to compare sections or refer between them while working.
+- Outside of an always-open `Accordion.ControlDisabled` section, keep one panel open at a time. Enable `multiple` when users need to compare sections or refer between them while working.
 - Collapse every panel on load. When one panel answers the most common need, open it with `defaultValue`.
 - Keep the default variant rather than `filled`, `separated`, `contained` or `unstyled`.
 - Keep each panel focused on the topic named by its control.
 - Never put required fields, errors or warnings in a panel; keep them visible outside the `Accordion`.
 - Use icons only as supporting cues. Labels need to stay clear on their own.
 - Use `Accordion.ControlDisabled` when a section heading belongs in the accordion structure but shouldn't be interactive.
-- Always keep the panel of an `Accordion.ControlDisabled` section open: include its value in `defaultValue` or `value`.
+- Open the panel of an `Accordion.ControlDisabled` section on load: include its value in `defaultValue` or `value`, and enable `multiple` so opening another section doesn't close it.
 - Never put buttons, links or other interactive elements in `Accordion.Control`; place them in `Accordion.Panel`.
 - Keep interactive content inside an open panel reachable by keyboard.
 - Set `order` to the heading level that fits the page outline.
@@ -94,7 +94,7 @@ function Example() {
             <Accordion.Item value="billing">
                 <Accordion.ControlDisabled>Billing (managed by your organization)</Accordion.ControlDisabled>
                 <Accordion.Panel>
-                    This panel stays open: its control has no chevron and doesn't respond to clicks.
+                    This panel opens on load: its control has no chevron and doesn't respond to clicks.
                 </Accordion.Panel>
             </Accordion.Item>
         </Accordion>
