@@ -33,7 +33,7 @@
         "turbo:login": "node scripts/turboLogin.js"
     },
     "devDependencies": {
-        "@changesets/changelog-github": "0.7.0",
+        "@changesets/changelog-github": "2.0.0",
         "@changesets/cli": "2.31.1",
         "@changesets/get-github-info": "0.8.0",
         "@types/node": "26.6.11",
@@ -48,8 +48,8 @@
         "oxlint": "1.90.0",
         "oxlint-tsgolint": "7.0.2005",
         "postcss": "8.5.32",
-        "stylelint": "17.16.0",
-        "stylelint-config-standard-scss": "17.0.0",
+        "stylelint": "18.1.0",
+        "stylelint-config-standard-scss": "18.0.0",
         "turbo": "2.11.10"
     },
     "lint-staged": {

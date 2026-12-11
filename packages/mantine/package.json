@@ -1,6 +1,6 @@
 {
     "name": "@coveord/plasma-mantine",
-    "version": "61.6.2",
+    "version": "61.7.0",
     "description": "A Plasma flavoured Mantine theme",
     "keywords": [
         "components",
@@ -59,6 +59,7 @@
             "types": "./dist/context.d.ts",
             "import": "./dist/context.js"
         },
+        "./components.json": "./dist/components.json",
         "./package.json": "./package.json"
     },
     "scripts": {
@@ -120,14 +121,14 @@
         "vitest": "5.0.5"
     },
     "peerDependencies": {
-        "@mantine/carousel": "^9.0.0",
-        "@mantine/code-highlight": "^9.0.0",
-        "@mantine/core": "^9.0.0",
-        "@mantine/dates": "^9.0.0",
-        "@mantine/form": "^9.0.0",
-        "@mantine/hooks": "^9.0.0",
-        "@mantine/modals": "^9.0.0",
-        "@mantine/notifications": "^9.0.0",
+        "@mantine/carousel": "^9.4.0",
+        "@mantine/code-highlight": "^9.4.0",
+        "@mantine/core": "^9.4.0",
+        "@mantine/dates": "^9.4.0",
+        "@mantine/form": "^9.4.0",
+        "@mantine/hooks": "^9.4.0",
+        "@mantine/modals": "^9.4.0",
+        "@mantine/notifications": "^9.4.0",
         "embla-carousel-react": "^8.5.2",
         "react": ">= 19.2.0 < 20.0.0",
         "react-dom": ">= 19.2.0 < 20.0.0"

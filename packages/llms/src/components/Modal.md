@@ -23,13 +23,15 @@ It can also show a description below the title and a help link in the header.
 - If users must compare the overlay content with the underlying page, keep the content on the page.
 - For a simple confirmation decision, use `Prompt` instead.
 - If the content is contextual and lightweight, use inline disclosure or a menu instead.
+- If a few controls belong next to the button that opens them, use `Popover` instead.
 
 ## Best practices
 
 - Give the modal a clear title and an intentional close behavior.
 - Put modal actions in `Modal.Footer`.
-- Never stack modals. Resolve the current task before opening another.
+- Never stack modals. Resolve the current task before opening another. The only exception is the prompt that confirms closing a modal with unsaved changes, as described in the Leave with unsaved changes pattern.
 - Preserve or discard entered data according to the workflow, not as an accidental effect of closing.
+- When the user closes a modal with unsaved changes, follow the Leave with unsaved changes pattern: Cancel, the close button, Esc and a click outside all show its prompt.
 
 ## Content guidelines
 

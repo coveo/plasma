@@ -1,5 +1,42 @@
 # @coveord/plasma-mantine
 
+## 61.7.0
+
+### Minor Changes
+
+- Add an optional `upload` prop to `CodeEditor` [#4719](https://github.com/coveo/plasma/pull/4719)
+
+  Renders an upload button that replaces the editor value with the file content. Configure it with `upload.accept`, `upload.label`, `upload.onUpload` and `upload.onError`.
+
+  ```tsx
+  <CodeEditor
+    language="json"
+    value={value}
+    onChange={setValue}
+    upload={{ onUpload: (file) => track(file.name) }}
+  />
+  ```
+
+- Add `@coveord/plasma-mantine/components.json`, the list of Plasma components [#4768](https://github.com/coveo/plasma/pull/4768)
+
+  Lists the components Plasma has its own code or theme entry for, so usage tools can tell them apart from plain Mantine ones.
+
+  ```ts
+  import manifest from '@coveord/plasma-mantine/components.json' with {type: 'json'};
+  ```
+
+### Patch Changes
+
+- Fix `CodeEditor` highlighting not updating when `language` changes, and update `monaco-editor` to 0.58.0 to fix DOMPurify XSS vulnerabilities [#4719](https://github.com/coveo/plasma/pull/4719), [#4710](https://github.com/coveo/plasma/pull/4710)
+
+- Center the `Button` loading spinner when the user prefers reduced motion [#4705](https://github.com/coveo/plasma/pull/4705)
+
+- Notifications can no longer be dragged or swiped sideways to dismiss them [#4702](https://github.com/coveo/plasma/pull/4702)
+
+  To restore the previous behavior, pass `allowDragDismiss` or `allowScrollDismiss` to `<Notifications>`.
+
+- Fix `Table` click outside when `additionalRootNodes` contains `null` [#4713](https://github.com/coveo/plasma/pull/4713)
+
 ## 61.6.2
 
 ### Patch Changes

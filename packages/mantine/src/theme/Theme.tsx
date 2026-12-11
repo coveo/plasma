@@ -26,6 +26,7 @@ import {
     ComboboxChevron,
     ComboboxSearch,
     createTheme,
+    DataList,
     deepMerge,
     Divider,
     Drawer,
@@ -92,6 +93,7 @@ import CheckboxIndicatorClasses from '../styles/CheckboxIndicator.module.css';
 import ChipClasses from '../styles/Chip.module.css';
 import CloseButtonClasses from '../styles/CloseButton.module.css';
 import ComboboxClasses from '../styles/Combobox.module.css';
+import DataListClasses from '../styles/DataList.module.css';
 import DatePickerClasses from '../styles/DatePicker.module.css';
 import DateTimePickerClasses from '../styles/DateTimePicker.module.css';
 import InputClasses from '../styles/Input.module.css';
@@ -311,6 +313,9 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
                 placeholder: 'Search',
                 rightSection: <FilterSize16Px height={16} color="gray.5" />,
             },
+        }),
+        DataList: DataList.extend({
+            classNames: DataListClasses,
         }),
         DateInput: DateInput.extend({
             defaultProps: {

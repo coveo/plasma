@@ -1,0 +1,16 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../.storybook/ComponentSpec';
+import * as BlankSlateStories from './BlankSlate.stories';
+
+<Meta of={BlankSlateStories} tags={['!dev']} />
+
+# BlankSlate
+
+<ComponentIntro of="BlankSlate" />
+
+## Usage
+
+<Canvas of={BlankSlateStories.Demo} />
+<Controls of={BlankSlateStories.Demo} />
+
+<ComponentGuidelines of="BlankSlate" />

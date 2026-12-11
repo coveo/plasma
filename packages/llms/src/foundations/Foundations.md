@@ -7,7 +7,7 @@ description: Plasma design foundations — color, typography, spacing, radii, sh
 
 Plasma's foundations are the design tokens that every component builds on: color, typography, spacing, radii, shadows, and iconography. The `Plasmantine` provider applies them as CSS variables, so you SHOULD reference the tokens (via component props such as `size`, `radius`, `c`, or via the `var(--mantine-*)` CSS variables) instead of hardcoding raw values. This keeps your UI consistent and theme-aware.
 
-Import all components from `@coveord/plasma-mantine`. Do not import from `@mantine/*` directly.
+Import all components from `@coveord/plasma-mantine`. Do not import from `@mantine/*` directly, except charts, which come from `@mantine/charts`.
 
 ## Colors
 
@@ -23,7 +23,7 @@ The theme exposes these palettes, each with 10 shades indexed `0` (lightest) to 
 
 ## Typography
 
-The base font family for headings is `canada-type-gibson, sans-serif`. Font weights use `--coveo-fw-normal` and `--coveo-fw-bold`.
+The base font family for headings is `canada-type-gibson, sans-serif`. Font weights use `--coveo-fw-normal` (400) and `--coveo-fw-bold` (500). You MUST NOT use a heavier font weight, such as 600 or 700. Under `Plasmantine`, `<strong>` and `<b>` render at `--coveo-fw-bold`.
 
 ### Headings
 
