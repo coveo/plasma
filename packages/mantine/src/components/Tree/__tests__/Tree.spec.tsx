@@ -202,6 +202,39 @@ describe('Tree', () => {
         expect(getNode('Custom src')).toHaveAttribute('aria-expanded', 'false');
     });
 
+    it('keeps the focus on the tree item of a clicked checkbox or chevron', async () => {
+        const user = userEvent.setup();
+        render(<Fixture withCheckbox />);
+
+        await user.click(getCheckbox('package.json'));
+        expect(getNode('package.json')).toHaveFocus();
+
+        act(() => getNode('index.ts').focus());
+        await user.click(getRow('src').querySelector('.tabler-icon-chevron-right')!);
+        expect(getNode('src')).toHaveFocus();
+    });
+
+    it('keeps a checked node checked when a custom renderNode checks it again', async () => {
+        const user = userEvent.setup();
+        render(
+            <Fixture
+                renderNode={({node, elementProps, tree}) => (
+                    <div {...elementProps}>
+                        {node.label}
+                        <button type="button" onClick={() => tree.checkNode(node.value)}>
+                            Check {node.label}
+                        </button>
+                    </div>
+                )}
+            />,
+        );
+
+        await user.click(screen.getByRole('button', {name: 'Check package.json'}));
+        await user.click(screen.getByRole('button', {name: 'Check package.json'}));
+
+        expect(getStatus('checked')).toHaveTextContent(/^package\.json$/);
+    });
+
     it('uses the renderNode passed by the consumer instead of the default row', () => {
         render(
             <Fixture
