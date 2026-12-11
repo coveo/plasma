@@ -181,8 +181,8 @@ importers:
         specifier: 2.31.1
         version: 2.31.1(@types/node@26.6.11)
       '@changesets/get-github-info':
-        specifier: 0.8.0
-        version: 0.8.0
+        specifier: 1.0.1
+        version: 1.0.1
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
