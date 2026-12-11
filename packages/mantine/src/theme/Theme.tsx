@@ -48,6 +48,7 @@ import {
     Pill,
     Popover,
     Radio,
+    RangeSlider,
     ScrollArea,
     SegmentedControl,
     Select,
@@ -513,6 +514,12 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
         }),
         RadioGroup: Radio.Group.extend({
             classNames: RadioGroupClasses,
+        }),
+        RangeSlider: RangeSlider.extend({
+            defaultProps: {
+                size: 'md',
+            },
+            classNames: SliderClasses,
         }),
         ScrollArea: ScrollArea.extend({
             classNames: ScrollAreaClasses,
