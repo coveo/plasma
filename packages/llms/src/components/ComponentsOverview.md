@@ -82,6 +82,7 @@ Resources:
 - Image [Mantine] — Wrapper for displaying images
 - Pill [Mantine] — Rounded visual indicator; often used in inputs
 - Table [Plasma] — Rows and columns for structured data
+- Tree [Plasma] — Hierarchical data as expandable rows
 
 ## Typography
 
