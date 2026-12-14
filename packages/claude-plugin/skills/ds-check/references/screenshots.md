@@ -8,14 +8,14 @@ If the `browser_*` tools aren't available (the server isn't connected, or Chrome
 
 ## 1. Ask first
 
-Before doing anything, tell the designer what you need and wait for a yes:
+Ask in step 1 of the skill, together with the other questions, so the designer answers once and the server can start early. Tell the designer what you need and wait for a yes:
 
 > To add screenshots, I'll start the prototype's dev server (`<command>`) and open its pages in a hidden browser window. OK?
 
 ## 2. Start the prototype
 
 1. Find the dev command in `package.json` (`dev`, `start`, `serve`) and run it in the background. Note the URL and port it prints.
-2. Wait until the URL responds (poll with `curl` for up to about 60 seconds). If it doesn't start, stop here and record the reason in the report header.
+2. Wait until the URL responds: poll with `curl -sI http://localhost:<port>/` for up to about 60 seconds. Use this exact form, so the designer's saved permission covers it. If it doesn't start, stop here and record the reason in the report header.
 
 ## 3. Set up the page
 
