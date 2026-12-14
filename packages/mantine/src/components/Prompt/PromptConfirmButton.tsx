@@ -26,7 +26,7 @@ const COMPONENT_BY_VARIANT: Record<
 > = {
     success: Button.Primary,
     information: Button.Primary,
-    warning: Button.DestructivePrimary,
+    warning: Button.Primary,
     critical: Button.DestructivePrimary,
 };
 
