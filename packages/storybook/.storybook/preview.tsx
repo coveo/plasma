@@ -94,6 +94,7 @@ const preview: Preview = {
                             'Tabs and sub-tabs',
                             'Routed modal',
                             'Leave with unsaved changes',
+                            'Show usage against a limit',
                         ],
                     ],
                     'Content',
