@@ -86,7 +86,11 @@ const TreeNodeRow = ({payload, withCheckbox, renderIcon}: TreeNodeRowProps) => {
         <div {...elementProps} ref={rowRef} data-disabled={disabled || undefined}>
             <span className={classes.chevron} onClick={hasChildren ? toggleExpanded : undefined}>
                 {hasChildren ? (
-                    <IconChevronRight size={16} className={classes.chevronIcon} data-expanded={expanded || undefined} />
+                    <IconChevronRight
+                        size="100%"
+                        className={classes.chevronIcon}
+                        data-expanded={expanded || undefined}
+                    />
                 ) : null}
             </span>
             {withCheckbox ? (

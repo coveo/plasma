@@ -72,13 +72,15 @@ export const useDisabledTreeController = (controller: TreeController, data: Tree
                 return;
             }
             const leaves = getCheckableLeaves(value);
+            // Nothing to check, for example a parent whose descendants are all disabled: leave the state alone.
+            if (leaves.length === 0) {
+                return;
+            }
             // A parent stays unchecked while a disabled descendant is unchecked. Once all the leaves users can
             // check are checked, checking it again unchecks them, so the parent never gets stuck.
             // A node Mantine already reports as checked stays checked, as with Mantine's own checkNode.
             const isStuckParent =
-                !controller.isNodeChecked(value) &&
-                leaves.length > 0 &&
-                leaves.every((leaf) => controller.checkedState.includes(leaf));
+                !controller.isNodeChecked(value) && leaves.every((leaf) => controller.checkedState.includes(leaf));
             if (isStuckParent) {
                 uncheckLeaves(leaves);
                 return;
@@ -86,8 +88,9 @@ export const useDisabledTreeController = (controller: TreeController, data: Tree
             controller.setCheckedState(Array.from(new Set([...controller.checkedState, ...leaves])));
         },
         uncheckNode: (value) => {
-            if (!isDisabled(value)) {
-                uncheckLeaves(getCheckableLeaves(value));
+            const leaves = isDisabled(value) ? [] : getCheckableLeaves(value);
+            if (leaves.length > 0) {
+                uncheckLeaves(leaves);
             }
         },
     };

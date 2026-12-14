@@ -1,4 +1,6 @@
-.chevron {
+/* Fixed 16px slots: rows with no chevron or no icon keep the space, so the labels stay aligned. */
+.chevron,
+.icon {
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -21,15 +23,6 @@
             transform: rotate(90deg);
         }
     }
-}
-
-.icon {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: rem(16px);
-    height: rem(16px);
 }
 
 .labelText {

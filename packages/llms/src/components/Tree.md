@@ -52,7 +52,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 
 - **Hover** — Rows show the default hover background. Disabled and selected rows don't change on hover.
 - **Selected** — Rows show the primary light background, with the label, icon and chevron in the primary text color. Selection needs `selectOnClick` or the `tree` controller. It is separate from the checked state: selecting a row doesn't check it, and checking a row doesn't select it.
-- **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox, and its tree item gets `aria-disabled="true"` (`"false"` on the others, so the enabled children of a disabled node stay enabled for assistive technologies). Neither a click, the Space key nor a Shift range selection selects or checks it, but a click still expands it when `expandOnClick` is on. Checking a parent leaves its disabled descendants as they are. A parent with an unchecked disabled descendant stays indeterminate, as the tree controller reports it; checking it again unchecks its enabled descendants.
+- **Disabled** — Set `nodeProps: {disabled: true}` on the node data. The row shows the disabled text color and a disabled checkbox, and its tree item gets `aria-disabled="true"` (`"false"` on the others, so the enabled children of a disabled node stay enabled for assistive technologies). Users can't select or check it with a click, the Space key or a Shift range selection, but a click still expands it when `expandOnClick` is on. Checking a parent leaves its disabled descendants as they are. These rules apply to user input only: calls on your own `useTree` controller, such as `checkAllNodes` or `setCheckedState`, still change disabled nodes. A parent with an unchecked disabled descendant stays indeterminate, as the tree controller reports it; checking it again unchecks its enabled descendants.
 - **Expanded** — The chevron points down when the node is expanded and right when it is collapsed.
 
 ## Interaction notes
@@ -127,6 +127,7 @@ import {filterTreeData, getTreeExpandedState, Highlight, Stack, TextInput} from 
 import {IconSearch} from '@coveord/plasma-react-icons';
 import {useEffect, useMemo, useState} from 'react';
 
+// Assumes string labels: filterTreeData and Highlight both need the label text.
 const highlightLabels = (nodes: TreeNodeData[], query: string): TreeNodeData[] =>
     nodes.map((node) => ({
         ...node,

@@ -1,4 +1,4 @@
-import {useTree} from '@mantine/core';
+import {type UseTreeInput, useTree} from '@mantine/core';
 import {act, render, screen, userEvent} from '@test-utils';
 import {Tree} from '../Tree.js';
 
@@ -20,13 +20,34 @@ const data: Tree.NodeData[] = [
         nodeProps: {disabled: true},
         children: [{label: 'guide.md', value: 'docs/guide.md'}],
     },
+    {
+        label: 'archive',
+        value: 'archive',
+        children: [{label: 'old.md', value: 'archive/old.md', nodeProps: {disabled: true}}],
+    },
 ];
 
-const Fixture = (props: Omit<Tree.Props, 'data' | 'tree'>) => {
-    const tree = useTree({initialExpandedState: {src: true, docs: true}});
+const dataWithoutDisabledNodes: Tree.NodeData[] = [
+    {
+        label: 'src',
+        value: 'src',
+        children: [
+            {label: 'index.ts', value: 'src/index.ts'},
+            {label: 'Tree.tsx', value: 'src/Tree.tsx'},
+        ],
+    },
+];
+
+interface FixtureProps extends Omit<Tree.Props, 'data' | 'tree'> {
+    nodes?: Tree.NodeData[];
+    treeOptions?: UseTreeInput;
+}
+
+const Fixture = ({nodes = data, treeOptions, ...props}: FixtureProps) => {
+    const tree = useTree({initialExpandedState: {src: true, docs: true}, ...treeOptions});
     return (
         <>
-            <Tree data={data} tree={tree} selectOnClick {...props} />
+            <Tree data={nodes} tree={tree} selectOnClick {...props} />
             <output aria-label="selected">{tree.selectedState.join(',')}</output>
             <output aria-label="checked">{tree.checkedState.join(',')}</output>
             <output aria-label="src checked">{String(tree.isNodeChecked('src'))}</output>
@@ -36,7 +57,19 @@ const Fixture = (props: Omit<Tree.Props, 'data' | 'tree'>) => {
 
 const getNode = (name: string) => screen.getByRole('treeitem', {name: new RegExp(`^${name.replace('.', '\\.')}`)});
 const getRow = (name: string) => screen.getByText(name).parentElement as HTMLElement;
-const getCheckbox = (name: string) => getRow(name).querySelector('.mantine-CheckboxIndicator-indicator') as HTMLElement;
+// The checkbox and chevron are decorative (the tree item exposes their state), so they have no role to query by.
+// These lookups throw when the element is missing, so a renamed class fails the test instead of passing it.
+const queryInRow = (name: string, selector: string, description: string) => {
+    const element = getRow(name).querySelector<HTMLElement>(selector);
+    if (!element) {
+        throw new Error(`No ${description} in the ${name} row`);
+    }
+    return element;
+};
+const getCheckbox = (name: string) => queryInRow(name, '.mantine-CheckboxIndicator-indicator', 'checkbox');
+const getChevron = (name: string) => queryInRow(name, '.tabler-icon-chevron-right', 'chevron');
+const getItemsWithCheckedState = () =>
+    screen.getAllByRole('treeitem').filter((treeItem) => treeItem.hasAttribute('aria-checked'));
 const getStatus = (name: 'selected' | 'checked' | 'src checked') => screen.getByRole('status', {name});
 
 describe('Tree', () => {
@@ -53,7 +86,7 @@ describe('Tree', () => {
         render(<Fixture expandOnClick={false} />);
         expect(getNode('src')).toHaveAttribute('aria-expanded', 'true');
 
-        await user.click(getRow('src').querySelector('.tabler-icon-chevron-right')!);
+        await user.click(getChevron('src'));
 
         expect(getNode('src')).toHaveAttribute('aria-expanded', 'false');
         expect(screen.queryByText('index.ts')).not.toBeInTheDocument();
@@ -63,8 +96,7 @@ describe('Tree', () => {
     it('does not show checkboxes by default', () => {
         render(<Fixture />);
 
-        expect(getCheckbox('package.json')).toBeNull();
-        expect(getNode('package.json')).not.toHaveAttribute('aria-checked');
+        expect(getItemsWithCheckedState()).toEqual([]);
     });
 
     it('checks the enabled children of a node when clicking its checkbox, without selecting it', async () => {
@@ -210,7 +242,7 @@ describe('Tree', () => {
         expect(getNode('package.json')).toHaveFocus();
 
         act(() => getNode('index.ts').focus());
-        await user.click(getRow('src').querySelector('.tabler-icon-chevron-right')!);
+        await user.click(getChevron('src'));
         expect(getNode('src')).toHaveFocus();
     });
 
@@ -235,6 +267,56 @@ describe('Tree', () => {
         expect(getStatus('checked')).toHaveTextContent(/^package\.json$/);
     });
 
+    it('checks and unchecks all the children of a node when no node is disabled', async () => {
+        const user = userEvent.setup();
+        render(<Fixture nodes={dataWithoutDisabledNodes} withCheckbox />);
+
+        await user.click(getCheckbox('src'));
+        expect(getStatus('checked')).toHaveTextContent(/^src\/index\.ts,src\/Tree\.tsx$/);
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'true');
+
+        await user.click(getCheckbox('src'));
+        expect(getStatus('checked')).toHaveTextContent(/^$/);
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'false');
+    });
+
+    it('checks only the clicked node with checkStrictly, and never a disabled one', async () => {
+        const user = userEvent.setup();
+        render(<Fixture withCheckbox treeOptions={{checkStrictly: true}} />);
+
+        await user.click(getCheckbox('src'));
+        await user.click(getCheckbox('legacy.ts'));
+
+        expect(getStatus('checked')).toHaveTextContent(/^src$/);
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'true');
+        expect(getNode('index.ts')).toHaveAttribute('aria-checked', 'false');
+    });
+
+    it('does not report a change when checking a node whose children are all disabled', async () => {
+        const user = userEvent.setup();
+        const onCheckedStateChange = vi.fn();
+        render(<Fixture withCheckbox treeOptions={{onCheckedStateChange}} />);
+        onCheckedStateChange.mockClear();
+
+        await user.click(getCheckbox('archive'));
+
+        expect(onCheckedStateChange).not.toHaveBeenCalled();
+    });
+
+    it('applies the disabled rules without a tree prop', async () => {
+        const user = userEvent.setup();
+        render(<Tree data={data} withCheckbox selectOnClick />);
+
+        await user.click(getCheckbox('src'));
+        await user.click(screen.getByText('README.md'));
+        await user.click(getCheckbox('README.md'));
+
+        // Mixed: the disabled legacy.ts stays unchecked while its siblings are checked.
+        expect(getNode('src')).toHaveAttribute('aria-checked', 'mixed');
+        expect(getNode('README.md')).toHaveAttribute('aria-selected', 'false');
+        expect(getNode('README.md')).toHaveAttribute('aria-checked', 'false');
+    });
+
     it('uses the renderNode passed by the consumer instead of the default row', () => {
         render(
             <Fixture
@@ -245,6 +327,6 @@ describe('Tree', () => {
 
         expect(screen.getByText('Custom package.json')).toBeVisible();
         expect(screen.queryByText('package.json')).not.toBeInTheDocument();
-        expect(document.querySelector('.mantine-CheckboxIndicator-indicator')).toBeNull();
+        expect(getItemsWithCheckedState()).toEqual([]);
     });
 });
