@@ -1,9 +1,8 @@
 import {createSafeContext, MantineSize, MenuProps, Tooltip} from '@mantine/core';
 import {useClipboard} from '@mantine/hooks';
 import {MouseEventHandler, ReactNode, SyntheticEvent, useState} from 'react';
-import {ActionIconProps} from '../ActionIcon/ActionIcon.js';
 import {Menu, MenuItemProps} from '../Menu/Menu.js';
-import {CopyToClipboardActionIcon} from './CopyToClipboardActionIcon.js';
+import {CopyToClipboardActionIcon, CopyToClipboardActionIconProps} from './CopyToClipboardActionIcon.js';
 
 interface CopyToClipboardMenuContextValue {
     onItemCopy: (value: string, tooltipLabelCopied: string) => void;
@@ -34,9 +33,9 @@ export interface CopyToClipboardMenuProps extends Omit<MenuProps, 'children'> {
      */
     tooltipLabelCopy?: string;
     /**
-     * Additional props passed to the trigger `ActionIcon`.
+     * Additional props passed to the trigger `ActionIcon`, including button attributes and event handlers.
      */
-    targetProps?: Omit<ActionIconProps, 'children' | 'size' | 'disabled'>;
+    targetProps?: Omit<CopyToClipboardActionIconProps, 'copied' | 'size' | 'disabled'>;
 }
 
 export const CopyToClipboardMenu = ({
@@ -76,7 +75,10 @@ export const CopyToClipboardMenu = ({
                                 stopPropagation(event);
                                 return targetProps?.onClick?.(event);
                             }}
-                            onDoubleClick={stopPropagation}
+                            onDoubleClick={(event) => {
+                                stopPropagation(event);
+                                targetProps?.onDoubleClick?.(event);
+                            }}
                         />
                     </Menu.Target>
                 </Tooltip>

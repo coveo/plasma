@@ -71,7 +71,7 @@ Once copied, the button shows a copy-check icon in the `success` color, without 
 **`children`** `ReactNode` · required · default: `undefined` — The menu items, one `CopyToClipboard.MenuItem` per value to copy.
 **`size`** `MantineSize | (string & {}) | number` · optional · default: `'md'` — The size of the trigger.
 **`tooltipLabelCopy`** `string` · optional · default: `'Copy to clipboard'` — The text displayed when hovering over the trigger. Also used as its accessible name.
-**`targetProps`** `ActionIconProps` · optional · default: `undefined` — Additional props passed to the trigger `ActionIcon`.
+**`targetProps`** `ActionIconProps & ElementProps<'button'>` · optional · default: `undefined` — Additional props passed to the trigger `ActionIcon`, including button attributes and event handlers. Its `onClick` and `onDoubleClick` are still called.
 
 ### `CopyToClipboard.MenuItem` props
 

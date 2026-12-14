@@ -130,17 +130,23 @@ describe('CopyToClipboard.Menu', () => {
         expect(onParentClick).not.toHaveBeenCalled();
     });
 
-    it('keeps a double click on the trigger from reaching a parent', async () => {
+    it('keeps a double click on the trigger from reaching a parent and still calls its own handler', async () => {
         const onParentDoubleClick = vi.fn();
+        const onTargetDoubleClick = vi.fn();
         const user = userEvent.setup();
         render(
             <div onDoubleClick={onParentDoubleClick}>
-                <SourceMenu />
+                <CopyToClipboard.Menu targetProps={{color: 'gray', onDoubleClick: onTargetDoubleClick}}>
+                    <CopyToClipboard.MenuItem value="source-id-123">
+                        Copy source ID to clipboard
+                    </CopyToClipboard.MenuItem>
+                </CopyToClipboard.Menu>
             </div>,
         );
 
         await user.dblClick(screen.getByRole('button', {name: 'Copy to clipboard'}));
 
+        expect(onTargetDoubleClick).toHaveBeenCalledTimes(1);
         expect(onParentDoubleClick).not.toHaveBeenCalled();
     });
 
