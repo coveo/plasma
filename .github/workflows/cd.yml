@@ -48,7 +48,7 @@ jobs:
               uses: ./.github/actions/test
             - name: Publish stable releases
               if: github.ref_name == 'master'
-              uses: step-security/changeset-action@6ddf46283ed49170eb6ca2179818f7d2a0ae687c # v1.9.0
+              uses: step-security/changeset-action@facd91fb9caf5c417d1a2b13e5e1d740899722da # v2.1.2
               with:
                   publish: pnpm release:publish
                   createGithubReleases: true
@@ -81,7 +81,7 @@ jobs:
                   git push deploy HEAD:next
             - name: Publish prereleases
               if: github.ref_name == 'next'
-              uses: step-security/changeset-action@6ddf46283ed49170eb6ca2179818f7d2a0ae687c # v1.9.0
+              uses: step-security/changeset-action@facd91fb9caf5c417d1a2b13e5e1d740899722da # v2.1.2
               with:
                   publish: pnpm release:pre:publish:next
                   createGithubReleases: false
