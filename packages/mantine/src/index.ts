@@ -361,6 +361,9 @@ export * from './components/Radio/Radio.js';
 // RadioCard - override Mantine RadioCard
 export {RadioCard, type RadioCardProps} from './components/RadioCard/RadioCard.js';
 
+// Range Slider
+export * from './components/RangeSlider/RangeSlider.js';
+
 // Rating
 export * from './components/Rating/Rating.js';
 
