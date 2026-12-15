@@ -2,13 +2,7 @@
 
 Design tokens of the Plasma Design System.
 
-#### What is a design token?
-
-Simply put, a design token is a stored design decision. It can be understood as a variable that holds the result of a choice (in this case made in Figma). Decisions can be made about multiple different subjects, for example colors, typography, spacing, etc. Therefore, it is important to consider that design tokens come in as many types as there are design subjects.
-
-#### Objective of this package
-
-Distribute design tokens to all Coveo products that rely on the Plasma Design System through code.
+A design token is a stored design decision: a named value for a color, a spacing, a font size and so on. This package is the single source of those values. The `Plasmantine` theme of [`@coveord/plasma-mantine`](https://github.com/coveo/plasma/tree/master/packages/mantine) is built from it.
 
 ## Installation
 
@@ -16,57 +10,40 @@ Distribute design tokens to all Coveo products that rely on the Plasma Design Sy
 npm install @coveord/plasma-tokens
 ```
 
-For TypeScript users: the package provides its own type declarations.
+The package provides its own type declarations and has no runtime dependency on Mantine.
 
 ## Usage
 
-Tokens are provided through multiple outputs. Choose the format that best suits your needs.
+In an application that uses `@coveord/plasma-mantine`, you rarely need this package: reference the tokens through component props (`c="gray.6"`, `p="md"`, `radius="sm"`) or through the CSS variables set by `Plasmantine` (`var(--mantine-color-gray-6)`, `var(--mantine-spacing-md)`).
 
-### TypeScript
+Import the tokens directly when you need a raw value in code, for instance to color a chart.
 
 ```ts
-import * as PlasmaTokens from '@coveord/plasma-tokens';
+import {colors, spacing} from '@coveord/plasma-tokens';
 
-PlasmaTokens.color.primary.actionBlue[6]; // '#1372ec'
+colors.blue[5]; // '#1169da'
+spacing.md; // '24px'
 ```
 
-### Sass
+## Available tokens
 
-```scss
-@import '~@coveord/plasma-tokens/scss';
-// or individual libraries
-@import '~@coveord/plasma-tokens/scss/Colors';
+| Export                                                  | Description                                                                                            |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `colors`                                                | The palettes, each an array of ten shades from `0` (lightest) to `9` (darkest)                         |
+| `black`                                                 | The color of the text on a light background                                                            |
+| `spacing`                                               | The scale behind margins, paddings and gaps                                                            |
+| `radius`, `defaultRadius`                               | The border radius scale and the radius components use by default                                       |
+| `shadows`                                               | The elevation scale                                                                                    |
+| `fontFamily`, `fontSizes`, `lineHeights`, `fontWeights` | The typography scales                                                                                  |
+| `headings`                                              | The font size, line height and font weight of each heading level                                       |
+| `transition`                                            | The duration and timing function of state transitions                                                  |
+| `semanticColors`                                        | The colors that have a meaning, keyed by their `--coveo-*` CSS variable, with a light and a dark value |
+| `navigationColors`                                      | The colors of the main navigation, keyed by their `--coveo-*` CSS variable                             |
 
-.something {
-    background-color: $plasma-color-primary-action-blue-6;
-}
-```
+The values of `semanticColors` and `navigationColors` are references to other tokens, such as `gray.3` for the fourth shade of the gray palette. `Plasmantine` resolves them against the theme.
 
-### CSS
-
-First include the css file you want tokens from in your page.
-
-```html
-<link href="/node_modules/@coveord/plasma-tokens/css/Colors.css" rel="stylesheet" />
-```
-
-Tokens in CSS are exposed as [CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
-
-```css
-.something {
-    background-color: var(--plasma-color-primary-action-blue-6);
-}
-```
-
-### Icons
+## Icons
 
 All icons are located under the `icons` folder in `.svg` format.
 
 If you want to use icons in a React application, refer to [`@coveord/plasma-react-icons`](https://github.com/coveo/plasma/tree/master/packages/react-icons).
-
-## Available token libraries
-
-| Library Name | Available Formats     | Description                                                                       |
-| ------------ | --------------------- | --------------------------------------------------------------------------------- |
-| `Icons`      | svg, typescript       | xml markup of the svg elements of all the icons and their variants.               |
-| `Colors`     | typescript, scss, css | Values of the different palettes used throughout plasma, also contains gradients. |
