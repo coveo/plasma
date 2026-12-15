@@ -1,4 +1,5 @@
 import {Box, Code, createColumnHelper, Table, useTable} from '@coveord/plasma-mantine';
+import {spacing} from '@coveord/plasma-tokens';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {CSSVariableValue} from '../CSSVariableValue.js';
 import {FoundationWrapper} from '../FoundationWrapper.js';
@@ -22,14 +23,7 @@ type SpacingRowData = {
     size: string;
 };
 
-const spacings: SpacingRowData[] = [
-    {size: 'xxs'},
-    {size: 'xs'},
-    {size: 'sm'},
-    {size: 'md'},
-    {size: 'lg'},
-    {size: 'xl'},
-];
+const spacings: SpacingRowData[] = Object.keys(spacing).map((size) => ({size}));
 
 const getVariableName = (size: string): string => `--mantine-spacing-${size}`;
 
@@ -79,7 +73,7 @@ export const Spacings: Story = {
         return (
             <FoundationWrapper
                 title="Spacings"
-                description="The Plasma theme defines the following spacing values. Each spacing maps to a CSS variable --mantine-spacing-{size}."
+                description="The Plasma theme defines the following spacing values. Each spacing maps to a CSS variable --mantine-spacing-{size}. The values come from the spacing export of @coveord/plasma-tokens."
             >
                 <Table<SpacingRowData> store={table} columns={columns} data={spacings} getRowId={({size}) => size} />
             </FoundationWrapper>

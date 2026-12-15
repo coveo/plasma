@@ -523,6 +523,9 @@ importers:
       '@coveord/plasma-react-icons':
         specifier: workspace:*
         version: link:../react-icons
+      '@coveord/plasma-tokens':
+        specifier: workspace:*
+        version: link:../tokens
       '@faker-js/faker':
         specifier: 10.6.0
         version: 10.6.0
