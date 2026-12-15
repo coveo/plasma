@@ -40,7 +40,7 @@ spacing.md; // '24px'
 | `semanticColors`                                        | The colors that have a meaning, keyed by their `--coveo-*` CSS variable, with a light and a dark value |
 | `navigationColors`                                      | The colors of the main navigation, keyed by their `--coveo-*` CSS variable                             |
 
-The values of `semanticColors` and `navigationColors` are references to other tokens, such as `gray.3` for the fourth shade of the gray palette. `Plasmantine` resolves them against the theme.
+The values of `semanticColors` and `navigationColors` are references to other tokens, such as `gray.3` for the fourth shade of the gray palette. They describe the variables `Plasmantine` sets; in an application, read the CSS variable itself.
 
 ## Icons
 

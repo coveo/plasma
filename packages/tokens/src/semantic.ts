@@ -13,7 +13,10 @@ export interface SemanticColor {
     dark: ColorReference;
 }
 
-/** The colors that have a meaning, keyed by their CSS variable, with their value in each color scheme. */
+/**
+ * The colors that have a meaning, keyed by their CSS variable, with their value in each color scheme.
+ * `plasmaCSSVariablesResolver` in `@coveord/plasma-mantine` sets the same variables: keep both in sync.
+ */
 export const semanticColors = {
     '--coveo-app-background': {light: 'gray.0', dark: 'dark.8'},
     '--coveo-color-input-border': {light: 'gray.3', dark: 'dark.4'},

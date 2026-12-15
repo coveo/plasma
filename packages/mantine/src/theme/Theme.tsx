@@ -16,6 +16,7 @@ import {
     fontSizes,
     fontWeights,
     type FontWeight,
+    type HeadingStyle,
     headings,
     lineHeights,
     radius,
@@ -143,6 +144,10 @@ import {PlasmaColors} from './PlasmaColors.js';
 import {plasmaVariantColorResolver} from './plasmaVariantColorResolver.js';
 
 const toFontWeightVariable = (weight: FontWeight) => `var(--coveo-fw-${weight})`;
+const toHeadingStyle = ({fontWeight, ...style}: HeadingStyle) => ({
+    ...style,
+    fontWeight: toFontWeightVariable(fontWeight),
+});
 
 export const plasmaTheme: MantineThemeOverride = createTheme({
     variantColorResolver: plasmaVariantColorResolver,
@@ -157,12 +162,14 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
     headings: {
         fontFamily,
         fontWeight: toFontWeightVariable('bold'),
-        sizes: Object.fromEntries(
-            Object.entries(headings).map(([order, {fontWeight, ...style}]) => [
-                order,
-                {...style, fontWeight: toFontWeightVariable(fontWeight)},
-            ]),
-        ),
+        sizes: {
+            h1: toHeadingStyle(headings.h1),
+            h2: toHeadingStyle(headings.h2),
+            h3: toHeadingStyle(headings.h3),
+            h4: toHeadingStyle(headings.h4),
+            h5: toHeadingStyle(headings.h5),
+            h6: toHeadingStyle(headings.h6),
+        },
     },
     fontWeights: {
         medium: fontWeights.bold,

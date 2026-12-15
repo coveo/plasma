@@ -1,4 +1,4 @@
-import {type ColorReference, fontWeights, navigationColors, semanticColors, transition} from '@coveord/plasma-tokens';
+import {fontWeights, transition} from '@coveord/plasma-tokens';
 import {
     alpha,
     ConvertCSSVariablesInput,
@@ -21,10 +21,16 @@ export const plasmaCSSVariablesResolver: CSSVariablesResolver = (theme) => {
             '--coveo-fw-bold': fontWeights.bold,
             '--coveo-transition-duration': transition.duration,
             '--coveo-transition-function': transition.timingFunction,
-            ...mapValues(navigationColors, (value) => resolveColor(theme, value)),
         },
         dark: {
-            ...mapValues(semanticColors, ({dark}) => resolveColor(theme, dark)),
+            // custom colors
+            '--coveo-color-title': 'var(--mantine-color-text)',
+            '--coveo-app-background': theme.colors.dark[8],
+            '--coveo-color-input-border': theme.colors.dark[4],
+            '--coveo-color-text-readonly': theme.colors.dark[0],
+            '--coveo-color-bg-readonly': theme.colors.dark[6],
+            '--coveo-color-text-primary': 'var(--mantine-primary-color-4)',
+            '--coveo-color-bg-dark-surface': 'var(--mantine-primary-color-3)',
 
             // mantine overrides
             '--mantine-primary-color-light': 'var(--mantine-primary-color-7)',
@@ -43,7 +49,14 @@ export const plasmaCSSVariablesResolver: CSSVariablesResolver = (theme) => {
             '--mantine-color-disabled-color': theme.colors.dark[3],
         },
         light: {
-            ...mapValues(semanticColors, ({light}) => resolveColor(theme, light)),
+            // custom colors
+            '--coveo-app-background': theme.colors.gray[0],
+            '--coveo-color-input-border': theme.colors.gray[3],
+            '--coveo-color-title': 'var(--mantine-color-text)', // @deprecated
+            '--coveo-color-text-readonly': 'var(--mantine-color-text)',
+            '--coveo-color-bg-readonly': theme.colors.gray[1],
+            '--coveo-color-text-primary': 'var(--mantine-primary-color-filled)',
+            '--coveo-color-bg-dark-surface': theme.colors.violet[9],
 
             // mantine overrides
             '--mantine-color-body': 'var(--mantine-color-white)',
@@ -85,27 +98,6 @@ export const plasmaCSSVariablesResolver: CSSVariablesResolver = (theme) => {
     };
 
     return result;
-};
-
-const mapValues = <T>(record: Record<string, T>, map: (value: T) => string): Record<string, string> =>
-    Object.fromEntries(Object.entries(record).map(([key, value]) => [key, map(value)]));
-
-/**
- * Resolves a color token against the theme, so a palette overridden by the application is taken into account.
- * A value that is not a reference to the theme is returned as is.
- */
-const resolveColor = (theme: MantineTheme, reference: ColorReference | (string & {})): string => {
-    if (reference === 'text') {
-        return 'var(--mantine-color-text)';
-    }
-    if (reference === 'primary') {
-        return 'var(--mantine-primary-color-filled)';
-    }
-    const [palette, shade] = reference.split('.');
-    if (palette === 'primary') {
-        return `var(--mantine-primary-color-${shade})`;
-    }
-    return theme.colors[palette]?.[Number(shade)] ?? reference;
 };
 
 interface GetColorVariablesInput {
