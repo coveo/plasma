@@ -4,28 +4,29 @@ import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
 import {Bar, line, Wireframe, WireframeCaption} from '../Wireframe';
 
 export const limitStates = [
-    {value: 45, label: '4,500 / 10,000', color: 'success'},
-    {value: 85, label: '8,500 / 10,000', color: 'warning', status: 'Approaching the limit'},
-    {value: 100, label: '10,400 / 10,000', color: 'critical', status: 'Limit exceeded'},
+    {value: 45, label: '45 / 100', color: 'success'},
+    {value: 85, label: '85 / 100', color: 'warning', status: 'Approaching the limit'},
+    {value: 100, label: '30 / 30', color: 'warning', status: 'Limit reached'},
+    {value: 100, percent: 104, label: '104 / 100', color: 'critical', status: 'Limit exceeded'},
 ];
 
-export const LimitCard = ({value, label, color, status, ring}) => (
+export const LimitCard = ({value, percent = value, label, color, status, ring}) => (
     <Stack gap={6} p="xs" style={{flex: 1, border: `1px solid ${line}`, borderRadius: 6}}>
         <Bar w="60%" h={6} />
         {ring ? (
-            <Group gap="xs" wrap="nowrap">
+            <Stack gap={4} align="flex-start">
                 <RingProgress
                     size={44}
                     thickness={4}
                     sections={[{value, color: color}]}
                     label={
                         <Text size="9px" ta="center" fw={500}>
-                            {value}%
+                            {percent}%
                         </Text>
                     }
                 />
                 <Text size="xs">{label}</Text>
-            </Group>
+            </Stack>
         ) : (
             <>
                 <Text size="xs">{label}</Text>
@@ -39,7 +40,7 @@ export const LimitCard = ({value, label, color, status, ring}) => (
 );
 
 export const ShowUsageAgainstALimitDemo = () => (
-    <Wireframe label="A page with a critical alert at the top, then three usage cards: one under the limit in the success color, one approaching it in the warning color with a status text, and one over the limit in the critical color with a status text. Each card shows its value.">
+    <Wireframe label="A page with a critical alert at the top, then four usage cards, as bars and as rings: one under the limit in the success color, one approaching it and one at a full hard limit in the warning color, and one over a soft limit in the critical color. Each card shows its value, and the last three a status text.">
         <Stack gap="sm" px="6%">
             <Header>
                 <Group gap={6} component="span">
@@ -73,8 +74,8 @@ export const ShowUsageAgainstALimitDemo = () => (
 <Unstyled>
     <ShowUsageAgainstALimitDemo />
     <WireframeCaption>
-        The same three states as bars and as rings: normal, approaching and exceeded, with the critical alert the page
-        shows once the limit is exceeded.
+        The four states as bars and as rings: normal, approaching, reached and exceeded, with the critical alert the
+        page shows once the limit is exceeded.
     </WireframeCaption>
 </Unstyled>
 

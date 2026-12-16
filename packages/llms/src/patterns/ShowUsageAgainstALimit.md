@@ -1,21 +1,24 @@
 ---
 name: Show usage against a limit
-description: How to show a value measured against a limit, such as a quota or a license, with three states that warn users as they approach and reach it, whatever the indicator.
+description: How to show a value measured against a limit, such as a quota or a license, with states that warn users as they approach, reach or exceed it, whatever the indicator.
 ---
 
 # Show usage against a limit
 
 ## Summary
 
-When a value counts against a limit, such as a quota, a license or a rate limit, show where the user stands and warn them before they reach it. The same three states apply whatever the indicator: a bar, a ring, a chart with a limit line, or text.
+When a value counts against a limit, such as a quota, a license or a rate limit, show where the user stands and warn them before they reach it. The same states apply whatever the indicator: a bar, a ring, a chart with a limit line, or text.
 
-## The three states
+## The states
 
-| State           | When                          | What the user sees                                                                        |
-| --------------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
-| **Normal**      | Below 75% of the limit        | The indicator in the `success` color, with the value                                      |
-| **Approaching** | From 75% up to the limit      | The indicator in the `warning` color, with the value, a text status and a warning alert   |
-| **Exceeded**    | At or above 100% of the limit | The indicator in the `critical` color, with the value, a text status and a critical alert |
+| State           | When                                      | Severity | Color      | What the user sees                                                |
+| --------------- | ----------------------------------------- | -------- | ---------- | ----------------------------------------------------------------- |
+| **Normal**      | Below 75% of the limit                    | Success  | `success`  | The indicator, with the value                                     |
+| **Approaching** | From 75% up to the limit                  | Warning  | `warning`  | The indicator, with the value, a text status and a warning alert  |
+| **Reached**     | At 100% of the limit                      | Warning  | `warning`  | The indicator, with the value, a text status and a warning alert  |
+| **Exceeded**    | Above 100% of a limit that allows overage | Critical | `critical` | The indicator, with the value, a text status and a critical alert |
+
+A hard limit stops at Reached: the user can't add more, which is expected, not an error. Only a soft limit, one that lets usage go past it, can reach Exceeded.
 
 ## When to use
 
@@ -29,17 +32,19 @@ When a value counts against a limit, such as a quota, a license or a rate limit,
 
 ## Rules
 
-- **Switch to Approaching at 75% of the limit.** Always keep the three states and their colors, whatever the indicator.
-- **Use the status colors for the states.** Normal uses the `success` color, Approaching the `warning` color and Exceeded the `critical` color. Never use another color for a usage indicator, such as the primary color, so every limit reads the same way.
+- **Switch to Approaching at 75% of the limit.** Always keep the states and their order, whatever the indicator.
+- **Give each state the color of its severity.** The table above is the only mapping between states and colors. Rules, examples and code refer to the state, never to a color by name, so every limit reads the same way. Never use another color for a usage indicator, such as the primary color.
+- **Tell a hard limit from a soft one.** At 100% of a hard limit, such as **30 / 30 sources**, the state is Reached: using everything the user is allowed is fine. Only usage past a soft limit, such as **123,837 / 100,000 queries**, is Exceeded and uses the critical severity.
 - **Always show the value.** Show it in the indicator when it fits, such as a percentage inside a ring, or next to it, such as **8,000 / 10,000**. A tooltip only adds detail. Never let color alone say where the user stands.
-- **Add a text status from Approaching on.** A short text, such as **Approaching the limit** or **Limit exceeded**, tells users who can't tell the colors apart what changed.
-- **Raise an alert on the page from Approaching on.** An indicator is easy to miss once the user scrolls past it. Show an `Alert.Warning` when the limit is approaching and an `Alert.Critical` when it's exceeded, at the top of the page that details the limit.
-- **Say what happens and how to fix it.** The alert names the consequence, such as **New items aren't indexed**, and gives one way forward, such as **Manage usage** or **Contact Coveo**.
-- **Treat reaching the limit as exceeding it.** At exactly 100%, the user can't add more, so the state is Exceeded.
+- **Add a text status from Approaching on.** A short text, **Approaching the limit**, **Limit reached** or **Limit exceeded**, tells users what changed. Approaching and Reached share a severity, so the text is what tells them apart.
+- **Raise an alert on the page from Approaching on.** An indicator is easy to miss once the user scrolls past it. Show an `Alert.Warning` for Approaching and Reached, and an `Alert.Critical` for Exceeded, at the top of the page that details the limit.
+- **Say what happens and how to fix it.** The alert names the consequence, such as **You can't add more sources** or **Usage over the limit is billed**, and gives one way forward, such as **Manage usage** or **Contact Coveo**.
+- **Disable the action that a reached hard limit blocks.** When the user can't add more, disable **Add source** and explain why in its tooltip, following the [Hide or disable an action]({{BASE_URL}}/llms/patterns/HideOrDisableAnAction.md) pattern.
 
 ## Common anti-patterns
 
 - A ring or a bar that turns red with no number and no text.
+- A hard limit that is full, such as all allowed sources in use, shown in red as if something went wrong.
 - A limit indicator that stays in its usual color until the limit is already exceeded, with no warning before.
 - A usage indicator in the primary color, or in red as soon as it passes the warning threshold.
 - A provisioning or completion bar that turns yellow or red as it fills up.
@@ -50,40 +55,58 @@ When a value counts against a limit, such as a quota, a license or a rate limit,
 ```tsx
 import {Alert, Group, Progress, Stack, Text} from '@coveord/plasma-mantine';
 
-const getLimitColor = (percentage: number) => {
-    if (percentage >= 100) {
-        return 'critical';
+type LimitState = 'normal' | 'approaching' | 'reached' | 'exceeded';
+
+const getLimitState = (used: number, limit: number): LimitState => {
+    const ratio = used / limit;
+    if (ratio > 1) {
+        return 'exceeded';
     }
-    if (percentage >= 75) {
-        return 'warning';
+    if (ratio === 1) {
+        return 'reached';
     }
-    return 'success';
+    return ratio >= 0.75 ? 'approaching' : 'normal';
 };
 
-export const StorageUsage = ({used, limit}: {used: number; limit: number}) => {
-    const percentage = (used / limit) * 100;
+// The only place where states map to colors.
+const stateColor: Record<LimitState, string> = {
+    normal: 'success',
+    approaching: 'warning',
+    reached: 'warning',
+    exceeded: 'critical',
+};
+
+const stateStatus: Record<LimitState, string | null> = {
+    normal: null,
+    approaching: 'Approaching the limit',
+    reached: 'Limit reached',
+    exceeded: 'Limit exceeded',
+};
+
+export const QueryUsage = ({used, limit}: {used: number; limit: number}) => {
+    const state = getLimitState(used, limit);
     return (
         <Stack gap="xs">
-            {percentage >= 100 && (
-                <Alert.Critical title="Storage limit exceeded">
-                    New items aren't indexed. Delete content or contact Coveo to raise the limit.
+            {state === 'exceeded' && (
+                <Alert.Critical title="Query limit exceeded">
+                    Queries over the limit are billed as overage. Contact Coveo to raise the limit.
                 </Alert.Critical>
             )}
-            {percentage >= 75 && percentage < 100 && (
-                <Alert.Warning title="Approaching the storage limit">
-                    New items stop being indexed at the limit. Delete content or contact Coveo to raise it.
+            {(state === 'approaching' || state === 'reached') && (
+                <Alert.Warning title={state === 'reached' ? 'Query limit reached' : 'Approaching the query limit'}>
+                    Queries over the limit are billed as overage. Contact Coveo to raise the limit.
                 </Alert.Warning>
             )}
             <Group justify="space-between">
-                <Text size="sm">Storage</Text>
+                <Text size="sm">Queries this month</Text>
                 <Text size="sm">
-                    {used.toLocaleString()} / {limit.toLocaleString()} GB
+                    {used.toLocaleString()} / {limit.toLocaleString()}
                 </Text>
             </Group>
-            <Progress value={Math.min(percentage, 100)} color={getLimitColor(percentage)} aria-label="Storage used" />
-            {percentage >= 75 && (
+            <Progress value={Math.min((used / limit) * 100, 100)} color={stateColor[state]} aria-label="Queries used" />
+            {stateStatus[state] && (
                 <Text size="xs" c="dimmed">
-                    {percentage >= 100 ? 'Limit exceeded' : 'Approaching the limit'}
+                    {stateStatus[state]}
                 </Text>
             )}
         </Stack>
@@ -94,6 +117,7 @@ export const StorageUsage = ({used, limit}: {used: number; limit: number}) => {
 ## Related
 
 - Components: `Progress`, `RingProgress`, `SemiCircleProgress`, `Alert`.
+- Patterns: [Hide or disable an action]({{BASE_URL}}/llms/patterns/HideOrDisableAnAction.md).
 
 ---
 
