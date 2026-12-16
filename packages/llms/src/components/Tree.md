@@ -25,7 +25,7 @@ description: Tree view of nested, expandable nodes for browsing, selecting or ch
 - Always show hover, selected and disabled states on rows.
 - Always show a partly checked parent as indeterminate when nodes have checkboxes.
 - Always set lines, checkboxes, icons and search for the whole tree, never node by node.
-- Always match the row height, padding, radius and state colors of `Select.Item` and `Menu.Item`.
+- Always match the row height, padding, radius and state colors of `Select` options and `Menu.Item`.
 - Don't use checkboxes together with click selection in one tree, and use checkboxes for multiple selection instead, because two selection models make a click ambiguous.
 - Add a search input that filters the nodes when they overflow the container.
 - Truncate a label that can exceed the row width with `EllipsisText`.
@@ -39,10 +39,10 @@ description: Tree view of nested, expandable nodes for browsing, selecting or ch
 
 ## Interaction notes
 
-- `Tree` MUST have `elementProps` spread on the root element of `renderNode`, because clicks reach a node only through them.
-- `Tree` MUST have a `data` array with a stable reference, defined outside the component or memoized.
-- `Tree` MUST have `checkOnSpace` and `expandOnSpace={false}` when nodes have checkboxes, because only Space can check a node.
-- `Tree` SHOULD have `expandOnClick={false}` when `selectOnClick` is on, because a row click would both expand and select.
+- You MUST spread `elementProps` on the root element of `renderNode`, because clicks reach a node only through them.
+- You MUST give the `data` array a stable reference: define it outside the component or memoize it.
+- You MUST set `checkOnSpace` and `expandOnSpace={false}` when nodes have checkboxes, because only Space can check a node.
+- You SHOULD set `expandOnClick={false}` when `selectOnClick` is on, because a row click would both expand and select.
 - One `renderNode` draws every node, so checkbox and icon markup goes there, not in a node's `label`.
 - `filterTreeData` filters `data` for a search input.
 
