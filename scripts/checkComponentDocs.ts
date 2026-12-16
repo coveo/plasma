@@ -24,7 +24,7 @@ type Sections = Map<string, SectionLine[]>;
 
 type Guideline = 'Overview' | 'When to use' | 'When not to use' | 'Best practices';
 type SpecBlock = 'ComponentIntro' | 'ComponentGuidelines';
-type HandWrittenHeading = '## Overview' | '## Guidelines';
+type HandWrittenHeading = 'Guidelines' | Guideline | 'Deprecation' | 'Content guidelines';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SPECS_DIR = join(ROOT, 'packages/llms/src/components');
@@ -37,7 +37,13 @@ const NON_COMPONENT_DIRS: readonly string[] = [join(PAGES_DIR, 'foundation')];
 
 const REQUIRED_GUIDELINES: readonly Guideline[] = ['Overview', 'When to use', 'When not to use', 'Best practices'];
 const SPEC_BLOCKS: readonly SpecBlock[] = ['ComponentIntro', 'ComponentGuidelines'];
-const HAND_WRITTEN_HEADINGS: readonly HandWrittenHeading[] = ['## Overview', '## Guidelines'];
+// `##` headings that only the spec may write: the `# Guidelines` wrapper and its standard sections.
+const HAND_WRITTEN_HEADINGS: readonly HandWrittenHeading[] = [
+    'Guidelines',
+    'Deprecation',
+    ...REQUIRED_GUIDELINES,
+    'Content guidelines',
+];
 const RFC_2119 = /\b(MUST|SHOULD|MAY|REQUIRED|RECOMMENDED|OPTIONAL)\b/;
 const FRONTMATTER = /^﻿?---\n[\s\S]*?\n---\n/;
 const FRONTMATTER_DESCRIPTION = /^﻿?---\n[\s\S]*?^description: .+$/m;
@@ -122,9 +128,10 @@ const checkSpec = (file: string): void => {
 
 const checkPage = (file: string, specNames: ReadonlySet<string>): void => {
     const page = readFileSync(file, 'utf8');
+    const headings = splitSections(page, 2);
     for (const heading of HAND_WRITTEN_HEADINGS) {
-        if (new RegExp(`^${heading}\\s*$`, 'm').test(page)) {
-            fail(file, `hand-written \`${heading}\`; edit the spec in packages/llms/src/components/ instead`);
+        if (headings.has(heading)) {
+            fail(file, `hand-written \`## ${heading}\`; edit the spec in packages/llms/src/components/ instead`);
         }
     }
     for (const block of SPEC_BLOCKS) {
