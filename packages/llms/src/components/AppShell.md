@@ -36,6 +36,12 @@ The `AppShell` structures an application around regions such as a header, naviga
 
 _No additional props beyond the Mantine base component._
 
+Plasma sets these defaults: `header={{height: 60}}`, `navbar={{width: 240, breakpoint: 0}}`, `layout="alt"` and `withBorder={false}`.
+
+- With `layout="alt"`, the navbar and aside span the full viewport height and the header sits between them.
+- Passing `header` or `navbar` replaces the whole default object, so repeat the values to keep.
+- The main area is offset by the default header height and navbar width even when those regions are not rendered. Set `collapsed` on a region to remove its offset.
+
 ## Sub-components
 
 Plasma provides pre-configured sub-components as convenience wrappers. You SHOULD use these over setting props manually.
@@ -56,7 +62,7 @@ import {AppShell} from '@coveord/plasma-mantine';
 
 function Example() {
     return (
-        <AppShell header={{height: 60}} navbar={{width: 250, breakpoint: 'sm'}}>
+        <AppShell>
             <AppShell.Header>Header</AppShell.Header>
             <AppShell.Navbar>Navigation</AppShell.Navbar>
             <AppShell.Main>Main content scrolls independently within this area.</AppShell.Main>
