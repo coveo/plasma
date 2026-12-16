@@ -12,6 +12,11 @@ const NON_CHANGESET_FILES = new Set(['README.md', 'config.json', 'pre.json', 'ch
 const VALID_BUMPS = new Set(['major', 'minor', 'patch']);
 const MAX_TITLE_LENGTH = 100;
 
+// The MCP server bundles the LLM docs when it builds, so it only serves a docs
+// change once it is released too. Changesets does not bump it on its own.
+const LLMS_PACKAGE = '@coveord/plasma-llms';
+const MCP_SERVER_PACKAGE = '@coveord/plasma-mcp-server';
+
 /**
  * Discover the workspace package names so frontmatter can be validated against
  * packages that actually exist.
@@ -100,6 +105,13 @@ const validateChangeset = (name, content, knownPackages) => {
         if (!VALID_BUMPS.has(release.bump)) {
             errors.push(`Invalid bump "${release.bump}" for "${release.name}" (expected major, minor, or patch).`);
         }
+    }
+
+    const bumped = new Set(releases.filter((release) => !release.invalid).map((release) => release.name));
+    if (bumped.has(LLMS_PACKAGE) && !bumped.has(MCP_SERVER_PACKAGE)) {
+        errors.push(
+            `"${LLMS_PACKAGE}" is bumped without "${MCP_SERVER_PACKAGE}", which bundles the LLM docs at build time. Add "'${MCP_SERVER_PACKAGE}': patch" to the frontmatter.`,
+        );
     }
 
     // The title is the first non-empty, non-comment line after the frontmatter.

@@ -1,5 +1,6 @@
 ---
 '@coveord/plasma-llms': minor
+'@coveord/plasma-mcp-server': patch
 ---
 
 Document `CopyToClipboard.Menu` in the `CopyToClipboard` spec
