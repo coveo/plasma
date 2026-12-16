@@ -12,6 +12,7 @@
     "dependencies": {
         "@coveord/plasma-mantine": "workspace:*",
         "@coveord/plasma-react-icons": "workspace:*",
+        "@coveord/plasma-tokens": "workspace:*",
         "@faker-js/faker": "10.6.0",
         "@mantine/carousel": "9.7.4",
         "@mantine/core": "9.7.4",

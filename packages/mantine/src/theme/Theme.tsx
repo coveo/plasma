@@ -9,7 +9,20 @@ import {
     IconInfoCircleFilled,
     IconSlash,
 } from '@coveord/plasma-react-icons';
-import {color} from '@coveord/plasma-tokens';
+import {
+    black,
+    defaultRadius,
+    fontFamily,
+    fontSizes,
+    fontWeights,
+    type FontWeight,
+    type HeadingStyle,
+    headings,
+    lineHeights,
+    radius,
+    shadows,
+    spacing,
+} from '@coveord/plasma-tokens';
 import {
     ActionBar,
     ActionBarCloseButton,
@@ -130,68 +143,39 @@ import YearPickerClasses from '../styles/YearPicker.module.css';
 import {PlasmaColors} from './PlasmaColors.js';
 import {plasmaVariantColorResolver} from './plasmaVariantColorResolver.js';
 
+const toFontWeightVariable = (weight: FontWeight) => `var(--coveo-fw-${weight})`;
+const toHeadingStyle = ({fontWeight, ...style}: HeadingStyle) => ({
+    ...style,
+    fontWeight: toFontWeightVariable(fontWeight),
+});
+
 export const plasmaTheme: MantineThemeOverride = createTheme({
     variantColorResolver: plasmaVariantColorResolver,
     // These are overrides over https://github.com/mantinedev/mantine/blob/master/packages/%40mantine/core/src/core/MantineProvider/default-theme.ts
-    fontFamily: 'canada-type-gibson, sans-serif',
-    black: color.primary.gray[9],
-    defaultRadius: 'md',
-    lineHeights: {
-        xxs: '1.2',
-        xs: '1.16',
-        sm: '1.14',
-        md: '1.14',
-        lg: '1.11',
-        xl: '1.2',
-    },
-    spacing: {
-        xxs: '4px',
-        xs: '8px',
-        sm: '16px',
-        md: '24px',
-        lg: '32px',
-        xl: '40px',
-    },
-    radius: {
-        none: '0px',
-        xs: '2px',
-        sm: '4px',
-        md: '8px',
-        lg: '16px',
-        xl: '24px',
-        xxl: '32px',
-    },
+    fontFamily,
+    black,
+    defaultRadius,
+    lineHeights,
+    spacing,
+    radius,
     primaryColor: 'blue',
     headings: {
-        fontFamily: 'canada-type-gibson, sans-serif',
-        fontWeight: 'var(--coveo-fw-bold)',
+        fontFamily,
+        fontWeight: toFontWeightVariable('bold'),
         sizes: {
-            h1: {fontSize: '40px', lineHeight: '1.2', fontWeight: 'var(--coveo-fw-bold)'},
-            h2: {fontSize: '32px', lineHeight: '1.35', fontWeight: 'var(--coveo-fw-normal)'},
-            h3: {fontSize: '24px', lineHeight: '1.33', fontWeight: 'var(--coveo-fw-bold)'},
-            h4: {fontSize: '18px', lineHeight: '1.2', fontWeight: 'var(--coveo-fw-bold)'},
-            h5: {fontSize: '16px', lineHeight: '1.25', fontWeight: 'var(--coveo-fw-bold)'},
-            h6: {fontSize: '12px', lineHeight: '1.33', fontWeight: 'var(--coveo-fw-bold)'},
+            h1: toHeadingStyle(headings.h1),
+            h2: toHeadingStyle(headings.h2),
+            h3: toHeadingStyle(headings.h3),
+            h4: toHeadingStyle(headings.h4),
+            h5: toHeadingStyle(headings.h5),
+            h6: toHeadingStyle(headings.h6),
         },
     },
     fontWeights: {
-        medium: '500',
+        medium: fontWeights.bold,
     },
-    fontSizes: {
-        xxs: '10px',
-        xs: '12px',
-        sm: '14px',
-        md: '16px',
-        lg: '18px',
-        xl: '20px',
-    },
-    shadows: {
-        xs: '0px 1px 2px 0px rgba(0, 0, 0, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.05), 0px -0.5px 1px 0px rgba(0, 0, 0, 0.02)',
-        sm: '0px 7px 7px -5px rgba(0, 0, 0, 0.04), 0px 10px 15px -5px rgba(0, 0, 0, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.05)',
-        md: '0px 10px 10px -5px rgba(0, 0, 0, 0.04), 0px 20px 25px -5px rgba(0, 0, 0, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.05)',
-        lg: '0px 12px 12px -7px rgba(0, 0, 0, 0.04), 0px 28px 23px -7px rgba(0, 0, 0, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.05)',
-        xl: '0px 17px 17px -7px rgba(0, 0, 0, 0.04), 0px 36px 28px -7px rgba(0, 0, 0, 0.10), 0px 1px 3px 0px rgba(0, 0, 0, 0.05)',
-    },
+    fontSizes,
+    shadows,
     primaryShade: 5,
     colors: PlasmaColors,
     respectReducedMotion: true,

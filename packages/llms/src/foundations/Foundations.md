@@ -9,6 +9,8 @@ Plasma's foundations are the design tokens that every component builds on: color
 
 Import all components from `@coveord/plasma-mantine`. Do not import from `@mantine/*` directly.
 
+The values of the tokens are defined in `@coveord/plasma-tokens`, which the `Plasmantine` theme is built from. You SHOULD NOT need that package in an application: props and CSS variables cover styling. Import it only when you need a raw value in code, where a CSS variable cannot be used (see [Raw token values](#raw-token-values)).
+
 ## Colors
 
 The theme exposes these palettes, each with 10 shades indexed `0` (lightest) to `9` (darkest). The default primary shade is `5` (configurable via the theme's `primaryShade`).
@@ -16,6 +18,7 @@ The theme exposes these palettes, each with 10 shades indexed `0` (lightest) to 
 | Palette                                                                                                         | CSS variable pattern               |
 | --------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | `red`, `orange`, `yellow`, `green`, `teal`, `cyan`, `blue`, `indigo`, `navy`, `violet`, `grape`, `gray`, `dark` | `--mantine-color-{palette}-{0..9}` |
+| Status palettes: `info`, `success`, `warning`, `critical`, `new`                                                | `--mantine-color-{palette}-{0..9}` |
 
 - `blue` is the default primary palette; the primary color resolves to `--mantine-color-blue-5`. The primary shade is configurable through the theme, so the primary color is not always blue. Reference it via `var(--mantine-primary-color-{0..9})` (or the `primary` color name) rather than assuming `blue`.
 - Reference a color through props (`c="blue.6"`, `color="red"`) or CSS (`var(--mantine-color-teal-8)`).
@@ -99,6 +102,29 @@ Plasma also ships a set of in-house icons, but they are **deprecated** in favor 
 import {IconAlertCircle} from '@coveord/plasma-react-icons';
 
 <IconAlertCircle size={24} />;
+```
+
+## Raw token values
+
+`@coveord/plasma-tokens` exports the value of every token, with no dependency on Mantine or React.
+
+| Export                                                  | Content                                                          |
+| ------------------------------------------------------- | ---------------------------------------------------------------- |
+| `colors`, `black`                                       | The palettes, each an array of ten shades, and the text color    |
+| `spacing`                                               | The spacing scale                                                |
+| `radius`, `defaultRadius`                               | The radius scale and the default radius                          |
+| `shadows`                                               | The shadow scale                                                 |
+| `fontFamily`, `fontSizes`, `lineHeights`, `fontWeights` | The typography scales                                            |
+| `headings`                                              | The font size, line height and font weight of each heading level |
+| `transition`                                            | The duration and timing function of state transitions            |
+| `semanticColors`, `navigationColors`                    | The `--coveo-*` color variables and the token each one refers to |
+
+Use it where a CSS variable does not work, such as a chart library that needs a color as a string.
+
+```tsx
+import {colors} from '@coveord/plasma-tokens';
+
+const seriesColors = [colors.blue[5], colors.teal[5], colors.violet[5]];
 ```
 
 ## Usage

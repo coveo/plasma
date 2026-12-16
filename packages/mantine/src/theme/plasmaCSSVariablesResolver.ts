@@ -1,3 +1,4 @@
+import {fontWeights, transition} from '@coveord/plasma-tokens';
 import {
     alpha,
     ConvertCSSVariablesInput,
@@ -15,11 +16,11 @@ export const plasmaCSSVariablesResolver: CSSVariablesResolver = (theme) => {
     // Define your custom variables
     const customVariables: ConvertCSSVariablesInput = {
         variables: {
-            '--coveo-fw-light': '300',
-            '--coveo-fw-normal': '400',
-            '--coveo-fw-bold': '500',
-            '--coveo-transition-duration': '150ms',
-            '--coveo-transition-function': 'ease-in-out',
+            '--coveo-fw-light': fontWeights.light,
+            '--coveo-fw-normal': fontWeights.normal,
+            '--coveo-fw-bold': fontWeights.bold,
+            '--coveo-transition-duration': transition.duration,
+            '--coveo-transition-function': transition.timingFunction,
         },
         dark: {
             // custom colors
