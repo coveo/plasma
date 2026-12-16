@@ -31,6 +31,8 @@ It suits overflow actions, row actions, bulk actions, and command groups that ne
 - Group related actions with `Menu.Label` and `Menu.Divider`. Never mix unrelated commands in one menu without grouping.
 - Keep important and frequent actions visible outside the menu.
 - Hide items the user doesn't have the privilege for. Explain a disabled item with `disabledTooltip`, unless the reason is already visible nearby.
+- Always set `color="red"` on the `Menu.Item` of a destructive action. Never build a separate component for it.
+- When the trigger sits at the right edge of its container, open the menu with `position="bottom-end"`, or `position="top-end"` when it opens upward, so the dropdown lines up with the trigger's right edge.
 
 ## Content guidelines
 
