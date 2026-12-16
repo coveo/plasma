@@ -60,6 +60,7 @@ import {
     Tabs,
     Text,
     Tooltip,
+    Tree,
 } from '@mantine/core';
 import {
     DateInput,
@@ -124,6 +125,7 @@ import TabsClasses from '../styles/Tabs.module.css';
 import TextClasses from '../styles/Text.module.css';
 import TimePickerClasses from '../styles/TimePicker.module.css';
 import TooltipClasses from '../styles/Tooltip.module.css';
+import TreeClasses from '../styles/Tree.module.css';
 import YearPickerClasses from '../styles/YearPicker.module.css';
 import {PlasmaColors} from './PlasmaColors.js';
 import {plasmaVariantColorResolver} from './plasmaVariantColorResolver.js';
@@ -617,6 +619,9 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
                 zIndex: 10000,
             },
             classNames: TooltipClasses,
+        }),
+        Tree: Tree.extend({
+            classNames: TreeClasses,
         }),
         YearPicker: YearPicker.extend({
             classNames: YearPickerClasses,
