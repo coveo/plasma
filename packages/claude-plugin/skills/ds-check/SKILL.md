@@ -41,7 +41,9 @@ Call `get_component_doc` lazily, only for components you actually find in scope.
 
 ### 3. Component pass
 
-Inventory every UI element in scope, group identical ones, and classify each group. Read `references/classification.md` for the Type → Outcome rules and `references/detection.md` for how to recognize each case in code. Then set aside the groups the project's exceptions allow (step 1.6): they get no row and no Outcome.
+Inventory every UI element in scope. If the project has exceptions (step 1.6), set aside each instance they allow **before grouping**: it gets no row and no Outcome. Work instance by instance, because a group can mix an allowed component with a look-alike that isn't allowed, and the look-alike must still be reported. Keep the allowed instances for the header counts and the hand-off check.
+
+Then group identical elements and classify each group. Read `references/classification.md` for the Type → Outcome rules and `references/detection.md` for how to recognize each case in code.
 
 In short, each group gets one **Type**:
 
@@ -67,7 +69,7 @@ The outcome is a **proposal**. The DS team makes the call in the follow-up sessi
 The prototypes repo asks designers to declare, for each stage, which DS components they used, following the convention in `docs/handoff-fields.md`: entries in the prototype's `stages.ts` hand-off data (`dsComponents`), with a `NOT on DS:` prefix on anything that isn't Plasma.
 
 1. Read `docs/handoff-fields.md` for the current rule and the `stages.ts` hand-off entries for this prototype. If either is missing, skip this step and say so in the report.
-2. Compare each entry with your component rows, using the repo's own rule (not your Types) to decide whether an entry should carry the prefix. Report three kinds of mismatch:
+2. Compare each entry with your component rows and the instances you set aside as exceptions, using the repo's own rule (not your Types) to decide whether an entry should carry the prefix. Report three kinds of mismatch:
     - **False checkmark:** declared as Plasma but, by the rule, it isn't.
     - **Missing entry:** a component group you found that no entry mentions.
     - **Unneeded prefix:** marked `NOT on DS:` but it passes the rule.
