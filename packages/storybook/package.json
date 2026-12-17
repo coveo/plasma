@@ -38,6 +38,6 @@
         "globals": "17.13.0",
         "postcss-preset-mantine": "1.18.0",
         "storybook": "11.0.3",
-        "vite": "8.3.5"
+        "vite": "8.3.7"
     }
 }
