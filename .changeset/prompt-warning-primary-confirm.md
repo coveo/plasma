@@ -1,14 +1,25 @@
 ---
-'@coveord/plasma-mantine': minor
+'@coveord/plasma-mantine': major
 ---
 
 Render the `Prompt.Warning` confirm button as a regular primary button
 
 `Prompt.ConfirmButton` inside a `Prompt.Warning` now renders as `Button.Primary` instead of the red `Button.DestructivePrimary`. Use `Prompt.Warning` when an action needs caution but can be undone. `Prompt.Critical` keeps the red confirm button and is the variant for actions that delete something or can't be undone.
 
-Review your `Prompt.Warning` usages before you upgrade. A prompt that deletes something, or whose action can't be undone, should use `Prompt.Critical` so its confirm button stays red. Where a `Prompt.Warning` already forces a primary confirm button, that override is no longer needed.
+# Migration
+
+Review your `Prompt.Warning` usages. Nothing fails to compile, but a prompt left as `Prompt.Warning` loses its red confirm button. If the prompt deletes something, or its action can't be undone, replace `Prompt.Warning` with `Prompt.Critical`.
 
 ```diff
-- <Prompt.Warning title="Delete this source?">
-+ <Prompt.Critical title="Delete this source?">
+-<Prompt.Warning opened={opened} onClose={close} title="Delete this source?">
++<Prompt.Critical opened={opened} onClose={close} title="Delete this source?">
+     This action cannot be undone.
+     <Prompt.Footer>
+         <Prompt.CancelButton onClick={close}>Cancel</Prompt.CancelButton>
+         <Prompt.ConfirmButton onClick={deleteSource}>Delete</Prompt.ConfirmButton>
+     </Prompt.Footer>
+-</Prompt.Warning>
++</Prompt.Critical>
 ```
+
+Where a `Prompt.Warning` already forces a primary confirm button, remove that override.
