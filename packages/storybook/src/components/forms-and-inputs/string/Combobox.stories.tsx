@@ -3,9 +3,8 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 
 const meta = {
     title: 'Components/Combobox/Combobox',
-    // No `!dev` here on purpose: Combobox has no MDX page and no autodocs, so hiding its
-    // story would remove the component from the sidebar entirely. Add the tag once it has
-    // a documentation page to switch to.
+    // Combobox has no docs page, so its demo stays in the sidebar. Once it has one, remove it from
+    // `componentsWithoutDocs` in `.storybook/manager.ts`.
     id: 'Combobox',
     component: Combobox.Option,
     parameters: {

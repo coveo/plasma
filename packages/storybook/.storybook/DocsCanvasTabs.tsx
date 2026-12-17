@@ -7,9 +7,9 @@ import {useStorybookApi, useStorybookState} from 'storybook/manager-api';
  * Docs / Canvas tabs, as the Plasma Storybook Blueprint draws them.
  *
  * Storybook 10 lists a component's docs page and each of its stories as separate sidebar
- * entries. The blueprint wants one entry per component with two tabs instead, so component
- * stories are hidden from the sidebar (`tags: ['!dev']`) and these tabs switch between the
- * two views. This is navigation only — the preview stays Storybook's own.
+ * entries. The blueprint wants one entry per component with two tabs instead, so the main
+ * demo of a component is hidden from the sidebar (see `manager.ts`) and these tabs switch
+ * between the two views. This is navigation only — the preview stays Storybook's own.
  */
 export const DocsCanvasTabs = () => {
     const api = useStorybookApi();
@@ -32,8 +32,8 @@ export const DocsCanvasTabs = () => {
             }
         },
         tabs: [
-            {id: 'canvas', title: 'Canvas'},
             {id: 'docs', title: 'Docs'},
+            {id: 'canvas', title: 'Canvas'},
         ],
     });
 
@@ -46,7 +46,7 @@ export const DocsCanvasTabs = () => {
         return null;
     }
 
-    // Canvas first: the sidebar entry is the story, so this is the tab you land on.
+    // Docs first: the sidebar entry is the docs page, so this is the tab you land on.
     return (
         <>
             <TabList state={tabsState} />

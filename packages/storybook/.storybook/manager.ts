@@ -26,6 +26,18 @@ addons.register('plasma/color-scheme', (api) => {
     api.on(GLOBALS_UPDATED, onGlobals);
 });
 
+/** Components without a docs page. Their demo is the only page they have, so it stays in the sidebar. */
+const componentsWithoutDocs = ['Components/Combobox/Combobox'];
+
+// The sidebar entry of a component is its docs page. Its main demo, the story named after the component, is
+// behind the Canvas tab. Its other examples keep their own entries.
+addons.register('plasma/docs-first', (api) => {
+    api.setFilter('plasma-docs-first', ({type, title, name}) => {
+        const isMainDemo = type === 'story' && title.startsWith('Components/') && title.split('/').at(-1) === name;
+        return !isMainDemo || componentsWithoutDocs.includes(title);
+    });
+});
+
 // Docs / Canvas tabs on the left of the toolbar, replacing the separate sidebar entries.
 addons.add('plasma/docs-canvas-tabs', {
     title: 'Docs and Canvas',
