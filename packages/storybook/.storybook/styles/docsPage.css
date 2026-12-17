@@ -109,6 +109,12 @@
     line-height: 1.6;
 }
 
+/* Mantine sets a tighter line height on each item. Use the one of the paragraphs. */
+.docs-page > .mantine-List-root .mantine-List-item,
+.docs-page > div > .mantine-List-root .mantine-List-item {
+    line-height: inherit;
+}
+
 .docs-header {
     margin-bottom: 16px;
 }
@@ -206,4 +212,22 @@
     border: 1px solid var(--mantine-color-default-border);
     border-radius: 8px;
     box-shadow: none;
+}
+
+/* The props table keeps its border only. Storybook draws its shadow with a filter. */
+.sbdocs-wrapper .docblock-argstable.docblock-argstable .docblock-argstable-body {
+    filter: none;
+}
+
+/*
+ * Every heading has 16px under it. Storybook gives demos and code blocks a larger margin, and a heading right after another
+ * keeps the space above it, which Plasma sets inline.
+ */
+.docs-page .heading + .sbdocs-preview.sbdocs-preview,
+.docs-page .heading + .docblock-source.docblock-source {
+    margin-top: 16px;
+}
+
+.docs-page .heading + .heading {
+    margin-top: 16px !important;
 }

@@ -35,6 +35,8 @@ const preview: Preview = {
     parameters: {
         backgrounds: {
             options: backgroundOptions,
+            // Lighter than Storybook's 0.5, so the grid stays behind the component.
+            grid: {opacity: 0.15},
         },
         docs: {
             codePanel: true,

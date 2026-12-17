@@ -9,7 +9,7 @@
  */
 :root {
     --docs-font-heading: 'canada-type-gibson', sans-serif;
-    --docs-font-text: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+    --docs-font-text: system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
     --docs-weight-heading: 500;
     --docs-weight-text: 400;
     --docs-weight-strong: 600;
