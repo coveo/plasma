@@ -1,5 +1,6 @@
 ---
 name: Show usage against a limit
+kind: interaction
 description: How to show a value measured against a limit, such as a quota or a license, with states that warn users as they approach, reach or exceed it, whatever the indicator.
 ---
 
@@ -58,14 +59,14 @@ import {Alert, Group, Progress, Stack, Text} from '@coveord/plasma-mantine';
 type LimitState = 'normal' | 'approaching' | 'reached' | 'exceeded';
 
 const getLimitState = (used: number, limit: number): LimitState => {
-    const ratio = used / limit;
-    if (ratio > 1) {
+    if (used > limit) {
         return 'exceeded';
     }
-    if (ratio === 1) {
+    // Also covers a limit of 0: nothing is allowed, so it's already reached.
+    if (used === limit) {
         return 'reached';
     }
-    return ratio >= 0.75 ? 'approaching' : 'normal';
+    return used / limit >= 0.75 ? 'approaching' : 'normal';
 };
 
 // The only place where states map to colors.
@@ -85,6 +86,7 @@ const stateStatus: Record<LimitState, string | null> = {
 
 export const QueryUsage = ({used, limit}: {used: number; limit: number}) => {
     const state = getLimitState(used, limit);
+    const percent = limit > 0 ? Math.min((used / limit) * 100, 100) : 100;
     return (
         <Stack gap="xs">
             {state === 'exceeded' && (
@@ -103,7 +105,7 @@ export const QueryUsage = ({used, limit}: {used: number; limit: number}) => {
                     {used.toLocaleString()} / {limit.toLocaleString()}
                 </Text>
             </Group>
-            <Progress value={Math.min((used / limit) * 100, 100)} color={stateColor[state]} aria-label="Queries used" />
+            <Progress value={percent} color={stateColor[state]} aria-label="Queries used" />
             {stateStatus[state] && (
                 <Text size="xs" c="dimmed">
                     {stateStatus[state]}
