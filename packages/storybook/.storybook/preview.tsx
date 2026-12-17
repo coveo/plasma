@@ -6,6 +6,8 @@ import '@mantine/dates/styles.layer.css';
 import '@mantine/notifications/styles.layer.css';
 
 import './styles/headings.css';
+import './styles/typography.css';
+import './styles/docsPage.css';
 
 import type {Preview} from '@storybook/react-vite';
 import {backgroundOptions, getPreferredColorScheme} from './backgroundOptions.js';
@@ -39,6 +41,7 @@ const preview: Preview = {
             container: ThemedDocsContainer,
             toc: {
                 headingSelector: 'h2',
+                title: 'On this page',
             },
             components: plasmaDocsComponents,
         },

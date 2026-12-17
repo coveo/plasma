@@ -1,18 +1,29 @@
+import {GLOBALS_UPDATED, SET_GLOBALS} from 'storybook/internal/core-events';
 import {addons, types} from 'storybook/manager-api';
-import {create} from 'storybook/theming';
+import {getPreferredColorScheme} from './backgroundOptions.js';
 import {DocsCanvasTabs} from './DocsCanvasTabs.js';
+import {storybookThemes} from './storybookThemes.js';
 
-// Detect user's preferred color scheme
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-const base = prefersDark ? 'dark' : 'light';
-const brandImage = prefersDark ? '/plasma-logo-dark.svg' : '/plasma-logo-light.svg';
+type ColorScheme = keyof typeof storybookThemes;
 
-addons.setConfig({
-    theme: create({
-        base,
-        brandTitle: 'Plasma Design System',
-        brandImage,
-    }),
+/** The attribute is the hook for the sidebar styles in `manager-head.html`. */
+const applyColorScheme = (scheme: ColorScheme) => {
+    document.documentElement.dataset.plasmaColorScheme = scheme;
+    addons.setConfig({theme: storybookThemes[scheme]});
+};
+
+applyColorScheme(getPreferredColorScheme());
+
+// The sidebar and toolbar follow the color scheme picked in the toolbar, like the page does.
+addons.register('plasma/color-scheme', (api) => {
+    const onGlobals = ({globals}: {globals: {backgrounds?: {value?: string}}}) => {
+        const scheme = globals.backgrounds?.value === 'dark' ? 'dark' : 'light';
+        if (scheme !== document.documentElement.dataset.plasmaColorScheme) {
+            applyColorScheme(scheme);
+        }
+    };
+    api.on(SET_GLOBALS, onGlobals);
+    api.on(GLOBALS_UPDATED, onGlobals);
 });
 
 // Docs / Canvas tabs on the left of the toolbar, replacing the separate sidebar entries.

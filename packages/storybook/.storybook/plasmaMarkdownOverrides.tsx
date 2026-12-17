@@ -4,6 +4,7 @@ import {Source} from '@storybook/addon-docs/blocks';
 import type {ComponentType, MouseEvent, PropsWithChildren} from 'react';
 
 import {IconLink} from '@coveord/plasma-react-icons';
+import {PageHeader} from './PageHeader.js';
 
 interface HeadingProps extends PropsWithChildren<Record<string, unknown>> {
     id?: string;
@@ -92,8 +93,12 @@ const HeadingWithAnchor = ({
  * Used by both `parameters.docs.components` (MDX pages) and `<Markdown>` overrides (changelog pages).
  */
 export const plasmaDocsComponents: Record<string, ComponentType<any>> = {
-    h1: (props) => <HeadingWithAnchor order={1} mb="sm" {...props} />,
-    h2: (props) => <HeadingWithAnchor order={2} mt="md" mb="sm" {...props} />,
+    h1: (props) => (
+        <PageHeader>
+            <HeadingWithAnchor order={1} {...props} />
+        </PageHeader>
+    ),
+    h2: (props) => <HeadingWithAnchor order={2} mt="xl" mb="sm" {...props} />,
     h3: (props) => <HeadingWithAnchor order={3} mt="md" mb="sm" {...props} />,
     h4: (props) => <HeadingWithAnchor order={4} mt="md" mb="sm" {...props} />,
     h5: (props) => <HeadingWithAnchor order={5} mt="md" mb="sm" {...props} />,
@@ -118,7 +123,7 @@ export const plasmaDocsComponents: Record<string, ComponentType<any>> = {
     ul: (props) => <List my="xs" {...props} />,
     ol: (props) => <List type="ordered" my="xs" {...props} />,
     li: (props) => <List.Item {...props} />,
-    table: (props) => <MantineTable my="sm" {...props} />,
+    table: ({className, ...props}) => <MantineTable my="sm" className={className || 'docs-table'} {...props} />,
     thead: (props) => <MantineTable.Thead {...props} />,
     tbody: (props) => <MantineTable.Tbody {...props} />,
     tfoot: (props) => <MantineTable.Tfoot {...props} />,

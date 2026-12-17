@@ -1,14 +1,12 @@
-export const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
 /**
- * The color scheme last picked in the toolbar (persisted by Mantine), falling back to the OS preference on first visit.
+ * The color scheme last picked in the toolbar (persisted by Mantine), falling back to light on first visit.
  */
 export const getPreferredColorScheme = (): 'dark' | 'light' => {
     const stored = localStorage.getItem('mantine-color-scheme-value');
     if (stored === 'dark' || stored === 'light') {
         return stored;
     }
-    return prefersDark ? 'dark' : 'light';
+    return 'light';
 };
 
 export const backgroundOptions = {

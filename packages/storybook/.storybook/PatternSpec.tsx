@@ -10,7 +10,7 @@ import {plasmaMarkdownOverrides} from './plasmaMarkdownOverrides.js';
  * A pattern spec is one `# Title` followed by `## ` sections, and ends with a "Full Plasma documentation" link for agents,
  * which the page leaves out.
  * The page shows every section, in two parts placed around its wireframe:
- * - `PatternIntro`: the `## Summary`, and any section before `## When to use`.
+ * - `PatternIntro`: the `## Summary`, as the lead of the page, and any section before `## When to use`.
  * - `PatternGuidelines`: `## When to use` and every section after it.
  */
 
@@ -23,6 +23,7 @@ const specs = import.meta.glob<string>('../../llms/src/patterns/*.md', {
 const FRONTMATTER = /^﻿?---\n([\s\S]*?)\n---\n/;
 // Links between specs point to their Markdown files for agents: `{{BASE_URL}}/llms/patterns/<Name>.md`.
 const SPEC_LINK = /\{\{BASE_URL\}\}\/llms\/patterns\/(\w+)\.md/g;
+const SUMMARY = 'Summary';
 const FIRST_GUIDELINE = 'When to use';
 
 const specName = (file: string): string => file.replace(/^.*\/(\w+)\.md$/, '$1');
@@ -85,10 +86,22 @@ const firstGuideline = (sections: Array<[string, string]>): number => {
     return index === -1 ? sections.length : index;
 };
 
-/** `## Summary`, and any section before `## When to use`, shown above the wireframe. */
+/** The summary as the lead of the page, and any other section before `## When to use`, shown above the wireframe. */
 export const PatternIntro = ({of}: {of: string}) => {
     const sections = parseSpec(of);
-    return <SpecMarkdown>{toMarkdown(sections.slice(0, firstGuideline(sections)))}</SpecMarkdown>;
+    const intro = sections.slice(0, firstGuideline(sections));
+    const summary = intro.find(([title]) => title === SUMMARY)?.[1].trim();
+    const others = intro.filter(([title]) => title !== SUMMARY);
+    return (
+        <>
+            {summary && (
+                <div className="docs-lead">
+                    <SpecMarkdown>{summary}</SpecMarkdown>
+                </div>
+            )}
+            {others.length > 0 && <SpecMarkdown>{toMarkdown(others)}</SpecMarkdown>}
+        </>
+    );
 };
 
 /** `## When to use` and every section after it, shown below the wireframe. */

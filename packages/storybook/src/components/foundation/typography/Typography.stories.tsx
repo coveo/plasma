@@ -208,7 +208,7 @@ const textSizeColumns = [
         id: 'preview',
         header: '',
         cell: ({row}) => (
-            <Text size={row.original.name as any} style={{minWidth: 190}}>
+            <Text size={row.original.name as any} style={{fontFamily: 'canada-type-gibson, sans-serif', minWidth: 190}}>
                 Text Sizes
             </Text>
         ),

@@ -93,9 +93,14 @@ const SpecMarkdown = ({children}: {children: string}) => (
 export const ComponentIntro = ({of}: {of: string}) => {
     const {description, overview} = parseSpec(of);
     return (
-        <SpecMarkdown>
-            {[description, overview && `## Overview\n\n${overview}`].filter(Boolean).join('\n\n')}
-        </SpecMarkdown>
+        <>
+            {description && (
+                <div className="docs-lead">
+                    <p>{description}</p>
+                </div>
+            )}
+            {overview && <SpecMarkdown>{`## Overview\n\n${overview}`}</SpecMarkdown>}
+        </>
     );
 };
 

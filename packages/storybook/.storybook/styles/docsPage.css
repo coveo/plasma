@@ -1,0 +1,183 @@
+/*
+ * Layout of a docs page: one reading column capped at 860px, and an "On this page" rail on its right.
+ * Storybook's own class names (`sbdocs-*`, `toc-*`) are doubled or scoped to win over its generated ones.
+ */
+.sbdocs.sbdocs-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 860px) 208px;
+    gap: 48px;
+    align-items: start;
+    justify-content: start;
+    padding: 44px 48px 96px;
+}
+
+.sbdocs.sbdocs-content {
+    order: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.sbdocs.sbdocs-toc--custom {
+    order: 2;
+    position: sticky;
+    top: 32px;
+    display: block;
+    width: auto;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+}
+
+/* Keeps the column, so the page doesn't shift, but not a title with nothing under it. */
+.sbdocs-toc--custom:not(:has(.toc-link)) {
+    visibility: hidden;
+}
+
+.sbdocs-toc--custom > nav {
+    position: static;
+    width: auto;
+    padding: 0;
+}
+
+.sbdocs-toc--custom nav > :first-child:not(.toc-wrapper) {
+    margin: 0 0 12px;
+    color: var(--mantine-color-text);
+    font-family: var(--docs-font-heading);
+    font-size: var(--docs-size-small);
+    font-weight: var(--docs-weight-heading);
+    text-transform: none;
+}
+
+.sbdocs-toc--custom .toc-list-item.toc-list-item {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.sbdocs-toc--custom .toc-list-item.toc-list-item::before {
+    display: none;
+}
+
+.sbdocs-toc--custom .toc-link.toc-link {
+    display: block;
+    padding: 5px 12px;
+    border-left: 1px solid var(--mantine-color-default-border);
+    color: var(--mantine-color-dimmed);
+    font-size: var(--docs-size-small);
+    font-weight: var(--docs-weight-text);
+    line-height: 1.35;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--mantine-color-text);
+    }
+
+    &.is-active-link {
+        border-left-color: var(--docs-accent);
+        background: var(--docs-accent-soft);
+        color: var(--docs-accent);
+        font-weight: var(--docs-weight-strong);
+    }
+}
+
+@media (width <= 1100px) {
+    .sbdocs.sbdocs-wrapper {
+        grid-template-columns: minmax(0, 860px);
+        padding: 32px 24px 72px;
+    }
+
+    .sbdocs.sbdocs-toc--custom {
+        display: none;
+    }
+}
+
+/* Teal marks the current place and the page kinds; indigo marks the kinds of pattern. */
+.sbdocs-wrapper {
+    --docs-accent: light-dark(var(--mantine-color-teal-5), var(--mantine-color-teal-3));
+    --docs-accent-soft: light-dark(var(--mantine-color-teal-0), var(--mantine-color-teal-7));
+    --docs-pattern: light-dark(var(--mantine-color-indigo-6), var(--mantine-color-indigo-2));
+    --docs-pattern-soft: light-dark(var(--mantine-color-indigo-0), var(--mantine-color-indigo-9));
+}
+
+/* Text of the page. The child selectors keep it out of the stories. */
+.docs-page > p,
+.docs-page > div > p,
+.docs-page > .mantine-List-root,
+.docs-page > div > .mantine-List-root {
+    max-width: 75ch;
+    font-size: var(--docs-size-body);
+    line-height: 1.6;
+}
+
+.docs-header {
+    margin-bottom: 16px;
+}
+
+.docs-kind {
+    width: fit-content;
+    margin: 0 0 14px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: var(--docs-accent-soft);
+    color: var(--docs-accent);
+    font-size: var(--docs-size-small);
+    font-weight: var(--docs-weight-strong);
+    line-height: 1;
+
+    &[data-section='Patterns'] {
+        background: var(--docs-pattern-soft);
+        color: var(--docs-pattern);
+    }
+}
+
+/* The first paragraph of a page says what it is about. */
+.docs-page > .docs-header + p,
+.docs-page > .docs-lead > p,
+.docs-page > .docs-lead > div > p {
+    max-width: 62ch;
+    margin: 0 0 24px;
+    color: var(--mantine-color-dimmed);
+    font-size: var(--docs-size-lead);
+    line-height: 1.6;
+}
+
+/* Links written as plain HTML in the pages. */
+.docs-page > table a:not([class]) {
+    color: var(--docs-accent);
+    text-underline-offset: 3px;
+}
+
+/* Tables of the page itself, from Markdown or placed in the MDX: a rounded frame and a quiet header row. */
+.docs-table,
+.docs-page > table {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+
+    & th {
+        background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-7));
+        color: var(--mantine-color-dimmed);
+        font-size: var(--docs-size-small);
+        font-weight: var(--docs-weight-strong);
+        white-space: nowrap;
+    }
+
+    & th,
+    & td {
+        padding: 12px 16px;
+        vertical-align: top;
+    }
+
+    & td:first-child strong {
+        white-space: nowrap;
+    }
+}
+
+/* The demo of a component, framed like the wireframes of the pattern pages. */
+.sbdocs-preview.sbdocs-preview {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+    box-shadow: none;
+}

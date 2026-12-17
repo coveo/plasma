@@ -1,0 +1,94 @@
+/*
+ * The type scale of the documentation site. Two families, each with its own job:
+ *
+ *   Heading  Gibson, always Medium (500)   display 36, h2 24, h3 20, h4 and below 16
+ *   Text     the system font, 400 or 600   lead 17, body 15, small 13
+ *
+ * System text is emphasized with 600, not 500: Segoe UI has no Medium, so 500 falls back to Regular on Windows.
+ * `storybookThemes.ts` and `manager-head.html` repeat the families for the sidebar and toolbar, which can't load this file.
+ */
+:root {
+    --docs-font-heading: 'canada-type-gibson', sans-serif;
+    --docs-font-text: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+    --docs-weight-heading: 500;
+    --docs-weight-text: 400;
+    --docs-weight-strong: 600;
+    --docs-size-display: 36px;
+    --docs-size-h2: 24px;
+    --docs-size-h3: 20px;
+    --docs-size-h4: 16px;
+    --docs-size-lead: 17px;
+    --docs-size-body: 15px;
+    --docs-size-small: 13px;
+}
+
+/* Text of the docs pages, and of the foundation pages, which are stories. */
+.sbdocs-wrapper,
+.docs-foundation {
+    --mantine-font-family: var(--docs-font-text);
+
+    font-family: var(--docs-font-text);
+}
+
+/* The demos show the product, so they keep the product's font and weights. */
+.sbdocs-wrapper .sb-story:not(:has(.docs-foundation)) {
+    --mantine-font-family: var(--docs-font-heading);
+
+    font-family: var(--docs-font-heading);
+}
+
+/* Emphasis. The product's own bold token stays at 500: on Gibson, 600 would render as Bold. */
+.docs-page :is(strong, b):not(.sb-story *),
+.docs-foundation th {
+    font-weight: var(--docs-weight-strong);
+}
+
+/* Storybook sets its own controls in Bold (700). Cap them at the weight of the scale. */
+.sbdocs-wrapper .sbdocs-preview-actions button,
+.sbdocs-wrapper .docblock-source button,
+.sbdocs-wrapper .docblock-argstable :is(th, td:first-child, td:first-child span, label, label span, button) {
+    font-weight: var(--docs-weight-strong);
+}
+
+/* And sets the values of its prop tables, and the buttons around code, at 12px. */
+.sbdocs-wrapper .sbdocs-preview-actions button,
+.sbdocs-wrapper .docblock-source button,
+.sbdocs-wrapper .docblock-argstable td :is(span, code, button) {
+    font-size: var(--docs-size-small);
+}
+
+.docs-page .heading,
+.docs-foundation :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--docs-font-heading);
+    font-weight: var(--docs-weight-heading);
+    text-wrap: balance;
+}
+
+/* A link in a heading, such as the pull requests of a changelog, reads as part of it. */
+.docs-page .heading a {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.docs-page .heading,
+.docs-foundation .mantine-Title-root {
+    &[data-order='1'] {
+        font-size: var(--docs-size-display);
+        line-height: 1.15;
+    }
+
+    &[data-order='2'] {
+        font-size: var(--docs-size-h2);
+        line-height: 1.25;
+    }
+
+    &[data-order='3'] {
+        font-size: var(--docs-size-h3);
+        line-height: 1.3;
+    }
+
+    &:is([data-order='4'], [data-order='5'], [data-order='6']) {
+        font-size: var(--docs-size-h4);
+        line-height: 1.3;
+    }
+}
