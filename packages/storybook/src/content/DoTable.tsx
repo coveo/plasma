@@ -15,7 +15,7 @@ interface DoTableProps {
 }
 
 export const DoTable = ({rows}: DoTableProps) => (
-    <Table withTableBorder withColumnBorders layout="auto">
+    <Table className="docs-table" layout="auto">
         <Table.Thead>
             <Table.Tr>
                 <Table.Th style={doStyle}>Do</Table.Th>
@@ -47,7 +47,7 @@ interface UseAvoidTableProps {
 }
 
 export const UseAvoidTable = ({rows}: UseAvoidTableProps) => (
-    <Table withTableBorder withColumnBorders layout="auto">
+    <Table className="docs-table" layout="auto">
         <Table.Thead>
             <Table.Tr>
                 <Table.Th style={doStyle}>Use</Table.Th>
@@ -79,7 +79,7 @@ interface ScenarioDoTableProps {
 }
 
 export const ScenarioDoTable = ({rows}: ScenarioDoTableProps) => (
-    <Table withTableBorder withColumnBorders layout="auto">
+    <Table className="docs-table" layout="auto">
         <Table.Thead>
             <Table.Tr>
                 <Table.Th>Scenario</Table.Th>

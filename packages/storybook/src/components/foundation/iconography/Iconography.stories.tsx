@@ -231,7 +231,9 @@ export const Overview: Story = {
                     .
                 </Text>
             </Alert.Advice>
-            <TablerIconsTable />
+            <div className="docs-table-frame">
+                <TablerIconsTable />
+            </div>
 
             <Divider />
 
@@ -240,7 +242,9 @@ export const Overview: Story = {
                 The icons in this list are deprecated in favor of Tabler Icons. Only use in-house icons if no Tabler
                 icon fits your needs.
             </Alert.Warning>
-            <PlasmaIconsTable />
+            <div className="docs-table-frame">
+                <PlasmaIconsTable />
+            </div>
         </FoundationWrapper>
     ),
 };

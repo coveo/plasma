@@ -1,6 +1,6 @@
 import {plasmaCSSVariablesResolver} from '@coveord/plasma-mantine';
 import {IconLink} from '@coveord/plasma-react-icons';
-import {Anchor, Box, Code, ColorSwatch, CssVariables, keys, Stack, Table, Title, useMantineTheme} from '@mantine/core';
+import {Anchor, Code, ColorSwatch, CssVariables, keys, Stack, Table, Title, useMantineTheme} from '@mantine/core';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {FunctionComponent, ReactNode} from 'react';
 import {FoundationWrapper} from '../FoundationWrapper.js';
@@ -60,7 +60,7 @@ const DataTable = ({data}: {data: ReactNode[][]}) => {
 
     return (
         <Table.ScrollContainer minWidth={500}>
-            <Table className={classes.table}>
+            <Table className={`docs-table ${classes.table}`} mt="xs">
                 <Table.Tbody>{rows}</Table.Tbody>
             </Table>
         </Table.ScrollContainer>
@@ -99,7 +99,7 @@ const CssVariablesList = () => {
 
     return (
         <Stack align="center">
-            <Box maw={1000}>
+            <Stack gap="md" maw={1000}>
                 <VariableBlock id="coveo-variables" data={coveoVariables}>
                     <Title order={4} display="inline-block">
                         Coveo custom CSS variables
@@ -130,7 +130,7 @@ const CssVariablesList = () => {
                         Dark color scheme - Mantine variables
                     </Title>
                 </VariableBlock>
-            </Box>
+            </Stack>
         </Stack>
     );
 };

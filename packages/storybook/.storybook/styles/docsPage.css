@@ -211,6 +211,24 @@
     & td:first-child strong {
         white-space: nowrap;
     }
+
+    /* On the cells, since separate borders, which the rounded corners need, leave out the ones of the rows. */
+    & thead th,
+    & tbody tr:not(:last-child) > * {
+        border-bottom: 1px solid var(--mantine-color-default-border);
+    }
+}
+
+/* The same frame around the Plasma tables of the icons, with their search and pages. Clip keeps their header sticky. */
+.docs-table-frame {
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 8px;
+    overflow: clip;
+}
+
+/* The foundation tables show a sample of each token, so the text of a row is centered on it. */
+.docs-foundation .docs-table td {
+    vertical-align: middle;
 }
 
 /* The demo of a component, framed like the wireframes of the pattern pages. */

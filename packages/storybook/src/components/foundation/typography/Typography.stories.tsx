@@ -1,5 +1,7 @@
-import {createColumnHelper, Table, useTable, type ColumnDef, Stack, Text, Header} from '@coveord/plasma-mantine';
+import {Header, Stack, Text} from '@coveord/plasma-mantine';
 import type {Meta, StoryObj} from '@storybook/react-vite';
+import type {ReactNode} from 'react';
+import {FoundationTable} from '../FoundationTable.js';
 import {FoundationWrapper} from '../FoundationWrapper.js';
 
 const meta: Meta = {
@@ -17,14 +19,14 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-type HeadingRowData = {
+type TypographyToken = {
     name: string;
     fontSize: string;
     lineHeight: string;
     fontWeight: string;
 };
 
-const headings: HeadingRowData[] = [
+const headings: TypographyToken[] = [
     {
         name: 'h1',
         fontSize: '--mantine-h1-font-size',
@@ -63,71 +65,7 @@ const headings: HeadingRowData[] = [
     },
 ];
 
-const headingColumnHelper = createColumnHelper<HeadingRowData>();
-const headingColumns = [
-    headingColumnHelper.accessor('name', {
-        header: 'Name',
-        cell: ({getValue}) => (
-            <Text fw={600} ff="monospace" size="sm">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    headingColumnHelper.accessor('fontSize', {
-        header: 'FontSize',
-        cell: ({getValue}) => (
-            <Text size="xs" c="dimmed" ff="monospace">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    headingColumnHelper.accessor('lineHeight', {
-        header: 'LineHeight',
-        cell: ({getValue}) => (
-            <Text size="xs" c="dimmed" ff="monospace">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    headingColumnHelper.accessor('fontWeight', {
-        header: 'FontWeight',
-        cell: ({getValue}) => (
-            <Text size="xs" c="dimmed" ff="monospace">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    headingColumnHelper.display({
-        id: 'preview',
-        header: '',
-        cell: ({row}) => (
-            <Text
-                style={{
-                    fontSize: `var(${row.original.fontSize})`,
-                    lineHeight: `var(${row.original.lineHeight})`,
-                    fontWeight: `var(${row.original.fontWeight})`,
-                    fontFamily: 'canada-type-gibson, sans-serif',
-                    minWidth: 190,
-                }}
-            >
-                Headings
-            </Text>
-        ),
-    }),
-];
-
-type TextSizeRowData = {
-    name: string;
-    fontSize: string;
-    lineHeight: string;
-    fontWeight: string;
-};
-
-const textSizes: TextSizeRowData[] = [
+const textSizes: TypographyToken[] = [
     {
         name: 'xxs',
         fontSize: '--mantine-font-size-xxs',
@@ -166,108 +104,78 @@ const textSizes: TextSizeRowData[] = [
     },
 ];
 
-const textSizeColumnHelper = createColumnHelper<TextSizeRowData>();
-const textSizeColumns = [
-    textSizeColumnHelper.accessor('name', {
-        header: 'Name',
-        cell: ({getValue}) => (
-            <Text fw={600} ff="monospace" size="sm">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    textSizeColumnHelper.accessor('fontSize', {
-        header: 'FontSize',
-        cell: ({getValue}) => (
-            <Text size="xs" c="dimmed" ff="monospace">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    textSizeColumnHelper.accessor('lineHeight', {
-        header: 'LineHeight',
-        cell: ({getValue}) => (
-            <Text size="xs" c="dimmed" ff="monospace">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    textSizeColumnHelper.accessor('fontWeight', {
-        header: 'FontWeight',
-        cell: ({getValue}) => (
-            <Text size="xs" c="dimmed" ff="monospace">
-                {getValue()}
-            </Text>
-        ),
-        enableSorting: false,
-    }),
-    textSizeColumnHelper.display({
-        id: 'preview',
-        header: '',
-        cell: ({row}) => (
-            <Text size={row.original.name as any} style={{fontFamily: 'canada-type-gibson, sans-serif', minWidth: 190}}>
-                Text Sizes
-            </Text>
-        ),
-    }),
+const headers = ['Name', 'Font size', 'Line height', 'Font weight', ''];
+
+const getCells = ({name, fontSize, lineHeight, fontWeight}: TypographyToken, preview: ReactNode): ReactNode[] => [
+    <Text key="name" fw={600} ff="monospace" size="sm">
+        {name}
+    </Text>,
+    ...[fontSize, lineHeight, fontWeight].map((variable) => (
+        <Text key={variable} size="xs" c="dimmed" ff="monospace">
+            {variable}
+        </Text>
+    )),
+    preview,
 ];
 
 export const Typography: Story = {
-    render: () => {
-        const headingTable = useTable<HeadingRowData>({
-            initialState: {
-                totalEntries: headings.length,
-            },
-            enableRowSelection: false,
-        });
-
-        const textSizeTable = useTable<TextSizeRowData>({
-            initialState: {
-                totalEntries: textSizes.length,
-            },
-            enableRowSelection: false,
-        });
-
-        return (
-            <FoundationWrapper
-                title="Typography"
-                description="Typography tokens include font sizes and heading presets used across Plasma components."
-            >
-                <Stack gap="xl">
-                    <Stack>
-                        <Header
-                            variant="secondary"
-                            description="The Plasma theme defines the following heading sizes. The font family for all headings is canada-type-gibson, sans-serif."
-                        >
-                            Headings
-                        </Header>
-                        <Table<HeadingRowData>
-                            store={headingTable}
-                            columns={headingColumns as Array<ColumnDef<HeadingRowData, unknown>>}
-                            data={headings}
-                            getRowId={({name}) => name}
-                        />
-                    </Stack>
-
-                    <Stack>
-                        <Header
-                            variant="secondary"
-                            description="The Text component supports the following size values: xxs, xs, sm, md, lg, and xl."
-                        >
-                            Text Sizes
-                        </Header>
-                        <Table<TextSizeRowData>
-                            store={textSizeTable}
-                            columns={textSizeColumns as Array<ColumnDef<TextSizeRowData, unknown>>}
-                            data={textSizes}
-                            getRowId={({name}) => name}
-                        />
-                    </Stack>
+    render: () => (
+        <FoundationWrapper
+            title="Typography"
+            description="Typography tokens include font sizes and heading presets used across Plasma components."
+        >
+            <Stack gap="xl">
+                <Stack>
+                    <Header
+                        variant="secondary"
+                        description="The Plasma theme defines the following heading sizes. The font family for all headings is canada-type-gibson, sans-serif."
+                    >
+                        Headings
+                    </Header>
+                    <FoundationTable
+                        headers={headers}
+                        rows={headings.map((heading) =>
+                            getCells(
+                                heading,
+                                <Text
+                                    style={{
+                                        fontSize: `var(${heading.fontSize})`,
+                                        lineHeight: `var(${heading.lineHeight})`,
+                                        fontWeight: `var(${heading.fontWeight})`,
+                                        fontFamily: 'canada-type-gibson, sans-serif',
+                                        minWidth: 190,
+                                    }}
+                                >
+                                    Headings
+                                </Text>,
+                            ),
+                        )}
+                    />
                 </Stack>
-            </FoundationWrapper>
-        );
-    },
+
+                <Stack>
+                    <Header
+                        variant="secondary"
+                        description="The Text component supports the following size values: xxs, xs, sm, md, lg, and xl."
+                    >
+                        Text Sizes
+                    </Header>
+                    <FoundationTable
+                        headers={headers}
+                        rows={textSizes.map((textSize) =>
+                            getCells(
+                                textSize,
+                                <Text
+                                    size={textSize.name}
+                                    style={{fontFamily: 'canada-type-gibson, sans-serif', minWidth: 190}}
+                                >
+                                    Text Sizes
+                                </Text>,
+                            ),
+                        )}
+                    />
+                </Stack>
+            </Stack>
+        </FoundationWrapper>
+    ),
 };
