@@ -14,6 +14,7 @@ const config: StorybookConfig = {
     features: {
         interactions: false,
         actions: false,
+        sidebarOnboardingChecklist: false,
     },
     staticDirs: ['../public'],
     storySorts: [
