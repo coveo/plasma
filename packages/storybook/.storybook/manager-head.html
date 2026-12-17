@@ -24,6 +24,13 @@
         --nav-hover: #f1f2f4; /* gray.1 */
         --nav-current: #077b6b; /* teal.5 */
         --nav-current-bg: #e5fff9; /* teal.0 */
+        --origin-mantine: #1169da; /* blue.5 */
+        --origin-mantine-bg: #eef2ff; /* blue.1 */
+        --origin-plasma: #077b6b; /* teal.5 */
+        --origin-plasma-bg: #e5fff9; /* teal.0 */
+        --origin-adui: #8a36ff; /* violet.5 */
+        --origin-adui-bg: #f4f0ff; /* violet.1 */
+        --nav-raised: #ffffff;
     }
 
     :root[data-plasma-color-scheme='dark'] {
@@ -32,6 +39,60 @@
         --nav-hover: #2e2e2e; /* dark.6 */
         --nav-current: #18d4bb; /* teal.3 */
         --nav-current-bg: #012f2a; /* teal.7 */
+        --origin-mantine: #a6bcfe; /* blue.3 */
+        --origin-mantine-bg: #03275a; /* blue.7 */
+        --origin-plasma: #18d4bb; /* teal.3 */
+        --origin-plasma-bg: #012f2a; /* teal.7 */
+        --origin-adui: #c7b2ff; /* violet.3 */
+        --origin-adui-bg: #390076; /* violet.7 */
+        --nav-raised: #1f1f1f; /* dark.8 */
+    }
+
+    /* Where a component comes from, see OriginBadge.tsx. The pages have the same badge, styled in docsPage.css. */
+    .sidebar-label {
+        display: flex;
+        flex: 1;
+        gap: 8px;
+        align-items: center;
+        min-width: 0;
+        padding-right: 8px;
+    }
+
+    .sidebar-label > :first-child {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .origin-badge {
+        flex: none;
+        padding: 3px 7px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    .origin-badge[data-origin='Mantine'] {
+        background: var(--origin-mantine-bg);
+        color: var(--origin-mantine);
+    }
+
+    .origin-badge[data-origin='Plasma'] {
+        background: var(--origin-plasma-bg);
+        color: var(--origin-plasma);
+    }
+
+    .origin-badge[data-origin='ADUI'] {
+        background: var(--origin-adui-bg);
+        color: var(--origin-adui);
+    }
+
+    /* The row of the current page is teal, like the Plasma badge. */
+    :is([data-selected='true'], [aria-current='page']) .origin-badge {
+        background: var(--nav-raised);
     }
 
     #storybook-explorer-tree [data-nodetype='root'],

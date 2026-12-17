@@ -1,4 +1,6 @@
 import type {ReactNode} from 'react';
+import {getOrigin} from './componentOrigins.js';
+import {OriginBadge} from './OriginBadge.js';
 
 /** What a page is, from the section it sits in. Patterns are named by their group: an experience, a page template… */
 const kinds: Record<string, string> = {
@@ -37,14 +39,18 @@ const getKind = (title: string): string | undefined => {
     return (page && kinds[`${section}/${group}`]) || kinds[section];
 };
 
-/** The label above a page title that says what kind of page it is. */
+/** The labels above a page title: what kind of page it is and, for a component, where the component comes from. */
 export const PageKind = () => {
     const title = getPageTitle();
     const kind = title && getKind(title);
+    const origin = title && getOrigin(title);
     return kind ? (
-        <p className="docs-kind" data-section={title.split('/')[0]}>
-            {kind}
-        </p>
+        <div className="docs-labels">
+            <p className="docs-kind" data-section={title.split('/')[0]}>
+                {kind}
+            </p>
+            {origin && <OriginBadge origin={origin} />}
+        </div>
     ) : null;
 };
 

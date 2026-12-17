@@ -2,6 +2,7 @@ import {GLOBALS_UPDATED, SET_GLOBALS} from 'storybook/internal/core-events';
 import {addons, types} from 'storybook/manager-api';
 import {getPreferredColorScheme} from './backgroundOptions.js';
 import {DocsCanvasTabs} from './DocsCanvasTabs.js';
+import {renderSidebarLabel} from './SidebarLabel.js';
 import {storybookThemes} from './storybookThemes.js';
 
 type ColorScheme = keyof typeof storybookThemes;
@@ -13,6 +14,8 @@ const applyColorScheme = (scheme: ColorScheme) => {
 };
 
 applyColorScheme(getPreferredColorScheme());
+
+addons.setConfig({sidebar: {renderLabel: renderSidebarLabel}});
 
 // The sidebar and toolbar follow the color scheme picked in the toolbar, like the page does.
 addons.register('plasma/color-scheme', (api) => {

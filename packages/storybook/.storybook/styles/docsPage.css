@@ -113,9 +113,16 @@
     margin-bottom: 16px;
 }
 
-.docs-kind {
-    width: fit-content;
+.docs-labels {
+    display: flex;
+    gap: 8px;
+    align-items: center;
     margin: 0 0 14px;
+}
+
+.docs-kind,
+.origin-badge {
+    margin: 0;
     padding: 5px 10px;
     border-radius: 99px;
     background: var(--docs-accent-soft);
@@ -127,6 +134,25 @@
     &[data-section='Patterns'] {
         background: var(--docs-pattern-soft);
         color: var(--docs-pattern);
+    }
+}
+
+/* On a component page the color says where the component comes from, so its kind is neutral. */
+.docs-labels:has(.origin-badge) .docs-kind {
+    background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-6));
+    color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-1));
+}
+
+/* Where a component comes from. The sidebar has the same badge, with its colors in manager-head.html. */
+.origin-badge {
+    &[data-origin='Mantine'] {
+        background: light-dark(var(--mantine-color-blue-1), var(--mantine-color-blue-7));
+        color: light-dark(var(--mantine-color-blue-5), var(--mantine-color-blue-3));
+    }
+
+    &[data-origin='ADUI'] {
+        background: light-dark(var(--mantine-color-violet-1), var(--mantine-color-violet-7));
+        color: light-dark(var(--mantine-color-violet-5), var(--mantine-color-violet-3));
     }
 }
 
