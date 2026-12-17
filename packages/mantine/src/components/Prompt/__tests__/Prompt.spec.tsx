@@ -41,4 +41,28 @@ describe('Prompt', () => {
         );
         expect(screen.getByRole('img', {name: variant})).toBeVisible();
     });
+
+    const renderWithConfirmButton = (Component: typeof Prompt.Information) => {
+        render(
+            <Component opened onClose={vi.fn()} title="title modal">
+                content modal
+                <Prompt.Footer>
+                    <Prompt.ConfirmButton>Confirm</Prompt.ConfirmButton>
+                </Prompt.Footer>
+            </Component>,
+        );
+        return screen.getByRole('button', {name: 'Confirm'});
+    };
+
+    it.each([
+        ['information', Prompt.Information],
+        ['success', Prompt.Success],
+        ['warning', Prompt.Warning],
+    ])('renders a regular confirm button in a %s prompt', (_variant, Component) => {
+        expect(renderWithConfirmButton(Component).getAttribute('style') ?? '').not.toContain('--mantine-color-error');
+    });
+
+    it('renders a destructive confirm button in a critical prompt', () => {
+        expect(renderWithConfirmButton(Prompt.Critical).getAttribute('style')).toContain('--mantine-color-error');
+    });
 });
