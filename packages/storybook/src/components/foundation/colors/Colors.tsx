@@ -14,7 +14,6 @@ import {useState} from 'react';
 import {CSSVariable} from '../../../../.storybook/CSSVariable.js';
 import {PaletteBadge} from '../../../../.storybook/PaletteBadge.js';
 import {FoundationSection} from '../FoundationSection.js';
-import {FoundationWrapper} from '../FoundationWrapper.js';
 import classes from './Colors.module.css';
 
 type ColorName = keyof typeof PlasmaColors;
@@ -153,8 +152,9 @@ const ColorsGroup = ({group}: {group: ColorName}) => {
     );
 };
 
+/** The palettes of the theme, above the color variables. */
 export const Colors = () => (
-    <FoundationWrapper description="The colors of the Plasma theme. Hover a shade to preview it, click it to copy its HEX value.">
+    <Stack gap="xl" py="md">
         {colorSections.map(({title, description, colors}) => (
             <FoundationSection key={title} title={title} description={description}>
                 <div className={classes.grid}>
@@ -164,5 +164,5 @@ export const Colors = () => (
                 </div>
             </FoundationSection>
         ))}
-    </FoundationWrapper>
+    </Stack>
 );

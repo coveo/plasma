@@ -7,7 +7,7 @@ interface FoundationSectionProps {
     children: ReactNode;
 }
 
-/** A titled part of a foundation tab. */
+/** A titled part of a foundation page. */
 export const FoundationSection = ({title, description, children}: FoundationSectionProps) => (
     <Stack>
         <Header variant="secondary" titleComponent="h2" description={description}>

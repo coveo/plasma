@@ -10,6 +10,7 @@ import {
     FilterFn,
     getFilteredRowModel,
     getPaginationRowModel,
+    Stack,
     Table,
     Text,
     Title,
@@ -25,7 +26,7 @@ import {
 } from '@coveord/plasma-react-icons';
 import {useMemo} from 'react';
 import {FoundationSection} from '../FoundationSection.js';
-import {FoundationWrapper} from '../FoundationWrapper.js';
+import {FoundationPage} from '../FoundationPage.js';
 
 const tablerIconsList: string[] = Array.isArray(tablerIconsListModule)
     ? tablerIconsListModule
@@ -200,31 +201,36 @@ const TablerIconsTable = () => {
 };
 
 export const Iconography = () => (
-    <FoundationWrapper description="Icons are used to visually represent actions, functionalities, and features.">
-        <FoundationSection title="Tabler">
-            <Alert.Advice title="Prefer Tabler Icons">
-                <Text>
-                    We use the <Code>@tabler/icons-react</Code> library for our icons. Import them from{' '}
-                    <Code>@coveord/plasma-react-icons</Code>. Consult the full list on{' '}
-                    <Anchor target="_blank" href="https://tabler.io/icons" rel="noreferrer noopener">
-                        tabler.io/icons
-                    </Anchor>
-                    .
-                </Text>
-            </Alert.Advice>
-            <div className="docs-table-frame">
-                <TablerIconsTable />
-            </div>
-        </FoundationSection>
+    <FoundationPage
+        title="Iconography"
+        description="Icons are used to visually represent actions, functionalities, and features."
+    >
+        <Stack gap="xl">
+            <FoundationSection title="Tabler">
+                <Alert.Advice title="Prefer Tabler Icons">
+                    <Text>
+                        We use the <Code>@tabler/icons-react</Code> library for our icons. Import them from{' '}
+                        <Code>@coveord/plasma-react-icons</Code>. Consult the full list on{' '}
+                        <Anchor target="_blank" href="https://tabler.io/icons" rel="noreferrer noopener">
+                            tabler.io/icons
+                        </Anchor>
+                        .
+                    </Text>
+                </Alert.Advice>
+                <div className="docs-table-frame">
+                    <TablerIconsTable />
+                </div>
+            </FoundationSection>
 
-        <FoundationSection title="Custom">
-            <Alert.Warning title="Deprecated">
-                The icons in this list are deprecated in favor of Tabler Icons. Only use in-house icons if no Tabler
-                icon fits your needs.
-            </Alert.Warning>
-            <div className="docs-table-frame">
-                <PlasmaIconsTable />
-            </div>
-        </FoundationSection>
-    </FoundationWrapper>
+            <FoundationSection title="Custom">
+                <Alert.Warning title="Deprecated">
+                    The icons in this list are deprecated in favor of Tabler Icons. Only use in-house icons if no Tabler
+                    icon fits your needs.
+                </Alert.Warning>
+                <div className="docs-table-frame">
+                    <PlasmaIconsTable />
+                </div>
+            </FoundationSection>
+        </Stack>
+    </FoundationPage>
 );

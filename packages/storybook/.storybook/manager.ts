@@ -16,7 +16,7 @@ const applyTheme = (color: HubColor, scheme: ColorScheme) => {
 /**
  * Repairs the URL before Storybook reads it.
  * - Storybook writes the globals picked in the toolbar after the hash, as in `#typography&globals=…`, then ignores them.
- * - Each foundation used to have its own page, such as `/docs/colors--docs`. They are now the tabs of one page.
+ * - Each group of variables used to have its own page, such as `/docs/colors--docs`. They are now the filters of the Variables page.
  */
 const repairUrl = () => {
     const url = new URL(window.location.href);
@@ -26,10 +26,11 @@ const repairUrl = () => {
 
     const foundation = url.searchParams
         .get('path')
-        ?.match(/^\/(?:docs|story)\/(colors|typography|spacings|radii|shadows|iconography|variables)--/)?.[1];
+        ?.match(/^\/(?:docs|story)\/(colors|typography|spacings|radii|shadows|foundations)--/)?.[1];
     if (foundation) {
-        url.searchParams.set('path', '/docs/foundations--docs');
-        url.hash = foundation;
+        url.searchParams.set('path', '/docs/variables--docs');
+        // The page itself was named Foundations for a while, with a tab for each group.
+        url.hash = foundation === 'foundations' ? url.hash : foundation;
     }
 
     if (url.href !== window.location.href) {

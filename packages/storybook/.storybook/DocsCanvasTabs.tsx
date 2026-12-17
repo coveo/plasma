@@ -37,7 +37,7 @@ export const DocsCanvasTabs = () => {
         ],
     });
 
-    // Components only. The Foundations page is story-backed too — it binds to a hidden
+    // Components only. The Variables page is story-backed too — it binds to a hidden
     // `Overview` story — so having both children is not enough to tell them apart.
     // The prefix is the section's own title, so it has to track whatever the stories are titled.
     const isComponent = entry?.title?.startsWith('Components/') ?? false;

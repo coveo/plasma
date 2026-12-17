@@ -307,15 +307,7 @@
     padding-inline: 12px;
 }
 
-/* The tabs of the foundations stay in view on the long pages. */
-.docs-foundation-tabs {
-    position: sticky;
-    z-index: 2;
-    top: 0;
-    background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-8));
-}
-
-/* The search, filters and tabs of these pages are Plasma components. Sharpen them like the rest of Storybook. */
+/* The search and filters of these pages are Plasma components. Sharpen them like the rest of Storybook. */
 .docs-foundation {
     --mantine-radius-default: var(--mantine-radius-sm);
 
@@ -332,12 +324,6 @@
     & .docs-table {
         --mantine-radius-default: var(--mantine-radius-md);
     }
-}
-
-.docs-foundation-description {
-    max-width: 75ch;
-    font-size: var(--docs-size-body);
-    line-height: 1.6;
 }
 
 /* The foundation tables show a sample of each token, so the text of a row is centered on it. */

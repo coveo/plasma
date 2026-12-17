@@ -1,23 +1,43 @@
-/* Stops below the tabs, which stay at the top of the window. */
-.block {
-    scroll-margin-top: 64px;
-}
-
 .table {
     table-layout: fixed;
 }
 
-.anchor {
-    color: var(--mantine-color-text);
+.value {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    overflow-wrap: anywhere;
 
-    &:hover {
-        .anchorIcon {
-            opacity: 1;
-        }
+    & + & {
+        margin-top: 6px;
     }
 }
 
-.anchorIcon {
-    opacity: 0;
-    transition: opacity 100ms ease-in;
+/* As wide as the longest one, so the two values of a variable line up. */
+.scheme {
+    flex: none;
+    width: 36px;
+    color: var(--mantine-color-dimmed);
+    font-size: var(--docs-size-small);
+}
+
+/* Plasma draws its chips on white, also in dark mode. */
+.categories label.category:not([data-checked]) {
+    background-color: var(--mantine-color-default);
+}
+
+.cell {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sample {
+    flex: none;
+    width: 96px;
+
+    &:empty {
+        display: none;
+    }
 }
