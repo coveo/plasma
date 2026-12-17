@@ -112,8 +112,11 @@ export const plasmaDocsComponents: Record<string, ComponentType<any>> = {
         }
         return (
             <Code
-                c="light-dark(var(--mantine-color-green-7), var(--mantine-color-green-3))"
-                fz="inherit"
+                // Not teal, the color of the links.
+                c="light-dark(var(--mantine-color-green-5), var(--mantine-color-green-3))"
+                // 13px in the 15px text of the pages, since monospace looks larger. In a heading, it follows the heading.
+                fz="calc(13em / 15)"
+                bd="1px solid var(--docs-code-border)"
                 className={className}
                 children={children}
                 {...props}

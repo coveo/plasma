@@ -97,6 +97,7 @@
     --docs-accent-soft: light-dark(var(--mantine-color-teal-0), var(--mantine-color-teal-7));
     --docs-pattern: light-dark(var(--mantine-color-indigo-6), var(--mantine-color-indigo-2));
     --docs-pattern-soft: light-dark(var(--mantine-color-indigo-0), var(--mantine-color-indigo-9));
+    --docs-code-border: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
 }
 
 /* Text of the page. The child selectors keep it out of the stories. */
@@ -230,4 +231,15 @@
 
 .docs-page .heading + .heading {
     margin-top: 16px !important;
+}
+
+/*
+ * The types and default values of the props table, in the box of the inline code. Their text stays neutral: there are
+ * several in each row. Storybook gives them a generated class, unlike the text of the description.
+ */
+.sbdocs-wrapper .docblock-argstable td:is(:nth-child(2), :nth-child(3)) :is(div > span[class], .sbdocs-expandable) {
+    padding: 2px 4px;
+    border: 1px solid var(--docs-code-border);
+    border-radius: 4px;
+    background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
 }
