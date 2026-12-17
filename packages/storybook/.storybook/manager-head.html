@@ -134,6 +134,11 @@
         color: var(--nav-current);
     }
 
+    /* Storybook shows a "..." menu button on row hover. The rows are only links to pages here, so hide it. */
+    #storybook-explorer-tree .sidebar-item [data-testid='context-menu'] {
+        display: none;
+    }
+
     /*
      * Every entry is a page here, so the docs and story icons and the tree lines say nothing. The icons
      * keep their space, so page labels line up with the labels of the groups next to them.
