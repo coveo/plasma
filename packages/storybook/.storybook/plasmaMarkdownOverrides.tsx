@@ -4,6 +4,7 @@ import {Source} from '@storybook/addon-docs/blocks';
 import type {ComponentType, MouseEvent, PropsWithChildren} from 'react';
 
 import {IconLink} from '@coveord/plasma-react-icons';
+import {CSSVariable} from './CSSVariable.js';
 import {PageHeader} from './PageHeader.js';
 
 interface HeadingProps extends PropsWithChildren<Record<string, unknown>> {
@@ -109,6 +110,9 @@ export const plasmaDocsComponents: Record<string, ComponentType<any>> = {
     code: ({className, children, ...props}) => {
         if (typeof className === 'string' && (className.startsWith('lang-') || className.startsWith('language-'))) {
             return <Source language={className.replace('lang-', '').replace('language-', '') as any} code={children} />;
+        }
+        if (typeof children === 'string' && /^--(mantine|coveo)-[\w-]+$/.test(children)) {
+            return <CSSVariable name={children} />;
         }
         return (
             <Code

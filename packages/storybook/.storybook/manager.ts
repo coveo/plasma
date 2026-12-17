@@ -13,6 +13,31 @@ const applyTheme = (color: HubColor, scheme: ColorScheme) => {
     addons.setConfig({theme: getStorybookTheme(color, scheme)});
 };
 
+/**
+ * Repairs the URL before Storybook reads it.
+ * - Storybook writes the globals picked in the toolbar after the hash, as in `#typography&globals=…`, then ignores them.
+ * - Each foundation used to have its own page, such as `/docs/colors--docs`. They are now the tabs of one page.
+ */
+const repairUrl = () => {
+    const url = new URL(window.location.href);
+    const [hash, ...params] = url.hash.split('&');
+    url.hash = hash;
+    new URLSearchParams(params.join('&')).forEach((value, key) => url.searchParams.set(key, value));
+
+    const foundation = url.searchParams
+        .get('path')
+        ?.match(/^\/(?:docs|story)\/(colors|typography|spacings|radii|shadows|iconography|variables)--/)?.[1];
+    if (foundation) {
+        url.searchParams.set('path', '/docs/foundations--docs');
+        url.hash = foundation;
+    }
+
+    if (url.href !== window.location.href) {
+        window.history.replaceState(null, '', url);
+    }
+};
+repairUrl();
+
 let currentColor = toHubColor(getGlobalFromUrl('primaryColor'));
 let currentScheme: ColorScheme = getPreferredColorScheme();
 applyTheme(currentColor, currentScheme);

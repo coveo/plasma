@@ -103,7 +103,70 @@
 .sbdocs-wrapper {
     --docs-pattern: light-dark(var(--mantine-color-indigo-6), var(--mantine-color-indigo-2));
     --docs-pattern-soft: light-dark(var(--mantine-color-indigo-0), var(--mantine-color-indigo-9));
+}
+
+.sbdocs-wrapper,
+.docs-foundation {
     --docs-code-border: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
+}
+
+/* The name of a CSS variable, see CSSVariable.tsx. The box of the inline code, with a dotted line where there is more. */
+.css-variable {
+    padding: 2px 4px;
+    border: 1px solid var(--docs-code-border);
+    border-radius: 4px;
+    background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+    color: light-dark(var(--mantine-color-green-5), var(--mantine-color-green-3));
+    font-family: var(--mantine-font-family-monospace);
+    font-size: calc(13em / 15);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    .docs-table & {
+        font-size: 12px;
+        line-height: 1.7;
+        white-space: nowrap;
+    }
+
+    &:is(button) {
+        text-decoration: underline dotted light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-2));
+        text-underline-offset: 2px;
+
+        &:hover,
+        &:focus-visible {
+            border-color: currentcolor;
+            text-decoration-color: currentcolor;
+        }
+    }
+}
+
+.css-variable-value {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 8px;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.4;
+
+    & code {
+        font-family: var(--mantine-font-family-monospace);
+        font-size: 14px;
+    }
+
+    & > :not(.css-variable-swatch, .css-variable-swatch + code) {
+        grid-column: 1 / -1;
+    }
+
+    & > :last-child {
+        opacity: 0.7;
+    }
+}
+
+.css-variable-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 3px;
 }
 
 /* Text of the page. The child selectors keep it out of the stories. */
@@ -134,7 +197,8 @@
 }
 
 .docs-kind,
-.origin-badge {
+.origin-badge,
+.semantic-badge {
     margin: 0;
     padding: 5px 10px;
     border-radius: 99px;
@@ -172,6 +236,12 @@
         background: light-dark(var(--mantine-color-violet-1), var(--mantine-color-violet-7));
         color: light-dark(var(--mantine-color-violet-5), var(--mantine-color-violet-3));
     }
+}
+
+/* A color palette named after its meaning, see PaletteBadge.tsx. Orange is not the color of an origin or a section. */
+.semantic-badge {
+    background: light-dark(var(--mantine-color-orange-1), var(--mantine-color-orange-7));
+    color: light-dark(var(--mantine-color-orange-5), var(--mantine-color-orange-3));
 }
 
 /* The first paragraph of a page says what it is about. */
@@ -230,6 +300,25 @@
     border: 1px solid var(--mantine-color-default-border);
     border-radius: 8px;
     overflow: clip;
+}
+
+/* Room for the names of the variables, which stay on one line. */
+.docs-foundation .docs-table :is(th, td) {
+    padding-inline: 12px;
+}
+
+/* The tabs of the foundations stay in view on the long pages. */
+.docs-foundation-tabs {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-8));
+}
+
+.docs-foundation-description {
+    max-width: 75ch;
+    font-size: var(--docs-size-body);
+    line-height: 1.6;
 }
 
 /* The foundation tables show a sample of each token, so the text of a row is centered on it. */

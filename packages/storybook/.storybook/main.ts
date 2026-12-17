@@ -30,7 +30,6 @@ const config: StorybookConfig = {
                 'Get started',
                 ['Getting Started', 'Using LLMs'],
                 'Foundations',
-                ['Colors', 'Typography', 'Spacings', 'Radii', 'Shadows', 'Iconography', 'Variables'],
                 'Components',
                 [
                     // Overview is the section index, so it stays on top. The groups

@@ -1,22 +1,15 @@
-import {Header} from '@coveord/plasma-mantine';
-import {Stack} from '@mantine/core';
+import {Stack, Text} from '@coveord/plasma-mantine';
 import type {ReactNode} from 'react';
-import {PageKind} from '../../../.storybook/PageHeader.js';
 
 interface FoundationWrapperProps {
-    title: string;
-    description: string;
+    description: ReactNode;
     children: ReactNode;
 }
 
-export const FoundationWrapper = ({title, description, children}: FoundationWrapperProps) => (
-    <Stack className="docs-foundation">
-        <div>
-            <PageKind />
-            <Header p={0} description={description}>
-                {title}
-            </Header>
-        </div>
+/** The content of a foundation tab. The tab is its title, so it starts with what it is about. */
+export const FoundationWrapper = ({description, children}: FoundationWrapperProps) => (
+    <Stack gap="xl" pt="md">
+        <Text className="docs-foundation-description">{description}</Text>
         {children}
     </Stack>
 );

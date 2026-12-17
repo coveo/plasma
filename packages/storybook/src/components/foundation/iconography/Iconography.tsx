@@ -7,11 +7,9 @@ import {
     Code,
     type ColumnDef,
     createColumnHelper,
-    Divider,
     FilterFn,
     getFilteredRowModel,
     getPaginationRowModel,
-    Header,
     Table,
     Text,
     Title,
@@ -25,8 +23,8 @@ import {
     type PlasmaIcon,
     plasmaIconsList,
 } from '@coveord/plasma-react-icons';
-import type {Meta, StoryObj} from '@storybook/react-vite';
 import {useMemo} from 'react';
+import {FoundationSection} from '../FoundationSection.js';
 import {FoundationWrapper} from '../FoundationWrapper.js';
 
 const tablerIconsList: string[] = Array.isArray(tablerIconsListModule)
@@ -201,26 +199,9 @@ const TablerIconsTable = () => {
     );
 };
 
-const meta: Meta = {
-    title: 'Foundations/Iconography',
-    id: 'iconography',
-    tags: ['!dev'],
-    parameters: {
-        layout: 'padded',
-        controls: {disable: true},
-    },
-};
-
-export default meta;
-type Story = StoryObj;
-
-export const Overview: Story = {
-    render: () => (
-        <FoundationWrapper
-            title="Iconography"
-            description="Icons are used to visually represent actions, functionalities, and features."
-        >
-            <Header variant="secondary">Tabler</Header>
+export const Iconography = () => (
+    <FoundationWrapper description="Icons are used to visually represent actions, functionalities, and features.">
+        <FoundationSection title="Tabler">
             <Alert.Advice title="Prefer Tabler Icons">
                 <Text>
                     We use the <Code>@tabler/icons-react</Code> library for our icons. Import them from{' '}
@@ -234,10 +215,9 @@ export const Overview: Story = {
             <div className="docs-table-frame">
                 <TablerIconsTable />
             </div>
+        </FoundationSection>
 
-            <Divider />
-
-            <Header variant="secondary">Custom</Header>
+        <FoundationSection title="Custom">
             <Alert.Warning title="Deprecated">
                 The icons in this list are deprecated in favor of Tabler Icons. Only use in-house icons if no Tabler
                 icon fits your needs.
@@ -245,6 +225,6 @@ export const Overview: Story = {
             <div className="docs-table-frame">
                 <PlasmaIconsTable />
             </div>
-        </FoundationWrapper>
-    ),
-};
+        </FoundationSection>
+    </FoundationWrapper>
+);

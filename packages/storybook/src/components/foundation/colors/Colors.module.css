@@ -1,10 +1,6 @@
-.section {
-    margin-bottom: 32px;
-}
-
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
 }
 
@@ -14,6 +10,19 @@
     background: var(--mantine-color-body);
     box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
     padding: 12px;
+}
+
+.labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.variable {
+    margin-top: 12px;
 }
 
 .cardInner {

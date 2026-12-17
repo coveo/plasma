@@ -9,22 +9,24 @@ interface FoundationTableProps {
 
 /** A reference table of tokens, in the style of the other tables of the docs. */
 export const FoundationTable = ({headers, rows}: FoundationTableProps) => (
-    <Table className="docs-table">
-        <Table.Thead>
-            <Table.Tr>
-                {headers.map((header, index) => (
-                    <Table.Th key={index}>{header}</Table.Th>
-                ))}
-            </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-            {rows.map((cells, index) => (
-                <Table.Tr key={index}>
-                    {cells.map((cell, cellIndex) => (
-                        <Table.Td key={cellIndex}>{cell}</Table.Td>
+    <Table.ScrollContainer minWidth={640} type="native">
+        <Table className="docs-table">
+            <Table.Thead>
+                <Table.Tr>
+                    {headers.map((header, index) => (
+                        <Table.Th key={index}>{header}</Table.Th>
                     ))}
                 </Table.Tr>
-            ))}
-        </Table.Tbody>
-    </Table>
+            </Table.Thead>
+            <Table.Tbody>
+                {rows.map((cells, index) => (
+                    <Table.Tr key={index}>
+                        {cells.map((cell, cellIndex) => (
+                            <Table.Td key={cellIndex}>{cell}</Table.Td>
+                        ))}
+                    </Table.Tr>
+                ))}
+            </Table.Tbody>
+        </Table>
+    </Table.ScrollContainer>
 );
