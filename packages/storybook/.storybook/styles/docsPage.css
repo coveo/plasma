@@ -149,7 +149,7 @@
     color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-1));
 }
 
-/* Where a component comes from. The sidebar has the same badge, with its colors in manager-head.html. */
+/* Where a component comes from, see OriginBadge.tsx. */
 .origin-badge {
     &[data-origin='Mantine'] {
         background: light-dark(var(--mantine-color-blue-1), var(--mantine-color-blue-7));

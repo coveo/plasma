@@ -1,5 +1,3 @@
-// The manager bundle uses the classic JSX runtime, so React has to be in scope explicitly.
-import React from 'react';
 import type {Origin} from './componentOrigins.js';
 
 const descriptions: Record<Origin, string> = {
@@ -8,10 +6,7 @@ const descriptions: Record<Origin, string> = {
     ADUI: 'From the Admin UI repository',
 };
 
-/**
- * Says where a component comes from, in the sidebar and above the title of its page. Its colors are in
- * `manager-head.html` for the sidebar and in `styles/docsPage.css` for the pages.
- */
+/** Says where a component comes from, above the title of its page. Its colors are in `styles/docsPage.css`. */
 export const OriginBadge = ({origin}: {origin: Origin}) => (
     <span className="origin-badge" data-origin={origin} title={descriptions[origin]}>
         {origin}
