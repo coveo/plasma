@@ -16,7 +16,6 @@
         "clean": "pnpm --recursive --parallel run clean",
         "fmt": "oxfmt",
         "fmt:check": "oxfmt --check",
-        "preinstall": "npx only-allow pnpm",
         "lint": "oxlint",
         "lintfix": "pnpm --recursive --parallel lintfix",
         "pnpm:devPreinstall": "pnpm turbo:login",
@@ -67,5 +66,11 @@
         "IE 11",
         "not dead"
     ],
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "onFail": "error"
+        }
+    },
     "packageManager": "pnpm@12.16.0"
 }
