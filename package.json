@@ -66,11 +66,8 @@
         "IE 11",
         "not dead"
     ],
-    "devEngines": {
-        "packageManager": {
-            "name": "pnpm",
-            "onFail": "error"
-        }
+    "engines": {
+        "npm": "please-use-pnpm"
     },
     "packageManager": "pnpm@12.16.0"
 }

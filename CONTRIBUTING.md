@@ -7,7 +7,7 @@ Thanks for contributing to Plasma, Coveo's design system! This guide walks you t
 ## Prerequisites
 
 - [Node.js 26](https://nodejs.org/) (the version pinned in CI).
-- [pnpm](https://pnpm.io/installation) — the repo enforces pnpm and blocks npm (`devEngines.packageManager`) and yarn (`packageManager`). The exact version is pinned in `package.json` (`packageManager`), and pnpm switches to it automatically.
+- [pnpm](https://pnpm.io/installation) — the repo enforces pnpm and blocks `npm install` (`engine-strict` with `engines.npm`) and yarn (`packageManager`). The exact version is pinned in `package.json` (`packageManager`), and pnpm switches to it automatically.
 
 ## Project overview
 
