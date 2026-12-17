@@ -1,5 +1,5 @@
 import {plasmaCSSVariablesResolver} from '@coveord/plasma-mantine';
-import {LinksSize16Px} from '@coveord/plasma-react-icons';
+import {IconLink} from '@coveord/plasma-react-icons';
 import {Anchor, Box, Code, ColorSwatch, CssVariables, keys, Stack, Table, Title, useMantineTheme} from '@mantine/core';
 import {Meta, StoryObj} from '@storybook/react-vite';
 import {FunctionComponent, ReactNode} from 'react';
@@ -79,7 +79,7 @@ const VariableBlock: FunctionComponent<{id: string; children: ReactNode; data: R
         <div style={{scrollMarginTop: '100px'}} id={id}>
             <Anchor href={`#${id}`} className={classes.anchor}>
                 {children}
-                <LinksSize16Px className={classes.anchorIcon} height={16} />
+                <IconLink className={classes.anchorIcon} size={16} />
             </Anchor>
             <DataTable data={data} />
         </div>
