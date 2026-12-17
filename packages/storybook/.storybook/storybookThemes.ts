@@ -13,8 +13,8 @@ const fonts = {
 };
 
 const shape = {
-    appBorderRadius: 8,
-    inputBorderRadius: 8,
+    appBorderRadius: 4,
+    inputBorderRadius: 4,
 };
 
 const brand = {

@@ -1,14 +1,14 @@
 /*
- * The inputs of Storybook itself, drawn like the inputs of Plasma: 36px high, 14px regular text, a light border and 8px
- * corners. They are the search of the sidebar and the controls of the props tables, on the docs pages and in the panel of
- * the canvas. Their colors are in `storybookThemes.ts`.
+ * The inputs of Storybook itself, drawn like the inputs of Plasma: 36px high, 14px regular text and a light border. Their
+ * 4px corners are one step sharper, like the rest of Storybook. They are the search of the sidebar and the controls of the
+ * props tables, on the docs pages and in the panel of the canvas. Their colors are in `storybookThemes.ts`.
  *
  * Loaded twice: by `preview.tsx` for the docs pages, and by `main.ts` for the sidebar and the panel.
  */
 :root {
     --control-border: #dddfe3; /* gray.2 */
     --control-height: 36px;
-    --control-radius: 8px;
+    --control-radius: 4px;
 }
 
 :root:is([data-plasma-color-scheme='dark'], [data-mantine-color-scheme='dark']) {
@@ -65,7 +65,7 @@
         /* Storybook rounds the selected side into a pill. */
         & input,
         & input ~ span:is(:first-of-type, :last-of-type) {
-            border-radius: 4px;
+            border-radius: 2px;
         }
     }
 

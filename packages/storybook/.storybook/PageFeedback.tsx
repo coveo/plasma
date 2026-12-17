@@ -24,6 +24,7 @@ const FeedbackCard = ({title, description, action, href}: FeedbackCardProps) => 
         withBorder
         shadow="none"
         padding="lg"
+        radius="md"
         className="docs-feedback-card"
     >
         <Text fw={500}>{title}</Text>

@@ -114,7 +114,7 @@
 .css-variable {
     padding: 2px 4px;
     border: 1px solid var(--docs-code-border);
-    border-radius: 4px;
+    border-radius: 2px;
     background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
     color: light-dark(var(--mantine-color-green-5), var(--mantine-color-green-3));
     font-family: var(--mantine-font-family-monospace);
@@ -166,7 +166,7 @@
     width: 14px;
     height: 14px;
     border: 1px solid rgb(255 255 255 / 40%);
-    border-radius: 3px;
+    border-radius: 2px;
 }
 
 /* Text of the page. The child selectors keep it out of the stories. */
@@ -265,7 +265,7 @@
 .docs-table,
 .docs-page > table {
     border: 1px solid var(--mantine-color-default-border);
-    border-radius: 8px;
+    border-radius: 4px;
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
@@ -298,7 +298,7 @@
 /* The same frame around the Plasma tables of the icons, with their search and pages. Clip keeps their header sticky. */
 .docs-table-frame {
     border: 1px solid var(--mantine-color-default-border);
-    border-radius: 8px;
+    border-radius: 4px;
     overflow: clip;
 }
 
@@ -315,6 +315,25 @@
     background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-8));
 }
 
+/* The search, filters and tabs of these pages are Plasma components. Sharpen them like the rest of Storybook. */
+.docs-foundation {
+    --mantine-radius-default: var(--mantine-radius-sm);
+
+    & .mantine-SegmentedControl-root {
+        border-radius: 4px;
+    }
+
+    & .mantine-Code-root,
+    & :is(.mantine-SegmentedControl-label, .mantine-SegmentedControl-indicator) {
+        border-radius: 2px;
+    }
+
+    /* These tables draw a sample of each token, so they keep the value of the theme. */
+    & .docs-table {
+        --mantine-radius-default: var(--mantine-radius-md);
+    }
+}
+
 .docs-foundation-description {
     max-width: 75ch;
     font-size: var(--docs-size-body);
@@ -329,7 +348,7 @@
 /* The demo of a component, framed like the wireframes of the pattern pages. */
 .sbdocs-preview.sbdocs-preview {
     border: 1px solid var(--mantine-color-default-border);
-    border-radius: 8px;
+    border-radius: 4px;
     box-shadow: none;
 }
 
@@ -358,7 +377,7 @@
 .sbdocs-wrapper .docblock-argstable td:is(:nth-child(2), :nth-child(3)) :is(div > span[class], .sbdocs-expandable) {
     padding: 2px 4px;
     border: 1px solid var(--docs-code-border);
-    border-radius: 4px;
+    border-radius: 2px;
     background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
 }
 

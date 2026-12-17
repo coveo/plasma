@@ -22,7 +22,7 @@ export const Shadows = () => (
                     h={64}
                     m={10}
                     bg="var(--mantine-color-white)"
-                    style={{borderRadius: 8, boxShadow: `var(${variable})`}}
+                    style={{borderRadius: 4, boxShadow: `var(${variable})`}}
                 />
             )}
         />

@@ -121,6 +121,7 @@ export const plasmaDocsComponents: Record<string, ComponentType<any>> = {
                 // 13px in the 15px text of the pages, since monospace looks larger. In a heading, it follows the heading.
                 fz="calc(13em / 15)"
                 bd="1px solid var(--docs-code-border)"
+                bdrs="xs"
                 className={className}
                 children={children}
                 {...props}

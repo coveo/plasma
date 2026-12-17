@@ -1,6 +1,6 @@
 .canvas {
     border: 1px solid var(--mantine-color-default-border);
-    border-radius: 8px;
+    border-radius: 4px;
 
     /* Not the `bg` prop: it sets the `background` shorthand, which would remove the dots. */
     background-color: var(--mantine-color-default-hover);
@@ -11,7 +11,7 @@
 .frame {
     max-width: 560px;
     border: 1px solid var(--mantine-color-default-border);
-    border-radius: 8px;
+    border-radius: 4px;
     overflow: hidden;
     aspect-ratio: 4 / 3;
 
