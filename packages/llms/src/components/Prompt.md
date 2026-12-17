@@ -29,7 +29,7 @@ The `Prompt` asks users to confirm or acknowledge an important decision before c
 - Always use `Prompt.Critical` when the action deletes something or can't be undone, such as deleting a source or an API key. Its confirm button is red.
 - Use `Prompt.Warning` when the action has consequences worth pausing for but can be undone, such as saving a change that affects live storefronts or removing an association that can be added back. Its confirm button is a regular primary button.
 - Never use `Prompt.Warning` for a deletion. A regular confirm button under-signals an action that can't be undone.
-- Don't ask for confirmation when removing something only takes effect on save, or can be redone in a few clicks. Cancel or the next action already undoes it.
+- Don't ask for confirmation when users can fully restore what they removed in a few clicks, or when the removal isn't saved yet and they can still discard it. If users can't get it back, always ask with `Prompt.Critical`.
 - Use `Prompt.Information` for neutral acknowledgment and `Prompt.Success` for positive confirmation or completion messages.
 - Keep the prompt focused on one decision and place its actions in `Prompt.Footer`.
 - Never put complex forms inside a prompt.
@@ -54,7 +54,7 @@ The `Prompt` asks users to confirm or acknowledge an important decision before c
 
 Plasma provides pre-configured sub-components as convenience wrappers. You SHOULD use these over setting props manually.
 
-`Prompt.ConfirmButton` renders as `Button.Primary` in `Prompt.Information`, `Prompt.Success` and `Prompt.Warning`, and as `Button.DestructivePrimary` in `Prompt.Critical`. You MUST use `Prompt.Critical` when the confirmed action deletes something or cannot be undone, and you SHOULD NOT override the confirm button's variant.
+`Prompt.ConfirmButton` renders as `Button.Primary` in `Prompt.Information`, `Prompt.Success` and `Prompt.Warning`, and as `Button.DestructivePrimary` in `Prompt.Critical`. You MUST use `Prompt.Critical` when the confirmed action deletes something or cannot be undone, because the confirm button always follows its prompt: `Prompt.ConfirmButton` does not accept a `variant` prop.
 
 - `Prompt.Information`
 - `Prompt.Success`
