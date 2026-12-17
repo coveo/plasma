@@ -1,20 +1,5 @@
 import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
-import {Alert, Anchor, Button, Header, MantineTable as Table, Text, VisuallyHidden} from '@coveord/plasma-mantine';
-import {IconExternalLink} from '@coveord/plasma-react-icons';
-
-export const ExternalLink = ({href = 'https://docs.coveo.com', children}) => (
-    <Anchor
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        size="sm"
-        style={{display: 'inline-flex', alignItems: 'center', gap: 4}}
-    >
-        {children}
-        <IconExternalLink size={14} aria-hidden />
-        <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
-    </Anchor>
-);
+import {Anchor, Button, Header, MantineTable as Table, Text} from '@coveord/plasma-mantine';
 
 export const decisions = [
     {
@@ -54,9 +39,13 @@ export const decisions = [
     },
     {
         situation: 'The destination is outside the Coveo apps, such as the documentation site',
-        approach: 'ExternalAnchor (until it ships: Anchor, target="_blank", trailing IconExternalLink)',
+        approach: 'Anchor.External',
         why: 'Users keep their place; the ↗ icon confirms they are leaving',
-        example: <ExternalLink>View ranking documentation</ExternalLink>,
+        example: (
+            <Anchor.External href="https://docs.coveo.com" size="sm">
+                View ranking documentation
+            </Anchor.External>
+        ),
     },
     {
         situation: 'Documentation for the current panel or page',
@@ -77,7 +66,11 @@ export const decisions = [
         situation: 'The link would drop users into another app with no context, such as an empty list',
         approach: "Link to the feature's documentation instead",
         why: 'Users learn what the feature is before they land on it',
-        example: <ExternalLink>Learn how query pipelines work</ExternalLink>,
+        example: (
+            <Anchor.External href="https://docs.coveo.com" size="sm">
+                Learn how query pipelines work
+            </Anchor.External>
+        ),
     },
     {
         situation: 'The control performs an action',
@@ -157,13 +150,8 @@ where they are or whether they're leaving the product. Links handle navigation o
 Activating a link navigates to its destination. The pattern has no loading, error, or disabled state. Because external
 links open in a new tab, the current page stays where the user left it.
 
-<Unstyled>
-    <Alert.Information title="ExternalAnchor is coming soon" mb="md">
-        `ExternalAnchor` will render the ↗ icon and open a new tab by itself, and that behavior will be documented in
-        the component. Until it ships, build external links with `Anchor`, `target="_blank"`, and a trailing
-        `IconExternalLink`.
-    </Alert.Information>
-</Unstyled>
+Use `Anchor.External` for standalone external links. It opens a new tab, renders the trailing ↗ icon, and announces the
+new tab to screen readers by itself, so don't add `target`, `rel`, or an icon.
 
 ## Rules
 
@@ -186,8 +174,8 @@ links open in a new tab, the current page stays where the user left it.
 ## Accessibility
 
 - Link text must make sense out of context, since screen reader users often browse a list of links.
-- The ↗ icon is decorative and hidden from screen readers. Tell screen reader users that the link opens in a new tab, for example with visually hidden text such as
-  "(opens in a new tab)".
+- The ↗ icon is decorative and hidden from screen readers. Tell screen reader users when a link opens in a new
+  tab. `Anchor.External` does both; translate its announcement with `newTabLabel` when the interface isn't in English.
 - Links are activated with Enter, not Space. Using a link for an action breaks keyboard users' expectations.
 
 ## Examples
@@ -218,7 +206,12 @@ links open in a new tab, the current page stays where the user left it.
                         View query pipelines in the Administration Console
                     </Anchor>,
                 ],
-                ['External link', <ExternalLink>View ranking documentation</ExternalLink>],
+                [
+                    'External link',
+                    <Anchor.External href="https://docs.coveo.com" size="sm">
+                        View ranking documentation
+                    </Anchor.External>,
+                ],
                 [
                     'Documentation for the current panel',
                     <Header p={0} variant="secondary">
@@ -246,7 +239,7 @@ links open in a new tab, the current page stays where the user left it.
 
 ## Related
 
-Components: `Anchor`, `ExternalAnchor` (coming soon), `Header.DocAnchor`, `Button`, `Breadcrumbs`.
+Components: `Anchor`, `Anchor.External`, `Header.DocAnchor`, `Button`, `Breadcrumbs`.
 
 Source: [Anchors - usage guidelines](https://coveord.atlassian.net/wiki/spaces/UX/pages/6350307358/Anchors+-+usage+guidelines)
 on Confluence.

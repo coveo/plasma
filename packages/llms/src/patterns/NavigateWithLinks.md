@@ -22,15 +22,15 @@ Users need to move to another page, section, or resource, such as the documentat
 
 ## Decision guide
 
-| Situation                                                                                            | Approach                                                                                    | Why                                                          |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| The destination is in the current product, and the link stands on its own                            | Standalone `Anchor`                                                                         | Easy to scan, outside the reading flow                       |
-| The destination is mentioned within a sentence                                                       | Inline `Anchor` with `inherit`, no icon, even when the destination is external              | Keeps the reading flow; icons inside text add visual noise   |
-| The destination is in another Coveo app, such as the Administration Console or the Merchandising Hub | `Anchor`, no ↗ icon                                                                         | Other Coveo apps are not external destinations               |
-| The destination is outside the Coveo apps, such as the documentation site                            | `ExternalAnchor` (until it ships: `Anchor`, `target="_blank"`, trailing `IconExternalLink`) | Users keep their place; the ↗ icon confirms they are leaving |
-| Documentation for the current panel or page                                                          | `Header.DocAnchor`, the documentation action icon in the `Header`                           | Documentation is always in the same place, next to the title |
-| The link would drop users into another app with no context, such as an empty list                    | Link to the feature's documentation instead                                                 | Users learn what the feature is before they land on it       |
-| The control performs an action                                                                       | `Button`                                                                                    | Links are for navigation only                                |
+| Situation                                                                                            | Approach                                                                       | Why                                                          |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| The destination is in the current product, and the link stands on its own                            | Standalone `Anchor`                                                            | Easy to scan, outside the reading flow                       |
+| The destination is mentioned within a sentence                                                       | Inline `Anchor` with `inherit`, no icon, even when the destination is external | Keeps the reading flow; icons inside text add visual noise   |
+| The destination is in another Coveo app, such as the Administration Console or the Merchandising Hub | `Anchor`, no ↗ icon                                                            | Other Coveo apps are not external destinations               |
+| The destination is outside the Coveo apps, such as the documentation site                            | `Anchor.External`                                                              | Users keep their place; the ↗ icon confirms they are leaving |
+| Documentation for the current panel or page                                                          | `Header.DocAnchor`, the documentation action icon in the `Header`              | Documentation is always in the same place, next to the title |
+| The link would drop users into another app with no context, such as an empty list                    | Link to the feature's documentation instead                                    | Users learn what the feature is before they land on it       |
+| The control performs an action                                                                       | `Button`                                                                       | Links are for navigation only                                |
 
 ## How it works
 
@@ -40,7 +40,7 @@ Users need to move to another page, section, or resource, such as the documentat
 
 Activating a link navigates to its destination. The pattern has no loading, error, or disabled state. Because external links open in a new tab, the current page stays where the user left it.
 
-`ExternalAnchor` is coming soon. It will render the ↗ icon and open a new tab by itself. Until it ships, build external links with `Anchor`, `target="_blank"`, `rel="noopener noreferrer"`, and a trailing `IconExternalLink`.
+Use `Anchor.External` for standalone external links. It opens a new tab, renders the trailing ↗ icon, and announces the new tab to screen readers by itself, so do not add `target`, `rel`, or an icon.
 
 ## Rules
 
@@ -61,7 +61,7 @@ Activating a link navigates to its destination. The pattern has no loading, erro
 ## Accessibility
 
 - Link text MUST make sense out of context, since screen reader users often browse a list of links.
-- The ↗ icon is decorative and MUST be hidden from screen readers (`aria-hidden`). Links that open in a new tab MUST tell screen reader users so, for example with visually hidden text such as "(opens in a new tab)".
+- The ↗ icon is decorative and MUST be hidden from screen readers (`aria-hidden`). Links that open in a new tab MUST tell screen reader users so. `Anchor.External` does both; translate its announcement with `newTabLabel` when the interface is not in English.
 - Links are activated with Enter, not Space. Using a link for an action breaks keyboard users' expectations.
 
 ## Common anti-patterns
@@ -75,8 +75,7 @@ Activating a link navigates to its destination. The pattern has no loading, erro
 ## Examples
 
 ```tsx
-import {Anchor, Header, Text, VisuallyHidden} from '@coveord/plasma-mantine';
-import {IconExternalLink} from '@coveord/plasma-react-icons';
+import {Anchor, Header, Text} from '@coveord/plasma-mantine';
 
 // Standalone link in the current product
 <Anchor href="/search/query-pipelines" size="sm">
@@ -97,18 +96,10 @@ import {IconExternalLink} from '@coveord/plasma-react-icons';
     View query pipelines in the Administration Console
 </Anchor>;
 
-// External link (until ExternalAnchor ships)
-<Anchor
-    href="https://docs.coveo.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    size="sm"
-    style={{display: 'inline-flex', alignItems: 'center', gap: 4}}
->
+// External link: opens a new tab, with the ↗ icon and the screen reader announcement
+<Anchor.External href="https://docs.coveo.com" size="sm">
     View ranking documentation
-    <IconExternalLink size={14} aria-hidden />
-    <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
-</Anchor>;
+</Anchor.External>;
 
 // Documentation for the current panel or page
 <Header variant="secondary">
@@ -123,7 +114,7 @@ import {IconExternalLink} from '@coveord/plasma-react-icons';
 
 ## Related
 
-- Components: `Anchor`, `ExternalAnchor` (coming soon), `Header.DocAnchor`, `Button`, `Breadcrumbs`.
+- Components: `Anchor`, `Anchor.External`, `Header.DocAnchor`, `Button`, `Breadcrumbs`.
 
 ---
 
