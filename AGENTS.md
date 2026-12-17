@@ -123,7 +123,7 @@ Pre-commit hooks (Husky + lint-staged) auto-run oxfmt and stylelint on staged fi
 
 ## Gotchas
 
-- Import from `@coveord/plasma-mantine`, never from Mantine directly, in library/consumer code.
+- In library/consumer code, import everything Plasma exports from `@coveord/plasma-mantine`, not from Mantine directly. Import from a Mantine package only what Plasma does not export, such as charts or the modals manager.
 - Don't edit generated files (e.g., `packages/react-icons/src/generated`, any `dist/`).
 - Don't add features to `@coveord/plasma-style` or `@coveord/plasma-react` — they are in maintenance mode (`v53` branch).
 - Use `workspace:*` for internal dependencies. Add deps in the target package (`packages/{name}`), or `-Dw` for root dev deps. Dependencies are pinned exactly (`saveExact`).

@@ -33,6 +33,7 @@ Resources:
 - Textarea [Mantine] — Multiline text input
 - NumberInput [Mantine] — Input for numerical values
 - Slider [Mantine] — Range control for selecting a numeric value
+- RangeSlider [Mantine] — Range control for selecting a minimum and a maximum value
 - SliderInput [Plasma] — Labeled range control with supporting and validation content
 - Select [Mantine] — Dropdown for single option selection
 - MultiSelect [Mantine] — Dropdown for selecting multiple options
@@ -82,6 +83,7 @@ Resources:
 - Image [Mantine] — Wrapper for displaying images
 - Pill [Mantine] — Rounded visual indicator; often used in inputs
 - Table [Plasma] — Rows and columns for structured data
+- Tree [Plasma] — Hierarchical data as expandable rows
 
 ## Typography
 

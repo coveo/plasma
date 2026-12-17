@@ -27,10 +27,10 @@ Use `Checkbox.Group` when related checkboxes form one field or choice set.
 
 - Group related choices with `Checkbox.Group` and provide a group label, so they behave and read as a set.
 - Avoid showing more than about 8 checkboxes together, unless there is a strong reason to keep the full list visible.
-- Give every checkbox a clear, programmatically associated label.
+- Always give every checkbox a clear, programmatically associated label.
 - Use the indeterminate state only for a real partial selection, such as a parent option when some but not all of its items are checked.
 - Arrange grouped checkboxes in a single row or stacked vertically, based on how many there are and the space available. Stack longer labels vertically to make the set easier to scan.
-- Make sure keyboard users can move through and toggle the options predictably.
+- Always make sure keyboard users can move through and toggle the options predictably.
 
 ## Content guidelines
 

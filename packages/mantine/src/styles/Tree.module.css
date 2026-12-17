@@ -1,0 +1,37 @@
+/* Rows match the selectable rows of Select and Menu: 32px high, xs padding and gap, md radius. */
+.label {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    min-height: rem(32px);
+    padding-block: 0;
+    padding-inline: calc(var(--label-offset) + var(--mantine-spacing-xs)) var(--mantine-spacing-xs);
+    border-radius: var(--mantine-radius-md);
+    font-size: var(--mantine-font-size-sm);
+    line-height: rem(16px);
+    color: var(--mantine-color-text);
+
+    @mixin hover {
+        &:where(:not([data-selected], [data-disabled])) {
+            background-color: var(--mantine-color-default-hover);
+        }
+    }
+
+    &[data-selected] {
+        background-color: var(--mantine-primary-color-light);
+        color: var(--coveo-color-text-primary);
+    }
+
+    &[data-disabled] {
+        color: var(--mantine-color-disabled-color);
+    }
+}
+
+/* Mantine places the connectors at 12px for its own row height: center them on the 32px Plasma row. */
+:where([data-with-lines]) .node:not([data-level='1'])::before {
+    top: rem(16px);
+}
+
+:where([data-with-lines]) .subtree > .node:last-child::after {
+    height: rem(16px);
+}
