@@ -96,10 +96,11 @@
     }
 }
 
-/* Teal marks the current place and the page kinds; indigo marks the kinds of pattern. */
+/*
+ * The accent, set by hubColors.ts for the hub picked in the toolbar, marks the current place and the page kinds; indigo
+ * marks the kinds of pattern.
+ */
 .sbdocs-wrapper {
-    --docs-accent: light-dark(var(--mantine-color-teal-5), var(--mantine-color-teal-3));
-    --docs-accent-soft: light-dark(var(--mantine-color-teal-0), var(--mantine-color-teal-7));
     --docs-pattern: light-dark(var(--mantine-color-indigo-6), var(--mantine-color-indigo-2));
     --docs-pattern-soft: light-dark(var(--mantine-color-indigo-0), var(--mantine-color-indigo-9));
     --docs-code-border: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
@@ -155,8 +156,13 @@
     color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-1));
 }
 
-/* Where a component comes from, see OriginBadge.tsx. */
+/* Where a component comes from, see OriginBadge.tsx. The same colors in every hub, since they tell the origins apart. */
 .origin-badge {
+    &[data-origin='Plasma'] {
+        background: light-dark(var(--mantine-color-teal-0), var(--mantine-color-teal-7));
+        color: light-dark(var(--mantine-color-teal-5), var(--mantine-color-teal-3));
+    }
+
     &[data-origin='Mantine'] {
         background: light-dark(var(--mantine-color-blue-1), var(--mantine-color-blue-7));
         color: light-dark(var(--mantine-color-blue-5), var(--mantine-color-blue-3));

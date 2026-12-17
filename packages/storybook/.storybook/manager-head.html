@@ -15,23 +15,19 @@
 
     /*
      * Sidebar as the navigation rail of a documentation site: bold section titles, quiet text
-     * links, one teal current page. Matched on Storybook's data attributes rather than the
+     * links, and the current page in the accent of the hub, set by hubColors.ts. Matched on Storybook's data attributes rather than the
      * generated class names. The colors are Plasma ramp values, as in storybookThemes.ts.
      */
     :root {
         --nav-title: #26292f; /* gray.7 */
         --nav-text: #3b3e46; /* gray.6 */
         --nav-hover: #f1f2f4; /* gray.1 */
-        --nav-current: #077b6b; /* teal.5 */
-        --nav-current-bg: #e5fff9; /* teal.0 */
     }
 
     :root[data-plasma-color-scheme='dark'] {
         --nav-title: #c9c9c9; /* dark.0 */
         --nav-text: #b8b8b8; /* dark.1 */
         --nav-hover: #2e2e2e; /* dark.6 */
-        --nav-current: #18d4bb; /* teal.3 */
-        --nav-current-bg: #012f2a; /* teal.7 */
     }
 
     /* Storybook draws the logo 150px wide. */
@@ -66,16 +62,16 @@
     }
 
     #storybook-explorer-tree .sidebar-item[data-selected='true'] {
-        color: var(--nav-current);
+        color: var(--docs-accent);
         font-weight: 600;
     }
 
     #storybook-explorer-tree .sidebar-item[data-selected='true']::before {
-        background: var(--nav-current-bg);
+        background: var(--docs-accent-soft);
     }
 
     #storybook-explorer-tree .sidebar-item[data-selected='true'] svg {
-        color: var(--nav-current);
+        color: var(--docs-accent);
     }
 
     /* Storybook shows a "..." menu button on row hover. The rows are only links to pages here, so hide it. */

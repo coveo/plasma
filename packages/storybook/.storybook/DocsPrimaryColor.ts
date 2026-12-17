@@ -1,8 +1,8 @@
 import {createContext, useContext} from 'react';
 
 /**
- * The primary color picked in the Storybook toolbar. The docs pages use their own theme, so a block that wants to follow
- * the picker (such as the pattern wireframes) reads it from here.
+ * The primary color picked in the Storybook toolbar, for a block of the docs pages that has its own theme, such as the
+ * pattern wireframes.
  */
 export const DocsPrimaryColorContext = createContext<string>('teal');
 
