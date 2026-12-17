@@ -74,7 +74,8 @@
     }
 
     /* Storybook shows a "..." menu button on row hover. The rows are only links to pages here, so hide it. */
-    #storybook-explorer-tree .sidebar-item [data-testid='context-menu'] {
+    #storybook-explorer-tree .sidebar-item [data-testid='context-menu'],
+    #root [data-testid='sticky-overlay'] [data-testid='sticky-context-menu'] {
         display: none;
     }
 
@@ -92,11 +93,14 @@
     }
 
     /* Storybook shows a folder or component icon, and swaps it for the arrow on hover. Always show the arrow. */
-    #storybook-explorer-tree .sidebar-item .static-only {
+    #storybook-explorer-tree .sidebar-item .static-only,
+    /* The same group, when it sticks to the top of the sidebar. */
+    #root [data-testid='sticky-overlay'] .static-only {
         display: none;
     }
 
-    #storybook-explorer-tree .sidebar-item .hover-only {
+    #storybook-explorer-tree .sidebar-item .hover-only,
+    #root [data-testid='sticky-overlay'] .hover-only {
         display: flex;
         align-items: center;
     }
