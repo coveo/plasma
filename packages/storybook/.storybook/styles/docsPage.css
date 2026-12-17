@@ -48,6 +48,11 @@
     text-transform: none;
 }
 
+/* The links draw the line, so it can change color on the current one. */
+.sbdocs-toc--custom .toc-wrapper .toc-list.toc-list {
+    border: 0;
+}
+
 .sbdocs-toc--custom .toc-list-item.toc-list-item {
     margin: 0;
     padding: 0;
@@ -61,7 +66,7 @@
 .sbdocs-toc--custom .toc-link.toc-link {
     display: block;
     padding: 5px 12px;
-    border-left: 1px solid var(--mantine-color-default-border);
+    border-left: 2px solid var(--mantine-color-default-border);
     color: var(--mantine-color-dimmed);
     font-size: var(--docs-size-small);
     font-weight: var(--docs-weight-text);
