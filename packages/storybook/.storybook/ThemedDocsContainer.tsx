@@ -5,6 +5,7 @@ import {type PropsWithChildren, useEffect, useState} from 'react';
 import {GLOBALS_UPDATED} from 'storybook/internal/core-events';
 import {getPreferredColorScheme} from './backgroundOptions.js';
 import {DocsPrimaryColorContext} from './DocsPrimaryColor.js';
+import {PageFeedback} from './PageFeedback.js';
 import {storybookThemes} from './storybookThemes.js';
 import {DocsTheme} from './styles/docsTheme.js';
 
@@ -49,14 +50,16 @@ export const ThemedDocsContainer = ({children, context, ...props}: PropsWithChil
     }, [context.channel, setIsDark]);
 
     return (
-        <DocsContainer {...props} context={context} theme={isDark ? storybookThemes.dark : storybookThemes.light}>
-            <Plasmantine defaultColorScheme={isDark ? 'dark' : 'light'} theme={DocsTheme}>
-                <SchemeWatcher isDark={isDark} />
+        <Plasmantine defaultColorScheme={isDark ? 'dark' : 'light'} theme={DocsTheme}>
+            <SchemeWatcher isDark={isDark} />
+            <DocsContainer {...props} context={context} theme={isDark ? storybookThemes.dark : storybookThemes.light}>
                 <DocsPrimaryColorContext.Provider value={primaryColor}>
                     <div className="sb-unstyled docs-page">{children}</div>
                 </DocsPrimaryColorContext.Provider>
-            </Plasmantine>
-        </DocsContainer>
+            </DocsContainer>
+            {/* Outside the container, to take the full width below the page and its "On this page" rail. */}
+            <PageFeedback />
+        </Plasmantine>
     );
 };
 

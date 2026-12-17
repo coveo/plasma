@@ -24,7 +24,7 @@ interface PreviewIndex {
  * The title of the current page in the sidebar, such as `Patterns/Page templates/List page`. The docs context only knows
  * the title of pages attached to stories, so this reads the index the preview has already loaded.
  */
-const getPageTitle = (): string | undefined => {
+export const getPageTitle = (): string | undefined => {
     const id = new URLSearchParams(window.location.search).get('id');
     const entries = (window as PreviewIndex).__STORYBOOK_PREVIEW__?.storyStoreValue?.storyIndex.entries;
     return id ? entries?.[id]?.title : undefined;

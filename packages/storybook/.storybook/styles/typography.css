@@ -24,6 +24,7 @@
 
 /* Text of the docs pages, and of the foundation pages, which are stories. */
 .sbdocs-wrapper,
+.docs-feedback,
 .docs-foundation {
     --mantine-font-family: var(--docs-font-text);
 
@@ -58,6 +59,7 @@
 }
 
 .docs-page .heading,
+.docs-feedback .mantine-Title-root,
 .docs-foundation :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--docs-font-heading);
     font-weight: var(--docs-weight-heading);
@@ -71,6 +73,7 @@
 }
 
 .docs-page .heading,
+.docs-feedback .mantine-Title-root,
 .docs-foundation .mantine-Title-root {
     &[data-order='1'] {
         font-size: var(--docs-size-display);
