@@ -139,7 +139,7 @@ export const Demo: Story = {
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
         controlPlacement: {
-            control: 'radio',
+            control: 'select',
             options: ['header', 'toolbar'],
             description: 'Places the example filters in the table header or in a toolbar.',
             table: {
@@ -195,7 +195,7 @@ export const Demo: Story = {
         },
         collapsibleBehavior: {
             if: {arg: 'withCollapsibleRows'},
-            control: 'radio',
+            control: 'select',
             options: ['collapse', 'accordion'],
             description: 'Allows independent expansion or limits expansion to one row in this example.',
             table: {

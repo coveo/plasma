@@ -17,7 +17,7 @@ const meta: Meta<DataListStoryArgs> = {
     },
     argTypes: {
         size: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['xs', 'sm', 'md'],
             description: 'Sets the font size and line height of labels and values.',
             table: {
@@ -26,7 +26,7 @@ const meta: Meta<DataListStoryArgs> = {
             },
         },
         orientation: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['horizontal', 'vertical'],
             description: 'Places each label next to its value, or above it.',
             table: {

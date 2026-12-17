@@ -17,7 +17,7 @@ const meta: Meta<ContextualHelpProps> = {
     },
     argTypes: {
         variant: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['text', 'interactive'],
             description: 'Use text for plain text content, or interactive for content with links.',
             table: {

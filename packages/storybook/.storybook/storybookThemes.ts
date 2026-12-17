@@ -43,8 +43,12 @@ const createLight = (accent: string) =>
         barHoverColor: accent,
         barSelectedColor: accent,
         inputBg: '#ffffff', // white
-        inputBorder: '#b9bdc7', // gray.3
+        inputBorder: '#dddfe3', // gray.2
         inputTextColor: '#26292f', // gray.7
+        booleanBg: '#f1f2f4', // gray.1
+        booleanSelectedBg: '#ffffff', // white
+        buttonBg: '#ffffff', // white
+        buttonBorder: '#dddfe3', // gray.2
     });
 
 const createDark = (accent: string) =>
@@ -70,6 +74,10 @@ const createDark = (accent: string) =>
         inputBg: '#242424', // dark.7
         inputBorder: '#424242', // dark.4
         inputTextColor: '#c9c9c9', // dark.0
+        booleanBg: '#1f1f1f', // dark.8
+        booleanSelectedBg: '#424242', // dark.4
+        buttonBg: '#2e2e2e', // dark.6
+        buttonBorder: '#424242', // dark.4
     });
 
 /** The Storybook theme of a color scheme, with the accent of the hub picked in the toolbar. */

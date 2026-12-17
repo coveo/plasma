@@ -1,0 +1,83 @@
+/*
+ * The inputs of Storybook itself, drawn like the inputs of Plasma: 36px high, 14px regular text, a light border and 8px
+ * corners. They are the search of the sidebar and the controls of the props tables, on the docs pages and in the panel of
+ * the canvas. Their colors are in `storybookThemes.ts`.
+ *
+ * Loaded twice: by `preview.tsx` for the docs pages, and by `main.ts` for the sidebar and the panel.
+ */
+:root {
+    --control-border: #dddfe3; /* gray.2 */
+    --control-height: 36px;
+    --control-radius: 8px;
+}
+
+:root:is([data-plasma-color-scheme='dark'], [data-mantine-color-scheme='dark']) {
+    --control-border: #424242; /* dark.4 */
+}
+
+.search-field.search-field {
+    height: var(--control-height);
+    border-radius: var(--control-radius);
+    box-shadow: 0 0 0 1px var(--control-border) inset;
+
+    &:focus-within {
+        box-shadow: 0 0 0 1px var(--docs-accent) inset;
+    }
+
+    & input {
+        font-size: 14px;
+    }
+}
+
+.docblock-argstable .docblock-argstable-body td:last-child {
+    & :is(textarea, select, input:not([type='checkbox'], [type='range'], [type='file'])) {
+        /* Storybook sets the height of a textarea inline, to fit its text. */
+        min-height: var(--control-height);
+        padding: 8px 12px;
+        border-radius: var(--control-radius);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    & select {
+        /* Room for the arrow. */
+        padding-right: 32px;
+    }
+
+    /* A boolean, like a Plasma SegmentedControl. */
+    & label:has(> [role='switch']) {
+        height: 32px;
+        padding: 4px;
+        border: 1px solid var(--control-border);
+        border-radius: var(--control-radius);
+
+        & span {
+            display: inline-flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 12px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        /* Storybook rounds the selected side into a pill. */
+        & input,
+        & input ~ span:is(:first-of-type, :last-of-type) {
+            border-radius: 4px;
+        }
+    }
+
+    & [type='checkbox'] {
+        accent-color: var(--docs-accent);
+    }
+
+    /* "Set string", shown in place of the input of a prop without a value. */
+    & > button[id^='set-'] {
+        height: var(--control-height);
+        padding: 0 12px;
+        border-radius: var(--control-radius);
+        font-size: 14px;
+    }
+}

@@ -36,7 +36,7 @@ const meta = {
     },
     argTypes: {
         timePickerFormat: {
-            control: 'radio',
+            control: 'select',
             options: ['12h', '24h'],
             description: 'Sets 12-hour or 24-hour time entry in both inputs.',
             table: {type: {summary: "'12h' | '24h'"}, defaultValue: {summary: "'12h'"}},

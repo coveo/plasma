@@ -36,7 +36,7 @@ const meta: Meta<typeof SegmentedControl> = {
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
         orientation: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['horizontal', 'vertical'],
             description: 'Sets the direction in which segments are arranged.',
             table: {

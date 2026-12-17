@@ -129,7 +129,7 @@ const contextualHelp: Arg<string> = {
  */
 const type: Arg<'default' | 'multiple' | 'range'> = {
     type: {
-        control: 'radio',
+        control: 'select',
         options: ['default', 'multiple', 'range'],
         description: 'Selects single, multiple, or range selection mode.',
         table: {

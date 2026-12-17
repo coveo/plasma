@@ -17,7 +17,7 @@ const meta: Meta<BreadcrumbsStoryArgs> = {
     },
     argTypes: {
         ancestorCount: {
-            control: 'inline-radio',
+            control: 'select',
             options: [1, 2, 3],
             description: 'Sets the number of ancestor links shown in this example.',
             table: {

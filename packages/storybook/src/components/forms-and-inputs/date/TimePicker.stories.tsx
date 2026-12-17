@@ -44,7 +44,7 @@ const meta = {
         ...InputWrapperArgs.ArgsTypes,
         ...BaseInputArgs.ArgsTypes,
         format: {
-            control: 'radio',
+            control: 'select',
             options: ['12h', '24h'],
             description: 'Sets 12-hour or 24-hour time entry.',
             table: {

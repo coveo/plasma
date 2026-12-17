@@ -8,6 +8,7 @@ import '@mantine/notifications/styles.layer.css';
 import './styles/headings.css';
 import './styles/typography.css';
 import './styles/docsPage.css';
+import './styles/controls.css';
 
 import type {Preview} from '@storybook/react-vite';
 import {backgroundOptions, getPreferredColorScheme} from './backgroundOptions.js';

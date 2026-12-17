@@ -24,7 +24,7 @@ const meta: Meta<typeof Divider> = {
             },
         },
         labelPosition: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['left', 'center', 'right'],
             description: 'Sets the position of the label.',
             table: {
@@ -42,7 +42,7 @@ const meta: Meta<typeof Divider> = {
             },
         },
         variant: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['solid', 'dashed', 'dotted'],
             description: 'Sets the line style.',
             table: {

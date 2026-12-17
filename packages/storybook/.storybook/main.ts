@@ -1,4 +1,5 @@
 import type {StorybookConfig} from '@storybook/react-vite';
+import {readFileSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -17,6 +18,9 @@ const config: StorybookConfig = {
         sidebarOnboardingChecklist: false,
     },
     staticDirs: ['../public'],
+    // The sidebar and the panel can't import a stylesheet, so it goes in their page, after `manager-head.html`.
+    managerHead: (head = '') =>
+        `${head}\n<style>${readFileSync(new URL('./styles/controls.css', import.meta.url), 'utf8')}</style>`,
     storySorts: [
         {
             // Sections and groups are ordered explicitly; everything else (the

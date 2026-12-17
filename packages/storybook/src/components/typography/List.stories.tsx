@@ -15,7 +15,7 @@ const meta: Meta<typeof List> = {
     },
     argTypes: {
         type: {
-            control: 'inline-radio',
+            control: 'select',
             options: ['unordered', 'ordered'],
             description: 'Renders a bulleted list or a numbered list.',
             table: {
