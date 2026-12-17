@@ -14,8 +14,8 @@ Ask in step 1 of the skill, together with the other questions, so the designer a
 
 ## 2. Start the prototype
 
-1. Find the dev command in `package.json` (`dev`, `start`, `serve`) and run it in the background. Note the URL and port it prints.
-2. Wait until the URL responds: poll with `curl -sI http://localhost:<port>/` for up to about 60 seconds. Use this exact form, so the designer's saved permission covers it. If it doesn't start, stop here and record the reason in the report header.
+1. Find the dev command in `package.json` (`dev`, `start`, `serve`) and run it in the background from the repo root, with the repo's package manager and nothing added: `pnpm dev`, `pnpm start`, `npm run dev` or `npm start`. Use these exact forms when they fit, so the designer's saved permission covers them. Note the URL and port it prints, then go on with the check.
+2. At step 10 of the skill, before the first screenshot, wait until the URL responds: poll with `curl -sI http://localhost:<port>/` for up to about 60 seconds. Use this exact form, so the designer's saved permission covers it. If it doesn't respond, stop the server, skip screenshots and record the reason in the report header.
 
 ## 3. Set up the page
 
@@ -40,4 +40,9 @@ Look at each screenshot before writing the report:
 
 ## 6. Clean up
 
-Call `browser_close` and stop the dev server. Then delete the `.playwright-mcp/` folder the Playwright server leaves at the repo root (its page snapshots and console logs), so it doesn't end up in the designer's commits.
+Call `browser_close` and stop the dev server.
+
+The Playwright server leaves a `.playwright-mcp/` folder at the repo root (its page snapshots and console logs). Make sure it doesn't end up in the designer's commits:
+
+1. Check whether git ignores it: `git check-ignore -q .playwright-mcp`. If it does (the command exits with 0), leave the folder there. Some repos always ask before `rm -rf`, whatever the designer allowed.
+2. If it doesn't, run `rm -rf .playwright-mcp` from the repo root, in this exact form so the designer's saved permission covers it.
