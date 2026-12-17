@@ -1,7 +1,12 @@
-import {IconCopy, IconCopyCheck} from '@coveord/plasma-react-icons';
 import {ActionIconProps, CopyButton, MantineColor, TextInput, Tooltip} from '@mantine/core';
 import {FunctionComponent, MouseEventHandler} from 'react';
-import {ActionIcon} from '../ActionIcon/ActionIcon.js';
+import {CopyToClipboardActionIcon} from './CopyToClipboardActionIcon.js';
+import {
+    CopyToClipboardMenu,
+    CopyToClipboardMenuItem,
+    type CopyToClipboardMenuItemProps,
+    type CopyToClipboardMenuProps,
+} from './CopyToClipboardMenu.js';
 
 export interface CopyToClipboardProps extends ActionIconProps {
     /**
@@ -50,23 +55,22 @@ const CopyToClipboardButton: FunctionComponent<Omit<CopyToClipboardProps, 'withL
     <CopyButton value={value} timeout={2000}>
         {({copied, copy}) => (
             <Tooltip label={copied ? tooltipLabelCopied : tooltipLabelCopy}>
-                <ActionIcon.Quaternary
+                <CopyToClipboardActionIcon
                     aria-label={tooltipLabelCopy}
-                    color={copied ? 'success' : color}
+                    copied={copied}
+                    color={color}
                     onClick={(clickEvent) => {
                         copy();
                         onCopy?.(clickEvent);
                     }}
                     {...others}
-                >
-                    {copied ? <IconCopyCheck /> : <IconCopy />}
-                </ActionIcon.Quaternary>
+                />
             </Tooltip>
         )}
     </CopyButton>
 );
 
-export const CopyToClipboard: FunctionComponent<CopyToClipboardProps> = ({withLabel, ...others}) =>
+const _CopyToClipboard: FunctionComponent<CopyToClipboardProps> = ({withLabel, ...others}) =>
     withLabel ? (
         <TextInput
             value={others.value}
@@ -78,8 +82,23 @@ export const CopyToClipboard: FunctionComponent<CopyToClipboardProps> = ({withLa
         <CopyToClipboardButton {...others} />
     );
 
-CopyToClipboard.displayName = 'CopyToClipboard';
+_CopyToClipboard.displayName = 'CopyToClipboard';
+
+export const CopyToClipboard = Object.assign(_CopyToClipboard, {
+    Menu: CopyToClipboardMenu,
+    MenuItem: CopyToClipboardMenuItem,
+});
 
 export namespace CopyToClipboard {
     export type Props = CopyToClipboardProps;
+
+    export namespace Menu {
+        export type Props = CopyToClipboardMenuProps;
+    }
+
+    export namespace MenuItem {
+        export type Props = CopyToClipboardMenuItemProps;
+    }
 }
+
+export type {CopyToClipboardMenuItemProps, CopyToClipboardMenuProps} from './CopyToClipboardMenu.js';

@@ -40,7 +40,7 @@
         "@typescript/native-preview": "7.0.0-dev.20260707.2",
         "aws-sdk": "2.1693.0",
         "eslint": "10.13.0",
-        "eslint-plugin-storybook": "10.6.4",
+        "eslint-plugin-storybook": "11.0.3",
         "eslint-plugin-testing-library": "7.16.2",
         "husky": "9.1.7",
         "lint-staged": "17.6.0",

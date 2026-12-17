@@ -28,10 +28,13 @@ It can also show a description below the title and a help link in the header.
 ## Best practices
 
 - Give the modal a clear title and an intentional close behavior.
-- Put modal actions in `Modal.Footer`.
+- Put the actions that complete or cancel the modal's task in `Modal.Footer`.
+- Give one footer action the strongest emphasis, with `Button.Primary`, or with `Button.DestructivePrimary` when the task is destructive. Place it last.
+- Always use `Button.Tertiary` for **Cancel**.
 - Never stack modals. Resolve the current task before opening another. The only exception is the prompt that confirms closing a modal with unsaved changes, as described in the Leave with unsaved changes pattern.
 - Preserve or discard entered data according to the workflow, not as an accidental effect of closing.
 - When the user closes a modal with unsaved changes, follow the Leave with unsaved changes pattern: Cancel, the close button, Esc and a click outside all show its prompt.
+- Use `help` to link to the documentation for the task.
 
 ## Content guidelines
 
@@ -40,6 +43,12 @@ It can also show a description below the title and a help link in the header.
 - Label footer actions with the result they produce.
 
 # API reference
+
+## Interaction notes
+
+- With a string `title`, the header shows the title, the `description`, the `help` link and the close button.
+- With a node `title`, the header shows that node and the close button. `description` and `help` are ignored.
+- `Modal.Footer` aligns its actions to the right and stays visible while the body scrolls.
 
 ## Props
 

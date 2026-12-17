@@ -25,7 +25,7 @@ function App() {
 }
 ```
 
-> **Import invariant:** always import from `@coveord/plasma-mantine`, even when Mantine docs were the reference source.
+> **Import invariant:** import from `@coveord/plasma-mantine` whatever it exports, even when Mantine docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts, the modals manager, `CodeHighlight` and `DatesProvider`.
 
 Each package documents its own installation and usage in its README:
 
@@ -40,7 +40,7 @@ Each package documents its own installation and usage in its README:
 ## Compatibility
 
 - **React** — requires React **19.2** or later (`react` and `react-dom`).
-- **Mantine** — built for Mantine **9** (`@mantine/core` and `@mantine/hooks` are required peer dependencies). Optional Mantine packages (`@mantine/notifications`, `@mantine/dates`, `@mantine/form`, `@mantine/modals`, `@mantine/carousel`, `@mantine/code-highlight`) are also on the `9.x` line — install the ones you use.
+- **Mantine** — requires Mantine **9.4** or later (`@mantine/core` and `@mantine/hooks` are required peer dependencies). Optional Mantine packages (`@mantine/notifications`, `@mantine/dates`, `@mantine/form`, `@mantine/modals`, `@mantine/carousel`, `@mantine/code-highlight`) need the same version — install the ones you use.
 - **TypeScript** — ships its own type declarations; no `@types` package needed.
 - **Modules** — distributed as ES modules (`"type": "module"`); use a bundler or a Node.js version that supports ESM.
 
@@ -54,7 +54,7 @@ For the best agent experience, combine the [Plasma skill](https://plasma.coveo.c
 
 Use both the skill and MCP servers when the client supports them. The skill uses static [`@coveord/plasma-llms`](packages/llms/README.md) files only as a fallback when MCP is unavailable.
 
-> **Import invariant:** always import from `@coveord/plasma-mantine`, even when Mantine docs were the reference source.
+> **Import invariant:** import from `@coveord/plasma-mantine` whatever it exports, even when Mantine docs were the reference source. Import from a Mantine package only what Plasma does not export, such as charts, the modals manager, `CodeHighlight` and `DatesProvider`.
 
 <details>
 <summary><strong>Claude Code</strong></summary>

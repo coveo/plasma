@@ -1,0 +1,16 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../.storybook/ComponentSpec';
+import * as TreeStories from './Tree.stories';
+
+<Meta of={TreeStories} tags={['!dev']} />
+
+# Tree
+
+<ComponentIntro of="Tree" />
+
+## Usage
+
+<Canvas of={TreeStories.Demo} />
+<Controls of={TreeStories.Demo} />
+
+<ComponentGuidelines of="Tree" />

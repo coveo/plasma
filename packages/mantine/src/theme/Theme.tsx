@@ -26,6 +26,7 @@ import {
     ComboboxChevron,
     ComboboxSearch,
     createTheme,
+    DataList,
     deepMerge,
     Divider,
     Drawer,
@@ -47,6 +48,7 @@ import {
     Pill,
     Popover,
     Radio,
+    RangeSlider,
     ScrollArea,
     SegmentedControl,
     Select,
@@ -58,6 +60,7 @@ import {
     Tabs,
     Text,
     Tooltip,
+    Tree,
 } from '@mantine/core';
 import {
     DateInput,
@@ -91,6 +94,7 @@ import CheckboxIndicatorClasses from '../styles/CheckboxIndicator.module.css';
 import ChipClasses from '../styles/Chip.module.css';
 import CloseButtonClasses from '../styles/CloseButton.module.css';
 import ComboboxClasses from '../styles/Combobox.module.css';
+import DataListClasses from '../styles/DataList.module.css';
 import DatePickerClasses from '../styles/DatePicker.module.css';
 import DateTimePickerClasses from '../styles/DateTimePicker.module.css';
 import InputClasses from '../styles/Input.module.css';
@@ -121,6 +125,7 @@ import TabsClasses from '../styles/Tabs.module.css';
 import TextClasses from '../styles/Text.module.css';
 import TimePickerClasses from '../styles/TimePicker.module.css';
 import TooltipClasses from '../styles/Tooltip.module.css';
+import TreeClasses from '../styles/Tree.module.css';
 import YearPickerClasses from '../styles/YearPicker.module.css';
 import {PlasmaColors} from './PlasmaColors.js';
 import {plasmaVariantColorResolver} from './plasmaVariantColorResolver.js';
@@ -310,6 +315,9 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
                 placeholder: 'Search',
                 rightSection: <FilterSize16Px height={16} color="gray.5" />,
             },
+        }),
+        DataList: DataList.extend({
+            classNames: DataListClasses,
         }),
         DateInput: DateInput.extend({
             defaultProps: {
@@ -509,6 +517,12 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
         RadioGroup: Radio.Group.extend({
             classNames: RadioGroupClasses,
         }),
+        RangeSlider: RangeSlider.extend({
+            defaultProps: {
+                size: 'md',
+            },
+            classNames: SliderClasses,
+        }),
         ScrollArea: ScrollArea.extend({
             classNames: ScrollAreaClasses,
         }),
@@ -605,6 +619,9 @@ export const plasmaTheme: MantineThemeOverride = createTheme({
                 zIndex: 10000,
             },
             classNames: TooltipClasses,
+        }),
+        Tree: Tree.extend({
+            classNames: TreeClasses,
         }),
         YearPicker: YearPicker.extend({
             classNames: YearPickerClasses,

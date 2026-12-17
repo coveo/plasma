@@ -157,6 +157,9 @@ export * from './components/CopyButton/CopyButton.js';
 // Copy to Clipboard
 export * from './components/CopyToClipboard/CopyToClipboard.js';
 
+// Data List
+export * from './components/DataList/DataList.js';
+
 // Date Range Picker
 export * from './components/DateRangePicker/DateRangePicker.js';
 export * from './components/DateRangePicker/DateRangePickerInlineCalendar.js';
@@ -358,6 +361,9 @@ export * from './components/Radio/Radio.js';
 // RadioCard - override Mantine RadioCard
 export {RadioCard, type RadioCardProps} from './components/RadioCard/RadioCard.js';
 
+// Range Slider
+export * from './components/RangeSlider/RangeSlider.js';
+
 // Rating
 export * from './components/Rating/Rating.js';
 
@@ -517,8 +523,8 @@ export * from './components/Tooltip/Tooltip.js';
 // Transition
 export * from './components/Transition/Transition.js';
 
-// Tree
-export * from './components/Tree/Tree.js';
+// Tree - override Mantine Tree
+export {Tree, type TreeFactory, type TreeProps} from './components/Tree/Tree.js';
 
 // Typography
 export * from './components/Typography/Typography.js';

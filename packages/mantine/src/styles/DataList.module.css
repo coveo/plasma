@@ -1,0 +1,7 @@
+.root[data-orientation='vertical'] > .item {
+    gap: var(--mantine-spacing-xxs);
+}
+
+.itemLabel {
+    font-weight: var(--coveo-fw-bold);
+}
