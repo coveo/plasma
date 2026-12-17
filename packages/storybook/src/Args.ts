@@ -116,8 +116,9 @@ const clearable: Arg<boolean | undefined> = {
 const contextualHelp: Arg<string> = {
     type: {
         control: 'text',
-        description: 'Content displayed in the ContextualHelp next to the label',
+        description: 'Adds a `ContextualHelp` with this text inside the field label in this example.',
         table: {
+            defaultValue: {summary: "'Additional information'"},
             type: {summary: 'string'},
         },
     },

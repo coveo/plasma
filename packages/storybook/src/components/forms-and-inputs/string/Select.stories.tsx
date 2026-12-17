@@ -61,7 +61,7 @@ const meta = {
             control: 'boolean',
             description: 'Lets users clear the value by selecting the active option again.',
             table: {
-                defaultValue: {summary: 'true'},
+                defaultValue: {summary: 'false'},
                 type: {summary: 'boolean'},
             },
         },

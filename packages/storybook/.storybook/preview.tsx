@@ -49,6 +49,8 @@ const preview: Preview = {
             components: plasmaDocsComponents,
         },
         controls: {
+            // The panel of the canvas shows what each control is, like the table of the docs pages.
+            expanded: true,
             disableSaveFromUI: true,
         },
     },

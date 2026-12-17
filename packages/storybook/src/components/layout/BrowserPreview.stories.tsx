@@ -26,8 +26,16 @@ const meta: Meta<typeof BrowserPreview> = {
     },
     tags: ['!autodocs'],
     argTypes: {
-        title: {control: 'text'},
-        headerTooltip: {control: 'text'},
+        title: {
+            control: 'text',
+            description: 'Sets the title displayed in the header.',
+            table: {type: {summary: 'string'}, defaultValue: {summary: "'Preview'"}},
+        },
+        headerTooltip: {
+            control: 'text',
+            description: 'Adds a help icon to the header, with this text in its tooltip.',
+            table: {type: {summary: 'string'}, defaultValue: {summary: 'undefined'}},
+        },
     },
 };
 export default meta;

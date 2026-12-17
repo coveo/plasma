@@ -19,19 +19,29 @@ const meta: Meta<typeof Notification> = {
     argTypes: {
         title: {
             control: 'text',
-            description: 'Notification title',
+            description: 'Sets the title displayed above the message.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
         children: {
             control: 'text',
-            description: 'Notification message',
+            description: 'Sets the message displayed below the title.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
         variant: {
+            name: 'icon',
             control: 'select',
             options: ['info', 'success', 'warning', 'error'],
-            description: 'Notification variant',
+            description:
+                'Sets the icon displayed beside the title. Each option stands for a representative icon in this example.',
             table: {
-                type: {summary: 'info | success | warning | error'},
-                defaultValue: {summary: 'info'},
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: '<IconInfoCircleFilled height={20} />'},
             },
         },
     },
@@ -56,7 +66,7 @@ export const Demo: Story = {
     argTypes: {
         loading: {
             control: 'boolean',
-            description: 'Loading state',
+            description: 'Displays a loader instead of the icon.',
             table: {
                 type: {summary: 'boolean'},
                 defaultValue: {summary: 'false'},
@@ -79,15 +89,8 @@ export const Demo: Story = {
 
 export const NotificationSystem: Story = {
     argTypes: {
-        variant: {
-            control: 'select',
-            options: ['info', 'success', 'warning', 'error'],
-            description: 'Notification variant to show',
-            table: {
-                type: {summary: 'info | success | warning | error'},
-                defaultValue: {summary: 'info'},
-            },
-        },
+        // This example builds its own message, so the control would have no effect.
+        children: {table: {disable: true}},
     },
     args: {
         variant: 'info',

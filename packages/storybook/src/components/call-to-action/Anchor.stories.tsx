@@ -14,7 +14,7 @@ const meta: Meta<typeof Anchor> = {
             options: ['xs', 'sm'],
             description: 'Sets the font size and line height of the link.',
             table: {
-                defaultValue: {summary: "'md'"},
+                defaultValue: {summary: "'sm'"},
                 type: {summary: 'MantineSize | (string & {})'},
             },
         },

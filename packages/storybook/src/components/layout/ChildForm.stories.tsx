@@ -13,8 +13,21 @@ const meta: Meta<ChildFormProps> = {
         expanded: true,
     },
     argTypes: {
-        title: {control: 'text'},
-        description: {control: 'text'},
+        expanded: {
+            control: 'boolean',
+            description: 'Displays the child form.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'undefined'}},
+        },
+        title: {
+            control: 'text',
+            description: 'Sets the title displayed above the content.',
+            table: {type: {summary: 'string'}, defaultValue: {summary: 'undefined'}},
+        },
+        description: {
+            control: 'text',
+            description: 'Sets the text displayed below the title.',
+            table: {type: {summary: 'ReactNode'}, defaultValue: {summary: 'undefined'}},
+        },
     },
 };
 export default meta;

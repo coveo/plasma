@@ -16,8 +16,10 @@ const meta: Meta<typeof Tabs> = {
         orientation: {
             control: 'select',
             options: ['horizontal', 'vertical'],
+            description: 'Places the list of tabs above the content, or beside it.',
             table: {
-                defaultValue: {summary: 'horizontal'},
+                type: {summary: "'horizontal' | 'vertical'"},
+                defaultValue: {summary: "'horizontal'"},
             },
         },
     },

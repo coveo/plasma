@@ -21,17 +21,29 @@ const meta = {
         active: {
             control: 'boolean',
             description: 'Marks the option as the current value.',
-            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+            table: {
+                category: 'Combobox.Option',
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
         },
         selected: {
             control: 'boolean',
             description: 'Marks the option as highlighted with the keyboard.',
-            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+            table: {
+                category: 'Combobox.Option',
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
         },
         disabled: {
             control: 'boolean',
             description: 'Disables the option.',
-            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+            table: {
+                category: 'Combobox.Option',
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
         },
     },
 } satisfies Meta<ComboboxOptionProps>;

@@ -31,7 +31,34 @@ export const PrerequisiteListItem = {
         status: 'complete',
     },
     argTypes: {
-        status: {control: 'select', options: ['complete', 'incomplete']},
+        label: {
+            control: 'text',
+            description: 'Sets the text of the prerequisite.',
+            table: {
+                category: 'PrerequisitesList.Item',
+                type: {summary: 'string'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        description: {
+            control: 'text',
+            description: 'Sets the text displayed below the label.',
+            table: {
+                category: 'PrerequisitesList.Item',
+                type: {summary: 'string'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        status: {
+            control: 'select',
+            options: ['complete', 'incomplete'],
+            description: 'Sets the icon that shows whether the prerequisite is met.',
+            table: {
+                category: 'PrerequisitesList.Item',
+                type: {summary: "'complete' | 'incomplete'"},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
     },
     render: (args: ComponentProps<typeof PrerequisitesList.Item>) => (
         <PrerequisitesList>

@@ -23,10 +23,18 @@ const meta = {
         title: {
             control: 'text',
             description: 'Sets the drawer title.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
         description: {
             control: 'text',
             description: 'Sets the description displayed below the drawer title.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
         help: {
             control: 'object',

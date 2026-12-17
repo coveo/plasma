@@ -21,25 +21,32 @@ const meta: Meta<InfoTokenStoryArgs> = {
     },
     argTypes: {
         type: {
+            name: 'semanticVariant',
             control: 'select',
             options: ['Information', 'Advice', 'Success', 'Warning', 'Error', 'Question'] as InfoTokenTypes[],
+            description:
+                'Selects the semantic `InfoToken` sub-component, such as `InfoToken.Information`, used by this example.',
             table: {
-                defaultValue: {summary: 'Information'},
+                defaultValue: {summary: "'Information'"},
+                type: {summary: "'Information' | 'Advice' | 'Success' | 'Warning' | 'Error' | 'Question'"},
             },
         },
         variant: {
             control: 'select',
             options: ['outline', 'light'],
+            description: 'Displays the icon alone, or on a light background in the same color.',
             table: {
-                defaultValue: {summary: 'outline'},
+                defaultValue: {summary: "'outline'"},
+                type: {summary: "'outline' | 'light'"},
             },
         },
         size: {
             control: 'select',
             options: ['xs', 'sm', 'md', 'lg'],
+            description: 'Sets the size of the icon.',
             table: {
-                defaultValue: {summary: 'xs'},
-                type: {summary: 'sm | lg'},
+                defaultValue: {summary: "'xs'"},
+                type: {summary: "'xs' | 'sm' | 'md' | 'lg'"},
             },
         },
     },

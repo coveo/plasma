@@ -10,31 +10,37 @@ const meta: Meta<typeof Alert> = {
     },
     argTypes: {
         variant: {
+            name: 'semanticVariant',
             control: 'select',
             options: ['Advice', 'Critical', 'Information', 'Warning', 'Success'],
+            description: 'Selects the semantic `Alert` sub-component, such as `Alert.Advice`, used by this example.',
             table: {
-                defaultValue: {summary: 'Alert.Information'},
+                defaultValue: {summary: "'Advice'"},
+                type: {summary: "'Advice' | 'Critical' | 'Information' | 'Warning' | 'Success'"},
             },
         },
         title: {
             control: 'text',
+            description: 'Sets the title displayed above the content.',
             table: {
-                defaultValue: {summary: ''},
-                type: {summary: 'string'},
+                defaultValue: {summary: 'undefined'},
+                type: {summary: 'ReactNode'},
             },
         },
         withCloseButton: {
             control: 'boolean',
+            description: 'Displays a close button.',
             table: {
-                defaultValue: {summary: true},
+                defaultValue: {summary: 'false'},
                 type: {summary: 'boolean'},
             },
         },
         content: {
+            name: 'children',
             control: 'text',
-            description: 'Alert content',
+            description: 'Content displayed below the title.',
             table: {
-                defaultValue: {summary: ''},
+                defaultValue: {summary: 'undefined'},
                 type: {summary: 'ReactNode'},
             },
         },

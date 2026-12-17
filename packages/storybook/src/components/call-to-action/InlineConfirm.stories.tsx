@@ -19,29 +19,49 @@ const meta: Meta<InlineConfirmStoryArgs> = {
         label: {
             control: 'text',
             description: 'Sets the question shown in the prompt.',
-            table: {type: {summary: 'ReactNode'}, defaultValue: {summary: "'Are you sure?'"}},
+            table: {
+                category: 'InlineConfirm.Prompt',
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: "'Are you sure?'"},
+            },
         },
         confirmLabel: {
             control: 'text',
             description:
                 'Sets the text of the example confirm button, passed as a `Button.DestructivePrimary` to the prompt `confirm` prop.',
-            table: {type: {summary: 'string'}, defaultValue: {summary: "'Delete'"}},
+            table: {
+                category: 'InlineConfirm.Prompt',
+                type: {summary: 'string'},
+                defaultValue: {summary: "'Delete'"},
+            },
         },
         cancelLabel: {
             control: 'text',
             description:
                 'Sets the text of the example cancel button, passed as a `Button.Tertiary` to the prompt `cancel` prop.',
-            table: {type: {summary: 'string'}, defaultValue: {summary: "'Cancel'"}},
+            table: {
+                category: 'InlineConfirm.Prompt',
+                type: {summary: 'string'},
+                defaultValue: {summary: "'Cancel'"},
+            },
         },
         onConfirm: {
             action: 'confirmed',
             description: 'Runs when the user selects the confirm button, before the prompt closes.',
-            table: {type: {summary: '() => void'}, defaultValue: {summary: 'undefined'}},
+            table: {
+                category: 'InlineConfirm.Prompt',
+                type: {summary: '() => void'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
         onCancel: {
             action: 'canceled',
             description: 'Runs when the user selects the cancel button, before the prompt closes.',
-            table: {type: {summary: '() => void'}, defaultValue: {summary: 'undefined'}},
+            table: {
+                category: 'InlineConfirm.Prompt',
+                type: {summary: '() => void'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
     },
     args: {

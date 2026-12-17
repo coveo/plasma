@@ -18,9 +18,32 @@ const meta: Meta<PromptStoryArgs> = {
         type: 'Information',
     },
     argTypes: {
+        opened: {
+            control: 'boolean',
+            description: 'Controls whether the prompt is open.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        title: {
+            control: 'text',
+            description: 'Sets the title displayed beside the icon.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
         type: {
+            name: 'semanticVariant',
             control: 'select',
             options: ['Information', 'Success', 'Warning', 'Critical'] as PromptTypes[],
+            description:
+                'Selects the semantic `Prompt` sub-component, such as `Prompt.Information`, used by this example.',
+            table: {
+                type: {summary: "'Information' | 'Success' | 'Warning' | 'Critical'"},
+                defaultValue: {summary: "'Information'"},
+            },
         },
     },
 };

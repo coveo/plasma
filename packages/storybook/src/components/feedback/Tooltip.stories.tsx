@@ -20,22 +20,28 @@ const meta = {
     argTypes: {
         label: {
             control: 'text',
+            description: 'Sets the content of the tooltip.',
             table: {
-                defaultValue: {summary: ''},
+                defaultValue: {summary: 'undefined'},
+                type: {summary: 'ReactNode'},
             },
         },
         position: {
             control: 'select',
             options: ['top', 'bottom', 'left', 'right'],
+            description: 'Sets the position of the tooltip relative to its target.',
             table: {
-                defaultValue: {summary: 'undefined'},
+                defaultValue: {summary: "'top'"},
+                type: {summary: 'FloatingPosition'},
             },
         },
         freezeOpen: {
+            name: 'opened',
             control: 'boolean',
-            description: 'Keep the tooltip visible without hovering',
+            description:
+                'Keeps the tooltip visible without hovering. When off, the prop is `undefined` in this example.',
             table: {
-                defaultValue: {summary: 'false'},
+                defaultValue: {summary: 'undefined'},
                 type: {summary: 'boolean'},
             },
         },

@@ -57,8 +57,8 @@ const meta = {
             control: 'boolean',
             description: 'Toggles a representative icon before the value in this example.',
             table: {
-                type: {summary: 'boolean'},
-                defaultValue: {summary: 'false'},
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
             },
         },
         prefix: {

@@ -32,7 +32,8 @@ export const Demo: StoryObj<SwitchStoryArgs> = {
         ...InlineInputArgs.ArgsTypes,
         checked: {
             control: 'boolean',
-            description: 'Checked state',
+            description: 'Turns the switch on.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
     },
     args: {

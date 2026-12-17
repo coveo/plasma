@@ -29,6 +29,11 @@ export const Demo: StoryObj<RadioItemStoryArgs> = {
     name: 'Radio',
     argTypes: {
         ...InlineInputArgs.ArgsTypes,
+        checked: {
+            control: 'boolean',
+            description: 'Sets the selected state of the radio.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+        },
     },
     args: {
         checked: false,
@@ -47,7 +52,10 @@ export const RadioGroup: StoryObj<RadioGroupStoryArgs> = {
     argTypes: {
         ...InputWrapperArgs.ArgsTypes,
         ...BaseInputArgs.ArgsTypes,
-        contextualHelp: Args.contextualHelp.type,
+        contextualHelp: {
+            ...Args.contextualHelp.type,
+            table: {type: {summary: 'string'}, defaultValue: {summary: "'You can change this later.'"}},
+        },
         disabled: {
             control: 'boolean',
             description: 'Disables every radio item in this example.',

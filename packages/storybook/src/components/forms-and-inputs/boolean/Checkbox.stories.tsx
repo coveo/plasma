@@ -33,11 +33,13 @@ export const Demo: StoryObj<CheckboxItemStoryArgs> = {
         ...InlineInputArgs.ArgsTypes,
         checked: {
             control: 'boolean',
-            description: 'Checked state',
+            description: 'Sets the selected state of the checkbox.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
         indeterminate: {
             control: 'boolean',
-            description: 'Indeterminate checked state',
+            description: 'Displays the checkbox as partially selected, whatever the value of `checked`.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
     },
     args: {

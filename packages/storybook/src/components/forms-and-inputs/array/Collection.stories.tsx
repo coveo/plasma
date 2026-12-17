@@ -38,6 +38,38 @@ const meta = {
     argTypes: {
         ...InputWrapperArgs.ArgsTypes,
         ...BaseInputArgs.ArgsTypes,
+        draggable: {
+            control: 'boolean',
+            description: 'Lets users reorder the items by dragging them.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
+        },
+        allowAdd: {
+            control: 'boolean',
+            description: 'Enables the button that adds an item. A function can decide from the current items.',
+            table: {
+                type: {summary: 'boolean | ((values: T[]) => boolean)'},
+                defaultValue: {summary: 'true'},
+            },
+        },
+        addLabel: {
+            control: 'text',
+            description: 'Sets the label of the button that adds an item.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: "'Add item'"},
+            },
+        },
+        addDisabledTooltip: {
+            control: 'text',
+            description: 'Explains why the button that adds an item is disabled.',
+            table: {
+                type: {summary: 'string'},
+                defaultValue: {summary: "'There is already an empty item'"},
+            },
+        },
     },
 } satisfies Meta<CollectionStoryArgs>;
 export default meta;
@@ -74,11 +106,20 @@ export const Demo: StoryObj<DemoStoryProps> = {
         layout: {
             control: 'select',
             options: ['Horizontal', 'Vertical'],
-            description: 'Layout style for the collection items',
+            description:
+                'Sets how the cells of an item are arranged. The options stand for `Collection.Layouts.Horizontal` and `Collection.Layouts.Vertical` in this example.',
+            table: {
+                type: {summary: 'CollectionLayout'},
+                defaultValue: {summary: 'Collection.Layouts.Horizontal'},
+            },
         },
         showHeaders: {
             control: 'boolean',
-            description: 'Whether to show column headers',
+            description: 'Sets the `header` of each item of `columns` in this example.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'true'},
+            },
         },
     },
     render: (_props) => {

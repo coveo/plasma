@@ -47,33 +47,80 @@ export const Demo: Story = {
         searchPlaceholder: 'Search',
     },
     argTypes: {
-        contextualHelp: Args.contextualHelp.type,
-        nothingFound: {
+        title: {
             control: 'text',
+            description: 'Sets the title of the facet.',
             table: {
-                defaultValue: {summary: 'No matching items'},
+                defaultValue: {summary: 'undefined'},
+                type: {summary: 'ReactNode'},
             },
         },
-        placeholder: Args.placeholder.type,
+        contextualHelp: {
+            ...Args.contextualHelp.type,
+            description: 'Adds a `ContextualHelp` with this text inside the facet `title` in this example.',
+        },
+        data: {
+            control: 'object',
+            description: 'Sets the items of the list. Items that share a `group` are displayed together.',
+            table: {
+                defaultValue: {summary: 'undefined'},
+                type: {summary: 'FacetData'},
+            },
+        },
+        initialSelection: {
+            control: 'object',
+            description: 'Sets the values selected on the first render.',
+            table: {
+                defaultValue: {summary: '[]'},
+                type: {summary: 'string[]'},
+            },
+        },
+        searchPlaceholder: {
+            control: 'text',
+            description: 'Sets the placeholder of the search input.',
+            table: {
+                defaultValue: {summary: "'Search'"},
+                type: {summary: 'string'},
+            },
+        },
+        nothingFound: {
+            control: 'text',
+            description: 'Sets the message displayed when no item matches the search.',
+            table: {
+                defaultValue: {summary: "'No matching items'"},
+                type: {summary: 'ReactNode'},
+            },
+        },
+        placeholder: {
+            control: 'text',
+            description: 'Sets the message displayed when the list is empty and there is no search.',
+            table: {
+                defaultValue: {summary: "'No items'"},
+                type: {summary: 'ReactNode'},
+            },
+        },
         limit: {
             control: 'number',
-            description: 'Limit amount of items showed at a time',
+            description: 'Limits the number of items displayed at a time.',
             table: {
                 defaultValue: {summary: 'Infinity'},
+                type: {summary: 'number'},
             },
         },
         hideSearch: {
             control: 'boolean',
-            description: 'Hides the search bar',
+            description: 'Hides the search input.',
             table: {
                 defaultValue: {summary: 'data.length <= 7'},
+                type: {summary: 'boolean'},
             },
         },
         removable: {
             control: 'boolean',
-            description: 'Determines if the facet is removable',
+            description: 'Displays a button to remove the facet.',
             table: {
                 defaultValue: {summary: 'false'},
+                type: {summary: 'boolean'},
             },
         },
     },

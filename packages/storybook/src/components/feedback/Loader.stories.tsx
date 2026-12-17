@@ -15,6 +15,11 @@ const meta: Meta<typeof Loader> = {
         size: {
             control: 'select',
             options: ['sm', 'md', 'lg'],
+            description: 'Sets the width and height of the loader.',
+            table: {
+                type: {summary: 'MantineSize | (string & {}) | number'},
+                defaultValue: {summary: "'md'"},
+            },
         },
     },
 };

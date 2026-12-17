@@ -26,9 +26,64 @@ const meta = {
         description: 'Description',
     },
     argTypes: {
+        opened: {
+            control: 'boolean',
+            description: 'Controls whether the modal is open.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        centered: {
+            control: 'boolean',
+            description: 'Centers the modal vertically.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
+        },
         size: {
             control: 'select',
             options: ['xs', 'sm', 'md', 'lg', 'xl'],
+            description: 'Sets the width of the modal.',
+            table: {
+                type: {summary: 'MantineSize | (string & {}) | number'},
+                defaultValue: {summary: "'md'"},
+            },
+        },
+        title: {
+            control: 'text',
+            description: 'Sets the title displayed in the modal header.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        helpLabel: {
+            name: 'help.label',
+            control: 'text',
+            description: 'Sets the tooltip text of the documentation link shown next to the title.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        helpHref: {
+            name: 'help.href',
+            control: 'text',
+            description: 'Sets the destination of the documentation link shown next to the title.',
+            table: {
+                type: {summary: 'string'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        description: {
+            control: 'text',
+            description: 'Sets the description displayed below the title.',
+            table: {
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
+            },
         },
     },
 } satisfies Meta<ModalStoryArgs>;

@@ -31,9 +31,17 @@ const meta = {
         ...InputWrapperArgs.ArgsTypes,
         ...BaseInputArgs.ArgsTypes,
         placeholder: Args.placeholder.type,
+        data: {
+            control: 'object',
+            description: 'Sets the options of the dropdown.',
+            table: {
+                defaultValue: {summary: 'undefined'},
+                type: {summary: 'ComboboxData'},
+            },
+        },
         searchable: {
             control: 'boolean',
-            description: 'Allow searching through options',
+            description: 'Lets users filter options by typing.',
             table: {
                 defaultValue: {summary: 'false'},
                 type: {summary: 'boolean'},

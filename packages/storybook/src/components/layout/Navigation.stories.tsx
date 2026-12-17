@@ -37,6 +37,11 @@ const meta: Meta<typeof Navigation> = {
             control: false,
             description:
                 'Whether the navigation starts collapsed. Only read on mount; use the `collapsed` control to change it live.',
+            table: {
+                category: 'Navigation',
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
         },
     },
 };
@@ -86,24 +91,38 @@ export const Demo: Story = {
         activeLink: {
             control: 'select',
             options: links,
-            description: 'Currently active link.',
+            description: 'Selects the `Navigation.Link` that is `active` in this example.',
+            table: {
+                category: 'Example',
+                type: {summary: "'Home' | 'Sources' | 'Catalogs' | 'Fields' | 'Settings'"},
+                defaultValue: {summary: "'Home'"},
+            },
         },
         collapsed: {
             control: 'boolean',
-            description: 'Whether the navigation is collapsed. Stays in sync with the toggle.',
+            description:
+                'Collapses the navigation through `useNavigation`, and stays in sync with the toggle, in this example.',
+            table: {
+                category: 'Example',
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
         },
         withToggle: {
             control: 'boolean',
             description: 'Whether the collapse toggle is rendered.',
             table: {
+                category: 'Navigation.SideBar',
                 type: {summary: 'boolean'},
                 defaultValue: {summary: 'true'},
             },
         },
         toggleDisabled: {
+            name: 'toggleProps.disabled',
             control: 'boolean',
-            description: 'Controls whether the example disables the collapse toggle, through `toggleProps.disabled`.',
+            description: 'Disables the collapse toggle.',
             table: {
+                category: 'Navigation.SideBar',
                 type: {summary: 'boolean'},
                 defaultValue: {summary: 'false'},
             },
@@ -112,6 +131,7 @@ export const Demo: Story = {
             control: 'boolean',
             description: 'Controls whether the example renders a Settings link in the `footer` slot.',
             table: {
+                category: 'Navigation.SideBar',
                 type: {summary: 'boolean'},
                 defaultValue: {summary: 'true'},
             },

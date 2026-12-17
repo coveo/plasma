@@ -14,17 +14,21 @@ const meta: Meta<typeof Progress> = {
     argTypes: {
         value: {
             control: {type: 'range', min: 0, max: 100, step: 1},
-            description: 'Progress value',
+            description: 'Sets the progress, from 0 to 100.',
             table: {
                 type: {summary: 'number'},
+                defaultValue: {summary: 'undefined'},
             },
         },
         variant: {
+            name: 'color',
             control: 'select',
             options: ['info', 'success', 'caution', 'error'],
-            description: 'Progress color',
+            description:
+                'Sets the color of the bar. The options stand for the primary color, `success`, `yellow`, and `red` in this example.',
             table: {
-                type: {summary: 'info | success | caution | error'},
+                type: {summary: 'MantineColor'},
+                defaultValue: {summary: 'theme.primaryColor'},
             },
         },
     },

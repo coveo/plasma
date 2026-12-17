@@ -55,16 +55,16 @@ const meta = {
             control: 'boolean',
             description: 'Toggles a representative search icon before the value in this example.',
             table: {
-                type: {summary: 'boolean'},
-                defaultValue: {summary: 'false'},
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
             },
         },
         rightSection: {
             control: 'boolean',
             description: 'Toggles a representative clear icon after the value in this example.',
             table: {
-                type: {summary: 'boolean'},
-                defaultValue: {summary: 'false'},
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
             },
         },
     },

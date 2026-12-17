@@ -30,17 +30,76 @@ const meta: Meta<AppShellArgs> = {
         showContentOverflow: false,
     },
     argTypes: {
+        headerHeight: {
+            name: 'header.height',
+            control: 'number',
+            description: 'Sets the height of the header.',
+            table: {
+                type: {summary: 'AppShellSize | AppShellResponsiveSize'},
+                defaultValue: {summary: '60'},
+            },
+        },
+        navBarWidth: {
+            name: 'navbar.width',
+            control: 'number',
+            description: 'Sets the width of the navbar.',
+            table: {
+                type: {summary: 'AppShellSize | AppShellResponsiveSize'},
+                defaultValue: {summary: '240'},
+            },
+        },
+        asideWidth: {
+            name: 'aside.width',
+            control: 'number',
+            description: 'Sets the width of the aside.',
+            table: {
+                type: {summary: 'AppShellSize | AppShellResponsiveSize'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        withBorder: {
+            control: 'boolean',
+            description: 'Displays a border between the sections.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
+        },
+        navbarCollapsed: {
+            name: 'navbar.collapsed',
+            control: 'boolean',
+            description: 'Collapses the navbar. The control sets both `desktop` and `mobile` in this example.',
+            table: {
+                type: {summary: '{desktop?: boolean; mobile?: boolean}'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
+        asideCollapsed: {
+            name: 'aside.collapsed',
+            control: 'boolean',
+            description: 'Collapses the aside. The control sets both `desktop` and `mobile` in this example.',
+            table: {
+                type: {summary: '{desktop?: boolean; mobile?: boolean}'},
+                defaultValue: {summary: 'undefined'},
+            },
+        },
         layout: {
             control: 'select',
             options: ['alt', 'default'],
+            description:
+                'Sets how the sections are arranged. With `alt`, the navbar and the aside take the full height. With `default`, the header and the footer take the full width.',
+            table: {
+                type: {summary: "'default' | 'alt'"},
+                defaultValue: {summary: "'alt'"},
+            },
         },
-        navbarCollapsed: {
+        showContentOverflow: {
             control: 'boolean',
-            description: 'Collapse the navbar',
-        },
-        asideCollapsed: {
-            control: 'boolean',
-            description: 'Collapse the aside',
+            description: 'Fills `AppShell.Main` with enough content to scroll in this example.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
         },
     },
 };

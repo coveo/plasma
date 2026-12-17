@@ -22,11 +22,20 @@ export const Demo: Story = {
         variant: {
             control: 'select',
             options: ['success', 'caution', 'error', 'disabled', 'waiting', 'edited', 'new'],
+            description: 'Sets the status, which defines the shape and color of the token.',
+            table: {
+                type: {summary: "'success' | 'caution' | 'error' | 'disabled' | 'waiting' | 'edited' | 'new'"},
+                defaultValue: {summary: 'undefined'},
+            },
         },
         size: {
             control: 'select',
             options: ['sm', 'lg'],
-            table: {defaultValue: {summary: 'lg'}},
+            description: 'Sets the size of the token.',
+            table: {
+                type: {summary: "'sm' | 'lg'"},
+                defaultValue: {summary: "'lg'"},
+            },
         },
     },
     render: (args) => <StatusToken {...args} />,

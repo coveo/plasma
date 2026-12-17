@@ -16,6 +16,11 @@ type InputStoryArgs = BaseInputStoryArgs &
         leftSection: boolean;
     };
 
+const inInputWrapper = (argType: (typeof InputWrapperArgs.ArgsTypes)['label']) => ({
+    ...argType,
+    table: {...argType?.table, category: 'Input.Wrapper'},
+});
+
 const meta = {
     title: 'Components/Inputs/Input',
     id: 'Input',
@@ -44,14 +49,17 @@ const meta = {
     },
     argTypes: {
         ...InputWrapperArgs.ArgsTypes,
+        label: inInputWrapper(InputWrapperArgs.ArgsTypes.label),
+        contextualHelp: inInputWrapper(InputWrapperArgs.ArgsTypes.contextualHelp),
+        description: inInputWrapper(InputWrapperArgs.ArgsTypes.description),
         ...BaseInputArgs.ArgsTypes,
         placeholder: Args.placeholder.type,
         leftSection: {
             control: 'boolean',
             description: 'Toggles a representative search icon before the value in this example.',
             table: {
-                type: {summary: 'boolean'},
-                defaultValue: {summary: 'false'},
+                type: {summary: 'ReactNode'},
+                defaultValue: {summary: 'undefined'},
             },
         },
     },

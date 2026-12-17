@@ -16,9 +16,27 @@ const meta: Meta<typeof Chip> = {
         checked: false,
     },
     argTypes: {
-        children: {control: 'text', description: 'Chip label'},
-        size: {control: 'select', options: ['xs', 'sm']},
-        disabled: {control: 'boolean'},
+        children: {
+            control: 'text',
+            description: 'Sets the label of the chip.',
+            table: {type: {summary: 'ReactNode'}, defaultValue: {summary: 'undefined'}},
+        },
+        size: {
+            control: 'select',
+            options: ['xs', 'sm'],
+            description: 'Sets the height, padding, and text size of the chip.',
+            table: {type: {summary: 'MantineSize'}, defaultValue: {summary: "'sm'"}},
+        },
+        disabled: {
+            control: 'boolean',
+            description: 'Disables the chip.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+        },
+        checked: {
+            control: 'boolean',
+            description: 'Sets the selected state of the chip.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+        },
     },
 };
 export default meta;
