@@ -14,16 +14,15 @@ Plasma is Coveo's design system, used in the Coveo Cloud Administration Console.
 
 Packages live in `packages/*` (declared in `pnpm-workspace.yaml`):
 
-| Package                              | Purpose                                                                      |
-| ------------------------------------ | ---------------------------------------------------------------------------- |
-| `@coveord/plasma-mantine`            | Plasma-flavoured Mantine theme and custom components (main library)          |
-| `@coveord/plasma-tokens`             | Design tokens (colors, spacing, typography, …)                               |
-| `@coveord/plasma-react-icons`        | React icon components (`src/generated` is generated — do not edit by hand)   |
-| `@coveord/plasma-storybook`          | Storybook component documentation site                                       |
-| `@coveord/plasma-figma-code-connect` | Figma Code Connect instances                                                 |
-| `@coveord/plasma-llms`               | LLM-friendly component specs (`llms.txt`, `llms-full.txt`, per-component)    |
-| `@coveord/plasma-mcp-server`         | MCP server exposing Plasma docs to AI agents                                 |
-| `@coveord/plasma-style` / `-react`   | **Maintenance mode** — do not add features. Legacy lives on the `v53` branch |
+| Package                            | Purpose                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| `@coveord/plasma-mantine`          | Plasma-flavoured Mantine theme and custom components (main library)          |
+| `@coveord/plasma-tokens`           | Design tokens (colors, spacing, typography, …)                               |
+| `@coveord/plasma-react-icons`      | React icon components (`src/generated` is generated — do not edit by hand)   |
+| `@coveord/plasma-storybook`        | Storybook component documentation site                                       |
+| `@coveord/plasma-llms`             | LLM-friendly component specs (`llms.txt`, `llms-full.txt`, per-component)    |
+| `@coveord/plasma-mcp-server`       | MCP server exposing Plasma docs to AI agents                                 |
+| `@coveord/plasma-style` / `-react` | **Maintenance mode** — do not add features. Legacy lives on the `v53` branch |
 
 ## Tech stack
 
