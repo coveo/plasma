@@ -1,0 +1,71 @@
+{
+    "description": "Plasma prompt trail: records prompts, tool calls and replies on this machine only, so a design can be read next to the prompts that produced it. PLASMA_TRAIL=off stops it.",
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/trail.mjs", "session"],
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/trail.mjs", "prompt"],
+                        "async": true,
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "matcher": "*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/trail.mjs", "tool"],
+                        "async": true,
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "PostToolUseFailure": [
+            {
+                "matcher": "*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/trail.mjs", "failure"],
+                        "async": true,
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/trail.mjs", "reply"],
+                        "async": true,
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
+    }
+}
