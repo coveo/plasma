@@ -11,6 +11,7 @@ peerDependencyRules:
     - react-native
 overrides:
   '@babel/traverse': ^7.23.2
+  dompurify: 3.5.1
   nwsapi: 2.2.28
 strictPeerDependencies: false
 saveExact: true
