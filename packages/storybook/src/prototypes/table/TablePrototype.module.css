@@ -1,0 +1,121 @@
+/* Page frame: Administration Console-like page on the app background. */
+.page {
+    min-height: 100vh;
+    padding: var(--mantine-spacing-xl);
+    background-color: var(--coveo-app-background, var(--mantine-color-gray-0));
+}
+
+/* Toolbar placement (rule 1, default): controls above the table, outside the card. */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mantine-spacing-xs);
+    margin-bottom: var(--mantine-spacing-md);
+}
+
+/* Header placement: controls inside the card, above the column header. */
+.headerPlacement {
+    background-color: var(--mantine-color-body);
+    border-bottom: none;
+    border-radius: var(--mantine-radius-md) var(--mantine-radius-md) 0 0;
+    padding: var(--mantine-spacing-md);
+}
+
+/* The table and its footer read as one white card. */
+.table {
+    border-collapse: separate;
+    padding-bottom: 0;
+    background-color: var(--mantine-color-body);
+    border: 1px solid var(--mantine-color-default-border);
+    border-bottom: none;
+    border-radius: var(--mantine-radius-md) var(--mantine-radius-md) 0 0;
+}
+
+.footer {
+    background-color: var(--mantine-color-body);
+    border: 1px solid var(--mantine-color-default-border);
+    border-radius: 0 0 var(--mantine-radius-md) var(--mantine-radius-md);
+    flex-wrap: nowrap;
+}
+
+.tableRoot {
+    position: relative;
+}
+
+/* PROTOTYPE: not in Plasma. Multi-selection checkboxes are always visible (no hover-only checkboxes).
+   Plasma hides them at opacity 0 until a row is hovered or selected. */
+.prototype .alwaysVisibleCheckbox {
+    opacity: 1;
+}
+
+/* PROTOTYPE: not in Plasma (rule 5). Rows that can't be selected stay at full opacity with a
+   not-allowed cursor and a disabled checkbox. Plasma shows them at 50% opacity without a checkbox. */
+.prototype[data-selection='multi'] tr[data-selection-rejected='true'],
+.prototype[data-selection='single'] tr[data-selection-rejected='true'] {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.prototype[data-selection='multi'] tr[data-selection-rejected='true'] > td:first-child > * {
+    display: flex;
+    align-items: center;
+}
+
+.prototype[data-selection='multi'] tr[data-selection-rejected='true'] > td:first-child > *::before {
+    content: '';
+    display: block;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--mantine-radius-sm);
+    border: 1px solid var(--mantine-color-default-border);
+    background-color: var(--mantine-color-gray-1);
+}
+
+/* Inline delete confirmation (Plasma InlineConfirm) overlays the end of the row, as in Figma S5. */
+.prototype td:last-child {
+    position: relative;
+}
+
+/* Plasma hides the row ⋯ button unless its dropdown is the next sibling, which is never the case
+   because Table.ActionsColumn renders the dropdown in a portal. Every row has actions here. */
+.prototype .actionsTarget {
+    display: block;
+}
+
+.inlineConfirm {
+    position: absolute;
+    top: 50%;
+    right: var(--mantine-spacing-xl);
+    transform: translateY(-50%);
+    padding-left: var(--mantine-spacing-md);
+    background-color: var(--mantine-color-body);
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.dateRange {
+    min-width: 240px;
+}
+
+.expanded {
+    flex-wrap: nowrap;
+}
+
+.emptyState {
+    background-color: var(--mantine-color-body);
+}
+
+/* PROTOTYPE: not in Plasma. Floating action bar, centered at the bottom of the window. */
+.actionBarAffix {
+    transform: translateX(-50%);
+}
+
+.actionBar {
+    background-color: var(--mantine-color-body);
+}
+
+.actionBarCount {
+    white-space: nowrap;
+}
