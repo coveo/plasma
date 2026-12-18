@@ -57,7 +57,7 @@ Managing an end-user interface and tuning it are done from the same place: the e
 | **Test a change**        | Trying a change on real traffic and comparing the result before keeping it. Unlike a preview, real end users see it.                                                                                                       |
 | **Change settings**      | Changing what the end-user interface itself is: its name, its targets, its configuration.                                                                                                                                  |
 | **Keep track**           | Seeing who changed the end-user interface and when, and moving its rules in or out. Importing and exporting rules is a tab on its own page; its history opens in a routed modal.                                           |
-| **Remove**               | Deleting the end-user interface and the rules under it. Delete is in the actions menu of its own page or in the row's actions in the list, and the user confirms it with `Prompt.Critical`, which names what goes with it. |
+| **Delete**               | Deleting the end-user interface and the rules under it. Delete is in the actions menu of its own page or in the row's actions in the list, and the user confirms it with `Prompt.Critical`, which names what goes with it. |
 
 ## Related
 
