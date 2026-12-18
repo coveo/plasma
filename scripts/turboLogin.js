@@ -3,8 +3,8 @@ import {exec} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// The SSM parameter name where the TURBO_TOKEN is stored
-const SSM_PARAMETER_NAME = '/turborepo/token';
+// The SSM parameter name where the read-only TURBO_TOKEN is stored
+const SSM_PARAMETER_NAME = '/turborepo/read-token';
 
 const runCommandAndReturnText = async (command) =>
     new Promise((resolve, reject) => {
