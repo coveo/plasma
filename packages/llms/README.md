@@ -50,7 +50,7 @@ When a component's API changes, use the internal `plasma-component-docs` skill t
 
 ### Adding a new pattern
 
-1. Create `src/patterns/PatternName.md` with YAML frontmatter (`name`, `description`) and Markdown content that mirrors the pattern's Storybook page under `@patterns`.
+1. Create `src/patterns/PatternName.md` with YAML frontmatter (`name`, `kind`, `description`) and Markdown content that mirrors the pattern's Storybook page under `@patterns`. `kind` is one of `experience`, `page-template` or `interaction`, matching the Storybook folder of the page; the build fails when it is missing or mistyped.
 2. Run `pnpm build` to regenerate the dist outputs
 
 ### How it works

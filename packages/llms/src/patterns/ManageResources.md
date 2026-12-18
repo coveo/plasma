@@ -1,5 +1,6 @@
 ---
 name: Manage resources
+kind: experience
 description: Experience pattern for a feature about a resource (a source, a field, an API key, a group), which the user browses, creates, manages over time and deletes; its three phases, the page template each phase uses, and the six parts of Manage.
 ---
 
