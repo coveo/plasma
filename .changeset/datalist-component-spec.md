@@ -1,5 +1,6 @@
 ---
 '@coveord/plasma-llms': minor
+'@coveord/plasma-mcp-server': patch
 ---
 
 Add the `DataList` component spec
