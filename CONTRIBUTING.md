@@ -13,15 +13,14 @@ Thanks for contributing to Plasma, Coveo's design system! This guide walks you t
 
 Plasma is a monorepo managed with **pnpm workspaces** and **Turbo**. Packages live under `packages/*`:
 
-| Package                              | Purpose                                                             |
-| ------------------------------------ | ------------------------------------------------------------------- |
-| `@coveord/plasma-mantine`            | Plasma-flavoured Mantine theme and custom components (main library) |
-| `@coveord/plasma-tokens`             | Design tokens (colors, spacing, typography, …)                      |
-| `@coveord/plasma-react-icons`        | React icon components (`src/generated` is generated)                |
-| `@coveord/plasma-storybook`          | Storybook component documentation site                              |
-| `@coveord/plasma-figma-code-connect` | Figma Code Connect instances                                        |
-| `@coveord/plasma-llms`               | LLM-friendly component specs                                        |
-| `@coveord/plasma-mcp-server`         | MCP server exposing Plasma docs to AI agents                        |
+| Package                       | Purpose                                                             |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `@coveord/plasma-mantine`     | Plasma-flavoured Mantine theme and custom components (main library) |
+| `@coveord/plasma-tokens`      | Design tokens (colors, spacing, typography, …)                      |
+| `@coveord/plasma-react-icons` | React icon components (`src/generated` is generated)                |
+| `@coveord/plasma-storybook`   | Storybook component documentation site                              |
+| `@coveord/plasma-llms`        | LLM-friendly component specs                                        |
+| `@coveord/plasma-mcp-server`  | MCP server exposing Plasma docs to AI agents                        |
 
 `@coveord/plasma-style` and `@coveord/plasma-react` are in **maintenance mode** and live on the [`v53` branch](https://github.com/coveo/plasma/tree/v53). Please don't add features to them here.
 
