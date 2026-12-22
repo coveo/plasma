@@ -11,7 +11,7 @@ permissions:
 jobs:
     dependency-Review:
         name: Review
-        uses: coveo/public-actions/.github/workflows/dependency-review.yml@230871ba17b7387ca26fd3a2ce5c409f657880cf # main
+        uses: coveo/public-actions/.github/workflows/dependency-review.yml@604a38d7f0fe130cecf56587b2d9367602229d48 # main
         with:
             public: true
             distributed: true
