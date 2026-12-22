@@ -1,5 +1,41 @@
 # @coveord/plasma-mantine
 
+## 61.8.0
+
+### Minor Changes
+
+- Show `DataList` labels in bold to match the Plasma design, and require Mantine 9.4 or later [#4761](https://github.com/coveo/plasma/pull/4761)
+
+  The Plasma theme now sets `DataList.ItemLabel` to the Plasma bold weight at every size. Labels stay dimmed, and the defaults are unchanged. In the vertical orientation, labels and values are now 4px apart. `DataList` is now listed in `@coveord/plasma-mantine/components.json` as a Plasma component.
+
+  `DataList` first shipped in Mantine 9.4.0, so the `@mantine/*` peer dependencies now start at `^9.4.0`. Upgrade your Mantine packages to 9.4 or later before you upgrade Plasma.
+
+- Add `CopyToClipboard.Menu` to copy one of several values from a single button [#4763](https://github.com/coveo/plasma/pull/4763)
+
+  `CopyToClipboard.Menu` renders the `CopyToClipboard` button as a menu trigger. Its dropdown opens at `bottom-start` with one `CopyToClipboard.MenuItem` per value, such as a source's name and ID. Clicking an item copies its `value`, and the button shows the copied state for 2 seconds with that item's `tooltipLabelCopied`, such as **Source ID copied**. Clicks and double clicks on the menu don't reach parent elements, so it can sit in a selectable `Table` row without changing or clearing the selection.
+
+  Once copied, `CopyToClipboard` and `CopyToClipboard.Menu` now show the copy-check icon in the `success` color without a hover background, as in the Plasma design. The existing `CopyToClipboard` props are unchanged.
+
+- Style `RangeSlider` as `Slider` [#4765](https://github.com/coveo/plasma/pull/4765)
+
+  `RangeSlider` now uses the `Slider` styles, so its track is the same light gray. It is listed in `@coveord/plasma-mantine/components.json` as a Plasma component, which changes how tools that read the manifest count its usage.
+
+- Render `Tree` rows with the Plasma design and add the `withCheckbox` and `renderIcon` props [#4762](https://github.com/coveo/plasma/pull/4762)
+
+  `Tree` now renders each row like the options of `Select` and the items of `Menu`: 32px high, with a hover background, a primary light background when selected, and a chevron on the nodes that have children. The connecting lines of `withLines` are centered on the taller rows. A `renderNode` you pass still replaces the Plasma row; spread `elementProps` on it to keep the row styles.
+
+  Set `withCheckbox` to show a checkbox in each row, bound to the checked state of the tree controller, and `renderIcon` to show a leading icon. Disable a node with `nodeProps: {disabled: true}` in its data: the row shows the disabled color, users can't select or check it with a click, the keyboard or a range selection, and checking its parent leaves it as it is. Your own calls on the `useTree` controller, such as `checkAllNodes`, still apply to it. With `withCheckbox`, each tree item exposes `aria-checked`, and the Space key checks the focused node instead of expanding it. `Tree` is now listed in `@coveord/plasma-mantine/components.json` as a Plasma component.
+
+  ```tsx
+  <Tree
+    data={data}
+    withCheckbox
+    renderIcon={({ hasChildren }) =>
+      hasChildren ? <IconFolder size={16} /> : <IconFile size={16} />
+    }
+  />
+  ```
+
 ## 61.7.0
 
 ### Minor Changes
