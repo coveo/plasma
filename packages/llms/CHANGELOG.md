@@ -1,5 +1,43 @@
 # @coveord/plasma-llms
 
+## 60.7.0
+
+### Minor Changes
+
+- Document `CopyToClipboard.Menu` in the `CopyToClipboard` spec [#4763](https://github.com/coveo/plasma/pull/4763)
+
+  The spec covers when to group several copy actions in `CopyToClipboard.Menu`, how to label its items and confirmations, and the props of `CopyToClipboard.Menu` and `CopyToClipboard.MenuItem`. It no longer presents `CopyToClipboard` as part of an input: the button can sit next to any read-only value.
+
+- Add the `DataList` component spec [#4761](https://github.com/coveo/plasma/pull/4761)
+
+  The new `DataList` spec covers when to use a list of label and value pairs instead of a `Table` or form inputs, which sizes and orientations Plasma designs, and how to show a node such as a `Badge` as a value. The components overview now lists it under Data display.
+
+- Add the `RangeSlider` component spec [#4765](https://github.com/coveo/plasma/pull/4765)
+
+  The new `RangeSlider` spec covers when to select an interval with two thumbs instead of a single value with a `Slider` or exact bounds with `NumberInput` fields, and how to set `minRange` and the thumb labels. The components overview now lists it under Forms and inputs.
+
+### Patch Changes
+
+- State six hard rules with "Always" and "Never" in five component specs [#4798](https://github.com/coveo/plasma/pull/4798)
+
+  The `Checkbox`, `ScrollArea`, `Collection`, `Breadcrumbs` and `Pill` specs each stated a required rule as a plain sentence, which reads as a recommendation. The label and keyboard rules for `Checkbox`, the keyboard rule for `ScrollArea`, the `newItem` rule for `Collection`, the current-page rule for `Breadcrumbs` and the removal rule for `Pill` now open with "Always" or "Never".
+
+- Document destructive items and right-aligned triggers in the `Menu` spec [#4794](https://github.com/coveo/plasma/pull/4794)
+
+  The `Menu` spec now says to mark a destructive `Menu.Item` with `color="red"`, and to open the menu with `position="bottom-end"` or `position="top-end"` when its trigger sits at the right edge of its container.
+
+- Add footer action rules to the Modal spec [#4799](https://github.com/coveo/plasma/pull/4799)
+
+  The `Modal` spec now says which actions go in `Modal.Footer`, which one gets the primary emphasis and where it sits, and that **Cancel** uses `Button.Tertiary`. It also notes what the header shows with a string or a node `title`, and that the footer stays visible while the body scrolls.
+
+- List every Mantine import the Plasma skill allows [#4783](https://github.com/coveo/plasma/pull/4783)
+
+  The import rule now says to import from `@coveord/plasma-mantine` everything it exports, and from a Mantine package only what Plasma does not export: charts from `@mantine/charts`, the modals manager (`ModalsProvider`, `modals.*`) from `@mantine/modals`, `CodeHighlight` from `@mantine/code-highlight`, and date utilities such as `DatesProvider` from `@mantine/dates`. For date inputs and pickers, it points to the ones Plasma exports, and says they need `@mantine/dates` and its styles. The skill and the package READMEs no longer say that Plasma re-exports every Mantine component. The skill now points confirmations to `Prompt` and no longer suggests the deprecated `DateRangePicker`. `ds-check` reports these imports as Covered instead of as a new component, and a `@mantine/dates` component as Covered when no date component Plasma exports fits.
+
+- Update the `Tree` spec for the Plasma rows, checkboxes, icons and disabled nodes [#4762](https://github.com/coveo/plasma/pull/4762)
+
+  The `Tree` spec now documents the Plasma row that `Tree` renders by default, the `withCheckbox` and `renderIcon` props, disabled nodes with `nodeProps: {disabled: true}`, and a search built with `TextInput`, `filterTreeData` and `Highlight`, instead of a custom `renderNode`. It keeps the accessible name and stable `data` rules, and the components overview now lists `Tree` under Data display.
+
 ## 60.6.1
 
 ### Patch Changes
