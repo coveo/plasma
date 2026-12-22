@@ -1,5 +1,6 @@
 ---
 name: Lookup page
+kind: page-template
 description: Page template for the landing where the user gives one identifier, such as a search ID or a conversation ID, to see what happened; the rules the result must follow, and when to use a Browse page instead.
 ---
 

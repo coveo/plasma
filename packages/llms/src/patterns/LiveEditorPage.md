@@ -1,5 +1,6 @@
 ---
 name: Live editor page
+kind: page-template
 description: Page template where the user edits a rule or a configuration on one side and watches what end users would get change on the other, then saves or publishes it; and when to use a Form page or an Edit page instead.
 ---
 

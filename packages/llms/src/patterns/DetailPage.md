@@ -1,5 +1,6 @@
 ---
 name: Detail page
+kind: page-template
 description: Page template for one item the user opened, such as a resource, an end-user interface or the detail behind a number, to read it; with tabs when its content falls into groups, and when to use an Edit page, a Form page or a List page instead.
 ---
 

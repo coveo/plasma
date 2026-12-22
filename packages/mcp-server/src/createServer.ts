@@ -29,7 +29,10 @@ const guidelineSchema = v.object({
 });
 
 const patternSchema = v.object({
-    pattern: v.pipe(v.string(), v.description('The pattern name (e.g., "Navigate with links")')),
+    pattern: v.pipe(
+        v.string(),
+        v.description('The pattern name (e.g., "Manage resources", "Form page", "Navigate with links")'),
+    ),
 });
 
 const querySchema = v.object({
@@ -108,7 +111,7 @@ export const createServer = (data: LlmsData): McpServer => {
         {
             name: 'list_patterns',
             description:
-                'List all available Plasma patterns (how to combine components to solve a recurring user need, such as navigating with links)',
+                'List all Plasma patterns, grouped by kind from the widest to the narrowest: experience patterns (a whole feature or flow, such as managing a resource), page templates (one page, such as a list page) and interaction patterns (one recurring interaction, such as navigating with links)',
         },
         async () => tool.text(listPatterns(data)),
     );

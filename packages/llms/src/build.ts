@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 import {pluginSkillPath, writePluginSkill} from './claude-plugin-skill.ts';
 import {generateLlmsFullTxt} from './llms-full-txt.ts';
 import {generateLlmsTxt} from './llms-txt.ts';
+import {assertPatternKinds, PATTERN_KINDS} from './pattern-kinds.ts';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(currentDir, '../dist');
@@ -21,6 +22,8 @@ export interface DocEntry {
     description: string;
     /** Full Markdown content (frontmatter stripped). */
     content: string;
+    /** Pattern kind, from YAML frontmatter `kind:` field (patterns only, see `pattern-kinds.ts`). */
+    kind?: string;
 }
 
 const UTF8_BOM = '\uFEFF';
@@ -53,6 +56,7 @@ const readDocs = (sourceDir: string): DocEntry[] =>
                 name: (data.name as string) ?? slug,
                 description: (data.description as string) ?? '',
                 content,
+                ...(typeof data.kind === 'string' ? {kind: data.kind} : {}),
             };
         });
 
@@ -68,7 +72,12 @@ const writeDocs = (entries: DocEntry[], outDir: string) => {
         write(path.join(outDir, `${entry.slug}.md`), entry.content);
     }
 
-    const index = entries.map(({slug, name, description}) => ({slug, name, description}));
+    const index = entries.map(({slug, name, description, kind}) => ({
+        slug,
+        name,
+        description,
+        ...(kind ? {kind} : {}),
+    }));
     write(path.join(outDir, 'index.json'), JSON.stringify(index, null, 2));
 };
 
@@ -83,12 +92,16 @@ const main = () => {
     const foundations = readDocs(path.resolve(currentDir, '../src/foundations'));
     const patterns = readDocs(path.resolve(currentDir, '../src/patterns'));
 
+    assertPatternKinds(patterns);
+
     console.log(`📄 Writing output files…\n`);
 
     writeDocs(components, path.join(distDir, 'llms', 'components'));
     writeDocs(contentGuidelines, path.join(distDir, 'llms', 'content'));
     writeDocs(foundations, path.join(distDir, 'llms', 'foundations'));
     writeDocs(patterns, path.join(distDir, 'llms', 'patterns'));
+    // The pattern groups, in order, so the MCP server renders the same groups as llms.txt
+    write(path.join(distDir, 'llms', 'patterns', 'kinds.json'), JSON.stringify(PATTERN_KINDS, null, 2));
 
     // llms.txt index
     write(
