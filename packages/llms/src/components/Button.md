@@ -39,6 +39,7 @@ It provides clear visual hierarchy for actions and supports async loading and di
 - Keep labels to three words or fewer.
 - Make destructive consequences explicit.
 - Use specific labels such as **Delete project**, not vague labels such as **OK**.
+- Use the verbs in the Action words content guideline, such as **Create** for a new resource and **Add** for an item inside one.
 
 # API reference
 
