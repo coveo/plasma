@@ -35,8 +35,8 @@ type Story = StoryObj<typeof Progress>;
 const colorMapping = {
     info: 'var(--mantine-primary-color-filled)',
     success: 'success',
-    caution: 'yellow',
-    error: 'red',
+    caution: 'warning',
+    error: 'critical',
 } as const;
 
 export const Demo: Story = {

@@ -29,6 +29,7 @@ It provides more concrete feedback than an indeterminate loading indicator such 
 - Add a visible label or `aria-label` that names what the bar measures.
 - Announce meaningful dynamic updates with a live region, such as `role="status"` or `aria-live` on the wrapping region.
 - Use color consistently for information, success, caution, and error states.
+- When the bar measures usage against a limit, such as a quota, follow the Show usage against a limit pattern.
 - Keep the bar wide enough to read. 300 px is a useful minimum.
 
 # API reference
@@ -41,8 +42,8 @@ It provides more concrete feedback than an indeterminate loading indicator such 
 | ---------------- | -------------- |
 | `info` (default) | primary colour |
 | `success`        | `success`      |
-| `caution`        | `yellow`       |
-| `error`          | `red`          |
+| `caution`        | `warning`      |
+| `error`          | `critical`     |
 
 Use `info` for neutral progress, `success` for completed or healthy, `caution` for warnings, and `error` for failures or risk.
 
@@ -60,8 +61,8 @@ import {Progress} from '@coveord/plasma-mantine';
 const colorMapping = {
     info: 'var(--mantine-primary-color-filled)',
     success: 'success',
-    caution: 'yellow',
-    error: 'red',
+    caution: 'warning',
+    error: 'critical',
 } as const;
 
 function Example() {

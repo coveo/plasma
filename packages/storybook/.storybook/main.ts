@@ -65,6 +65,7 @@ const config: StorybookConfig = {
                         'Tabs and sub-tabs',
                         'Routed modal',
                         'Leave with unsaved changes',
+                        'Show usage against a limit',
                     ],
                 ],
                 'Content',
