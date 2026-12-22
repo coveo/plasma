@@ -20,19 +20,20 @@ It can hold breadcrumbs, a description, a documentation link, and right-aligned 
 
 ## When not to use
 
-- If a card or small form group only needs a local heading, use a title instead. Never use page headers inside repeated cards.
+- If a card or small form group only needs a local heading, use a title instead. Never use page headers inside repeated cards. A `secondary` `Header` isn't a page header, so a card with a description or actions can use one.
 - If the surrounding page already provides its title structure, don't add another `Header`.
 - If actions belong near a form, in a modal footer, or in a sticky footer, place them there instead of in the header.
 
 ## Best practices
 
+- Never add an `onClick` handler to the `Header.Breadcrumbs` container; only the anchors are clickable.
 - Use the `primary` variant for page headers and the `secondary` variant for lower-level sections.
-- Place only page-level actions in `Header.Right` and limit them to the most relevant commands. Never fill the header with competing actions.
+- Use the `secondary` variant, with `Header.Right` for the actions, as the header of a `Card` that has a description or actions.
+- Place only page-level actions in the `Header.Right` of a `primary` header, and limit them to the most relevant commands. Never fill the header with competing actions.
 - Use `ActionIcon.Tertiary` for every icon-only action in `Header.Right`, so icon actions look the same on every page. Never use `ActionIcon.Secondary` there.
 - Use `Header.Breadcrumbs` to show hierarchy, with a link for each ancestor page. Leave the current page out of the trail; the header title already shows it.
 - With one ancestor, set `single` on `Header.BreadcrumbAnchor` to show the back arrow; it isn't added automatically.
 - Make every breadcrumb item a `Header.BreadcrumbAnchor`. Never use `Header.BreadcrumbText`, which is deprecated.
-- Never add an `onClick` handler to the `Header.Breadcrumbs` container; only the anchors are clickable.
 - Link to relevant external help through `Header.DocAnchor` on the `primary` variant. It opens the documentation, not the current page.
 
 ## Content guidelines
