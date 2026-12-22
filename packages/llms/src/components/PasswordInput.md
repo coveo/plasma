@@ -40,6 +40,19 @@ It keeps the value masked by default while providing a built-in reveal action fo
 
 # API reference
 
+## States
+
+- **Read-only**: `readOnly` without `disabled` applies the read-only style. The reveal button stays available.
+- **Disabled**: the reveal button is hidden.
+
+## Interaction notes
+
+- The reveal button is a toggle: the value stays visible until the user selects the button again.
+- The reveal button has the accessible name `Toggle password visibility` and exposes `aria-pressed`. Pass `visibilityToggleButtonProps={{'aria-label': '...'}}` to change or translate the name.
+- The reveal button is not in the tab order by default. `visibilityToggleFocusable` MAY be set to make it keyboard focusable.
+- `rightSection` replaces the reveal button.
+- Control the revealed state with `visible` and `onVisibilityChange`, or set `defaultVisible`.
+
 ## Props
 
 _No additional props beyond the Mantine base component._
@@ -53,8 +66,6 @@ function Example() {
     return <PasswordInput label="Database password" />;
 }
 ```
-
-When `readOnly` is set (and `disabled` is not), Plasma applies a distinct read-only visual style — use this instead of `disabled` when the value is informational and not interactive.
 
 ---
 
