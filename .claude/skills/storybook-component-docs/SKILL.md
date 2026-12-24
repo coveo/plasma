@@ -9,7 +9,7 @@ Create or update component pages under `packages/storybook/src/components/`. For
 
 A component page is a thin shell. Its description, Overview and Guidelines come from the component spec `packages/llms/src/components/<Name>.md`, rendered by the `ComponentIntro` and `ComponentGuidelines` blocks in `packages/storybook/.storybook/ComponentSpec.tsx`. This skill owns what the spec can't hold: the story, the Canvas demo and the Controls.
 
-To change what the page says, edit the spec with the `plasma-component-docs` skill. Never write guidance in MDX; `pnpm component-docs:check` fails on a hand-written `## Guidelines` or `## Overview`.
+To change what the page says, edit the spec with the `plasma-component-docs` skill. Never write guidance in MDX; `pnpm component-docs:check` fails on a hand-written `## Guidelines` or any of its standard sections (`## Deprecation`, `## Overview`, `## When to use`, `## When not to use`, `## Best practices`, `## Content guidelines`).
 
 See [references/page-structure.md](references/page-structure.md) for the canonical page shape.
 See [references/mdx-patterns.md](references/mdx-patterns.md) for Storybook MDX patterns and troubleshooting.
