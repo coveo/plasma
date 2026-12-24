@@ -147,6 +147,10 @@ Title on the first line
 Optional body explaining the change.
 ```
 
+**Frontmatter**
+
+- A changeset that bumps `@coveord/plasma-llms` must also bump `@coveord/plasma-mcp-server`, usually with `patch`. The MCP server bundles the LLM docs when it builds, so it only serves a docs change once it is released too. Validation rejects a changeset that lists only `@coveord/plasma-llms`.
+
 **Title (first line)**
 
 - One line, sentence case, **no trailing period**.
