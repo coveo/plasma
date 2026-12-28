@@ -547,31 +547,6 @@ describe('Table', () => {
             expect(screen.getByRole('row', {name: /patate king/i, selected: true})).toBeInTheDocument();
         });
 
-        it('unselects all the selected rows when clicking on the the unselect button from the table toolbar', async () => {
-            const user = userEvent.setup();
-            const Fixture = () => {
-                const store = useTable<RowData>({enableMultiRowSelection: true});
-                return (
-                    <Table
-                        store={store}
-                        getRowId={({id}) => id}
-                        data={[
-                            {id: '🆔-1', firstName: 'John', lastName: 'Smith'},
-                            {id: '🆔-2', firstName: 'Jane', lastName: 'Doe'},
-                        ]}
-                        columns={columns}
-                    >
-                        <Table.Toolbar />
-                    </Table>
-                );
-            };
-            render(<Fixture />);
-
-            await user.click(screen.getByRole('checkbox', {name: /select all/i}));
-            await user.click(screen.getByRole('button', {name: /2 selected/i}));
-            expect(screen.queryAllByRole('row', {selected: true})).toEqual([]);
-        });
-
         it('does not display number of selected rows if disableRowSelection is true', () => {
             const Fixture = () => {
                 const store = useTable<RowData>({
@@ -595,7 +570,7 @@ describe('Table', () => {
             };
             render(<Fixture />);
 
-            expect(screen.queryByRole('button', {name: /1 selected/i})).not.toBeInTheDocument();
+            expect(screen.queryByText('1 selected')).not.toBeInTheDocument();
         });
 
         it('does not display the selected count when only single-select-only rows are selected', async () => {
@@ -613,19 +588,17 @@ describe('Table', () => {
                             {id: '🆔-2', firstName: 'Jane', lastName: 'Doe'},
                         ]}
                         columns={columns}
-                    >
-                        <Table.Toolbar />
-                    </Table>
+                    />
                 );
             };
             render(<Fixture />);
 
             await user.click(screen.getByRole('row', {name: /jane doe/i}));
             expect(screen.getByRole('row', {name: /jane doe/i, selected: true})).toBeInTheDocument();
-            expect(screen.queryByRole('button', {name: /1 selected/i})).not.toBeInTheDocument();
+            expect(screen.queryByText('1 selected')).not.toBeInTheDocument();
 
             await user.click(screen.getByRole('row', {name: /john smith/i}));
-            expect(screen.getByRole('button', {name: /1 selected/i})).toBeInTheDocument();
+            expect(screen.getByText('1 selected')).toBeInTheDocument();
         });
     });
 });

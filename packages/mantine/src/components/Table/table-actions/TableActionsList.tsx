@@ -1,5 +1,6 @@
 import {IconDots} from '@coveord/plasma-react-icons';
 import {
+    type ActionIconProps,
     Box,
     CompoundStylesApiProps,
     CSSProperties,
@@ -48,6 +49,10 @@ export interface TableActionsListProps
      * Icon of the button opening the menu
      */
     icon?: ReactNode;
+    /**
+     * Size of the button opening the menu
+     */
+    targetSize?: ActionIconProps['size'];
 }
 
 type TableActionsListFactory = Factory<{
@@ -62,7 +67,8 @@ const defaultProps = {
     icon: <IconDots size={16} />,
 } satisfies Partial<TableActionsListProps>;
 
-const PRIMARY_GROUP = '$$primary';
+export const PRIMARY_GROUP = '$$primary';
+export const DESTRUCTIVE_GROUP = '$$destructive';
 
 interface ActionGroup {
     name: string;
@@ -70,11 +76,14 @@ interface ActionGroup {
 }
 
 /**
- * Groups the actions by name, primary actions first
+ * Groups the actions by name, primary actions first and destructive actions last
  */
 const groupActions = (actions: TableAction[]): ActionGroup[] => {
     const groups = new Map<string, ReactNode[]>([[PRIMARY_GROUP, []]]);
     actions.forEach(({group, component}) => groups.set(group, [...(groups.get(group) ?? []), component]));
+    const destructiveActions = groups.get(DESTRUCTIVE_GROUP) ?? [];
+    groups.delete(DESTRUCTIVE_GROUP);
+    groups.set(DESTRUCTIVE_GROUP, destructiveActions);
     return Array.from(groups, ([name, components]) => ({name, actions: components})).filter(
         (group) => group.actions.length > 0,
     );
@@ -100,6 +109,7 @@ export function TableActionsList(props: TableActionsListProps) {
         icon,
         label,
         primaryGroupLabel,
+        targetSize,
         classNames,
         styles,
         vars: _vars,
@@ -141,65 +151,64 @@ export function TableActionsList(props: TableActionsListProps) {
     const stylesApiProps = {classNames, styles};
 
     return (
-        <TableActionProvider value={{primary: false}}>
-            {/* React events bubble through portals: without this, using the menu would also select or double click the row, and clear the selection */}
-            <Box
-                {...getStyles('actionsRoot', stylesApiProps)}
-                onClick={stopPropagation}
-                onDoubleClick={stopPropagation}
-                onMouseDown={markPressAsInside}
-                onTouchStart={markPressAsInside}
+        // React events bubble through portals: without this, using the menu would also select or double click the row, and clear the selection
+        <Box
+            {...getStyles('actionsRoot', stylesApiProps)}
+            onClick={stopPropagation}
+            onDoubleClick={stopPropagation}
+            onMouseDown={markPressAsInside}
+            onTouchStart={markPressAsInside}
+        >
+            <Menu
+                position="bottom-end"
+                {...others}
+                opened={opened}
+                onChange={onChange}
+                transitionProps={{
+                    ...transitionProps,
+                    // The items cannot receive focus while the dropdown is hidden
+                    onEnter: () => {
+                        setFocusTrapped(true);
+                        transitionProps?.onEnter?.();
+                    },
+                }}
+                keepMounted
+                keepMountedMode="display-none"
             >
-                <Menu
-                    position="bottom-end"
-                    {...others}
-                    opened={opened}
-                    onChange={onChange}
-                    transitionProps={{
-                        ...transitionProps,
-                        // The items cannot receive focus while the dropdown is hidden
-                        onEnter: () => {
-                            setFocusTrapped(true);
-                            transitionProps?.onEnter?.();
-                        },
-                    }}
-                    keepMounted
-                    keepMountedMode="display-none"
-                >
-                    <Menu.Target>
-                        <Tooltip label={label} {...getStyles('actionsTooltip', stylesApiProps)}>
-                            <ActionIcon.Quaternary
-                                c="var(--mantine-color-text)"
-                                aria-label={label}
-                                aria-haspopup="menu"
-                                aria-expanded={opened}
-                                display={hasItems ? undefined : 'none'}
-                                {...getStyles('actionsTarget', stylesApiProps)}
-                            >
-                                {icon}
-                            </ActionIcon.Quaternary>
-                        </Tooltip>
-                    </Menu.Target>
-                    <Menu.Dropdown {...getStyles('actionsDropdown', stylesApiProps)}>
-                        {/* Menu does not trap the focus when its dropdown is kept mounted */}
-                        <FocusTrap active={opened && focusTrapped}>
-                            <Box tabIndex={-1} data-mantine-stop-propagation onKeyDown={ignoreKeysOutsideMenu}>
-                                <FocusTrap.InitialFocus />
-                                <ScrollArea.Autosize {...getStyles('actionsScrollArea', stylesApiProps)}>
-                                    <div ref={itemsRef}>
-                                        <ActionsGroupsMenuItems
-                                            {...stylesApiProps}
-                                            actionGroups={groupActions(actions)}
-                                            primaryGroupLabel={primaryGroupLabel}
-                                        />
-                                    </div>
-                                </ScrollArea.Autosize>
-                            </Box>
-                        </FocusTrap>
-                    </Menu.Dropdown>
-                </Menu>
-            </Box>
-        </TableActionProvider>
+                <Menu.Target>
+                    <Tooltip label={label} {...getStyles('actionsTooltip', stylesApiProps)}>
+                        <ActionIcon.Quaternary
+                            size={targetSize}
+                            c="var(--mantine-color-text)"
+                            aria-label={label}
+                            aria-haspopup="menu"
+                            aria-expanded={opened}
+                            display={hasItems ? undefined : 'none'}
+                            {...getStyles('actionsTarget', stylesApiProps)}
+                        >
+                            {icon}
+                        </ActionIcon.Quaternary>
+                    </Tooltip>
+                </Menu.Target>
+                <Menu.Dropdown {...getStyles('actionsDropdown', stylesApiProps)}>
+                    {/* Menu does not trap the focus when its dropdown is kept mounted */}
+                    <FocusTrap active={opened && focusTrapped}>
+                        <Box tabIndex={-1} data-mantine-stop-propagation onKeyDown={ignoreKeysOutsideMenu}>
+                            <FocusTrap.InitialFocus />
+                            <ScrollArea.Autosize {...getStyles('actionsScrollArea', stylesApiProps)}>
+                                <div ref={itemsRef}>
+                                    <ActionsGroupsMenuItems
+                                        {...stylesApiProps}
+                                        actionGroups={groupActions(actions)}
+                                        primaryGroupLabel={primaryGroupLabel}
+                                    />
+                                </div>
+                            </ScrollArea.Autosize>
+                        </Box>
+                    </FocusTrap>
+                </Menu.Dropdown>
+            </Menu>
+        </Box>
     );
 }
 
@@ -231,7 +240,9 @@ const ActionsGroupsMenuItems = ({
                     {getGroupLabel(name, primaryGroupLabel)}
                 </Menu.Label>
             ) : null}
-            <Box {...getStyles('actionsGroupItems', {styles, classNames})}>{actions}</Box>
+            <TableActionProvider value={{asButton: false, destructive: name === DESTRUCTIVE_GROUP}}>
+                <Box {...getStyles('actionsGroupItems', {styles, classNames})}>{actions}</Box>
+            </TableActionProvider>
             {index < actionGroups.length - 1 ? (
                 <Menu.Divider {...getStyles('actionsGroupDivider', {styles, classNames})} />
             ) : null}

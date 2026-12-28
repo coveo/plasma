@@ -29,7 +29,7 @@ describe('Table.Toolbar', () => {
         expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
     });
 
-    it('renders when rows are bulk selected', async () => {
+    it('renders nothing when rows are bulk selected and it has no content', async () => {
         const user = userEvent.setup();
         const Fixture = () => {
             const store = useTable<RowData>({enableMultiRowSelection: true});
@@ -41,10 +41,9 @@ describe('Table.Toolbar', () => {
         };
         render(<Fixture />);
 
-        expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
         await user.click(screen.getByRole('cell', {name: 'fruit'}));
-        expect(screen.getByTestId('table-toolbar')).toBeVisible();
-        expect(screen.getByRole('button', {name: /1 selected/})).toBeVisible();
+
+        expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
     });
 
     it('renders outside of the table so its controls are not announced as column headers', () => {
@@ -105,25 +104,5 @@ describe('Table.Toolbar', () => {
         expect(screen.getByRole('combobox', {name: 'Size'})).toHaveFocus();
         await user.tab();
         expect(screen.getByRole('combobox', {name: 'Rank'})).toHaveFocus();
-    });
-
-    it('renders the toolbar controls alongside the selected rows count', async () => {
-        const user = userEvent.setup();
-        const Fixture = () => {
-            const store = useTable<RowData>({enableMultiRowSelection: true});
-            return (
-                <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                    <Table.Toolbar>
-                        <Table.Filter placeholder="Search" />
-                    </Table.Toolbar>
-                </Table>
-            );
-        };
-        render(<Fixture />);
-
-        await user.click(screen.getByRole('cell', {name: 'fruit'}));
-
-        expect(screen.getByPlaceholderText('Search')).toBeVisible();
-        expect(screen.getByRole('button', {name: /1 selected/})).toBeVisible();
     });
 });

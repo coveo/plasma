@@ -1,4 +1,4 @@
-import type {Row, Table} from '@tanstack/table-core';
+import {createRow, type Row, type Table} from '@tanstack/table-core';
 import type {TableState, TableStore} from './use-table.js';
 
 interface SelectableRow {
@@ -17,6 +17,8 @@ type SelectionVisibilityStore<T> = Pick<
 >;
 
 type RowSelectionStore<T> = Pick<TableStore<T>, 'multiRowSelectionEnabled' | 'rowSelectionEnabled'>;
+
+type SelectionStore<T> = RowSelectionStore<T> & {state: Pick<TableState<T>, 'rowSelection'>};
 
 interface RangeSelectionOptions<T, TRow extends SelectionRow<T>> {
     row: TRow;
@@ -47,14 +49,45 @@ export const isRowMultiSelectionPredicateRejected = <T>(row: Row<T>, store: Tabl
 export const isRowBulkSelectable = (row: SelectableRow): boolean => row.getCanSelect() && row.getCanMultiSelect();
 
 /**
- * Whether a bulk-eligible row is currently selected.
- *
- * Used to reveal the selection checkboxes and the header selected-count control only once a row that participates in
- * bulk selection has been selected. Rows rejected by the multi-row selection predicate are selected exclusively and
- * therefore do not activate bulk selection.
+ * Whether a selected row matches the predicate, on any page.
+ * The table has no row for a selection that left the data, so that row is rebuilt from the selection.
  */
-export const hasActiveBulkSelection = <T>(table: Pick<Table<T>, 'getSelectedRowModel'>): boolean =>
-    table.getSelectedRowModel().rows.some(isRowBulkSelectable);
+const someSelectedRow = <T>(
+    store: SelectionStore<T>,
+    table: Table<T>,
+    predicate: (row: Row<T>) => boolean,
+): boolean => {
+    const {rowsById} = table.getCoreRowModel();
+    return Object.entries(store.state.rowSelection).some(([id, original]) =>
+        predicate(rowsById[id] ?? createRow(table, id, original, 0, 0)),
+    );
+};
+
+/**
+ * Whether a bulk-eligible row is currently selected, on any page.
+ *
+ * Used to reveal the selection checkboxes and the bulk actions only once a row that participates in bulk selection has
+ * been selected. Rows rejected by the multi-row selection predicate are selected exclusively and therefore do not
+ * activate bulk selection.
+ */
+export const hasActiveBulkSelection = <T>(store: SelectionStore<T>, table: Table<T>): boolean => {
+    const {multiRowSelectionEnabled, rowSelectionEnabled} = store;
+    if (!multiRowSelectionEnabled || !rowSelectionEnabled) {
+        return false;
+    }
+    return someSelectedRow(
+        store,
+        table,
+        // Not `getCanSelect`, which is false while the table is loading
+        (row) => row.getCanMultiSelect() && (typeof rowSelectionEnabled !== 'function' || rowSelectionEnabled(row)),
+    );
+};
+
+/**
+ * Whether a row that rejects multi-row selection is currently selected, on any page.
+ */
+export const hasSingleSelectOnlySelection = <T>(store: SelectionStore<T>, table: Table<T>): boolean =>
+    someSelectedRow(store, table, (row) => !row.getCanMultiSelect());
 
 export const getSelectableRowsInRange = <TRow extends SelectableRow>(
     rows: TRow[],

@@ -100,11 +100,13 @@ const datePickerPresets: Record<string, DateRangePickerPreset> = {
     lastWeek: {label: 'Last week', range: [previousWeek, today]},
 };
 
-const getRowActions = ([person]: Person[]): TableAction[] => {
-    const notify = (action: string) => () => alert(`${action}: ${person.firstName} ${person.lastName}`);
-    return [
+const getRowActions = (people: Person[]): TableAction[] => {
+    const isSingle = people.length === 1;
+    const names = people.map(({firstName, lastName}) => `${firstName} ${lastName}`).join(', ');
+    const notify = (action: string) => () => alert(`${action}: ${names}`);
+    const singlePersonActions: TableAction[] = [
         {
-            group: 'Person',
+            group: '$$primary',
             component: (
                 <Table.ActionItem key="edit" onClick={notify('Edit')}>
                     Edit
@@ -112,7 +114,26 @@ const getRowActions = ([person]: Person[]): TableAction[] => {
             ),
         },
         {
-            group: 'Person',
+            group: '$$openIn',
+            component: (
+                <Menu.Sub key="open" floatingStrategy="fixed">
+                    <Menu.Sub.Target>
+                        <Menu.Sub.Item>Open in</Menu.Sub.Item>
+                    </Menu.Sub.Target>
+                    <Menu.Sub.Dropdown>
+                        <Table.ActionItem onClick={notify('Open in Activity Browser')}>
+                            Activity Browser
+                        </Table.ActionItem>
+                        <Table.ActionItem onClick={notify('Open in Log Browser')}>Log Browser</Table.ActionItem>
+                    </Menu.Sub.Dropdown>
+                </Menu.Sub>
+            ),
+        },
+    ];
+    return [
+        ...(isSingle ? singlePersonActions : []),
+        {
+            group: '$$primary',
             component: (
                 <Table.ActionItem key="duplicate" onClick={notify('Duplicate')}>
                     Duplicate
@@ -136,25 +157,9 @@ const getRowActions = ([person]: Person[]): TableAction[] => {
             ),
         },
         {
-            group: '$$openIn',
+            group: '$$destructive',
             component: (
-                <Menu.Sub key="open" floatingStrategy="fixed">
-                    <Menu.Sub.Target>
-                        <Menu.Sub.Item>Open in</Menu.Sub.Item>
-                    </Menu.Sub.Target>
-                    <Menu.Sub.Dropdown>
-                        <Table.ActionItem onClick={notify('Open in Activity Browser')}>
-                            Activity Browser
-                        </Table.ActionItem>
-                        <Table.ActionItem onClick={notify('Open in Log Browser')}>Log Browser</Table.ActionItem>
-                    </Menu.Sub.Dropdown>
-                </Menu.Sub>
-            ),
-        },
-        {
-            group: '$$danger',
-            component: (
-                <Table.ActionItem key="delete" color="red" onClick={notify('Delete')}>
+                <Table.ActionItem key="delete" onClick={notify('Delete')}>
                     Delete
                 </Table.ActionItem>
             ),
@@ -237,7 +242,7 @@ export const Demo: Story = {
         withRowActions: {
             control: 'boolean',
             description:
-                'Adds a menu of actions at the end of each row, or in the corner of each card, and a double click action.',
+                'Adds a menu of actions at the end of each row, or in the corner of each card, and a double click action. With `enableMultiRowSelection`, the bulk actions bar shows the actions of the selected rows.',
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
         withRowMultiSelection: {

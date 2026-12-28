@@ -34,8 +34,11 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Pass `data={null}` for the initial load, then use `loading` for later refreshes.
 - Keep essential record identity in visible columns and use expansion for supporting detail.
 - Place item-specific actions in the row actions menu, and table-wide actions in the toolbar or footer.
+- When users can select several rows, a bar at the bottom of the viewport shows the actions that apply to all of them. Show the two or three most used ones as buttons and leave the others in its overflow menu.
+- Leave out of the bar the actions that only make sense for one row, such as **Edit**, when several rows are selected.
+- Clear the selection after a bulk action that removes the rows.
 - Order the row actions from most to least used, and group related ones when the menu holds more than a few.
-- Put a destructive action last, in its own group, with `color="red"`. Ask for confirmation in a dialog when users cannot undo it.
+- Put a destructive action in the `$$destructive` group: it is red, last in the menu of a row, and a button in the bar. Ask for confirmation in a dialog when users cannot undo it.
 - Hide the actions a user doesn't have the privilege for. A row without any action doesn't show the menu button.
 - Place filters inside `Table.Toolbar`. The text filter always sits on the left, and the other controls sit on the right in the order you add them. Use `Facet` or the table filter sub-components when users need to narrow data.
 - Place `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` inside `Table.Footer`. The footer shows the range and last update on the left, pagination in the center, and per page on the right, and stays pinned to the bottom of the scroll area.
@@ -68,8 +71,9 @@ Important states include:
 
 - `enableRowSelection` MAY be a predicate when only some rows should be selectable. Rows rejected by the predicate are displayed at 50% opacity, do not render a selection checkbox, cannot be selected through their surface, do not trigger `onRowDoubleClick`, and are skipped by select-all and range selection.
 - `enableMultiRowSelection` MAY be a predicate when some rows should only support single selection. Rows rejected by the predicate do not render a selection checkbox and are skipped by select-all and range selection, but remain selectable through their surface and continue to trigger `onRowDoubleClick`. Selecting one clears the current selection, and selecting another row afterward clears the single-select-only row.
-- When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Toolbar` selected-count control stays hidden while only such rows are selected.
+- When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes or the bulk actions bar.
 - When multi-row selection is enabled, users MAY click a row, card, or its checkbox and then Shift-click another selection target to select all selectable rows between them on the displayed page. Existing selections outside the range are preserved.
+- When multi-row selection is enabled, the bulk actions bar opens as soon as a bulk-eligible row is selected, whether or not `getRowActions` is set. It stays open across pages and while the table is loading. See [Bulk actions](#bulk-actions).
 - Rows highlight on hover, except rows rejected by the `enableRowSelection` predicate. In the rows layout, selected rows keep a gray background, with or without a selection checkbox.
 - Expanded content renders below its row on a gray background, and the row and its content share one bottom border.
 - Sortable column headers show the sort icon after the label: a double arrow when unsorted, an up arrow when ascending, and a down arrow when descending.
@@ -84,7 +88,7 @@ Important states include:
 **`getRowId`** `CoreOptions<TData>['getRowId']` · optional · default: `undefined` — Defines how each row is uniquely identified. You SHOULD specify this prop with an ID that makes sense.
 **`getRowAttributes`** `(datum: TData, index: number, row: Row<TData>) => Record<string, unknown>` · optional · default: `undefined` — HTML attributes MAY be defined for each row with this prop.
 **`getRowExpandedContent`** `(datum: TData, index: number, row: Row<TData>) => ReactNode` · optional · default: `undefined` — Function that generates the expandable content of a row. You MUST return `null` for rows that do not need to be expandable.
-**`getRowActions`** `(data: TData[]) => TableAction[]` · optional · default: `undefined` — Function that generates the actions of a row, displayed in the row actions menu. It receives an array containing only that row, so you MUST read the row from `data[0]`. You MUST return an empty array for rows that do not have actions. See [Row actions](#row-actions).
+**`getRowActions`** `(data: TData[]) => TableAction[]` · optional · default: `undefined` — Function that generates the actions of the rows it receives. It is called with an array containing a single row for the row actions menu, and with every selected row for the bulk actions bar, so it MUST support several rows when multi-row selection is enabled. The array is never empty. You MUST return an empty array when there are no actions. See [Row actions](#row-actions) and [Bulk actions](#bulk-actions).
 **`columns`** `Array<ColumnDef<TData>>` · required · default: `undefined` — Columns to display in the table. This prop MUST define the rendered columns.
 **`layouts`** `TableLayout[]` · optional · default: `[Table.Layouts.Rows]` — Available layouts. This prop MAY be used to expose layout switching.
 **`layoutProps`** `{onRowDoubleClick?: (selectedRow: TData, index: number, row: Row<TData>) => void} & Record<string, unknown>` · optional · default: `{}` — Props passed down to the active layout Header and Body components.
@@ -127,14 +131,14 @@ When `getRowActions` is set, `Table` adds a `•••` button that opens the ac
 
 Each `TableAction` has two fields:
 
-**`group`** `string` · required: Group of the action. Actions with the same `group` are displayed together, and groups are separated by a divider. The string is displayed as the group label when the menu has more than one group. Groups starting with `$$` have no label. `$$primary` is reserved for the primary actions and is always displayed first. Other groups follow in the order given.
+**`group`** `string` · required: Group of the action. Actions with the same `group` are displayed together, and groups are separated by a divider. The string is displayed as the group label when the menu has more than one group. Groups starting with `$$` have no label. `$$primary` is reserved for the primary actions: they are displayed first in the menu of a row, and as buttons in the bulk actions bar. `$$destructive` is reserved for the destructive actions: they are displayed in red, last in the menu of a row, and as buttons after the primary ones in the bulk actions bar. Other groups are displayed between the two, in the order given.
 **`component`** `ReactNode` · required: A `Table.ActionItem`, or a `Menu.Sub` containing `Table.ActionItem` elements. It MUST have a `key`.
 
-- `Table.ActionItem` accepts the props of `Menu.Item`, such as `leftSection`, `disabled` and `disabledTooltip`. Destructive actions MUST use `color="red"`.
+- `Table.ActionItem` accepts the props of `Menu.Item`, such as `leftSection`, `disabled` and `disabledTooltip`. Destructive actions MUST be in the `$$destructive` group. The `color` prop replaces the color of the group.
 - `Menu.Sub` MUST set `floatingStrategy="fixed"`, because a long menu scrolls and would clip the sub menu.
 - An action component MAY render nothing. The `•••` button is hidden when no action renders.
 - Every action MUST render a `Table.ActionItem` or a `Menu.Sub`. The `•••` button stays hidden when a row only has other elements, such as a `Button`. Confirmations MUST open in a dialog, not replace the action in the menu.
-- Opening the menu or triggering an action neither changes the selection nor calls `onRowDoubleClick`. The selected row can be another row, so a dialog opened by an action MUST use the row received by `getRowActions`, kept in state, and MUST NOT read `store.getSelectedRow()` or `store.getSelectedRows()`.
+- Opening the menu or triggering an action neither changes the selection nor calls `onRowDoubleClick`. The selected row can be another row, so a dialog opened by an action MUST use the rows received by `getRowActions`, kept in state, and MUST NOT read `store.getSelectedRow()` or `store.getSelectedRows()`.
 - Rows rejected by the `enableRowSelection` predicate still display their actions. Return an empty array to hide them.
 
 ```tsx
@@ -173,9 +177,9 @@ Each `TableAction` has two fields:
             ),
         },
         {
-            group: '$$danger',
+            group: '$$destructive',
             component: (
-                <Table.ActionItem key="delete" color="red" onClick={() => confirmDelete(source)}>
+                <Table.ActionItem key="delete" onClick={() => confirmDelete(source)}>
                     Delete
                 </Table.ActionItem>
             ),
@@ -184,9 +188,76 @@ Each `TableAction` has two fields:
 />
 ```
 
+### Bulk actions
+
+When `enableMultiRowSelection` is set, selecting rows opens an `ActionBar` at the bottom of the viewport, above a sticky `Table.Footer`. It works the same in every layout and you MUST NOT render your own. It shows, in order:
+
+- the number of selected rows, on all pages
+- **Select all**, which adds every bulk-eligible row of the current page to the selection
+- the `$$primary` actions returned by `getRowActions(selectedRows)`, as buttons
+- the `$$destructive` actions, as destructive buttons
+- a `•••` menu with the actions of the other groups, hidden when none renders
+- a button that clears the selection, unless `forceSelection` is set
+
+`getRowActions` cannot tell the bar from the menu when a single row is selected: both show the same actions. Use the length of the array to leave out the actions that only support one row, and to choose which ones are buttons.
+
+- A `$$primary` or `$$destructive` action SHOULD be a `Table.ActionItem`. A `Menu.Sub` given directly as the `component` goes in the `•••` menu instead. A component that wraps a `Menu.Sub` MUST NOT be in either group.
+- Triggering an action does not change the selection. After an action that removes the rows, you MUST call `store.clearRowSelection()`, because `Table` cannot tell a removed row from a row on another page.
+- Bulk actions of a server-paginated table receive the rows as they were when their page was last displayed.
+- Rows rejected by the `enableMultiRowSelection` predicate never open the bar.
+- The `enableRowSelection` and `enableMultiRowSelection` predicates are also called with the selected rows of the other pages. They MUST only rely on the `id` and `original` of the row, because its `index` is unknown there. Rows preselected with `initialState.rowSelection` MUST contain the fields the predicates read.
+- In a `Modal` or a `Drawer`, the bar is at the end of the table instead, and sticks to the bottom of the dialog while users scroll.
+- The bar is hidden while the table is, for example in the panel of an inactive tab.
+- A page SHOULD NOT show several tables with multi-row selection at once, because their bars would cover each other.
+
+```tsx
+const [sourcesToDelete, setSourcesToDelete] = useState<Source[]>([]);
+
+<Table
+    store={store}
+    columns={columns}
+    data={data}
+    getRowActions={(sources) => [
+        ...(sources.length === 1
+            ? [
+                  {
+                      group: '$$primary',
+                      component: (
+                          <Table.ActionItem key="edit" onClick={() => edit(sources[0])}>
+                              Edit
+                          </Table.ActionItem>
+                      ),
+                  },
+              ]
+            : []),
+        {
+            // A button in the bar, the last item in the menu of a row
+            group: '$$destructive',
+            component: (
+                <Table.ActionItem key="delete" onClick={() => setSourcesToDelete(sources)}>
+                    Delete
+                </Table.ActionItem>
+            ),
+        },
+    ]}
+/>;
+```
+
+The labels MAY be changed in the theme, with the `label`, `selectedCountLabel`, `selectAllLabel`, `unselectAllLabel` and `moreActionsLabel` default props of `PlasmaTableBulkActions`.
+
+```tsx
+const theme = createTheme({
+    components: {
+        PlasmaTableBulkActions: {
+            defaultProps: {selectedCountLabel: (count: number) => `${count} sélectionnés`},
+        },
+    },
+});
+```
+
 ### Table.Toolbar
 
-`Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The selected-rows count and the layout switch are also rendered on the right. Row actions are never rendered in the toolbar. `Table.Toolbar` renders nothing when it has no content to show.
+`Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The layout switch is also rendered on the right. Row actions, bulk actions and the number of selected rows are never rendered in the toolbar. `Table.Toolbar` renders nothing when it has no content to show.
 
 ```tsx
 <Table store={store} columns={columns} data={data}>

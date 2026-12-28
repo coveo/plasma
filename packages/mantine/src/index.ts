@@ -425,6 +425,11 @@ export {
     type TableActionItemStylesNames,
 } from './components/Table/table-actions/TableActionItem.js';
 export {
+    type TableBulkActionsFactory,
+    type TableBulkActionsProps,
+    type TableBulkActionsStylesNames,
+} from './components/Table/table-bulk-actions/TableBulkActions.js';
+export {
     type TableCellFactory,
     type TableCellProps,
     type TableCellStylesNames,

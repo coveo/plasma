@@ -123,6 +123,17 @@
     color: var(--mantine-color-dimmed);
 }
 
+/* Bulk actions bar */
+
+/*
+ * Wrapper of the bar in a dialog. It can't be fixed, because the dialogs are transformed, so it sticks to the bottom of
+ * the scrolling content and takes its own space at the end of the table.
+ */
+div:has(> .bulkActionsRoot[data-inside-dialog]) {
+    position: sticky;
+    padding-block: var(--mantine-spacing-xs);
+}
+
 /* Table.Toolbar */
 .toolbarRoot {
     display: flex;

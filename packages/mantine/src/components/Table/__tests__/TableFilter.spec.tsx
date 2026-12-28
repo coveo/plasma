@@ -99,7 +99,7 @@ describe('Table.Filter', () => {
                 within(screen.getByRole('row', {name: /fruit/i})).getByRole('checkbox', {name: /select row/i}),
             );
             await user.type(screen.getByRole('textbox'), 'veg');
-            expect(screen.getByRole('button', {name: /1 selected/i})).toBeInTheDocument();
+            expect(screen.getByText('1 selected')).toBeInTheDocument();
         });
     });
 
