@@ -1,13 +1,13 @@
 ---
 name: TextInput
-description: Single-line field for names, email addresses, search queries, URLs, and other short text values.
+description: Single-line field for names, email addresses, URLs, and other short text values.
 ---
 
 # Guidelines
 
 ## Overview
 
-`TextInput` is the standard control for collecting one line of free-form text in a form or focused search experience.
+`TextInput` is the standard control for collecting one line of free-form text in a form.
 
 It supports labels, descriptions, validation feedback, and optional content on either side of the value.
 
@@ -15,10 +15,10 @@ It supports labels, descriptions, validation feedback, and optional content on e
 
 - Users enter a short, free-form string.
 - The value belongs to a form and may need inline guidance or validation.
-- A compact search or filter needs a single-line field.
 
 ## When not to use
 
+- Use `SearchInput` to search or filter the content of a page.
 - Use `Textarea` for text that can span multiple lines.
 - Use `NumberInput` for numeric values, to get proper type handling and increment and decrement controls.
 - Use `Select` or `Autocomplete` when values come from a known list.
@@ -26,7 +26,7 @@ It supports labels, descriptions, validation feedback, and optional content on e
 
 ## Best practices
 
-- Provide a visible `label` unless nearby context gives the field a clear accessible name, such as a standalone search bar with a search icon. Without a visible label, set `aria-label` or `aria-labelledby`.
+- Provide a visible `label` unless nearby context gives the field a clear accessible name. Without a visible label, set `aria-label` or `aria-labelledby`.
 - Never use `placeholder` as the only label. Placeholders disappear on input and not every screen reader announces them.
 - Match the HTML input `type` to the expected value, such as `email`, `tel`, or `url`, so browsers show the right keyboard and apply native validation.
 - Use `description` for guidance users need before entering a value. It stays visible, unlike a tooltip.
@@ -68,7 +68,6 @@ _No additional props beyond the Mantine base component._
 
 ```tsx
 import {TextInput} from '@coveord/plasma-mantine';
-import {IconSearch, IconX} from '@coveord/plasma-react-icons';
 
 // Standard form field
 function FormExample() {
@@ -78,18 +77,6 @@ function FormExample() {
             description="We'll send confirmations here."
             placeholder="e.g. john@example.com"
             required
-        />
-    );
-}
-
-// Search field with icons
-function SearchExample() {
-    return (
-        <TextInput
-            aria-label="Search"
-            placeholder="Search…"
-            leftSection={<IconSearch size={16} />}
-            rightSection={<IconX size={16} />}
         />
     );
 }

@@ -1,4 +1,3 @@
-import {IconSearch} from '@coveord/plasma-react-icons';
 import {
     Box,
     BoxProps,
@@ -10,7 +9,6 @@ import {
     Group,
     StylesApiProps,
     Text,
-    TextInput,
     Title,
     useCombobox,
     useProps,
@@ -19,6 +17,7 @@ import {useUncontrolled} from '@mantine/hooks';
 import {clsx} from 'clsx';
 import {FunctionComponent, ReactElement, ReactNode, useEffect} from 'react';
 import {groupOptions} from '../../utils/groupOptions.js';
+import {SearchInput} from '../SearchInput/SearchInput.js';
 import {DefaultFacetItem} from './DefaultFacetItem.js';
 import classes from './Facet.module.css';
 import {FacetScrollArea} from './FacetScrollArea.js';
@@ -88,7 +87,9 @@ export interface FacetProps extends BoxProps, StylesApiProps<FacetFactory> {
      */
     itemCountFormatter?: (value: number) => string;
     /**
-     * Search input placeholder
+     * Search input placeholder, also used as its accessible name
+     *
+     * @default Search
      */
     searchPlaceholder?: string;
     /**
@@ -275,49 +276,38 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
     return (
         <Box className={clsx(classes.facet, className)} {...others} ref={ref}>
             <Combobox store={combobox} onOptionSubmit={handleValueSelect}>
-                <Combobox.EventsTarget>
-                    <Box className={classes.facetHeader}>
-                        <Group wrap="nowrap" justify="space-between" className={classes.facetTitleRow}>
-                            {title ? (
-                                <Title order={5} className={classes.facetTitle}>
-                                    {title}
-                                </Title>
-                            ) : null}
-                            {removable ? (
-                                <CloseButton
-                                    onClick={onRemove}
-                                    className={classes.facetRemoveButton}
-                                    aria-label="remove facet"
-                                />
-                            ) : null}
-                        </Group>
+                <Box className={classes.facetHeader}>
+                    <Group wrap="nowrap" justify="space-between" className={classes.facetTitleRow}>
+                        {title ? (
+                            <Title order={5} className={classes.facetTitle}>
+                                {title}
+                            </Title>
+                        ) : null}
+                        {removable ? (
+                            <CloseButton
+                                onClick={onRemove}
+                                className={classes.facetRemoveButton}
+                                aria-label="remove facet"
+                            />
+                        ) : null}
+                    </Group>
 
-                        <TextInput
+                    <Combobox.EventsTarget>
+                        <SearchInput
                             unstyled={unstyled}
                             value={search}
-                            onChange={(event) => {
-                                handleSearch(event.currentTarget.value);
+                            onChange={(value) => {
+                                handleSearch(value);
                                 combobox.updateSelectedOptionIndex();
                             }}
                             placeholder={searchPlaceholder}
+                            aria-label={searchPlaceholder}
                             aria-hidden={hideSearch}
                             tabIndex={hideSearch ? -1 : undefined}
                             className={clsx(classes.facetSearch, {[classes.hiddenSearch]: hideSearch})}
-                            rightSection={
-                                search ? (
-                                    <CloseButton
-                                        aria-label="clear search"
-                                        onClick={() => {
-                                            handleSearch('');
-                                        }}
-                                    />
-                                ) : (
-                                    <IconSearch height={16} />
-                                )
-                            }
                         />
-                    </Box>
-                </Combobox.EventsTarget>
+                    </Combobox.EventsTarget>
+                </Box>
                 <div className={classes.facetBody}>
                     <Combobox.EventsTarget>
                         <ListComponent

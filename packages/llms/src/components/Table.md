@@ -44,7 +44,7 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Distinguish between no available data and no matching results in empty states.
 - Label row actions with clear verbs and state destructive consequences.
 - Use familiar terms for filter labels and values.
-- Make the `Table.Filter` placeholder name the fields users can filter by, such as **Filter by name or email**, instead of the generic **Search by any field**.
+- Start the `Table.Filter` placeholder with **Search by** and name the fields users can search, such as **Search by name or email**, instead of the generic **Search by any field**.
 
 # API reference
 
@@ -124,7 +124,7 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 ```tsx
 <Table store={store} columns={columns} data={data}>
     <Table.Toolbar>
-        <Table.Filter placeholder="Filter by name" />
+        <Table.Filter placeholder="Search by name" />
         <Table.Predicate id="status" data={[...]} label="Status" />
         <Table.DateRangePicker />
     </Table.Toolbar>

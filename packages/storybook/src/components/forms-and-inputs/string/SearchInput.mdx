@@ -1,0 +1,24 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../../.storybook/ComponentSpec';
+import * as SearchInputStories from './SearchInput.stories';
+
+<Meta of={SearchInputStories} tags={['!dev']} />
+
+# SearchInput
+
+<ComponentIntro of="SearchInput" />
+
+## Usage
+
+<Canvas of={SearchInputStories.Demo} />
+<Controls of={SearchInputStories.Demo} />
+
+### With a value
+
+<Canvas of={SearchInputStories.WithValue} />
+
+### Disabled
+
+<Canvas of={SearchInputStories.Disabled} />
+
+<ComponentGuidelines of="SearchInput" />

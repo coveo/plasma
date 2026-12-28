@@ -122,10 +122,6 @@
     width: 20rem;
 }
 
-.filterEmpty {
-    color: var(--mantine-color-dimmed);
-}
-
 /* Table.Toolbar */
 .toolbarRoot {
     display: flex;

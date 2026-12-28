@@ -63,7 +63,7 @@ Important states include:
 **`selection`** `string[]` · optional · default: `[]` — Determined items selection.
 **`itemComponent`** `FacetItemComponent` · optional · default: `a checkbox with the label of the item` — Custom item component.
 **`itemCountFormatter`** `(value: number) => string` · optional · default: `(count) => count.toString()` — Function to format the facet item count. `count` is the facet item count.
-**`searchPlaceholder`** `string` · optional · default: `Search` — Search input placeholder.
+**`searchPlaceholder`** `string` · optional · default: `Search` — Search input placeholder, also used as its accessible name.
 **`onSearch`** `(value: string) => void` · optional · default: `undefined` — Called when the search query changes. `value` MUST be the search query.
 **`filter`** `(query: string, item: FacetItem) => boolean` · optional · default: `function that compare the query with the label and value, case-insensitive` — Function to filter search results. `query` is the value of the search input. `item` is the current item.
 **`query`** `string` · optional · default: `undefined` — Value of the search input.

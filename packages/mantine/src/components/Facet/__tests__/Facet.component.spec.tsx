@@ -238,6 +238,21 @@ describe('Facet', () => {
             expect(onSearch).toHaveBeenCalledWith('');
         });
 
+        it('clears the search with the keyboard without selecting the highlighted option', async () => {
+            const user = userEvent.setup();
+            const onChange = vi.fn();
+            render(<Facet data={makeData(10)} onChange={onChange} />);
+            await user.type(screen.getByRole('textbox'), '1{arrowdown}');
+
+            await user.tab();
+            expect(screen.getByRole('button', {name: /clear search/i})).toHaveFocus();
+            await user.keyboard('{enter}');
+
+            expect(screen.getByRole('textbox')).toHaveValue('');
+            expect(screen.getByRole('textbox')).toHaveFocus();
+            expect(onChange).not.toHaveBeenCalled();
+        });
+
         it('does not render the remove button by default', () => {
             render(<Facet data={[]} title="My little title" />);
             expect(screen.queryByRole('button', {name: /remove facet/i})).not.toBeInTheDocument();

@@ -365,7 +365,7 @@ export const Demo: Story = {
                 }
             >
                 <Table.Toolbar>
-                    {withFilter && <Table.Filter placeholder="Filter by name, bio, or age" />}
+                    {withFilter && <Table.Filter placeholder="Search by name, bio, or age" />}
                     {withPredicateFilter && (
                         <Table.Predicate
                             id="age"

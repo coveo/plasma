@@ -32,7 +32,7 @@ Plasma renders each row like the options of a `Select` and the items of a `Menu`
 - Show icons only when they help tell items apart, such as folders and files. Use a folder icon for the rows that have children.
 - Turn on `withLines` when the tree is deep or long, so users can follow which children belong to which parent.
 - Disable a node when users can see it but not select or check it. A disabled row keeps its selected background, and it still expands so its children stay reachable.
-- Add a search field above trees that overflow their container. Filter the nodes as the user types, keep the parents of the matches, expand them, and highlight the matching text.
+- Add a `SearchInput` above trees that overflow their container. Filter the nodes as the user types, keep the parents of the matches, expand them, and highlight the matching text.
 - Avoid nesting deeper than five levels. Plasma designs the rows up to five levels.
 
 ## Content guidelines
@@ -123,8 +123,7 @@ function FilePicker() {
 }
 
 // Search: filter the data, expand the results and highlight the matches
-import {filterTreeData, getTreeExpandedState, Highlight, Stack, TextInput} from '@coveord/plasma-mantine';
-import {IconSearch} from '@coveord/plasma-react-icons';
+import {filterTreeData, getTreeExpandedState, Highlight, SearchInput, Stack} from '@coveord/plasma-mantine';
 import {useEffect, useMemo, useState} from 'react';
 
 // Assumes string labels: filterTreeData and Highlight both need the label text.
@@ -150,11 +149,11 @@ function SearchableTree() {
 
     return (
         <Stack gap="xs">
-            <TextInput
-                placeholder="Search"
-                leftSection={<IconSearch size={16} />}
+            <SearchInput
+                aria-label="Search by file name"
+                placeholder="Search by file name"
                 value={query}
-                onChange={(event) => setQuery(event.currentTarget.value)}
+                onChange={setQuery}
             />
             <Tree aria-label="Files" data={highlightedData} tree={tree} />
         </Stack>

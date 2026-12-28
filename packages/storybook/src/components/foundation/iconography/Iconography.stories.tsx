@@ -111,7 +111,7 @@ const PlasmaIconsTable = () => {
             }}
         >
             <Table.Toolbar>
-                <Table.Filter placeholder="Search icons..." />
+                <Table.Filter placeholder="Search by icon name" />
                 <Table.Predicate id="variant" label="Size" data={variantSizes.map((s) => ({value: s, label: s}))} />
             </Table.Toolbar>
             <Table.NoData>
@@ -185,7 +185,7 @@ const TablerIconsTable = () => {
             }}
         >
             <Table.Toolbar>
-                <Table.Filter placeholder="Search icons..." />
+                <Table.Filter placeholder="Search by icon name" />
             </Table.Toolbar>
             <Table.NoData>
                 <BlankSlate withBorder={false}>

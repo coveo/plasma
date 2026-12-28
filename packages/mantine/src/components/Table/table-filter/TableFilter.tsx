@@ -1,16 +1,14 @@
-import {IconSearch, IconX} from '@coveord/plasma-react-icons';
-import {Box, BoxProps, CompoundStylesApiProps, Factory, factory, TextInput, useProps} from '@mantine/core';
-import {useDebouncedValue, useDidUpdate} from '@mantine/hooks';
-import {ChangeEventHandler, MouseEventHandler, useEffect, useState} from 'react';
+import {Box, BoxProps, CompoundStylesApiProps, Factory, factory, useProps} from '@mantine/core';
+import {useEffect, useState} from 'react';
 
-import {ActionIcon} from '../../ActionIcon/ActionIcon.js';
+import {SearchInput} from '../../SearchInput/SearchInput.js';
 import {useTableContext} from '../TableContext.js';
 
-export type TableFilterStylesNames = 'filterRoot' | 'filterWrapper' | 'filterEmpty';
+export type TableFilterStylesNames = 'filterRoot' | 'filterWrapper';
 
 export interface TableFilterProps extends BoxProps, CompoundStylesApiProps<TableFilterFactory> {
     /**
-     * The placeholder for the filter input
+     * The placeholder for the filter input, also used as its accessible name
      *
      * @default "Search by any field"
      */
@@ -36,22 +34,13 @@ export const TableFilter = factory<TableFilterFactory>((props) => {
         props,
     );
     const [filter, setFilter] = useState(store.state.globalFilter);
-    const [debounced, cancel] = useDebouncedValue(filter, 300);
 
-    useDidUpdate(() => {
-        store.setGlobalFilter(debounced);
+    const handleSearch = (value: string) => {
+        if (value === store.state.globalFilter) {
+            return;
+        }
+        store.setGlobalFilter(value);
         store.setPagination({page: 0, perPage: store.state.pagination.perPage});
-
-        return cancel;
-    }, [debounced]);
-
-    const handleChange: ChangeEventHandler<HTMLInputElement> = (event) => {
-        const {value} = event.currentTarget;
-        setFilter(value);
-    };
-
-    const handleClear: MouseEventHandler<HTMLButtonElement> = () => {
-        setFilter('');
     };
 
     useEffect(() => {
@@ -61,21 +50,13 @@ export const TableFilter = factory<TableFilterFactory>((props) => {
     const stylesApiProps = {classNames, styles};
     return (
         <Box ref={ref} {...getStyles('filterRoot', {className, style, ...stylesApiProps})} {...others}>
-            <TextInput
+            <SearchInput
                 {...getStyles('filterWrapper', stylesApiProps)}
+                aria-label={placeholder}
                 placeholder={placeholder}
-                autoComplete="off"
-                rightSection={
-                    filter ? (
-                        <ActionIcon.Quaternary onClick={handleClear}>
-                            <IconX aria-label="clear" size={16} />
-                        </ActionIcon.Quaternary>
-                    ) : (
-                        <IconSearch size={16} {...getStyles('filterEmpty', stylesApiProps)} />
-                    )
-                }
                 value={filter}
-                onChange={handleChange}
+                onChange={setFilter}
+                onSearch={handleSearch}
             />
         </Box>
     );

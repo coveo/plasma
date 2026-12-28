@@ -30,6 +30,7 @@ Resources:
 ## Forms and inputs
 
 - TextInput [Mantine] — Single-line text input
+- SearchInput [Plasma] — Search or filter field with a clear button and a debounce
 - Textarea [Mantine] — Multiline text input
 - NumberInput [Mantine] — Input for numerical values
 - Slider [Mantine] — Range control for selecting a numeric value
