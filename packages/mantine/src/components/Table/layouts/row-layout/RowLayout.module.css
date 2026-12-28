@@ -39,6 +39,10 @@
         }
     }
 
+    &[data-selected='true'] {
+        background-color: var(--mantine-color-gray-light-hover);
+    }
+
     /* The expanded content carries the bottom border of an expanded row */
     &[data-expanded='true'] > .cell {
         border-bottom: none;
