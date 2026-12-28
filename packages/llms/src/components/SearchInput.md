@@ -49,7 +49,9 @@ It looks and behaves the same everywhere: the search icon is always on the left,
 
 ## Interaction notes
 
+- The input has `type="search"`, so its role is `searchbox`. In tests, query it with `getByRole('searchbox')`.
 - `onChange` runs on every keystroke. `onSearch` runs once, `debounce` milliseconds after the last keystroke, with the value the input has at that time.
+- In browsers that clear a search input with the Escape key, such as Chrome, `onChange('')` runs right away and `onSearch('')` runs after the debounce. `onClear` does not run.
 - The clear button empties the value, calls `onChange('')`, `onClear()` and `onSearch('')` without waiting for the debounce, and returns the focus to the input.
 - `value` and `onChange` receive the text itself, not a DOM event. Without `value`, the input keeps its own state and `defaultValue` MAY be used to set its initial text.
 

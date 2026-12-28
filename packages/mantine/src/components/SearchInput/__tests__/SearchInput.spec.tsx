@@ -21,20 +21,20 @@ describe('SearchInput', () => {
     it('has an accessible name', () => {
         render(<SearchInput aria-label="Search by name" />);
 
-        expect(screen.getByRole('textbox', {name: 'Search by name'})).toBeVisible();
+        expect(screen.getByRole('searchbox', {name: 'Search by name'})).toBeVisible();
     });
 
     it('disables the browser autocomplete', () => {
         render(<SearchInput aria-label="Search by name" />);
 
-        expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'off');
+        expect(screen.getByRole('searchbox')).toHaveAttribute('autocomplete', 'off');
     });
 
     it('forwards the ref to the input', () => {
         const ref = createRef<HTMLInputElement>();
         render(<SearchInput aria-label="Search by name" ref={ref} />);
 
-        expect(ref.current).toBe(screen.getByRole('textbox'));
+        expect(ref.current).toBe(screen.getByRole('searchbox'));
     });
 
     it('calls onChange on every keystroke', async () => {
@@ -42,10 +42,10 @@ describe('SearchInput', () => {
         const onChange = vi.fn();
         render(<SearchInput aria-label="Search by name" onChange={onChange} />);
 
-        await user.type(screen.getByRole('textbox'), 'ab');
+        await user.type(screen.getByRole('searchbox'), 'ab');
 
         expect(onChange.mock.calls).toEqual([['a'], ['ab']]);
-        expect(screen.getByRole('textbox')).toHaveValue('ab');
+        expect(screen.getByRole('searchbox')).toHaveValue('ab');
     });
 
     it('calls onSearch once, 300ms after the last keystroke', async () => {
@@ -53,9 +53,9 @@ describe('SearchInput', () => {
         const onSearch = vi.fn();
         render(<SearchInput aria-label="Search by name" onSearch={onSearch} />);
 
-        await user.type(screen.getByRole('textbox'), 'a');
+        await user.type(screen.getByRole('searchbox'), 'a');
         wait(299);
-        await user.type(screen.getByRole('textbox'), 'b');
+        await user.type(screen.getByRole('searchbox'), 'b');
         wait(299);
         expect(onSearch).not.toHaveBeenCalled();
 
@@ -68,7 +68,7 @@ describe('SearchInput', () => {
         const onSearch = vi.fn();
         render(<SearchInput aria-label="Search by name" onSearch={onSearch} debounce={1000} />);
 
-        await user.type(screen.getByRole('textbox'), 'a');
+        await user.type(screen.getByRole('searchbox'), 'a');
         wait(999);
         expect(onSearch).not.toHaveBeenCalled();
 
@@ -81,7 +81,7 @@ describe('SearchInput', () => {
         const onSearch = vi.fn();
         const {unmount} = render(<SearchInput aria-label="Search by name" onSearch={onSearch} />);
 
-        await user.type(screen.getByRole('textbox'), 'a');
+        await user.type(screen.getByRole('searchbox'), 'a');
         unmount();
         wait(300);
 
@@ -102,7 +102,7 @@ describe('SearchInput', () => {
         };
         render(<Fixture />);
 
-        await user.type(screen.getByRole('textbox'), 'a');
+        await user.type(screen.getByRole('searchbox'), 'a');
         await user.click(screen.getByRole('button', {name: 'Reset'}));
         wait(300);
 
@@ -115,7 +115,7 @@ describe('SearchInput', () => {
             render(<SearchInput aria-label="Search by name" />);
             expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
 
-            await user.type(screen.getByRole('textbox'), 'a');
+            await user.type(screen.getByRole('searchbox'), 'a');
 
             expect(screen.getByRole('button', {name: 'Clear search'})).toBeVisible();
         });
@@ -130,8 +130,8 @@ describe('SearchInput', () => {
 
             await user.click(screen.getByRole('button', {name: 'Clear search'}));
 
-            expect(screen.getByRole('textbox')).toHaveValue('');
-            expect(screen.getByRole('textbox')).toHaveFocus();
+            expect(screen.getByRole('searchbox')).toHaveValue('');
+            expect(screen.getByRole('searchbox')).toHaveFocus();
             expect(onChange).toHaveBeenCalledWith('');
             expect(onClear).toHaveBeenCalledTimes(1);
             expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
@@ -142,7 +142,7 @@ describe('SearchInput', () => {
             const onSearch = vi.fn();
             render(<SearchInput aria-label="Search by name" onSearch={onSearch} />);
 
-            await user.type(screen.getByRole('textbox'), 'a');
+            await user.type(screen.getByRole('searchbox'), 'a');
             await user.click(screen.getByRole('button', {name: 'Clear search'}));
             expect(onSearch.mock.calls).toEqual([['']]);
 
@@ -153,7 +153,7 @@ describe('SearchInput', () => {
         it.each([{disabled: true}, {readOnly: true}])('does not show when the input is %o', (props) => {
             render(<SearchInput aria-label="Search by name" defaultValue="shoes" {...props} />);
 
-            expect(screen.getByRole('textbox')).toHaveValue('shoes');
+            expect(screen.getByRole('searchbox')).toHaveValue('shoes');
             expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
         });
 

@@ -52,7 +52,7 @@ describe('Table.Filter', () => {
         expect(screen.getByRole('button', {name: '1'})).toBeVisible();
         expect(screen.getByRole('button', {name: '2', current: 'page'})).toBeVisible();
 
-        await user.type(screen.getByRole('textbox'), 'veg');
+        await user.type(screen.getByRole('searchbox'), 'veg');
         act(() => {
             // 300 ms debounce on TableFilter input
             vi.advanceTimersByTime(300);
@@ -75,9 +75,9 @@ describe('Table.Filter', () => {
             );
         };
         render(<Fixture />);
-        expect(screen.getByRole('textbox')).toHaveValue('foo');
+        expect(screen.getByRole('searchbox')).toHaveValue('foo');
         await user.click(screen.getByRole('button', {name: /clear/i}));
-        expect(screen.getByRole('textbox')).toHaveValue('');
+        expect(screen.getByRole('searchbox')).toHaveValue('');
     });
 
     describe('when multi row selection is enabled', () => {
@@ -98,7 +98,7 @@ describe('Table.Filter', () => {
             await user.click(
                 within(screen.getByRole('row', {name: /fruit/i})).getByRole('checkbox', {name: /select row/i}),
             );
-            await user.type(screen.getByRole('textbox'), 'veg');
+            await user.type(screen.getByRole('searchbox'), 'veg');
             expect(screen.getByRole('button', {name: /1 selected/i})).toBeInTheDocument();
         });
     });
@@ -121,7 +121,7 @@ describe('Table.Filter', () => {
                 );
             };
             render(<Fixture />);
-            await user.type(screen.getByRole('textbox'), 'veg');
+            await user.type(screen.getByRole('searchbox'), 'veg');
             act(() => {
                 // 300 ms debounce on TableFilter input
                 vi.advanceTimersByTime(300);
@@ -142,7 +142,7 @@ describe('Table.Filter', () => {
                 );
             };
             render(<Fixture />);
-            expect(screen.getByRole('textbox')).toHaveValue('veg');
+            expect(screen.getByRole('searchbox')).toHaveValue('veg');
         });
     });
 });

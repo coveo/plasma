@@ -108,6 +108,7 @@ export const SearchInput = factory<SearchInputFactory>((props) => {
         <TextInput
             {...others}
             ref={mergedRef}
+            type="search"
             disabled={disabled}
             readOnly={readOnly}
             value={currentValue}
@@ -119,7 +120,7 @@ export const SearchInput = factory<SearchInputFactory>((props) => {
             rightSection={
                 currentValue && !disabled && !readOnly ? (
                     <ActionIcon.Quaternary aria-label="Clear search" onClick={handleClear}>
-                        <IconX size={16} aria-hidden />
+                        <IconX aria-hidden />
                     </ActionIcon.Quaternary>
                 ) : null
             }

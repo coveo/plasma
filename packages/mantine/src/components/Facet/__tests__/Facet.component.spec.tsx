@@ -172,21 +172,21 @@ describe('Facet', () => {
 
         it('displays the search bar according to the number of items', () => {
             const {rerender} = render(<Facet data={makeData(6)} />);
-            expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+            expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
 
             rerender(<Facet data={makeData(7)} />);
-            expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+            expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
 
             rerender(<Facet data={makeData(8)} />);
-            expect(screen.getByRole('textbox')).toBeVisible();
+            expect(screen.getByRole('searchbox')).toBeVisible();
 
             rerender(<Facet data={makeData(9)} />);
-            expect(screen.getByRole('textbox')).toBeVisible();
+            expect(screen.getByRole('searchbox')).toBeVisible();
         });
 
         it('displays the search bar according to a custom condition', () => {
             render(<Facet data={makeData(5)} hideSearch={false} />);
-            expect(screen.getByRole('textbox')).toBeInTheDocument();
+            expect(screen.getByRole('searchbox')).toBeInTheDocument();
         });
 
         it('hides elements that do not match the user query', async () => {
@@ -195,11 +195,11 @@ describe('Facet', () => {
 
             expect(screen.getAllByRole('option')).toHaveLength(15);
 
-            await user.type(screen.getByRole('textbox'), '1');
+            await user.type(screen.getByRole('searchbox'), '1');
 
             expect(screen.getAllByRole('option')).toHaveLength(7); // 1, 10, 11, 12, 13, 14, 15
 
-            await user.type(screen.getByRole('textbox'), '0'); // append 0 to the previously added 1, so 10
+            await user.type(screen.getByRole('searchbox'), '0'); // append 0 to the previously added 1, so 10
 
             expect(screen.getAllByRole('option')).toHaveLength(1);
             expect(screen.getByRole('option', {name: /10/i})).toBeVisible();
@@ -209,12 +209,12 @@ describe('Facet', () => {
             const user = userEvent.setup();
             render(<Facet data={makeData(10)} />);
 
-            await user.click(screen.getByRole('textbox')); // put the focus on the textbox
-            await user.type(screen.getByRole('textbox'), '{arrowdown}{arrowdown}{enter}'); // starts at none, moves to 1, then to 2, then select 2
+            await user.click(screen.getByRole('searchbox')); // put the focus on the textbox
+            await user.type(screen.getByRole('searchbox'), '{arrowdown}{arrowdown}{enter}'); // starts at none, moves to 1, then to 2, then select 2
 
             expect(screen.getByRole('option', {name: /2/i, selected: true})).toBeVisible();
 
-            await user.type(screen.getByRole('textbox'), '{arrowup}{enter}'); // moves from 2 to 1, then select 1
+            await user.type(screen.getByRole('searchbox'), '{arrowup}{enter}'); // moves from 2 to 1, then select 1
 
             expect(screen.getByRole('option', {name: /1/i, selected: true})).toBeVisible();
         });
@@ -223,7 +223,7 @@ describe('Facet', () => {
             const user = userEvent.setup();
             const onSearch = vi.fn();
             render(<Facet data={makeData(10)} onSearch={onSearch} />);
-            await user.type(screen.getByRole('textbox'), 'what');
+            await user.type(screen.getByRole('searchbox'), 'what');
             expect(onSearch).toHaveBeenCalledWith('what');
         });
 
@@ -232,7 +232,7 @@ describe('Facet', () => {
             const onSearch = vi.fn();
             render(<Facet data={makeData(10)} onSearch={onSearch} />);
             expect(screen.queryByRole('button', {name: /clear search/i})).not.toBeInTheDocument();
-            await user.type(screen.getByRole('textbox'), 'what');
+            await user.type(screen.getByRole('searchbox'), 'what');
             onSearch.mockClear();
             await user.click(screen.getByRole('button', {name: /clear search/i}));
             expect(onSearch).toHaveBeenCalledWith('');
@@ -242,14 +242,14 @@ describe('Facet', () => {
             const user = userEvent.setup();
             const onChange = vi.fn();
             render(<Facet data={makeData(10)} onChange={onChange} />);
-            await user.type(screen.getByRole('textbox'), '1{arrowdown}');
+            await user.type(screen.getByRole('searchbox'), '1{arrowdown}');
 
             await user.tab();
             expect(screen.getByRole('button', {name: /clear search/i})).toHaveFocus();
             await user.keyboard('{enter}');
 
-            expect(screen.getByRole('textbox')).toHaveValue('');
-            expect(screen.getByRole('textbox')).toHaveFocus();
+            expect(screen.getByRole('searchbox')).toHaveValue('');
+            expect(screen.getByRole('searchbox')).toHaveFocus();
             expect(onChange).not.toHaveBeenCalled();
         });
 
