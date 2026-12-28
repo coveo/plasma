@@ -1,4 +1,3 @@
-import {MoreSize16Px} from '@coveord/plasma-react-icons';
 import {useProps} from '@mantine/core';
 import {CellContext, ColumnDef} from '@tanstack/table-core';
 import {FunctionComponent} from 'react';
@@ -23,7 +22,8 @@ export interface TableActionsColumnMeta {
 }
 
 /**
- * Generic column to use when your table needs actions on rows
+ * Column showing the actions of each row in a menu.
+ * `Table` adds it at the end of the row when `getRowActions` is set, unless it is already in the `columns`.
  */
 export const TableActionsColumn: ColumnDef<unknown> = {
     id: 'actions',
@@ -40,7 +40,7 @@ export const TableActionsColumn: ColumnDef<unknown> = {
         const options = typeof rowConfigurable === 'boolean' ? {} : rowConfigurable;
         return <TableColumnsSelector table={table} options={options} />;
     },
-    size: 44, // 8px padding + 28px ActionIcon + 8px padding
+    size: 40, // 8px padding + 24px ActionIcon + 8px padding
     cell: (info) => <ActionsMenu info={info} />,
 };
 
@@ -48,16 +48,12 @@ interface TableActionsColumnProps extends Omit<TableActionsListProps, 'actions'>
     info: CellContext<unknown, unknown>;
 }
 
-const defaultProps = {
-    label: 'Actions',
-    icon: <MoreSize16Px height={16} />,
-} satisfies Partial<TableActionsColumnProps>;
+const defaultProps = {} satisfies Partial<TableActionsColumnProps>;
 
 const ActionsMenu: FunctionComponent<TableActionsColumnProps> = (props) => {
     const {getRowActions} = useTableContext();
 
-    const {info, variant, ...others} = useProps('PlasmaTableActionsColumn', defaultProps, props);
+    const {info, ...others} = useProps('PlasmaTableActionsColumn', defaultProps, props);
 
-    const actionsElements = getRowActions([info.row.original]);
-    return <TableActionsList actions={actionsElements} variant={variant ?? 'combined'} {...others} />;
+    return <TableActionsList actions={getRowActions([info.row.original])} {...others} />;
 };

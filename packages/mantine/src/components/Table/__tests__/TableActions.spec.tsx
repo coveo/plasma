@@ -2,225 +2,336 @@ import {ColumnDef, createColumnHelper} from '@tanstack/table-core';
 import {render, screen, userEvent, waitFor, within} from '@test-utils';
 import {useState} from 'react';
 
+import {Menu} from '../../Menu/Menu.js';
 import {Table} from '../Table.js';
-import {useTable} from '../use-table.js';
+import {type TableAction, type TableProps} from '../Table.types.js';
+import {useTable, type UseTableOptions} from '../use-table.js';
 
 type RowData = {name: string};
 const columnHelper = createColumnHelper<RowData>();
 const columns: Array<ColumnDef<RowData>> = [columnHelper.accessor('name', {enableSorting: false})];
 
-describe('Table.Actions', () => {
-    it('displays the actions when the row is selected', async () => {
-        const user = userEvent.setup();
-        const Fixture = () => {
-            const store = useTable<RowData>();
-            return (
-                <Table<RowData>
-                    store={store}
-                    data={[{name: 'fruit'}, {name: 'vegetable'}]}
-                    getRowId={(row) => row.name}
-                    columns={columns}
-                    getRowActions={(selected: RowData[]) => [
+interface FixtureProps extends Partial<TableProps<RowData>> {
+    storeOptions?: UseTableOptions<RowData>;
+}
+
+const Fixture = ({storeOptions, ...props}: FixtureProps) => {
+    const store = useTable<RowData>(storeOptions);
+    return (
+        <Table<RowData>
+            store={store}
+            data={[{name: 'fruit'}, {name: 'vegetable'}]}
+            getRowId={(row) => row.name}
+            columns={columns}
+            {...props}
+        />
+    );
+};
+
+const eatAction = ([{name}]: RowData[]): TableAction[] => [
+    {group: '$$primary', component: <Table.ActionItem key="eat">Eat {name}</Table.ActionItem>},
+];
+
+const layouts = [
+    {name: 'rows', layout: Table.Layouts.Rows},
+    {name: 'cards', layout: Table.Layouts.Cards},
+];
+
+describe('Table row actions', () => {
+    describe.each(layouts)('in the $name layout', ({layout}) => {
+        const props = {layouts: [layout]} satisfies FixtureProps;
+        const openMenu = async (user: ReturnType<typeof userEvent.setup>, rowId: string) => {
+            const button = within(screen.getByTestId(rowId)).getByRole('button', {name: 'Actions'});
+            await user.click(button);
+            return button;
+        };
+
+        it('shows the actions of a row in the menu of that row, without selecting the row', async () => {
+            const user = userEvent.setup();
+            render(<Fixture {...props} getRowActions={eatAction} />);
+
+            expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+
+            await openMenu(user, 'vegetable');
+
+            expect(await screen.findByRole('menuitem', {name: 'Eat vegetable'})).toBeVisible();
+            expect(screen.queryByRole('menuitem', {name: 'Eat fruit'})).not.toBeInTheDocument();
+            expect(screen.getByTestId('vegetable')).toHaveAttribute('aria-selected', 'false');
+        });
+
+        it('triggers the action and closes the menu without selecting or double clicking the row', async () => {
+            const user = userEvent.setup();
+            const onEat = vi.fn();
+            const onRowDoubleClick = vi.fn();
+            render(
+                <Fixture
+                    {...props}
+                    layoutProps={{onRowDoubleClick}}
+                    getRowActions={() => [
                         {
                             group: '$$primary',
-                            component: <Table.ActionItem>Eat {selected[0].name}</Table.ActionItem>,
+                            component: (
+                                <Table.ActionItem key="eat" onClick={onEat} closeMenuOnClick={false}>
+                                    Eat
+                                </Table.ActionItem>
+                            ),
                         },
+                        {group: '$$primary', component: <Table.ActionItem key="peel">Peel</Table.ActionItem>},
                     ]}
-                >
-                    <Table.Toolbar />
-                </Table>
+                />,
             );
-        };
-        render(<Fixture />);
 
-        // no row is selected, no actions should be visible
-        expect(screen.queryByRole('button', {name: 'Eat fruit'})).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', {name: 'Eat vegetable'})).not.toBeInTheDocument();
+            await openMenu(user, 'fruit');
+            await user.dblClick(await screen.findByRole('menuitem', {name: 'Eat'}));
+            expect(onEat).toHaveBeenCalledTimes(2);
 
-        // select the fruit row
-        await user.click(screen.getByRole('cell', {name: 'fruit'}));
-        expect(screen.getByRole('button', {name: 'Eat fruit'})).toBeVisible();
-        expect(screen.queryByRole('button', {name: 'Eat vegetable'})).not.toBeInTheDocument();
+            await user.click(screen.getByRole('menuitem', {name: 'Peel'}));
+            await waitFor(() => expect(screen.queryByRole('menuitem')).not.toBeInTheDocument());
 
-        // select the vegetable row
-        await user.click(screen.getByRole('cell', {name: 'vegetable'}));
-        expect(screen.queryByRole('button', {name: 'Eat fruit'})).not.toBeInTheDocument();
-        expect(screen.getByRole('button', {name: 'Eat vegetable'})).toBeVisible();
+            expect(onRowDoubleClick).not.toHaveBeenCalled();
+            expect(screen.getByTestId('fruit')).toHaveAttribute('aria-selected', 'false');
+        });
+
+        it('does not show the button on rows without actions', () => {
+            const ForbiddenAction = () => null;
+            render(
+                <Fixture
+                    {...props}
+                    data={[{name: 'fruit'}, {name: 'vegetable'}, {name: 'bread'}]}
+                    getRowActions={([{name}]) => {
+                        if (name === 'fruit') {
+                            return [];
+                        }
+                        return name === 'vegetable'
+                            ? [{group: 'Food', component: <ForbiddenAction key="forbidden" />}]
+                            : eatAction([{name}]);
+                    }}
+                />,
+            );
+
+            expect(within(screen.getByTestId('fruit')).queryByRole('button')).not.toBeInTheDocument();
+            expect(within(screen.getByTestId('vegetable')).queryByRole('button')).not.toBeInTheDocument();
+            expect(within(screen.getByTestId('bread')).getByRole('button', {name: 'Actions'})).toBeVisible();
+        });
+
+        it('shows the button once an action renders', async () => {
+            const user = userEvent.setup();
+            let allow: () => void;
+            const LateAction = () => {
+                const [allowed, setAllowed] = useState(false);
+                allow = () => setAllowed(true);
+                return allowed ? <Table.ActionItem>Eat</Table.ActionItem> : null;
+            };
+            render(
+                <>
+                    <button onClick={() => allow()}>Allow</button>
+                    <Fixture
+                        {...props}
+                        data={[{name: 'fruit'}]}
+                        getRowActions={() => [{group: 'Food', component: <LateAction key="late" />}]}
+                    />
+                </>,
+            );
+            expect(screen.queryByRole('button', {name: 'Actions'})).not.toBeInTheDocument();
+
+            await user.click(screen.getByRole('button', {name: 'Allow'}));
+
+            expect(await screen.findByRole('button', {name: 'Actions'})).toBeVisible();
+        });
     });
 
-    it('displays the secondary actions when the row is selected and the user clicks on more', async () => {
+    it('does not add a column when the table has no row actions', () => {
+        render(<Fixture />);
+
+        expect(screen.getAllByRole('columnheader')).toHaveLength(1);
+    });
+
+    it('puts the actions at the end of the row', () => {
+        render(<Fixture storeOptions={{enableMultiRowSelection: true}} getRowActions={eatAction} />);
+
+        const cells = within(screen.getByTestId('fruit')).getAllByRole('cell');
+        expect(within(cells.at(-1)!).getByRole('button', {name: 'Actions'})).toBeVisible();
+    });
+
+    it('does not duplicate the column when it is already in the columns', () => {
+        render(<Fixture columns={[...columns, Table.ActionsColumn as ColumnDef<RowData>]} getRowActions={eatAction} />);
+
+        expect(within(screen.getByTestId('fruit')).getAllByRole('button')).toHaveLength(1);
+    });
+
+    it('does not show the actions in the toolbar when rows are selected', async () => {
         const user = userEvent.setup();
-        const Fixture = () => {
-            const store = useTable<RowData>();
-            return (
-                <Table<RowData>
-                    store={store}
-                    data={[{name: 'fruit'}, {name: 'vegetable'}]}
-                    columns={columns}
-                    getRowActions={(selected: RowData[]) => [
-                        {
-                            group: 'secondary',
-                            component: <Table.ActionItem key="peel">Peel {selected[0].name}</Table.ActionItem>,
-                        },
-                        {
-                            group: 'secondary',
-                            component: <Table.ActionItem key="chop">Chop {selected[0].name}</Table.ActionItem>,
-                        },
-                    ]}
-                >
-                    <Table.Toolbar />
-                </Table>
-            );
-        };
-        render(<Fixture />);
+        render(
+            <Fixture storeOptions={{enableMultiRowSelection: true}} getRowActions={eatAction}>
+                <Table.Toolbar data-testid="toolbar" />
+            </Fixture>,
+        );
 
-        // no row is selected, no actions should be visible
-        expect(screen.queryByRole('button', {name: /more/i})).not.toBeInTheDocument();
-
-        // select the fruit row
         await user.click(screen.getByRole('cell', {name: 'fruit'}));
-        expect(screen.getByRole('button', {name: /more/i})).toBeVisible();
 
-        await user.click(screen.getByRole('button', {name: /more/i}));
-        await waitFor(() => expect(screen.getByRole('menuitem', {name: 'Peel fruit'})).toBeVisible());
-        expect(screen.getByRole('menuitem', {name: 'Chop fruit'})).toBeVisible();
+        const toolbar = screen.getByTestId('toolbar');
+        expect(within(toolbar).getByRole('button', {name: /1 selected/})).toBeVisible();
+        expect(within(toolbar).queryByText('Eat fruit')).not.toBeInTheDocument();
     });
 
-    it('does not display the action when a loading row is selected', async () => {
+    it('labels the groups, except the ones starting with $$', async () => {
         const user = userEvent.setup();
-        const Fixture = () => {
-            const store = useTable<RowData>();
-            return (
-                <Table<RowData>
-                    store={store}
-                    data={[{name: 'fruit'}, {name: 'vegetable'}]}
-                    columns={columns}
-                    loading={true}
-                    getRowActions={(selected: RowData[]) => [
-                        {
-                            group: '$$primary',
-                            component: <Table.ActionItem>Eat {selected[0].name}</Table.ActionItem>,
-                        },
-                    ]}
-                >
-                    <Table.Toolbar />
-                </Table>
-            );
-        };
-        render(<Fixture />);
-        await user.click(screen.getByRole('cell', {name: 'fruit'}));
-        expect(screen.getByRole('row', {name: 'fruit', selected: false})).toBeInTheDocument();
-        expect(screen.queryByRole('button', {name: 'Eat fruit'})).not.toBeInTheDocument();
-        expect(screen.getByRole('row', {name: 'vegetable', selected: false})).toBeInTheDocument();
-        expect(screen.queryByRole('button', {name: 'Eat vegetable'})).not.toBeInTheDocument();
+        render(
+            <Fixture
+                data={[{name: 'fruit'}]}
+                getRowActions={() => [
+                    {group: 'Prepare', component: <Table.ActionItem key="peel">Peel</Table.ActionItem>},
+                    {group: '$$primary', component: <Table.ActionItem key="eat">Eat</Table.ActionItem>},
+                    {
+                        group: '$$danger',
+                        component: (
+                            <Table.ActionItem key="trash" color="red">
+                                Throw away
+                            </Table.ActionItem>
+                        ),
+                    },
+                    {group: 'Prepare', component: <Table.ActionItem key="chop">Chop</Table.ActionItem>},
+                ]}
+            />,
+        );
+
+        await user.click(screen.getByRole('button', {name: 'Actions'}));
+
+        expect(await screen.findByText('Prepare')).toBeVisible();
+        expect(screen.queryByText(/\$\$/)).not.toBeInTheDocument();
+        expect(screen.getAllByRole('menuitem').map(({textContent}) => textContent)).toEqual([
+            'Eat',
+            'Peel',
+            'Chop',
+            'Throw away',
+        ]);
     });
 
-    it('does not display the action in the toolbar when the toolbar showActions prop is false', async () => {
+    it('supports sub menus', async () => {
         const user = userEvent.setup();
-        const Fixture = () => {
-            const store = useTable<RowData>();
-            return (
-                <Table<RowData>
-                    store={store}
-                    data={[{name: 'fruit'}, {name: 'vegetable'}]}
-                    columns={columns}
-                    getRowActions={(selected: RowData[]) => [
-                        {
-                            group: '$$primary',
-                            component: <Table.ActionItem>Eat {selected[0].name}</Table.ActionItem>,
-                        },
-                    ]}
-                >
-                    <Table.Toolbar showActions={false} />
-                </Table>
-            );
-        };
-        render(<Fixture />);
-        await user.click(screen.getByRole('cell', {name: 'fruit'}));
-        expect(screen.getByRole('row', {name: 'fruit'})).toBeInTheDocument();
-        expect(screen.queryByRole('button', {name: 'Eat fruit'})).not.toBeInTheDocument();
-        expect(screen.getByRole('row', {name: 'vegetable', selected: false})).toBeInTheDocument();
-        expect(screen.queryByRole('button', {name: 'Eat vegetable'})).not.toBeInTheDocument();
+        const onOpen = vi.fn();
+        render(
+            <Fixture
+                data={[{name: 'fruit'}]}
+                getRowActions={() => [
+                    {
+                        group: '$$openIn',
+                        component: (
+                            <Menu.Sub key="open" floatingStrategy="fixed">
+                                <Menu.Sub.Target>
+                                    <Menu.Sub.Item>Open in</Menu.Sub.Item>
+                                </Menu.Sub.Target>
+                                <Menu.Sub.Dropdown>
+                                    <Table.ActionItem onClick={onOpen}>Fridge</Table.ActionItem>
+                                </Menu.Sub.Dropdown>
+                            </Menu.Sub>
+                        ),
+                    },
+                ]}
+            />,
+        );
+
+        await user.click(screen.getByRole('button', {name: 'Actions'}));
+        const menu = await screen.findByRole('menu');
+        await waitFor(() => expect(menu).toContainElement(document.activeElement as HTMLElement));
+        await user.keyboard('{ArrowDown}{ArrowRight}');
+        await waitFor(() => expect(screen.getByRole('menuitem', {name: 'Fridge'})).toHaveFocus());
+        await user.keyboard('{Enter}');
+
+        expect(onOpen).toHaveBeenCalledTimes(1);
+        await waitFor(() => expect(screen.queryByRole('menuitem')).not.toBeInTheDocument());
+        expect(screen.getByTestId('fruit')).toHaveAttribute('aria-selected', 'false');
     });
 
-    it('keeps the selected row data in sync with the data prop', async () => {
-        // When a row is selected and the data prop changes, the selected row data should be updated with the new data without having to reselect the row
+    it('is usable with the keyboard and keeps the selection when closing the menu with Escape', async () => {
+        const user = userEvent.setup();
+        const onEat = vi.fn();
+        render(
+            <Fixture
+                data={[{name: 'fruit'}]}
+                storeOptions={{enableMultiRowSelection: true}}
+                getRowActions={() => [
+                    {
+                        group: '$$primary',
+                        component: (
+                            <Table.ActionItem key="eat" onClick={onEat}>
+                                Eat
+                            </Table.ActionItem>
+                        ),
+                    },
+                ]}
+            />,
+        );
+        await user.click(screen.getByRole('cell', {name: 'fruit'}));
+
+        const button = screen.getByRole('button', {name: 'Actions'});
+        button.focus();
+        await user.keyboard('{Enter}');
+        const menu = await screen.findByRole('menu');
+        await waitFor(() => expect(menu).toContainElement(document.activeElement as HTMLElement));
+
+        await user.keyboard('{Escape}');
+        await waitFor(() => expect(button).toHaveFocus());
+        expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+        expect(screen.getByTestId('fruit')).toHaveAttribute('aria-selected', 'true');
+
+        await user.keyboard('{Enter}');
+        await waitFor(() => expect(menu).toContainElement(document.activeElement as HTMLElement));
+        await user.keyboard('{ArrowDown}{Enter}');
+        expect(onEat).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the column selector available in the cards layout', () => {
+        render(
+            <Fixture
+                layouts={[Table.Layouts.Cards]}
+                getRowActions={eatAction}
+                options={{meta: {rowConfigurable: true}}}
+            />,
+        );
+
+        expect(screen.getAllByRole('button', {name: 'settings'})).toHaveLength(1);
+    });
+
+    it('updates the actions when the data changes', async () => {
+        const user = userEvent.setup();
         type Food = {name: string; status: 'fresh' | 'eaten'};
         const foodColumnHelper = createColumnHelper<Food>();
-        const myColumns: Array<ColumnDef<Food>> = [foodColumnHelper.accessor('name', {enableSorting: false})];
-        const user = userEvent.setup();
-
-        const Fixture = () => {
+        const foodColumns: Array<ColumnDef<Food>> = [foodColumnHelper.accessor('name', {enableSorting: false})];
+        const FoodFixture = () => {
             const [data, setData] = useState<Food[]>([{name: 'fruit', status: 'fresh'}]);
-            const eatFruit = () => setData([{name: 'fruit', status: 'eaten'}]);
-
             const store = useTable<Food>();
             return (
                 <Table<Food>
                     store={store}
                     data={data}
-                    columns={myColumns}
-                    getRowActions={(selected: Food[]) => [
+                    columns={foodColumns}
+                    getRowActions={([{status}]) => [
                         {
                             group: '$$primary',
                             component:
-                                selected[0].status === 'fresh' ? (
-                                    <Table.ActionItem key="eat" onClick={eatFruit}>
+                                status === 'fresh' ? (
+                                    <Table.ActionItem
+                                        key="eat"
+                                        onClick={() => setData([{name: 'fruit', status: 'eaten'}])}
+                                    >
                                         Eat
                                     </Table.ActionItem>
-                                ) : null,
-                        },
-                        {
-                            group: '$$primary',
-                            component:
-                                selected[0].status === 'eaten' ? (
+                                ) : (
                                     <Table.ActionItem key="trash">Throw away</Table.ActionItem>
-                                ) : null,
+                                ),
                         },
                     ]}
-                >
-                    <Table.Toolbar />
-                </Table>
+                />
             );
         };
-        render(<Fixture />);
-        await user.click(screen.getByRole('cell', {name: 'fruit'}));
-        expect(screen.getByRole('button', {name: 'Eat'})).toBeVisible();
-        expect(screen.queryByRole('button', {name: 'Throw away'})).not.toBeInTheDocument();
+        render(<FoodFixture />);
 
-        await user.click(screen.getByRole('button', {name: 'Eat'}));
-        expect(screen.queryByRole('button', {name: 'Eat'})).not.toBeInTheDocument();
-        expect(screen.getByRole('button', {name: 'Throw away'})).toBeVisible();
-    });
+        await user.click(screen.getByRole('button', {name: 'Actions'}));
+        await user.click(await screen.findByRole('menuitem', {name: 'Eat'}));
+        await user.click(screen.getByRole('button', {name: 'Actions'}));
 
-    describe('when multi row selection is enabled', () => {
-        it('passes down an array of selected rows', async () => {
-            const user = userEvent.setup();
-            const Fixture = () => {
-                const store = useTable<RowData>({enableMultiRowSelection: true});
-                return (
-                    <Table<RowData>
-                        store={store}
-                        getRowId={(row) => row.name}
-                        data={[{name: 'fruit'}, {name: 'vegetable'}, {name: 'bread'}]}
-                        columns={columns}
-                        getRowActions={(data: RowData[]) => [
-                            {
-                                group: '$$primary',
-                                component: (
-                                    <Table.ActionItem>Eat {data.map((d) => d.name).join(', ')}</Table.ActionItem>
-                                ),
-                            },
-                        ]}
-                    >
-                        <Table.Toolbar />
-                    </Table>
-                );
-            };
-            render(<Fixture />);
-            await user.click(within(screen.getByRole('row', {name: /fruit/})).getByRole('checkbox'));
-            await user.click(within(screen.getByRole('row', {name: /vegetable/})).getByRole('checkbox'));
-            expect(screen.getByRole('button', {name: 'Eat fruit, vegetable'})).toBeVisible();
-        });
+        expect(await screen.findByRole('menuitem', {name: 'Throw away'})).toBeVisible();
+        expect(screen.queryByRole('menuitem', {name: 'Eat'})).not.toBeInTheDocument();
     });
 });

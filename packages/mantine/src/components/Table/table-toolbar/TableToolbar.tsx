@@ -1,11 +1,10 @@
 import {CrossSize16Px} from '@coveord/plasma-react-icons';
 import {Box, BoxProps, CompoundStylesApiProps, factory, Factory, Tooltip, useProps} from '@mantine/core';
 import {useMergedRef} from '@mantine/hooks';
-import {Children, isValidElement, ReactNode, useEffect, useMemo, useRef} from 'react';
+import {Children, isValidElement, ReactNode, useEffect, useRef} from 'react';
 
 import {Button} from '../../Button/Button.js';
 import {TableLayoutControl} from '../layouts/TableLayoutControl.js';
-import {TableHeaderActions} from '../table-actions/TableHeaderActions.js';
 import {TableFilter} from '../table-filter/TableFilter.js';
 import {useTableContext} from '../TableContext.js';
 import {hasActiveBulkSelection} from '../tableSelectionUtils.js';
@@ -21,12 +20,6 @@ export interface TableToolbarProps
     children?: ReactNode;
     unselectAllLabel?: string;
     selectedCountLabel?: (count: number) => string;
-    /**
-     * Whether to show actions when rows are selected
-     *
-     * default true
-     */
-    showActions?: boolean;
 }
 
 export type TableToolbarFactory = Factory<{
@@ -39,13 +32,11 @@ export type TableToolbarFactory = Factory<{
 const defaultProps = {
     unselectAllLabel: 'Unselect all',
     selectedCountLabel: (count) => `${count} selected`,
-    showActions: true,
 } satisfies Partial<TableToolbarProps>;
 
 export const TableToolbar = factory<TableToolbarFactory>((props) => {
-    const {store, table, layouts, getStyles, getRowActions, setToolbarHeight} = useTableContext();
+    const {store, table, layouts, getStyles, setToolbarHeight} = useTableContext();
     const {
-        showActions,
         unselectAllLabel,
         selectedCountLabel,
         children,
@@ -66,19 +57,10 @@ export const TableToolbar = factory<TableToolbarFactory>((props) => {
     const filter = childrenArray.filter((child) => isValidElement(child) && child.type === TableFilter);
     const controls = childrenArray.filter((child) => !filter.includes(child));
 
-    const actions = useMemo(() => {
-        const rows = store.getSelectedRows();
-        return showActions && rows.length > 0 ? getRowActions(rows) : [];
-    }, [store.state.rowSelection, showActions]);
     const showSelectedCount = bulkSelectionActive && selectedRows.length > 0;
     const showLayoutControl = layouts.length > 1;
 
-    const isEmpty =
-        filter.length === 0 &&
-        controls.length === 0 &&
-        !showSelectedCount &&
-        actions.length === 0 &&
-        !showLayoutControl;
+    const isEmpty = filter.length === 0 && controls.length === 0 && !showSelectedCount && !showLayoutControl;
 
     const rootRef = useRef<HTMLDivElement>(null);
     const mergedRef = useMergedRef(ref, rootRef);
@@ -116,7 +98,6 @@ export const TableToolbar = factory<TableToolbarFactory>((props) => {
                         </Button.Quaternary>
                     </Tooltip>
                 ) : null}
-                {actions.length > 0 ? <TableHeaderActions actions={actions} /> : null}
                 {controls}
                 <TableLayoutControl />
             </Box>

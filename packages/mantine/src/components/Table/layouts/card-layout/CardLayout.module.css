@@ -8,8 +8,14 @@
     }
 }
 
-.cardCheckbox {
+.cardControls {
     position: absolute;
+
+    /* The fields are positioned and come after the controls, they would otherwise catch the clicks */
+    z-index: 1;
     top: var(--mantine-spacing-sm);
     right: var(--mantine-spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
 }

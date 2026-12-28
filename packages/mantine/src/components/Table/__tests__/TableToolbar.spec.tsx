@@ -29,19 +29,12 @@ describe('Table.Toolbar', () => {
         expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
     });
 
-    it('renders when rows are selected and have actions', async () => {
+    it('renders when rows are bulk selected', async () => {
         const user = userEvent.setup();
         const Fixture = () => {
-            const store = useTable<RowData>();
+            const store = useTable<RowData>({enableMultiRowSelection: true});
             return (
-                <Table
-                    store={store}
-                    data={[{name: 'fruit'}]}
-                    columns={columns}
-                    getRowActions={() => [
-                        {group: '$$primary', component: <Table.ActionItem key="edit">Edit</Table.ActionItem>},
-                    ]}
-                >
+                <Table store={store} data={[{name: 'fruit'}]} columns={columns}>
                     <Table.Toolbar data-testid="table-toolbar" />
                 </Table>
             );
@@ -51,7 +44,7 @@ describe('Table.Toolbar', () => {
         expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
         await user.click(screen.getByRole('cell', {name: 'fruit'}));
         expect(screen.getByTestId('table-toolbar')).toBeVisible();
-        expect(screen.getByRole('button', {name: 'Edit'})).toBeVisible();
+        expect(screen.getByRole('button', {name: /1 selected/})).toBeVisible();
     });
 
     it('renders outside of the table so its controls are not announced as column headers', () => {
@@ -114,19 +107,12 @@ describe('Table.Toolbar', () => {
         expect(screen.getByRole('combobox', {name: 'Rank'})).toHaveFocus();
     });
 
-    it('renders the toolbar controls alongside the selected rows count and actions', async () => {
+    it('renders the toolbar controls alongside the selected rows count', async () => {
         const user = userEvent.setup();
         const Fixture = () => {
             const store = useTable<RowData>({enableMultiRowSelection: true});
             return (
-                <Table
-                    store={store}
-                    data={[{name: 'fruit'}, {name: 'vegetable'}]}
-                    columns={columns}
-                    getRowActions={() => [
-                        {group: '$$primary', component: <Table.ActionItem key="edit">Edit</Table.ActionItem>},
-                    ]}
-                >
+                <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
                     <Table.Toolbar>
                         <Table.Filter placeholder="Search" />
                     </Table.Toolbar>
@@ -138,6 +124,6 @@ describe('Table.Toolbar', () => {
         await user.click(screen.getByRole('cell', {name: 'fruit'}));
 
         expect(screen.getByPlaceholderText('Search')).toBeVisible();
-        expect(screen.getByRole('button', {name: 'Edit'})).toBeVisible();
+        expect(screen.getByRole('button', {name: /1 selected/})).toBeVisible();
     });
 });

@@ -12,7 +12,7 @@ The `<table>` element is now wrapped in a container with a border, rounded corne
 
 # Migration
 
-Rename `Table.Header` to `Table.Toolbar`, keeping its props (`showActions`, `unselectAllLabel`, `selectedCountLabel`).
+Rename `Table.Header` to `Table.Toolbar`, keeping its props (`unselectAllLabel`, `selectedCountLabel`).
 
 ```diff
  <Table store={store} columns={columns} data={data}>
