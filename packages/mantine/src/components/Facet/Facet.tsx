@@ -29,7 +29,6 @@ export type FacetStylesNames =
     | 'facetItems'
     | 'facetHeader'
     | 'searchInput'
-    | 'hiddenSearch'
     | 'facetBody'
     | 'facetTitleRow'
     | 'facetTitle'
@@ -310,23 +309,23 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
                         ) : null}
                     </Group>
 
-                    <Combobox.EventsTarget>
-                        <SearchInput
-                            unstyled={unstyled}
-                            value={search}
-                            onChange={(value) => {
-                                setSearch(value);
-                                combobox.updateSelectedOptionIndex();
-                            }}
-                            onSearch={handleSearch}
-                            placeholder={searchPlaceholder}
-                            aria-label={searchPlaceholder}
-                            loading={searchLoading}
-                            aria-hidden={hideSearch}
-                            tabIndex={hideSearch ? -1 : undefined}
-                            className={clsx(classes.facetSearch, {[classes.hiddenSearch]: hideSearch})}
-                        />
-                    </Combobox.EventsTarget>
+                    {hideSearch ? null : (
+                        <Combobox.EventsTarget>
+                            <SearchInput
+                                unstyled={unstyled}
+                                value={search}
+                                onChange={(value) => {
+                                    setSearch(value);
+                                    combobox.updateSelectedOptionIndex();
+                                }}
+                                onSearch={handleSearch}
+                                placeholder={searchPlaceholder}
+                                aria-label={searchPlaceholder}
+                                loading={searchLoading}
+                                className={classes.facetSearch}
+                            />
+                        </Combobox.EventsTarget>
+                    )}
                 </Box>
                 <div className={classes.facetBody}>
                     <Combobox.EventsTarget>

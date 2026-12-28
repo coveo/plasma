@@ -191,6 +191,23 @@ describe('Facet', () => {
             expect(screen.getByRole('searchbox')).toBeInTheDocument();
         });
 
+        it('does not render the search bar when there are 7 items or less', () => {
+            render(<Facet data={makeData(7)} />);
+            expect(screen.queryByRole('searchbox', {hidden: true})).not.toBeInTheDocument();
+        });
+
+        it('keeps the search when the search bar is hidden then shown again', async () => {
+            const user = userEvent.setup();
+            const {rerender} = render(<Facet data={makeData(10)} hideSearch={false} />);
+            await user.type(screen.getByRole('searchbox'), '10');
+
+            rerender(<Facet data={makeData(10)} hideSearch />);
+            expect(screen.getAllByRole('option')).toHaveLength(1);
+
+            rerender(<Facet data={makeData(10)} hideSearch={false} />);
+            expect(screen.getByRole('searchbox')).toHaveValue('10');
+        });
+
         it('hides elements that do not match the user query', async () => {
             const user = userEvent.setup();
             render(<Facet data={makeData(15)} />);
