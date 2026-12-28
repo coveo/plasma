@@ -1,6 +1,6 @@
 import {IconSearch, IconX} from '@coveord/plasma-react-icons';
 import {factory, type Factory, TextInput, type TextInputFactory, type TextInputProps, useProps} from '@mantine/core';
-import {useDebouncedCallback, useMergedRef, useUncontrolled} from '@mantine/hooks';
+import {useDebouncedCallback, useDidUpdate, useMergedRef, useUncontrolled} from '@mantine/hooks';
 import {useRef} from 'react';
 
 import {ActionIcon} from '../ActionIcon/ActionIcon.js';
@@ -53,7 +53,7 @@ export interface SearchInputProps extends Omit<TextInputProps, SearchInputOmitte
     onChange?: (value: string) => void;
     /**
      * Function called with the text to search for, once the user stops typing for the `debounce` delay.
-     * Clearing the input calls it right away with an empty string.
+     * The clear button calls it right away with an empty string.
      *
      * @param value the text to search for
      */
@@ -85,12 +85,10 @@ const defaultProps = {
 } satisfies Partial<SearchInputProps>;
 
 export const SearchInput = factory<SearchInputFactory>((props) => {
-    const {value, defaultValue, onChange, onSearch, debounce, onClear, disabled, readOnly, ref, ...others} = useProps(
-        'SearchInput',
-        defaultProps,
-        props,
-    );
+    const {value, defaultValue, onChange, onSearch, debounce, onClear, disabled, readOnly, loading, ref, ...others} =
+        useProps('SearchInput', defaultProps, props);
     const inputRef = useRef<HTMLInputElement>(null);
+    const clearFocusedRef = useRef(false);
     const mergedRef = useMergedRef(ref, inputRef);
     const [currentValue, setCurrentValue] = useUncontrolled({value, defaultValue, finalValue: '', onChange});
     // Reads the value when the delay ends, so a value changed by the parent in the meantime is never overridden.
@@ -104,6 +102,17 @@ export const SearchInput = factory<SearchInputFactory>((props) => {
         inputRef.current?.focus();
     };
 
+    const clearable = !!currentValue && !disabled && !readOnly;
+    const clearVisible = clearable && !loading;
+
+    useDidUpdate(() => {
+        // The button was removed while it had the focus, for example because the loader took its place.
+        if (!clearVisible && clearFocusedRef.current) {
+            clearFocusedRef.current = false;
+            inputRef.current?.focus();
+        }
+    }, [clearVisible]);
+
     return (
         <TextInput
             {...others}
@@ -111,6 +120,7 @@ export const SearchInput = factory<SearchInputFactory>((props) => {
             type="search"
             disabled={disabled}
             readOnly={readOnly}
+            loading={loading}
             value={currentValue}
             onChange={(event) => {
                 setCurrentValue(event.currentTarget.value);
@@ -118,8 +128,17 @@ export const SearchInput = factory<SearchInputFactory>((props) => {
             }}
             leftSection={<IconSearch size={16} aria-hidden />}
             rightSection={
-                currentValue && !disabled && !readOnly ? (
-                    <ActionIcon.Quaternary aria-label="Clear search" onClick={handleClear}>
+                clearable ? (
+                    <ActionIcon.Quaternary
+                        aria-label="Clear search"
+                        onClick={handleClear}
+                        onFocus={() => {
+                            clearFocusedRef.current = true;
+                        }}
+                        onBlur={() => {
+                            clearFocusedRef.current = false;
+                        }}
+                    >
                         <IconX aria-hidden />
                     </ActionIcon.Quaternary>
                 ) : null

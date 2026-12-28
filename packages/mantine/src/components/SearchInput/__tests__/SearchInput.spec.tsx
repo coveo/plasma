@@ -157,6 +157,45 @@ describe('SearchInput', () => {
             expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
         });
 
+        it('gives the focus back to the input when the loader replaces it', async () => {
+            const user = setupUser();
+            const Fixture = () => {
+                const [loading, setLoading] = useState(false);
+                return <SearchInput aria-label="Search by name" loading={loading} onSearch={() => setLoading(true)} />;
+            };
+            render(<Fixture />);
+
+            await user.type(screen.getByRole('searchbox'), 'a');
+            await user.tab();
+            expect(screen.getByRole('button', {name: 'Clear search'})).toHaveFocus();
+
+            wait(300);
+            expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
+            expect(screen.getByRole('searchbox')).toHaveFocus();
+        });
+
+        it('does not take the focus from another element when the loader replaces it', async () => {
+            const user = setupUser();
+            const Fixture = () => {
+                const [loading, setLoading] = useState(false);
+                return (
+                    <>
+                        <SearchInput aria-label="Search by name" loading={loading} onSearch={() => setLoading(true)} />
+                        <button>Other</button>
+                    </>
+                );
+            };
+            render(<Fixture />);
+
+            await user.type(screen.getByRole('searchbox'), 'a');
+            await user.tab();
+            await user.tab();
+            wait(300);
+
+            expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
+            expect(screen.getByRole('button', {name: 'Other'})).toHaveFocus();
+        });
+
         it('gives its place to the loader while loading', () => {
             const {rerender} = render(<SearchInput aria-label="Search by name" defaultValue="shoes" loading />);
             expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();

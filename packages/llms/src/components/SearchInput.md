@@ -63,7 +63,7 @@ It looks and behaves the same everywhere: the search icon is always on the left,
 **`value`** `string` · optional · default: `undefined` — Value of the input, for controlled usage.
 **`defaultValue`** `string` · optional · default: `''` — Initial value of the input, for uncontrolled usage.
 **`onChange`** `(value: string) => void` · optional · default: `undefined` — Function called on every change of the value, without debounce.
-**`onSearch`** `(value: string) => void` · optional · default: `undefined` — Function called with the text to search for, once the user stops typing for the `debounce` delay. Clearing the input calls it right away with an empty string.
+**`onSearch`** `(value: string) => void` · optional · default: `undefined` — Function called with the text to search for, once the user stops typing for the `debounce` delay. The clear button calls it right away with an empty string.
 **`debounce`** `number` · optional · default: `300` — Delay in milliseconds between the last keystroke and the `onSearch` call.
 **`onClear`** `() => void` · optional · default: `undefined` — Function called when the user clicks the clear button.
 

@@ -66,7 +66,8 @@ const meta = {
         },
         onSearch: {
             control: false,
-            description: 'Runs when the user stops typing for the `debounce` delay, or right away when they clear it.',
+            description:
+                'Runs when the user stops typing for the `debounce` delay, or right away when they click the clear button.',
             table: {
                 type: {summary: '(value: string) => void'},
                 defaultValue: {summary: 'undefined'},

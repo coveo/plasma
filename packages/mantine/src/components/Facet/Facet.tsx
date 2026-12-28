@@ -99,7 +99,7 @@ export interface FacetProps extends BoxProps, StylesApiProps<FacetFactory> {
      */
     searchLoading?: boolean;
     /**
-     * Called when the search query changes, 300ms after the last keystroke or right away when the user clears it.
+     * Called when the search query changes, 300ms after the last keystroke or right away when the user clicks the clear button.
      * The items are filtered on every keystroke, without waiting for it.
      *
      * @param value the search query

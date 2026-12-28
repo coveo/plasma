@@ -62,6 +62,64 @@ describe('Table.Filter', () => {
         expect(screen.getByRole('button', {name: '2'})).toBeVisible();
     });
 
+    describe('when the table is on the second page', () => {
+        const Fixture = () => {
+            const store = useTable<RowData>({
+                initialState: {globalFilter: 'foo', pagination: {page: 1}, totalEntries: 52},
+            });
+            return (
+                <>
+                    <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
+                        <Table.Toolbar>
+                            <Table.Filter />
+                        </Table.Toolbar>
+                        <Table.Footer>
+                            <Table.Pagination />
+                        </Table.Footer>
+                    </Table>
+                    <button onClick={store.clearFilters}>Clear filters</button>
+                    <button onClick={() => store.setGlobalFilter('bar')}>Filter by bar</button>
+                </>
+            );
+        };
+
+        it('stays on that page on the first render', () => {
+            render(<Fixture />);
+            act(() => {
+                vi.advanceTimersByTime(300);
+            });
+
+            expect(screen.getByRole('searchbox')).toHaveValue('foo');
+            expect(screen.getByRole('button', {name: '2', current: 'page'})).toBeVisible();
+        });
+
+        it.each([
+            {name: 'Clear filters', value: ''},
+            {name: 'Filter by bar', value: 'bar'},
+        ])('goes back to the first page when the filter changes from outside with "$name"', async ({name, value}) => {
+            const user = userEvent.setup({advanceTimers: vi.advanceTimersByTime});
+            render(<Fixture />);
+
+            await user.click(screen.getByRole('button', {name}));
+
+            expect(screen.getByRole('searchbox')).toHaveValue(value);
+            expect(screen.getByRole('button', {name: '1', current: 'page'})).toBeVisible();
+        });
+
+        it('stays on that page when the user erases what they typed before the debounce ends', async () => {
+            const user = userEvent.setup({advanceTimers: vi.advanceTimersByTime, delay: null});
+            render(<Fixture />);
+
+            await user.type(screen.getByRole('searchbox'), 'd{Backspace}');
+            act(() => {
+                vi.advanceTimersByTime(300);
+            });
+
+            expect(screen.getByRole('searchbox')).toHaveValue('foo');
+            expect(screen.getByRole('button', {name: '2', current: 'page'})).toBeVisible();
+        });
+    });
+
     it('clears the filter when clicking on the cross icon', async () => {
         const user = userEvent.setup({delay: null});
         const Fixture = () => {

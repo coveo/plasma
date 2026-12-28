@@ -1,4 +1,5 @@
 import {Box, BoxProps, CompoundStylesApiProps, Factory, factory, useProps} from '@mantine/core';
+import {useDidUpdate} from '@mantine/hooks';
 import {useEffect, useState} from 'react';
 
 import {SearchInput} from '../../SearchInput/SearchInput.js';
@@ -42,17 +43,23 @@ export const TableFilter = factory<TableFilterFactory>((props) => {
     );
     const [filter, setFilter] = useState(store.state.globalFilter);
 
+    const goToFirstPage = () =>
+        store.setPagination((pagination) => (pagination.page === 0 ? pagination : {...pagination, page: 0}));
+
     const handleSearch = (value: string) => {
         if (value === store.state.globalFilter) {
             return;
         }
         store.setGlobalFilter(value);
-        store.setPagination({page: 0, perPage: store.state.pagination.perPage});
+        goToFirstPage();
     };
 
     useEffect(() => {
         setFilter(store.state.globalFilter);
     }, [store.state.globalFilter]);
+
+    // Covers the changes made outside of this input, such as `store.clearFilters()`.
+    useDidUpdate(goToFirstPage, [store.state.globalFilter]);
 
     const stylesApiProps = {classNames, styles};
     return (

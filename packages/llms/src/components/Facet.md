@@ -65,7 +65,7 @@ Important states include:
 **`itemCountFormatter`** `(value: number) => string` · optional · default: `(count) => count.toString()` — Function to format the facet item count. `count` is the facet item count.
 **`searchPlaceholder`** `string` · optional · default: `Search` — Search input placeholder, also used as its accessible name.
 **`searchLoading`** `boolean` · optional · default: `false` — Whether to show a loader in the search input, in place of the clear button. You MAY set it while the values of a server-side search load.
-**`onSearch`** `(value: string) => void` · optional · default: `undefined` — Called when the search query changes, 300ms after the last keystroke or right away when the user clears it. `value` is the search query. The items are filtered on every keystroke, without waiting for it.
+**`onSearch`** `(value: string) => void` · optional · default: `undefined` — Called when the search query changes, 300ms after the last keystroke or right away when the user clicks the clear button. `value` is the search query. The items are filtered on every keystroke, without waiting for it.
 **`filter`** `(query: string, item: FacetItem) => boolean` · optional · default: `function that compare the query with the label and value, case-insensitive` — Function to filter search results. `query` is the value of the search input. `item` is the current item.
 **`query`** `string` · optional · default: `undefined` — Value of the search input. The input shows what the user types right away, and follows this value when it changes.
 **`nothingFound`** `ReactNode` · optional · default: `No matching items` — Nothing found message.
