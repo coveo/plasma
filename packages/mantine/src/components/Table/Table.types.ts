@@ -71,10 +71,11 @@ export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableF
     getRowExpandedContent?: (datum: TData, index: number, row: Row<TData>) => ReactNode;
     /**
      * Function that generates the actions of a row, displayed in a menu at the end of the row (or in the corner of the card).
-     * It is called with an array containing only that row.
-     * Return an empty array for rows that don't have actions.
+     * When rows can be multi selected, it also generates the actions of the bar shown while rows are selected.
+     * It is called with an array containing only the row for its menu, and with every selected row for the bar.
+     * Return an empty array when there are no actions.
      *
-     * @param data the row for which the actions should be generated, `data[0]`.
+     * @param data the rows for which the actions should be generated, never empty.
      */
     getRowActions?: (data: TData[]) => TableAction[];
     /**
@@ -150,7 +151,7 @@ export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableF
 export interface TableAction {
     /**
      * Group to which the action belongs
-     * `$$primary` is reserved for primary actions, always displayed first.
+     * `$$primary` is reserved for primary actions, displayed first in the menu of a row and as buttons in the bulk actions bar.
      * Any other string creates a group labelled with that string.
      * Start the string with `$$` (for example `$$danger`) to create a group without a label.
      */

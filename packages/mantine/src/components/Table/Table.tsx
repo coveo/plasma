@@ -8,7 +8,7 @@ import {
     Row,
     useReactTable,
 } from '@tanstack/react-table';
-import {Children, ForwardedRef, ReactElement, useState} from 'react';
+import {Children, ForwardedRef, ReactElement, useRef, useState} from 'react';
 import {CustomComponentThemeExtend, identity} from '../../utils/createFactoryComponent.js';
 import {TableLayouts} from './layouts/TableLayouts.js';
 import {
@@ -18,6 +18,7 @@ import {
     type TableActionItemStylesNames,
 } from './table-actions/TableActionItem.js';
 import {type TableActionsListStylesNames} from './table-actions/TableActionsList.js';
+import {TableBulkActions, type TableBulkActionsStylesNames} from './table-bulk-actions/TableBulkActions.js';
 import {
     TableCell,
     type TableCellFactory,
@@ -84,7 +85,7 @@ import {
 import classes from './Table.module.css';
 import {type TableLayout, type TableProps} from './Table.types.js';
 import {TableProvider} from './TableContext.js';
-import {areSelectionCheckboxesVisible, hasActiveBulkSelection} from './tableSelectionUtils.js';
+import {areSelectionCheckboxesVisible} from './tableSelectionUtils.js';
 import {useTableSelection} from './use-table-selection.js';
 
 export type TableStylesNames =
@@ -95,6 +96,7 @@ export type TableStylesNames =
     | 'body'
     | TableActionsListStylesNames
     | TableActionItemStylesNames
+    | TableBulkActionsStylesNames
     | TableCollapsibleColumnStylesNames
     | TableSelectRowCheckboxStylesNames
     | TableDateRangePickerStylesNames
@@ -239,17 +241,22 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         ...options,
     });
 
-    const {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection, markPressAsInside} =
-        useTableSelection({
-            additionalRootNodes,
-            data,
-            table,
-            store,
-        });
+    const {
+        containerRef,
+        bulkSelectionActive,
+        rangeSelectionAnchorRef,
+        handleRowSelection,
+        handlePageSelection,
+        markPressAsInside,
+    } = useTableSelection({
+        additionalRootNodes,
+        data,
+        table,
+        store,
+    });
     const mergedRef = useMergedRef(containerRef, ref);
+    const footerRef = useRef<HTMLDivElement>(null);
     const [toolbarHeight, setToolbarHeight] = useState(0);
-
-    const bulkSelectionActive = hasActiveBulkSelection(table);
 
     if (!data) {
         return (
@@ -276,6 +283,8 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     layouts,
                     containerRef,
                     selectionCheckboxesVisible,
+                    bulkSelectionActive,
+                    footerRef,
                     rangeSelectionAnchorRef,
                     handleRowSelection,
                     handlePageSelection,
@@ -334,6 +343,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                         </>
                     )}
                 </Layout>
+                <TableBulkActions />
             </TableProvider>
         </Box>
     );
@@ -353,7 +363,8 @@ Table.ActionsColumn = TableActionsColumn;
  */
 Table.Cell = TableCell;
 /**
- * An action of a row, displayed as an item of the row actions menu.
+ * An action of a row or of the selected rows.
+ * It is displayed as an item of the row actions menu, or as a button of the bulk actions bar when its group is `$$primary`.
  */
 Table.ActionItem = TableActionItem;
 /**

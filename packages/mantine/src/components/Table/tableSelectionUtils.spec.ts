@@ -45,23 +45,45 @@ describe('tableSelectionUtils', () => {
     });
 
     describe('hasActiveBulkSelection', () => {
-        const makeTable = (selectedRows: ReturnType<typeof makeRow>[]) =>
-            ({getSelectedRowModel: () => ({rows: selectedRows})}) as never;
+        const isActive = (
+            row: ReturnType<typeof makeRow> | null,
+            storeOverrides: Record<string, unknown> = {},
+            singleSelectOnlyRowId: string | null = null,
+        ) =>
+            hasActiveBulkSelection(
+                makeStore({state: {rowSelection: {'1': {id: '1'}}}, ...storeOverrides}) as never,
+                (row ? {[row.id]: row} : {}) as never,
+                singleSelectOnlyRowId,
+            );
 
         it('returns false when no row is selected', () => {
-            expect(hasActiveBulkSelection(makeTable([]))).toBe(false);
+            expect(isActive(makeRow('1'), {state: {rowSelection: {}}})).toBe(false);
         });
 
         it('returns true when a selected row is bulk-eligible', () => {
-            expect(hasActiveBulkSelection(makeTable([makeRow('1', true, true, true)]))).toBe(true);
+            expect(isActive(makeRow('1'))).toBe(true);
+        });
+
+        it('returns true when a bulk-eligible row is selected while the table is loading', () => {
+            expect(isActive(makeRow('1', false))).toBe(true);
         });
 
         it('returns false when the only selected row cannot be multi-selected', () => {
-            expect(hasActiveBulkSelection(makeTable([makeRow('1', true, false, true)]))).toBe(false);
+            expect(isActive(makeRow('1', true, false))).toBe(false);
         });
 
         it('returns false when the only selected row cannot be selected', () => {
-            expect(hasActiveBulkSelection(makeTable([makeRow('1', false, true, true)]))).toBe(false);
+            expect(isActive(makeRow('1'), {rowSelectionEnabled: () => false})).toBe(false);
+        });
+
+        it('returns false when row selection or multi-row selection is disabled', () => {
+            expect(isActive(makeRow('1'), {rowSelectionEnabled: false})).toBe(false);
+            expect(isActive(makeRow('1'), {multiRowSelectionEnabled: false})).toBe(false);
+        });
+
+        it('returns true when the selected row is on another page, unless it is single-select only', () => {
+            expect(isActive(null)).toBe(true);
+            expect(isActive(null, {}, '1')).toBe(false);
         });
     });
 

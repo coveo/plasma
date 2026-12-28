@@ -2,7 +2,7 @@ import {useClickOutside} from '@mantine/hooks';
 import {type Row, type RowSelectionState, type Table} from '@tanstack/table-core';
 import isEqual from 'fast-deep-equal';
 import {type SyntheticEvent, useCallback, useEffect, useRef} from 'react';
-import {getRangeSelection, selectRange} from './tableSelectionUtils.js';
+import {getRangeSelection, hasActiveBulkSelection, selectRange} from './tableSelectionUtils.js';
 import {type TableState, type TableStore} from './use-table.js';
 
 interface UseTableSelectionOptions<T> {
@@ -89,7 +89,7 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
 
     const containerRef = useRef<HTMLDivElement>(null);
     const rangeSelectionAnchorRef = useRef<string | null>(null);
-    const singleSelectOnlyRowIdRef = useRef<string | null>(null);
+    const {singleSelectOnlyRowIdRef} = store;
     const insidePressRef = useRef<Event | null>(null);
 
     const clearSelection = useCallback(() => {
@@ -105,7 +105,14 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
         } else if (singleSelectOnlyRowIdRef.current && !store.state.rowSelection[singleSelectOnlyRowIdRef.current]) {
             singleSelectOnlyRowIdRef.current = null;
         }
-    }, [store.state.rowSelection]);
+        // The selection can also come from the initial state or from the store
+        const singleSelectOnlyRow = table
+            .getCoreRowModel()
+            .rows.find((row) => row.getIsSelected() && !row.getCanMultiSelect());
+        if (singleSelectOnlyRow) {
+            singleSelectOnlyRowIdRef.current = singleSelectOnlyRow.id;
+        }
+    }, [store.state.rowSelection, data]);
 
     const markPressAsInside = useCallback((event: SyntheticEvent) => {
         insidePressRef.current = event.nativeEvent;
@@ -208,5 +215,18 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
         }
     };
 
-    return {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection, markPressAsInside};
+    const bulkSelectionActive = hasActiveBulkSelection(
+        store,
+        table.getCoreRowModel().rowsById,
+        singleSelectOnlyRowIdRef.current,
+    );
+
+    return {
+        containerRef,
+        bulkSelectionActive,
+        rangeSelectionAnchorRef,
+        handleRowSelection,
+        handlePageSelection,
+        markPressAsInside,
+    };
 };

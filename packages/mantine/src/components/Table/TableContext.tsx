@@ -13,6 +13,11 @@ export interface TableContextValue<TData = unknown> {
     table: Table<TData>;
     containerRef: RefObject<HTMLDivElement | null>;
     selectionCheckboxesVisible: boolean;
+    /**
+     * Whether rows that support multi selection are selected
+     */
+    bulkSelectionActive: boolean;
+    footerRef: RefObject<HTMLDivElement | null>;
     rangeSelectionAnchorRef: RefObject<string | null>;
     handleRowSelection: (row: Row<TData>, selectRange: boolean) => void;
     handlePageSelection: (rows: Row<TData>[], selected: boolean) => void;

@@ -1,6 +1,9 @@
 import {createSafeContext} from '@mantine/core';
 
 export interface TableActionContextValue {
+    /**
+     * Whether the action is a button of the bulk actions bar instead of a menu item
+     */
     primary: boolean;
 }
 

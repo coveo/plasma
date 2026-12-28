@@ -1,13 +1,10 @@
-import {CrossSize16Px} from '@coveord/plasma-react-icons';
-import {Box, BoxProps, CompoundStylesApiProps, factory, Factory, Tooltip, useProps} from '@mantine/core';
+import {Box, BoxProps, CompoundStylesApiProps, factory, Factory, useProps} from '@mantine/core';
 import {useMergedRef} from '@mantine/hooks';
 import {Children, isValidElement, ReactNode, useEffect, useRef} from 'react';
 
-import {Button} from '../../Button/Button.js';
 import {TableLayoutControl} from '../layouts/TableLayoutControl.js';
 import {TableFilter} from '../table-filter/TableFilter.js';
 import {useTableContext} from '../TableContext.js';
-import {hasActiveBulkSelection} from '../tableSelectionUtils.js';
 
 export type TableToolbarStylesNames = 'toolbarRoot' | 'toolbarFilter' | 'toolbarControls';
 
@@ -18,8 +15,6 @@ export interface TableToolbarProps
      * `Table.Filter` is always rendered on the left, every other child is rendered on the right in the order given.
      */
     children?: ReactNode;
-    unselectAllLabel?: string;
-    selectedCountLabel?: (count: number) => string;
 }
 
 export type TableToolbarFactory = Factory<{
@@ -29,16 +24,11 @@ export type TableToolbarFactory = Factory<{
     compound: true;
 }>;
 
-const defaultProps = {
-    unselectAllLabel: 'Unselect all',
-    selectedCountLabel: (count) => `${count} selected`,
-} satisfies Partial<TableToolbarProps>;
+const defaultProps = {} satisfies Partial<TableToolbarProps>;
 
 export const TableToolbar = factory<TableToolbarFactory>((props) => {
-    const {store, table, layouts, getStyles, setToolbarHeight} = useTableContext();
+    const {layouts, getStyles, setToolbarHeight} = useTableContext();
     const {
-        unselectAllLabel,
-        selectedCountLabel,
         children,
         classNames,
         className,
@@ -48,8 +38,6 @@ export const TableToolbar = factory<TableToolbarFactory>((props) => {
         ref,
         ...others
     } = useProps('PlasmaTableToolbar', defaultProps, props);
-    const selectedRows = store.getSelectedRows();
-    const bulkSelectionActive = hasActiveBulkSelection(table);
 
     const stylesApiProps = {classNames, styles};
 
@@ -57,10 +45,9 @@ export const TableToolbar = factory<TableToolbarFactory>((props) => {
     const filter = childrenArray.filter((child) => isValidElement(child) && child.type === TableFilter);
     const controls = childrenArray.filter((child) => !filter.includes(child));
 
-    const showSelectedCount = bulkSelectionActive && selectedRows.length > 0;
     const showLayoutControl = layouts.length > 1;
 
-    const isEmpty = filter.length === 0 && controls.length === 0 && !showSelectedCount && !showLayoutControl;
+    const isEmpty = filter.length === 0 && controls.length === 0 && !showLayoutControl;
 
     const rootRef = useRef<HTMLDivElement>(null);
     const mergedRef = useMergedRef(ref, rootRef);
@@ -87,17 +74,6 @@ export const TableToolbar = factory<TableToolbarFactory>((props) => {
         <Box ref={mergedRef} {...getStyles('toolbarRoot', {className, style, ...stylesApiProps})} {...others}>
             {filter.length > 0 ? <Box {...getStyles('toolbarFilter', stylesApiProps)}>{filter}</Box> : null}
             <Box {...getStyles('toolbarControls', stylesApiProps)}>
-                {showSelectedCount ? (
-                    <Tooltip label={unselectAllLabel}>
-                        <Button.Quaternary
-                            onClick={store.clearRowSelection}
-                            disabled={!store.rowSelectionEnabled}
-                            leftSection={<CrossSize16Px height={16} />}
-                        >
-                            {selectedCountLabel(selectedRows.length)}
-                        </Button.Quaternary>
-                    </Tooltip>
-                ) : null}
                 {controls}
                 <TableLayoutControl />
             </Box>

@@ -222,21 +222,6 @@ describe('Table row actions', () => {
         expect(within(screen.getByTestId('fruit')).getAllByRole('button')).toHaveLength(1);
     });
 
-    it('does not show the actions in the toolbar when rows are selected', async () => {
-        const user = userEvent.setup();
-        render(
-            <Fixture storeOptions={{enableMultiRowSelection: true}} getRowActions={eatAction}>
-                <Table.Toolbar data-testid="toolbar" />
-            </Fixture>,
-        );
-
-        await user.click(screen.getByRole('cell', {name: 'fruit'}));
-
-        const toolbar = screen.getByTestId('toolbar');
-        expect(within(toolbar).getByRole('button', {name: /1 selected/})).toBeVisible();
-        expect(within(toolbar).queryByText('Eat fruit')).not.toBeInTheDocument();
-    });
-
     it('labels the groups, except the ones starting with $$', async () => {
         const user = userEvent.setup();
         render(

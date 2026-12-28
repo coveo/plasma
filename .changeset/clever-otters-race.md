@@ -10,7 +10,7 @@ When `getRowActions` is set, `Table` now shows a "•••" button at the end o
 
 The menu shows each `group` with its name as a label, `$$primary` first. A group starting with `$$`, such as `$$danger`, has no label. Set `color="red"` on the `Table.ActionItem` of a destructive action, and pass a `Menu.Sub` as the `component` to add a sub menu.
 
-`Table.Toolbar` no longer shows the actions of the selected rows, and its `showActions` prop is removed. `getRowActions` is now called with a single row. The `headerActionsRoot` and `headerActionsGroup` styles names are removed.
+`Table.Toolbar` no longer shows the actions of the selected rows, and its `showActions` prop is removed. `getRowActions` is now called with a single row for the menu of that row. The `headerActionsRoot` and `headerActionsGroup` styles names are removed.
 
 # Migration
 
@@ -31,7 +31,7 @@ Remove the `showActions` prop from `Table.Toolbar`. You can remove `Table.Action
  </Table>
 ```
 
-Review the groups of your actions, because their names are now visible to users. Read the row from `data[0]`, and mark destructive actions in red.
+Review the groups of your actions, because their names are now visible to users, and mark destructive actions in red. When only one row can be selected, read it from the first item of the array.
 
 ```diff
 -getRowActions={(selected) => [

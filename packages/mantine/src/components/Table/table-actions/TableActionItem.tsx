@@ -47,16 +47,18 @@ export const TableActionItem = polymorphicFactory<TableActionItemFactory>((allPr
     } = useProps('PlasmaTableActionItem', defaultProps, restProps);
 
     if (primary) {
+        const {color, closeMenuOnClick: _closeMenuOnClick, ...buttonProps} = others;
+        const ActionButton = color === 'red' ? Button.DestructiveTertiary : Button.Tertiary;
         return (
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            <Button.Quaternary
+            <ActionButton
                 component={component as any}
                 ref={ref}
-                {...others}
+                {...buttonProps}
                 {...getStyles('actionItemRoot', {className, style, classNames, styles})}
             >
                 {children}
-            </Button.Quaternary>
+            </ActionButton>
         );
     }
 

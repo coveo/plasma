@@ -1,5 +1,6 @@
 import {IconDots} from '@coveord/plasma-react-icons';
 import {
+    type ActionIconProps,
     Box,
     CompoundStylesApiProps,
     CSSProperties,
@@ -48,6 +49,10 @@ export interface TableActionsListProps
      * Icon of the button opening the menu
      */
     icon?: ReactNode;
+    /**
+     * Size of the button opening the menu
+     */
+    targetSize?: ActionIconProps['size'];
 }
 
 type TableActionsListFactory = Factory<{
@@ -62,7 +67,7 @@ const defaultProps = {
     icon: <IconDots size={16} />,
 } satisfies Partial<TableActionsListProps>;
 
-const PRIMARY_GROUP = '$$primary';
+export const PRIMARY_GROUP = '$$primary';
 
 interface ActionGroup {
     name: string;
@@ -100,6 +105,7 @@ export function TableActionsList(props: TableActionsListProps) {
         icon,
         label,
         primaryGroupLabel,
+        targetSize,
         classNames,
         styles,
         vars: _vars,
@@ -169,6 +175,7 @@ export function TableActionsList(props: TableActionsListProps) {
                     <Menu.Target>
                         <Tooltip label={label} {...getStyles('actionsTooltip', stylesApiProps)}>
                             <ActionIcon.Quaternary
+                                size={targetSize}
                                 c="var(--mantine-color-text)"
                                 aria-label={label}
                                 aria-haspopup="menu"
