@@ -1,5 +1,6 @@
 import {ColumnDef, createColumnHelper} from '@tanstack/table-core';
 import {createEvent, fireEvent, render, screen, userEvent, within} from '@test-utils';
+import {createPortal} from 'react-dom';
 import {Table} from '../../Table.js';
 import {useTable} from '../../use-table.js';
 import {CardLayout} from '../card-layout/CardLayout.js';
@@ -145,6 +146,71 @@ describe('CardLayout', () => {
         await user.dblClick(screen.getByTestId('1'));
 
         expect(doubleClickSpy).not.toHaveBeenCalled();
+    });
+
+    describe('when double clicking inside a row with interactive content', () => {
+        const interactiveColumns: Array<ColumnDef<RowData, any>> = [
+            columnHelper.accessor('firstName', {enableSorting: false}),
+            columnHelper.display({
+                id: 'interactive',
+                cell: () => (
+                    <>
+                        <a href="#link">Link</a>
+                        <button type="button">
+                            <span>Button</span>
+                        </button>
+                        <input aria-label="Input" />
+                        {createPortal(<div>Portal</div>, document.body)}
+                    </>
+                ),
+            }),
+            columnHelper.display({id: 'control', meta: {controlColumn: true}, cell: () => 'Control'}),
+        ];
+        const renderTable = () => {
+            const doubleClickSpy = vi.fn();
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table<RowData>
+                        store={store}
+                        getRowId={({id}) => id}
+                        data={[{id: '1', firstName: 'Mario'}]}
+                        columns={interactiveColumns}
+                        layouts={[CardLayout]}
+                        layoutProps={{onRowDoubleClick: doubleClickSpy}}
+                    />
+                );
+            };
+            render(<Fixture />);
+            return doubleClickSpy;
+        };
+
+        it.each([
+            ['a link', () => screen.getByRole('link', {name: 'Link'})],
+            ['the content of a button', () => screen.getByText('Button')],
+            ['an input', () => screen.getByRole('textbox', {name: 'Input'})],
+            ['the padding of a control column cell', () => screen.getByTestId('1_control')],
+            ['an element rendered in a portal', () => screen.getByText('Portal')],
+        ])('does not call onRowDoubleClick for %s', async (_, getElement) => {
+            const user = userEvent.setup();
+            const doubleClickSpy = renderTable();
+
+            await user.dblClick(getElement());
+
+            expect(doubleClickSpy).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['a plain cell', '1_firstName'],
+            ['the padding of a cell containing interactive elements', '1_interactive'],
+        ])('calls onRowDoubleClick for %s', async (_, testId) => {
+            const user = userEvent.setup();
+            const doubleClickSpy = renderTable();
+
+            await user.dblClick(screen.getByTestId(testId));
+
+            expect(doubleClickSpy).toHaveBeenCalledTimes(1);
+        });
     });
 
     describe('multi-row selection', () => {

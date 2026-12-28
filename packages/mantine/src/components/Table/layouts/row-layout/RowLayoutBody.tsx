@@ -9,6 +9,7 @@ import {isRowSelectionPredicateRejected, preventRangeSelectionTextSelection} fro
 import {TableCollapsibleColumn} from '../../table-column/TableCollapsibleColumn.js';
 import {TableSelectableColumn} from '../../table-column/TableSelectableColumn.js';
 import {TableLoading} from '../../table-loading/TableLoading.js';
+import {isRowDoubleClickIgnored} from '../isRowDoubleClickIgnored.js';
 import {useRowLayout} from './RowLayoutContext.js';
 
 export type RowLayoutBodyStylesNames = 'row' | 'cell' | 'collapsibleRow' | 'collapsibleWrapper';
@@ -57,8 +58,8 @@ export const RowLayoutBody = <T,>(props: RowLayoutBodyProps<T> & {ref?: Forwarde
                 <tr
                     onClick={onClick}
                     onMouseDown={onMouseDown}
-                    onDoubleClick={() => {
-                        if (!isRowSelectionRejected) {
+                    onDoubleClick={(event) => {
+                        if (!isRowSelectionRejected && !isRowDoubleClickIgnored(event)) {
                             onRowDoubleClick?.(row.original, row.index, row);
                         }
                     }}
@@ -99,6 +100,7 @@ export const RowLayoutBody = <T,>(props: RowLayoutBodyProps<T> & {ref?: Forwarde
                                     ...ctx.getStyles('cell', {classNames, styles}).style,
                                 }}
                                 data-collapsible-cell={cell.column.id === TableCollapsibleColumn.id}
+                                data-control-column={!!cell.column.columnDef.meta?.controlColumn}
                                 onClick={onCollapsibleCellClick}
                             >
                                 <TableLoading visible={loading}>

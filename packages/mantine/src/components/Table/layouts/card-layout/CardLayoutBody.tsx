@@ -9,6 +9,7 @@ import {TableCollapsibleColumn} from '../../table-column/TableCollapsibleColumn.
 import {TableSelectAllCheckbox} from '../../table-column/TableSelectAllCheckbox.js';
 import {TableSelectRowCheckbox} from '../../table-column/TableSelectRowCheckbox.js';
 import {TableLoading} from '../../table-loading/TableLoading.js';
+import {isRowDoubleClickIgnored} from '../isRowDoubleClickIgnored.js';
 import {useCardLayout} from './CardLayoutContext.js';
 
 export type CardLayoutBodyStylesNames = 'grid' | 'card' | 'cardCheckbox' | 'selectAllCheckbox';
@@ -78,8 +79,8 @@ export const CardLayoutBody = <T,>(props: CardLayoutBodyProps<T> & {ref?: Forwar
                 data-testid={row.id}
                 onClick={onClick}
                 onMouseDown={onMouseDown}
-                onDoubleClick={() => {
-                    if (!isRowSelectionRejected) {
+                onDoubleClick={(event) => {
+                    if (!isRowSelectionRejected && !isRowDoubleClickIgnored(event)) {
                         onRowDoubleClick?.(row.original, row.index, row);
                     }
                 }}
@@ -95,7 +96,11 @@ export const CardLayoutBody = <T,>(props: CardLayoutBodyProps<T> & {ref?: Forwar
                         .map((cell) => {
                             const headerIndex = visibleColumnIds.indexOf(cell.column.id);
                             return (
-                                <Box key={cell.id} data-testid={cell.id}>
+                                <Box
+                                    key={cell.id}
+                                    data-testid={cell.id}
+                                    data-control-column={!!cell.column.columnDef.meta?.controlColumn}
+                                >
                                     <TableLoading visible={loading}>
                                         {headers[headerIndex]}
                                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

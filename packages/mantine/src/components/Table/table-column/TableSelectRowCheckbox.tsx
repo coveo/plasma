@@ -21,7 +21,6 @@ export const TableSelectRowCheckbox = <T,>({
     className,
     style,
     onClick,
-    onDoubleClick,
     ...props
 }: TableSelectRowCheckboxProps<T>) => {
     const {getStyles, selectionCheckboxesVisible, handleRowSelection, store} = useTableContext<T>();
@@ -50,11 +49,6 @@ export const TableSelectRowCheckbox = <T,>({
             flex={1}
             aria-label="Select row"
             onClick={handleClick}
-            onDoubleClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                onDoubleClick?.(event);
-            }}
             {...getStyles('selectRowCheckbox', {className, style})}
             {...props}
         />

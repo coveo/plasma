@@ -97,6 +97,7 @@ export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableF
         /**
          * Called by the table layout when a row is double clicked.
          * Rows rejected by the `enableRowSelection` predicate do not trigger this callback.
+         * Double clicks on interactive elements (links, buttons, inputs, etc.) and in control columns are ignored.
          * @param selectedRow The data of the row that was double clicked
          * @param index The index of the row that was double clicked
          * @param row The row object that was double clicked
