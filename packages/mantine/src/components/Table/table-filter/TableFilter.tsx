@@ -13,6 +13,13 @@ export interface TableFilterProps extends BoxProps, CompoundStylesApiProps<Table
      * @default "Search by any field"
      */
     placeholder?: string;
+    /**
+     * Whether to show a loader in the filter input, in place of the clear button.
+     * It is independent of the `loading` prop of the `Table`.
+     *
+     * @default false
+     */
+    loading?: boolean;
 }
 
 export type TableFilterFactory = Factory<{
@@ -28,7 +35,7 @@ const defaultProps = {
 
 export const TableFilter = factory<TableFilterFactory>((props) => {
     const {store, getStyles} = useTableContext();
-    const {placeholder, classNames, className, styles, style, vars, ref, ...others} = useProps(
+    const {placeholder, loading, classNames, className, styles, style, vars, ref, ...others} = useProps(
         'PlasmaTableFilter',
         defaultProps,
         props,
@@ -54,6 +61,7 @@ export const TableFilter = factory<TableFilterFactory>((props) => {
                 {...getStyles('filterWrapper', stylesApiProps)}
                 aria-label={placeholder}
                 placeholder={placeholder}
+                loading={loading}
                 value={filter}
                 onChange={setFilter}
                 onSearch={handleSearch}

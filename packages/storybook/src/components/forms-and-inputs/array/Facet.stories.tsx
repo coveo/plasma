@@ -62,6 +62,14 @@ export const Demo: Story = {
                 defaultValue: {summary: 'Infinity'},
             },
         },
+        searchLoading: {
+            control: 'boolean',
+            description: 'Shows a loader in the search input, in place of the clear button.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
+            },
+        },
         hideSearch: {
             control: 'boolean',
             description: 'Hides the search bar',

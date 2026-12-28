@@ -1,4 +1,6 @@
-import {render, screen, userEvent} from '@test-utils';
+import {act, render, screen, userEvent} from '@test-utils';
+import {useState} from 'react';
+
 import {Facet} from '../Facet.js';
 
 describe('Facet', () => {
@@ -219,12 +221,69 @@ describe('Facet', () => {
             expect(screen.getByRole('option', {name: /1/i, selected: true})).toBeVisible();
         });
 
-        it('calls onSearch prop when performing a search', async () => {
-            const user = userEvent.setup();
-            const onSearch = vi.fn();
-            render(<Facet data={makeData(10)} onSearch={onSearch} />);
-            await user.type(screen.getByRole('searchbox'), 'what');
-            expect(onSearch).toHaveBeenCalledWith('what');
+        describe('onSearch', () => {
+            beforeEach(() => {
+                vi.useFakeTimers();
+            });
+            afterEach(() => {
+                vi.useRealTimers();
+            });
+
+            const setupUser = () => userEvent.setup({advanceTimers: vi.advanceTimersByTime, delay: null});
+            const wait = (ms: number) => {
+                act(() => {
+                    vi.advanceTimersByTime(ms);
+                });
+            };
+
+            it('is called once, 300ms after the last keystroke, while the items are filtered right away', async () => {
+                const user = setupUser();
+                const onSearch = vi.fn();
+                render(<Facet data={makeData(10)} onSearch={onSearch} />);
+
+                await user.type(screen.getByRole('searchbox'), '10');
+                expect(screen.getAllByRole('option')).toHaveLength(1);
+                wait(299);
+                expect(onSearch).not.toHaveBeenCalled();
+
+                wait(1);
+                expect(onSearch.mock.calls).toEqual([['10']]);
+            });
+
+            it('shows the typed text right away when query is controlled', async () => {
+                const user = setupUser();
+                const Fixture = () => {
+                    const [query, setQuery] = useState('');
+                    return (
+                        <>
+                            <Facet data={makeData(10)} query={query} onSearch={setQuery} />
+                            <button onClick={() => setQuery('')}>Reset</button>
+                        </>
+                    );
+                };
+                render(<Fixture />);
+
+                await user.type(screen.getByRole('searchbox'), '10');
+                expect(screen.getByRole('searchbox')).toHaveValue('10');
+
+                wait(300);
+                expect(screen.getByRole('searchbox')).toHaveValue('10');
+
+                await user.click(screen.getByRole('button', {name: 'Reset'}));
+                expect(screen.getByRole('searchbox')).toHaveValue('');
+            });
+
+            it('keeps the text typed since the last search when the parent updates query late', async () => {
+                const user = setupUser();
+                const {rerender} = render(<Facet data={makeData(10)} query="" />);
+
+                await user.type(screen.getByRole('searchbox'), '1');
+                wait(300);
+                await user.type(screen.getByRole('searchbox'), '0');
+                rerender(<Facet data={makeData(10)} query="1" />);
+
+                expect(screen.getByRole('searchbox')).toHaveValue('10');
+            });
         });
 
         it('clears the search box of its current value when clicking on the cross', async () => {
@@ -251,6 +310,15 @@ describe('Facet', () => {
             expect(screen.getByRole('searchbox')).toHaveValue('');
             expect(screen.getByRole('searchbox')).toHaveFocus();
             expect(onChange).not.toHaveBeenCalled();
+        });
+
+        it('replaces the clear button with a loader while the search is loading', () => {
+            const {rerender} = render(<Facet data={makeData(10)} query="1" searchLoading />);
+            expect(screen.getByRole('searchbox')).toHaveValue('1');
+            expect(screen.queryByRole('button', {name: /clear search/i})).not.toBeInTheDocument();
+
+            rerender(<Facet data={makeData(10)} query="1" />);
+            expect(screen.getByRole('button', {name: /clear search/i})).toBeVisible();
         });
 
         it('does not render the remove button by default', () => {

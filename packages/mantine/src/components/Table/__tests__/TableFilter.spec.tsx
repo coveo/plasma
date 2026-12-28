@@ -80,6 +80,25 @@ describe('Table.Filter', () => {
         expect(screen.getByRole('searchbox')).toHaveValue('');
     });
 
+    it('replaces the clear button with a loader while loading', () => {
+        const Fixture = ({loading}: {loading?: boolean}) => {
+            const store = useTable<RowData>({initialState: {globalFilter: 'foo'}});
+            return (
+                <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
+                    <Table.Toolbar>
+                        <Table.Filter loading={loading} />
+                    </Table.Toolbar>
+                </Table>
+            );
+        };
+        const {rerender} = render(<Fixture loading />);
+        expect(screen.getByRole('searchbox')).toHaveValue('foo');
+        expect(screen.queryByRole('button', {name: 'Clear search'})).not.toBeInTheDocument();
+
+        rerender(<Fixture />);
+        expect(screen.getByRole('button', {name: 'Clear search'})).toBeVisible();
+    });
+
     describe('when multi row selection is enabled', () => {
         it('does not unselect rows that get filtered out', async () => {
             const user = userEvent.setup({delay: null});

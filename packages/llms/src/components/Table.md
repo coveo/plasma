@@ -121,6 +121,8 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 
 `Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The selected-rows count, the row actions of the selection, and the layout switch are also rendered on the right. `Table.Toolbar` renders nothing when it has no content to show.
 
+`Table.Filter` accepts a `loading` prop that shows a loader in place of its clear button. It is independent of the `loading` prop of `Table`. You MAY set it while the results of a server-side filter load.
+
 ```tsx
 <Table store={store} columns={columns} data={data}>
     <Table.Toolbar>

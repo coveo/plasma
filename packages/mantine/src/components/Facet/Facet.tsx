@@ -15,7 +15,7 @@ import {
 } from '@mantine/core';
 import {useUncontrolled} from '@mantine/hooks';
 import {clsx} from 'clsx';
-import {FunctionComponent, ReactElement, ReactNode, useEffect} from 'react';
+import {FunctionComponent, ReactElement, ReactNode, useEffect, useRef, useState} from 'react';
 import {groupOptions} from '../../utils/groupOptions.js';
 import {SearchInput} from '../SearchInput/SearchInput.js';
 import {DefaultFacetItem} from './DefaultFacetItem.js';
@@ -93,7 +93,14 @@ export interface FacetProps extends BoxProps, StylesApiProps<FacetFactory> {
      */
     searchPlaceholder?: string;
     /**
-     * Called when the search query changes
+     * Whether to show a loader in the search input, in place of the clear button
+     *
+     * @default false
+     */
+    searchLoading?: boolean;
+    /**
+     * Called when the search query changes, 300ms after the last keystroke or right away when the user clears it.
+     * The items are filtered on every keystroke, without waiting for it.
      *
      * @param value the search query
      */
@@ -108,7 +115,7 @@ export interface FacetProps extends BoxProps, StylesApiProps<FacetFactory> {
      */
     filter?: (query: string, item: FacetItem) => boolean;
     /**
-     * Value of the search input
+     * Value of the search input. The input shows what the user types right away, and follows this value when it changes
      */
     query?: string;
     /**
@@ -189,6 +196,7 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
         listComponent: ListComponent,
         itemCountFormatter,
         searchPlaceholder,
+        searchLoading,
         query,
         hideSearch = data.length <= 7,
         onSearch,
@@ -207,12 +215,22 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
         ...others
     } = props;
     const combobox = useCombobox();
-    const [search, handleSearch] = useUncontrolled({
-        value: query,
-        defaultValue: '',
-        finalValue: '',
-        onChange: onSearch,
-    });
+    const [search, setSearch] = useState(query ?? '');
+    const lastQuery = useRef(query);
+
+    const handleSearch = (value: string) => {
+        lastQuery.current = value;
+        onSearch?.(value);
+    };
+
+    useEffect(() => {
+        // When the parent only echoes the last search, the user may already have typed more: keep their text.
+        if (query === undefined || query === lastQuery.current) {
+            return;
+        }
+        lastQuery.current = query;
+        setSearch(query);
+    }, [query]);
 
     const [_selection, handleSelection] = useUncontrolled({
         value: selection,
@@ -297,11 +315,13 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
                             unstyled={unstyled}
                             value={search}
                             onChange={(value) => {
-                                handleSearch(value);
+                                setSearch(value);
                                 combobox.updateSelectedOptionIndex();
                             }}
+                            onSearch={handleSearch}
                             placeholder={searchPlaceholder}
                             aria-label={searchPlaceholder}
+                            loading={searchLoading}
                             aria-hidden={hideSearch}
                             tabIndex={hideSearch ? -1 : undefined}
                             className={clsx(classes.facetSearch, {[classes.hiddenSearch]: hideSearch})}
