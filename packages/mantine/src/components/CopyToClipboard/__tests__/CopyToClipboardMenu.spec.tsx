@@ -158,7 +158,8 @@ describe('CopyToClipboard.Menu', () => {
             columnHelper.display({
                 id: 'copy',
                 cell: ({row}) => (
-                    <CopyToClipboard.Menu tooltipLabelCopy={`Copy ${row.original.name} details`}>
+                    // jsdom has no layout, so the popover considers its target detached and hides the dropdown
+                    <CopyToClipboard.Menu tooltipLabelCopy={`Copy ${row.original.name} details`} hideDetached={false}>
                         <CopyToClipboard.MenuItem value={row.original.id}>
                             Copy source ID to clipboard
                         </CopyToClipboard.MenuItem>
