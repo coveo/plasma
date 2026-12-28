@@ -239,12 +239,13 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         ...options,
     });
 
-    const {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection} = useTableSelection({
-        additionalRootNodes,
-        data,
-        table,
-        store,
-    });
+    const {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection, markPressAsInside} =
+        useTableSelection({
+            additionalRootNodes,
+            data,
+            table,
+            store,
+        });
     const mergedRef = useMergedRef(containerRef, ref);
     const [toolbarHeight, setToolbarHeight] = useState(0);
 
@@ -278,6 +279,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     rangeSelectionAnchorRef,
                     handleRowSelection,
                     handlePageSelection,
+                    markPressAsInside,
                     setToolbarHeight,
                     density,
                 }}

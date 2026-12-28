@@ -111,9 +111,11 @@ export const CardLayoutBody = <T,>(props: CardLayoutBodyProps<T> & {ref?: Forwar
             >
                 <Box {...ctx.getStyles('cardControls', {classNames, styles})}>
                     <TableSelectRowCheckbox row={row} {...checkboxStyles} />
-                    {actionsCell && !loading
-                        ? flexRender(actionsCell.column.columnDef.cell, actionsCell.getContext())
-                        : null}
+                    {actionsCell ? (
+                        <TableLoading visible={loading} width="auto">
+                            {flexRender(actionsCell.column.columnDef.cell, actionsCell.getContext())}
+                        </TableLoading>
+                    ) : null}
                 </Box>
                 <Stack gap="sm">
                     {row

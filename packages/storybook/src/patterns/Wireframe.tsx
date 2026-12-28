@@ -8,6 +8,7 @@ import {
     Text,
     useComputedColorScheme,
 } from '@coveord/plasma-mantine';
+import {IconDots} from '@coveord/plasma-react-icons';
 import {type ReactNode, useMemo} from 'react';
 import {useDocsPrimaryColor} from '../../.storybook/DocsPrimaryColor.js';
 import classes from './Wireframe.module.css';
@@ -180,10 +181,12 @@ interface SchematicTableProps {
     rowCount?: number;
     /** The row to highlight, from 1. */
     selected?: number;
+    /** Whether each row ends with the button opening its actions. */
+    rowActions?: boolean;
 }
 
 /** A table drawn as rows of bars, under a header row. */
-export const SchematicTable = ({rowCount = 6, selected}: SchematicTableProps) => {
+export const SchematicTable = ({rowCount = 6, selected, rowActions}: SchematicTableProps) => {
     const rows = tableRows.slice(0, rowCount);
     return (
         <Box className={classes.table}>
@@ -206,6 +209,11 @@ export const SchematicTable = ({rowCount = 6, selected}: SchematicTableProps) =>
                     {widths.map((w, j) => (
                         <Bar key={j} w={w} h={6} c={i === 0 ? 'var(--mantine-color-dimmed)' : line} />
                     ))}
+                    {rowActions && i > 0 ? (
+                        <Box ml="auto" h={6} display="flex" style={{alignItems: 'center'}}>
+                            <IconDots size={12} />
+                        </Box>
+                    ) : null}
                 </Group>
             ))}
         </Box>

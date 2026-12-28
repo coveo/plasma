@@ -1,6 +1,6 @@
 import {GetStylesApi} from '@mantine/core';
 import {Row, Table} from '@tanstack/table-core';
-import {createContext, ReactNode, RefObject, useContext} from 'react';
+import {createContext, ReactNode, RefObject, SyntheticEvent, useContext} from 'react';
 import {type PlasmaTableFactory} from './Table.js';
 import {TableAction, TableDensity, TableLayout} from './Table.types.js';
 import {TableStore} from './use-table.js';
@@ -16,6 +16,11 @@ export interface TableContextValue<TData = unknown> {
     rangeSelectionAnchorRef: RefObject<string | null>;
     handleRowSelection: (row: Row<TData>, selectRange: boolean) => void;
     handlePageSelection: (rows: Row<TData>[], selected: boolean) => void;
+    /**
+     * Marks a press as happening inside the table, so it does not clear the selection.
+     * For content the table renders in a portal, such as the row actions menu.
+     */
+    markPressAsInside: (event: SyntheticEvent) => void;
     /**
      * Lets Table.Toolbar report its height so the column headers stick right below it
      */

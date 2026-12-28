@@ -1,3 +1,4 @@
+import {Portal} from '@mantine/core';
 import {ColumnDef, createColumnHelper} from '@tanstack/table-core';
 import {render, screen, userEvent, waitFor, within} from '@test-utils';
 import {useState} from 'react';
@@ -90,6 +91,68 @@ describe('Table row actions', () => {
 
             expect(onRowDoubleClick).not.toHaveBeenCalled();
             expect(screen.getByTestId('fruit')).toHaveAttribute('aria-selected', 'false');
+        });
+
+        it('keeps a dialog opened by an action mounted while the table is loading', async () => {
+            const user = userEvent.setup();
+            const RenameAction = () => {
+                const [opened, setOpened] = useState(false);
+                return (
+                    <>
+                        <Table.ActionItem onClick={() => setOpened(true)}>Rename</Table.ActionItem>
+                        {opened ? (
+                            <Portal>
+                                <input aria-label="New name" />
+                            </Portal>
+                        ) : null}
+                    </>
+                );
+            };
+            const getRowActions = (): TableAction[] => [{group: 'Food', component: <RenameAction key="rename" />}];
+            const {rerender} = render(<Fixture {...props} data={[{name: 'fruit'}]} getRowActions={getRowActions} />);
+            await openMenu(user, 'fruit');
+            await user.click(await screen.findByRole('menuitem', {name: 'Rename'}));
+            await user.type(screen.getByRole('textbox', {name: 'New name'}), 'apple');
+
+            rerender(<Fixture {...props} data={[{name: 'fruit'}]} getRowActions={getRowActions} loading />);
+
+            expect(screen.getByRole('textbox', {name: 'New name'})).toHaveValue('apple');
+        });
+
+        it.each([
+            {description: 'the selected row', rowId: 'fruit'},
+            {description: 'another row', rowId: 'vegetable'},
+        ])('keeps the selection when triggering an action of $description', async ({rowId}) => {
+            const user = userEvent.setup();
+            const onEat = vi.fn();
+            // The menu is only rendered in a portal, outside of the table, in the default environment
+            render(
+                <Fixture
+                    {...props}
+                    getRowActions={([{name}]) => [
+                        {
+                            group: '$$primary',
+                            component: (
+                                <Table.ActionItem key="eat" onClick={() => onEat(name)}>
+                                    Eat {name}
+                                </Table.ActionItem>
+                            ),
+                        },
+                    ]}
+                />,
+                {env: 'default'},
+            );
+
+            await user.click(screen.getByText('fruit'));
+            expect(screen.getByTestId('fruit')).toHaveAttribute('aria-selected', 'true');
+
+            await openMenu(user, rowId);
+            // jsdom has no layout, so the dropdown is considered detached from its button and hidden
+            await user.click(await screen.findByRole('menuitem', {name: `Eat ${rowId}`, hidden: true}));
+
+            expect(onEat).toHaveBeenCalledWith(rowId);
+            expect(screen.getByTestId('fruit')).toHaveAttribute('aria-selected', 'true');
+            expect(screen.getByTestId('vegetable')).toHaveAttribute('aria-selected', 'false');
         });
 
         it('does not show the button on rows without actions', () => {
@@ -279,6 +342,37 @@ describe('Table row actions', () => {
         await waitFor(() => expect(menu).toContainElement(document.activeElement as HTMLElement));
         await user.keyboard('{ArrowDown}{Enter}');
         expect(onEat).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves the arrow keys to a dialog opened by an action', async () => {
+        const user = userEvent.setup();
+        const onKeyDown = vi.fn();
+        document.addEventListener('keydown', onKeyDown, {once: true, capture: true});
+        render(
+            <Fixture
+                data={[{name: 'fruit'}]}
+                getRowActions={() => [
+                    {
+                        group: 'Food',
+                        component: (
+                            <div key="rename">
+                                <Table.ActionItem>Rename</Table.ActionItem>
+                                <Portal>
+                                    <input aria-label="New name" />
+                                </Portal>
+                            </div>
+                        ),
+                    },
+                ]}
+            />,
+            {env: 'default'},
+        );
+
+        await user.click(screen.getByRole('textbox', {name: 'New name'}));
+        await user.keyboard('{ArrowDown}');
+
+        expect(onKeyDown.mock.calls[0][0].defaultPrevented).toBe(false);
+        expect(screen.getByRole('textbox', {name: 'New name'})).toHaveFocus();
     });
 
     it('keeps the column selector available in the cards layout', () => {

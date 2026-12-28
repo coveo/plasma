@@ -70,7 +70,7 @@ Important states include:
 - `enableMultiRowSelection` MAY be a predicate when some rows should only support single selection. Rows rejected by the predicate do not render a selection checkbox and are skipped by select-all and range selection, but remain selectable through their surface and continue to trigger `onRowDoubleClick`. Selecting one clears the current selection, and selecting another row afterward clears the single-select-only row.
 - When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Toolbar` selected-count control stays hidden while only such rows are selected.
 - When multi-row selection is enabled, users MAY click a row, card, or its checkbox and then Shift-click another selection target to select all selectable rows between them on the displayed page. Existing selections outside the range are preserved.
-- Rows highlight on hover, except rows rejected by the `enableRowSelection` predicate. Selected rows are shown by their checked checkbox, not by a background color.
+- Rows highlight on hover, except rows rejected by the `enableRowSelection` predicate. In the rows layout, selected rows keep a gray background, with or without a selection checkbox.
 - Expanded content renders below its row on a gray background, and the row and its content share one bottom border.
 - Sortable column headers show the sort icon after the label: a double arrow when unsorted, an up arrow when ascending, and a down arrow when descending.
 - In the rows layout, `Table.Cell` follows the table density: it shows 1 line in `compact` and up to 2 lines in `normal` and `large`, then truncates with an ellipsis. It has no `lineClamp` prop. An `expandable` cell shows 1 line of text in `normal` and `large`, because its **Show more** toggle takes the second line. In `compact`, `expandable` is ignored and the cell shows a single line with an ellipsis. In the card layout and outside of a `Table`, the density doesn't apply: the cell shows a single line, and an `expandable` cell collapses to 2 lines.
@@ -133,7 +133,8 @@ Each `TableAction` has two fields:
 - `Table.ActionItem` accepts the props of `Menu.Item`, such as `leftSection`, `disabled` and `disabledTooltip`. Destructive actions MUST use `color="red"`.
 - `Menu.Sub` MUST set `floatingStrategy="fixed"`, because a long menu scrolls and would clip the sub menu.
 - An action component MAY render nothing. The `•••` button is hidden when no action renders.
-- Opening the menu or triggering an action neither selects the row nor calls `onRowDoubleClick`.
+- Every action MUST render a `Table.ActionItem` or a `Menu.Sub`. The `•••` button stays hidden when a row only has other elements, such as a `Button`. Confirmations MUST open in a dialog, not replace the action in the menu.
+- Opening the menu or triggering an action neither changes the selection nor calls `onRowDoubleClick`. The selected row can be another row, so a dialog opened by an action MUST use the row received by `getRowActions`, kept in state, and MUST NOT read `store.getSelectedRow()` or `store.getSelectedRows()`.
 - Rows rejected by the `enableRowSelection` predicate still display their actions. Return an empty array to hide them.
 
 ```tsx

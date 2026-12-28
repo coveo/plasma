@@ -13,7 +13,7 @@ import {
     Tooltip,
     useProps,
 } from '@mantine/core';
-import {ReactNode, SyntheticEvent, useCallback, useState} from 'react';
+import {KeyboardEvent, ReactNode, SyntheticEvent, useCallback, useState} from 'react';
 import {ActionIcon} from '../../ActionIcon/ActionIcon.js';
 import {TableAction} from '../Table.types.js';
 import {useTableContext} from '../TableContext.js';
@@ -82,8 +82,19 @@ const groupActions = (actions: TableAction[]): ActionGroup[] => {
 
 const stopPropagation = (event: SyntheticEvent) => event.stopPropagation();
 
+/**
+ * Keeps the keys pressed in a dialog rendered by an action out of the menu.
+ * The menu would otherwise move the focus to its items on arrow keys and typed characters.
+ */
+const ignoreKeysOutsideMenu = (event: KeyboardEvent<HTMLElement>) => {
+    const inMenu = event.target instanceof Element && !!event.target.closest('[data-menu-dropdown]');
+    if (!inMenu && (event.key.startsWith('Arrow') || event.key.length === 1)) {
+        event.stopPropagation();
+    }
+};
+
 export function TableActionsList(props: TableActionsListProps) {
-    const {getStyles} = useTableContext();
+    const {getStyles, markPressAsInside} = useTableContext();
     const {
         actions,
         icon,
@@ -131,11 +142,13 @@ export function TableActionsList(props: TableActionsListProps) {
 
     return (
         <TableActionProvider value={{primary: false}}>
-            {/* React events bubble through portals: without this, using the menu would also select or double click the row */}
+            {/* React events bubble through portals: without this, using the menu would also select or double click the row, and clear the selection */}
             <Box
                 {...getStyles('actionsRoot', stylesApiProps)}
                 onClick={stopPropagation}
                 onDoubleClick={stopPropagation}
+                onMouseDown={markPressAsInside}
+                onTouchStart={markPressAsInside}
             >
                 <Menu
                     position="bottom-end"
@@ -170,7 +183,7 @@ export function TableActionsList(props: TableActionsListProps) {
                     <Menu.Dropdown {...getStyles('actionsDropdown', stylesApiProps)}>
                         {/* Menu does not trap the focus when its dropdown is kept mounted */}
                         <FocusTrap active={opened && focusTrapped}>
-                            <Box tabIndex={-1} data-mantine-stop-propagation>
+                            <Box tabIndex={-1} data-mantine-stop-propagation onKeyDown={ignoreKeysOutsideMenu}>
                                 <FocusTrap.InitialFocus />
                                 <ScrollArea.Autosize {...getStyles('actionsScrollArea', stylesApiProps)}>
                                     <div ref={itemsRef}>
