@@ -158,7 +158,9 @@ describe('CopyToClipboard.Menu', () => {
             columnHelper.display({
                 id: 'copy',
                 cell: ({row}) => (
-                    <CopyToClipboard.Menu tooltipLabelCopy={`Copy ${row.original.name} details`}>
+                    // jsdom has no layout, so the trigger looks detached and Mantine would hide the dropdown right
+                    // after it opens
+                    <CopyToClipboard.Menu tooltipLabelCopy={`Copy ${row.original.name} details`} hideDetached={false}>
                         <CopyToClipboard.MenuItem value={row.original.id}>
                             Copy source ID to clipboard
                         </CopyToClipboard.MenuItem>
