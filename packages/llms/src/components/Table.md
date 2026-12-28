@@ -33,7 +33,10 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Provide a stable `getRowId` when rows can be selected or reordered.
 - Pass `data={null}` for the initial load, then use `loading` for later refreshes.
 - Keep essential record identity in visible columns and use expansion for supporting detail.
-- Place item-specific actions on rows and table-wide actions in the toolbar or footer.
+- Place item-specific actions in the row actions menu, and table-wide actions in the toolbar or footer.
+- Order the row actions from most to least used, and group related ones when the menu holds more than a few.
+- Put a destructive action last, in its own group, with `color="red"`. Ask for confirmation in a dialog when users cannot undo it.
+- Hide the actions a user doesn't have the privilege for. A row without any action doesn't show the menu button.
 - Place filters inside `Table.Toolbar`. The text filter always sits on the left, and the other controls sit on the right in the order you add them. Use `Facet` or the table filter sub-components when users need to narrow data.
 - Place `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` inside `Table.Footer`. The footer shows the range and last update on the left, pagination in the center, and per page on the right, and stays pinned to the bottom of the scroll area.
 - When selection is enabled, users can press Escape to clear it unless selection is forced.
@@ -43,6 +46,7 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Keep column headers short and specific.
 - Distinguish between no available data and no matching results in empty states.
 - Label row actions with clear verbs and state destructive consequences.
+- Label action groups with a short noun, such as **Content** or **Configuration**.
 - Use familiar terms for filter labels and values.
 - Make the `Table.Filter` placeholder name the fields users can filter by, such as **Filter by name or email**, instead of the generic **Search by any field**.
 
@@ -66,7 +70,7 @@ Important states include:
 - `enableMultiRowSelection` MAY be a predicate when some rows should only support single selection. Rows rejected by the predicate do not render a selection checkbox and are skipped by select-all and range selection, but remain selectable through their surface and continue to trigger `onRowDoubleClick`. Selecting one clears the current selection, and selecting another row afterward clears the single-select-only row.
 - When multi-row selection is enabled, the selection checkboxes stay hidden until a bulk-eligible row is selected; selecting one reveals every checkbox. Selecting a row rejected by the `enableMultiRowSelection` predicate selects it exclusively (like single selection) without revealing the checkboxes, and the `Table.Toolbar` selected-count control stays hidden while only such rows are selected.
 - When multi-row selection is enabled, users MAY click a row, card, or its checkbox and then Shift-click another selection target to select all selectable rows between them on the displayed page. Existing selections outside the range are preserved.
-- Rows highlight on hover, except rows rejected by the `enableRowSelection` predicate. Selected rows are shown by their checked checkbox, not by a background color.
+- Rows highlight on hover, except rows rejected by the `enableRowSelection` predicate. In the rows layout, selected rows keep a gray background, with or without a selection checkbox.
 - Expanded content renders below its row on a gray background, and the row and its content share one bottom border.
 - Sortable column headers show the sort icon after the label: a double arrow when unsorted, an up arrow when ascending, and a down arrow when descending.
 - In the rows layout, `Table.Cell` follows the table density: it shows 1 line in `compact` and up to 2 lines in `normal` and `large`, then truncates with an ellipsis. It has no `lineClamp` prop. An `expandable` cell shows 1 line of text in `normal` and `large`, because its **Show more** toggle takes the second line. In `compact`, `expandable` is ignored and the cell shows a single line with an ellipsis. In the card layout and outside of a `Table`, the density doesn't apply: the cell shows a single line, and an `expandable` cell collapses to 2 lines.
@@ -80,7 +84,7 @@ Important states include:
 **`getRowId`** `CoreOptions<TData>['getRowId']` · optional · default: `undefined` — Defines how each row is uniquely identified. You SHOULD specify this prop with an ID that makes sense.
 **`getRowAttributes`** `(datum: TData, index: number, row: Row<TData>) => Record<string, unknown>` · optional · default: `undefined` — HTML attributes MAY be defined for each row with this prop.
 **`getRowExpandedContent`** `(datum: TData, index: number, row: Row<TData>) => ReactNode` · optional · default: `undefined` — Function that generates the expandable content of a row. You MUST return `null` for rows that do not need to be expandable.
-**`getRowActions`** `(data: TData[]) => TableAction[]` · optional · default: `() => []` — Function that generates the actions for the selected rows. If the table does not support multi selection, you MUST access `data[0]`. You MUST return an empty array for rows that do not have actions.
+**`getRowActions`** `(data: TData[]) => TableAction[]` · optional · default: `undefined` — Function that generates the actions of a row, displayed in the row actions menu. It receives an array containing only that row, so you MUST read the row from `data[0]`. You MUST return an empty array for rows that do not have actions. See [Row actions](#row-actions).
 **`columns`** `Array<ColumnDef<TData>>` · required · default: `undefined` — Columns to display in the table. This prop MUST define the rendered columns.
 **`layouts`** `TableLayout[]` · optional · default: `[Table.Layouts.Rows]` — Available layouts. This prop MAY be used to expose layout switching.
 **`layoutProps`** `{onRowDoubleClick?: (selectedRow: TData, index: number, row: Row<TData>) => void} & Record<string, unknown>` · optional · default: `{}` — Props passed down to the active layout Header and Body components.
@@ -117,9 +121,72 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 - `Table.ResultsRange`
 - `Table.Toolbar`
 
+### Row actions
+
+When `getRowActions` is set, `Table` adds a `•••` button that opens the actions of the row in a `Menu`: at the end of each row in the rows layout, in the top right corner of each card in the cards layout. You do not need to add `Table.ActionsColumn` to the `columns`, except to display the column selector of the `rowConfigurable` option in a table without row actions. When it is already in the `columns`, `Table` does not add a second one.
+
+Each `TableAction` has two fields:
+
+**`group`** `string` · required: Group of the action. Actions with the same `group` are displayed together, and groups are separated by a divider. The string is displayed as the group label when the menu has more than one group. Groups starting with `$$` have no label. `$$primary` is reserved for the primary actions and is always displayed first. Other groups follow in the order given.
+**`component`** `ReactNode` · required: A `Table.ActionItem`, or a `Menu.Sub` containing `Table.ActionItem` elements. It MUST have a `key`.
+
+- `Table.ActionItem` accepts the props of `Menu.Item`, such as `leftSection`, `disabled` and `disabledTooltip`. Destructive actions MUST use `color="red"`.
+- `Menu.Sub` MUST set `floatingStrategy="fixed"`, because a long menu scrolls and would clip the sub menu.
+- An action component MAY render nothing. The `•••` button is hidden when no action renders.
+- Every action MUST render a `Table.ActionItem` or a `Menu.Sub`. The `•••` button stays hidden when a row only has other elements, such as a `Button`. Confirmations MUST open in a dialog, not replace the action in the menu.
+- Opening the menu or triggering an action neither changes the selection nor calls `onRowDoubleClick`. The selected row can be another row, so a dialog opened by an action MUST use the row received by `getRowActions`, kept in state, and MUST NOT read `store.getSelectedRow()` or `store.getSelectedRows()`.
+- Rows rejected by the `enableRowSelection` predicate still display their actions. Return an empty array to hide them.
+
+```tsx
+<Table
+    store={store}
+    columns={columns}
+    data={data}
+    getRowActions={([source]) => [
+        {
+            group: 'Source',
+            component: (
+                <Table.ActionItem key="edit" onClick={() => edit(source)}>
+                    Edit
+                </Table.ActionItem>
+            ),
+        },
+        {
+            group: 'Content',
+            component: (
+                <Table.ActionItem key="rebuild" onClick={() => rebuild(source)}>
+                    Rebuild
+                </Table.ActionItem>
+            ),
+        },
+        {
+            group: '$$openIn',
+            component: (
+                <Menu.Sub key="open" floatingStrategy="fixed">
+                    <Menu.Sub.Target>
+                        <Menu.Sub.Item>Open in</Menu.Sub.Item>
+                    </Menu.Sub.Target>
+                    <Menu.Sub.Dropdown>
+                        <Table.ActionItem onClick={() => openLogs(source)}>Log Browser</Table.ActionItem>
+                    </Menu.Sub.Dropdown>
+                </Menu.Sub>
+            ),
+        },
+        {
+            group: '$$danger',
+            component: (
+                <Table.ActionItem key="delete" color="red" onClick={() => confirmDelete(source)}>
+                    Delete
+                </Table.ActionItem>
+            ),
+        },
+    ]}
+/>
+```
+
 ### Table.Toolbar
 
-`Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The selected-rows count, the row actions of the selection, and the layout switch are also rendered on the right. `Table.Toolbar` renders nothing when it has no content to show.
+`Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The selected-rows count and the layout switch are also rendered on the right. Row actions are never rendered in the toolbar. `Table.Toolbar` renders nothing when it has no content to show.
 
 ```tsx
 <Table store={store} columns={columns} data={data}>

@@ -87,17 +87,14 @@
 
 /* Table.Actions */
 
-/* Hide empty menus */
-.actionsTarget {
-    display: none;
-
-    &:has(+ .actionsDropdown :global(.mantine-Menu-item)) {
-        display: block;
-    }
+.actionsDropdown {
+    min-width: 220px;
+    text-align: left;
 }
 
-.actionsDropdown {
-    text-align: left;
+/* Long menus scroll, the dropdown is at most 256px high with its padding */
+.actionsScrollArea {
+    max-height: 240px;
 }
 
 .actionsGroupDivider {

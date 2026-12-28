@@ -1,7 +1,7 @@
 import {useClickOutside} from '@mantine/hooks';
 import {type Row, type RowSelectionState, type Table} from '@tanstack/table-core';
 import isEqual from 'fast-deep-equal';
-import {useCallback, useEffect, useRef} from 'react';
+import {type SyntheticEvent, useCallback, useEffect, useRef} from 'react';
 import {getRangeSelection, selectRange} from './tableSelectionUtils.js';
 import {type TableState, type TableStore} from './use-table.js';
 
@@ -90,6 +90,7 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
     const containerRef = useRef<HTMLDivElement>(null);
     const rangeSelectionAnchorRef = useRef<string | null>(null);
     const singleSelectOnlyRowIdRef = useRef<string | null>(null);
+    const insidePressRef = useRef<Event | null>(null);
 
     const clearSelection = useCallback(() => {
         rangeSelectionAnchorRef.current = null;
@@ -106,9 +107,17 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
         }
     }, [store.state.rowSelection]);
 
+    const markPressAsInside = useCallback((event: SyntheticEvent) => {
+        insidePressRef.current = event.nativeEvent;
+    }, []);
+
     useClickOutside(
-        () => {
-            if (!store.multiRowSelectionEnabled && store.getSelectedRows().length > 0) {
+        (event) => {
+            if (
+                event !== insidePressRef.current &&
+                !store.multiRowSelectionEnabled &&
+                store.getSelectedRows().length > 0
+            ) {
                 clearSelection();
             }
         },
@@ -199,5 +208,5 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
         }
     };
 
-    return {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection};
+    return {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection, markPressAsInside};
 };

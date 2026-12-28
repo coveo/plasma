@@ -8,12 +8,12 @@ import {
     getPaginationRowModel,
     getSortedRowModel,
     Group,
+    Menu,
     Table,
     TableAction,
     TableProps,
     useTable,
 } from '@coveord/plasma-mantine';
-import {IconEdit, IconTrash} from '@coveord/plasma-react-icons';
 import {faker} from '@faker-js/faker';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import dayjs from 'dayjs';
@@ -100,6 +100,68 @@ const datePickerPresets: Record<string, DateRangePickerPreset> = {
     lastWeek: {label: 'Last week', range: [previousWeek, today]},
 };
 
+const getRowActions = ([person]: Person[]): TableAction[] => {
+    const notify = (action: string) => () => alert(`${action}: ${person.firstName} ${person.lastName}`);
+    return [
+        {
+            group: 'Person',
+            component: (
+                <Table.ActionItem key="edit" onClick={notify('Edit')}>
+                    Edit
+                </Table.ActionItem>
+            ),
+        },
+        {
+            group: 'Person',
+            component: (
+                <Table.ActionItem key="duplicate" onClick={notify('Duplicate')}>
+                    Duplicate
+                </Table.ActionItem>
+            ),
+        },
+        {
+            group: 'Access',
+            component: (
+                <Table.ActionItem key="privileges" onClick={notify('Edit privileges')}>
+                    Edit privileges
+                </Table.ActionItem>
+            ),
+        },
+        {
+            group: 'Access',
+            component: (
+                <Table.ActionItem key="password" onClick={notify('Reset password')}>
+                    Reset password
+                </Table.ActionItem>
+            ),
+        },
+        {
+            group: '$$openIn',
+            component: (
+                <Menu.Sub key="open" floatingStrategy="fixed">
+                    <Menu.Sub.Target>
+                        <Menu.Sub.Item>Open in</Menu.Sub.Item>
+                    </Menu.Sub.Target>
+                    <Menu.Sub.Dropdown>
+                        <Table.ActionItem onClick={notify('Open in Activity Browser')}>
+                            Activity Browser
+                        </Table.ActionItem>
+                        <Table.ActionItem onClick={notify('Open in Log Browser')}>Log Browser</Table.ActionItem>
+                    </Menu.Sub.Dropdown>
+                </Menu.Sub>
+            ),
+        },
+        {
+            group: '$$danger',
+            component: (
+                <Table.ActionItem key="delete" color="red" onClick={notify('Delete')}>
+                    Delete
+                </Table.ActionItem>
+            ),
+        },
+    ];
+};
+
 export const Demo: Story = {
     name: 'Table',
     args: {
@@ -174,7 +236,8 @@ export const Demo: Story = {
         },
         withRowActions: {
             control: 'boolean',
-            description: 'Enables row selection and contextual actions in this example.',
+            description:
+                'Adds a menu of actions at the end of each row, or in the corner of each card, and a double click action.',
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
         withRowMultiSelection: {
@@ -323,46 +386,7 @@ export const Demo: Story = {
                         ? {onRowDoubleClick: (row) => alert(`Row double clicked: ${row.firstName} ${row.lastName}`)}
                         : undefined
                 }
-                getRowActions={
-                    withRowActions
-                        ? (selected: Person[]): TableAction[] =>
-                              selected.length === 1
-                                  ? [
-                                        {
-                                            group: '$$primary',
-                                            component: (
-                                                <Table.ActionItem
-                                                    onClick={() =>
-                                                        alert(`Action triggered on a single row: ${selected[0].id}`)
-                                                    }
-                                                    leftSection={<IconEdit height={16} />}
-                                                    key="single"
-                                                >
-                                                    Single row action
-                                                </Table.ActionItem>
-                                            ),
-                                        },
-                                    ]
-                                  : [
-                                        {
-                                            group: '$$primary',
-                                            component: (
-                                                <Table.ActionItem
-                                                    onClick={() =>
-                                                        alert(
-                                                            `Bulk action triggered on multiple rows: ${selected.map(({id}) => id).join(', ')}`,
-                                                        )
-                                                    }
-                                                    leftSection={<IconTrash height={16} />}
-                                                    key="bulk"
-                                                >
-                                                    Bulk action
-                                                </Table.ActionItem>
-                                            ),
-                                        },
-                                    ]
-                        : undefined
-                }
+                getRowActions={withRowActions ? getRowActions : undefined}
             >
                 <Table.Toolbar>
                     {withFilter && <Table.Filter placeholder="Filter by name, bio, or age" />}

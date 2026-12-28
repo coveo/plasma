@@ -18,7 +18,6 @@ import {
     type TableActionItemStylesNames,
 } from './table-actions/TableActionItem.js';
 import {type TableActionsListStylesNames} from './table-actions/TableActionsList.js';
-import {type TableHeaderActionsStylesNames} from './table-actions/TableHeaderActions.js';
 import {
     TableCell,
     type TableCellFactory,
@@ -94,7 +93,6 @@ export type TableStylesNames =
     | 'tableContainer'
     | 'header'
     | 'body'
-    | TableHeaderActionsStylesNames
     | TableActionsListStylesNames
     | TableActionItemStylesNames
     | TableCollapsibleColumnStylesNames
@@ -143,9 +141,10 @@ const defaultProps = {
     loading: false,
     additionalRootNodes: [],
     options: {},
-    getRowActions: () => [],
     density: 'normal',
 } satisfies Partial<TableProps<unknown>>;
+
+const noRowActions = () => [];
 
 export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElement>}) => {
     const {
@@ -192,6 +191,8 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
 
     const selectionCheckboxesVisible = areSelectionCheckboxesVisible(store);
 
+    const showActionsColumn = !!getRowActions && !columns.some(({id}) => id === TableActionsColumn.id);
+
     const table = useReactTable({
         data: data || [],
         state: {
@@ -218,7 +219,11 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
             });
         },
         onColumnVisibilityChange: store.setColumnVisibility,
-        columns: selectionCheckboxesVisible ? [TableSelectableColumn as ColumnDef<T>].concat(columns) : columns,
+        columns: [
+            ...(selectionCheckboxesVisible ? [TableSelectableColumn as ColumnDef<T>] : []),
+            ...columns,
+            ...(showActionsColumn ? [TableActionsColumn as ColumnDef<T>] : []),
+        ],
         getCoreRowModel: getCoreRowModel(),
         manualPagination: options.getPaginationRowModel === undefined,
         enableMultiRowSelection: store.multiRowSelectionEnabled,
@@ -234,12 +239,13 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         ...options,
     });
 
-    const {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection} = useTableSelection({
-        additionalRootNodes,
-        data,
-        table,
-        store,
-    });
+    const {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection, markPressAsInside} =
+        useTableSelection({
+            additionalRootNodes,
+            data,
+            table,
+            store,
+        });
     const mergedRef = useMergedRef(containerRef, ref);
     const [toolbarHeight, setToolbarHeight] = useState(0);
 
@@ -264,7 +270,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
             <TableProvider<T>
                 value={{
                     getStyles,
-                    getRowActions,
+                    getRowActions: getRowActions ?? noRowActions,
                     store,
                     table,
                     layouts,
@@ -273,6 +279,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     rangeSelectionAnchorRef,
                     handleRowSelection,
                     handlePageSelection,
+                    markPressAsInside,
                     setToolbarHeight,
                     density,
                 }}
@@ -337,7 +344,8 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
  */
 Table.AccordionColumn = TableAccordionColumn;
 /**
- * Generic column to use when your table needs actions on rows
+ * Column showing the actions of each row in a menu.
+ * Added automatically at the end of the row when `getRowActions` is set.
  */
 Table.ActionsColumn = TableActionsColumn;
 /**
@@ -345,7 +353,7 @@ Table.ActionsColumn = TableActionsColumn;
  */
 Table.Cell = TableCell;
 /**
- * An action to display when a row is selected in the table. Can be displayed as a primary action or menu item.
+ * An action of a row, displayed as an item of the row actions menu.
  */
 Table.ActionItem = TableActionItem;
 /**
