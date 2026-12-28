@@ -1,5 +1,4 @@
 import {Box, BoxProps, CompoundStylesApiProps, ElementProps, factory, Factory} from '@mantine/core';
-import {useMergedRef} from '@mantine/hooks';
 import {ReactNode} from 'react';
 
 import {useTableContext} from '../TableContext.js';
@@ -23,11 +22,10 @@ export type TableFooterFactory = Factory<{
 }>;
 
 export const TableFooter = factory<TableFooterFactory>(
-    ({classNames, className, styles, style, vars: _vars, ref, ...others}) => {
-        const {getStyles, footerRef} = useTableContext();
-        const mergedRef = useMergedRef(ref, footerRef);
+    ({classNames, className, styles, style, vars: _vars, ...others}) => {
+        const {getStyles} = useTableContext();
 
-        return <Box ref={mergedRef} {...getStyles('footer', {classNames, className, styles, style})} {...others} />;
+        return <Box {...getStyles('footer', {classNames, className, styles, style})} {...others} />;
     },
 );
 

@@ -2,7 +2,7 @@ import type {DatesRangeValue, DateStringValue} from '@mantine/dates';
 import {useDidUpdate} from '@mantine/hooks';
 import {type ExpandedState, type Row, type SortingState} from '@tanstack/table-core';
 import defaultsDeep from 'lodash.defaultsdeep';
-import {Dispatch, RefObject, SetStateAction, useCallback, useMemo, useRef, useState} from 'react';
+import {Dispatch, SetStateAction, useCallback, useMemo, useState} from 'react';
 import {useUrlSyncedState, UseUrlSyncedStateOptions} from '../../hooks/use-url-synced-state.js';
 import {usePersistedColumnVisibility} from './use-persisted-column-visibility.js';
 
@@ -183,13 +183,6 @@ export interface TableStore<TData = unknown> {
      * Whether row selection is forced.
      */
     rowSelectionForced: boolean;
-    /**
-     * Id of the selected row that rejects multi-row selection.
-     * Kept in the store to recognize that row once it leaves the data, even after the table remounts.
-     *
-     * @internal
-     */
-    singleSelectOnlyRowIdRef: RefObject<string | null>;
 }
 
 export interface UseTableOptions<TData = unknown> {
@@ -444,8 +437,6 @@ export const useTable = <TData>(userOptions: UseTableOptions<TData> = {}): Table
     const [expanded, setExpanded] = useState<TableState<TData>['expanded']>(initialState.expanded);
     const [rowSelection, setRowSelection] = useState<TableState<TData>['rowSelection']>(initialState.rowSelection);
 
-    const singleSelectOnlyRowIdRef = useRef<string | null>(null);
-
     const isFiltered =
         !!globalFilter ||
         Object.keys(predicates).some((predicate) => !!predicates[predicate]) ||
@@ -534,6 +525,5 @@ export const useTable = <TData>(userOptions: UseTableOptions<TData> = {}): Table
         rowSelectionEnabled: options.enableRowSelection ?? true,
         rowSelectionForced: !!options.forceSelection,
         multiRowSelectionEnabled: options.enableMultiRowSelection ?? false,
-        singleSelectOnlyRowIdRef,
     };
 };

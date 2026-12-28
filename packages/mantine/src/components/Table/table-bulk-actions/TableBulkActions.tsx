@@ -1,5 +1,5 @@
 import {type CompoundStylesApiProps, type Factory, Text, useProps} from '@mantine/core';
-import {isValidElement, type ReactNode, useState} from 'react';
+import {isValidElement, type ReactNode, type RefObject, useState} from 'react';
 
 import {ActionBar} from '../../ActionBar/ActionBar.js';
 import {Button} from '../../Button/Button.js';
@@ -46,6 +46,16 @@ export interface TableBulkActionsProps extends CompoundStylesApiProps<TableBulkA
     moreActionsLabel?: string;
 }
 
+/**
+ * Set by `Table`, not part of the default props of the theme
+ */
+interface TableBulkActionsInternalProps {
+    /** Whether rows that support multi-row selection are selected */
+    active: boolean;
+    /** Element containing the table and its footer */
+    tableContainerRef: RefObject<HTMLDivElement | null>;
+}
+
 export type TableBulkActionsFactory = Factory<{
     props: TableBulkActionsProps;
     ref: HTMLDivElement;
@@ -73,23 +83,27 @@ const isButtonAction = ({group, component}: TableAction): boolean =>
  * Bar showing the size of the selection and the actions that apply to all of it.
  * `Table` renders it when rows are selected and multi-row selection is enabled.
  */
-export const TableBulkActions = (props: TableBulkActionsProps) => {
-    const {store, getStyles, bulkSelectionActive} = useTableContext();
+export const TableBulkActions = ({
+    active,
+    tableContainerRef,
+    ...props
+}: TableBulkActionsProps & TableBulkActionsInternalProps) => {
+    const {store, getStyles} = useTableContext();
     const {label, selectedCountLabel, selectAllLabel, unselectAllLabel, moreActionsLabel, classNames, styles} =
         useProps('PlasmaTableBulkActions', defaultProps, props);
-    const {tableVisible, insideDialog, bottom, zIndex} = useBulkActionsPlacement(bulkSelectionActive);
+    const {tableVisible, insideDialog, bottom, zIndex} = useBulkActionsPlacement(active, tableContainerRef);
 
     // The bar stays rendered while it fades out, after the selection is cleared
     const {rowSelection} = store.state;
     const [lastRowSelection, setLastRowSelection] = useState(rowSelection);
-    if (bulkSelectionActive && lastRowSelection !== rowSelection) {
+    if (active && lastRowSelection !== rowSelection) {
         setLastRowSelection(rowSelection);
     }
-    const selectedRows = Object.values(bulkSelectionActive ? rowSelection : lastRowSelection);
+    const selectedRows = Object.values(active ? rowSelection : lastRowSelection);
 
     return (
         <ActionBar
-            opened={bulkSelectionActive && tableVisible}
+            opened={active && tableVisible}
             onClose={store.clearRowSelection}
             aria-label={label}
             position={{bottom, left: 0, right: 0}}

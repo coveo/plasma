@@ -55,6 +55,8 @@ In tables with multi-row selection, make `getRowActions` support several rows. L
  ]}
 ```
 
+In the `enableRowSelection` and `enableMultiRowSelection` predicates, only rely on the `id` and `original` of the row. They are now also called with the selected rows of other pages, where `index` is always `0`. Make sure the rows preselected with `initialState.rowSelection` contain the fields the predicates read.
+
 Call `store.clearRowSelection()` after an action that removes the selected rows, otherwise the bar stays open.
 
 ```diff

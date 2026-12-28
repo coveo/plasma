@@ -2,7 +2,7 @@ import {useClickOutside} from '@mantine/hooks';
 import {type Row, type RowSelectionState, type Table} from '@tanstack/table-core';
 import isEqual from 'fast-deep-equal';
 import {type SyntheticEvent, useCallback, useEffect, useRef} from 'react';
-import {getRangeSelection, hasActiveBulkSelection, selectRange} from './tableSelectionUtils.js';
+import {getRangeSelection, hasSingleSelectOnlySelection, selectRange} from './tableSelectionUtils.js';
 import {type TableState, type TableStore} from './use-table.js';
 
 interface UseTableSelectionOptions<T> {
@@ -89,30 +89,18 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
 
     const containerRef = useRef<HTMLDivElement>(null);
     const rangeSelectionAnchorRef = useRef<string | null>(null);
-    const {singleSelectOnlyRowIdRef} = store;
     const insidePressRef = useRef<Event | null>(null);
 
     const clearSelection = useCallback(() => {
         rangeSelectionAnchorRef.current = null;
-        singleSelectOnlyRowIdRef.current = null;
         store.clearRowSelection();
     }, [store.clearRowSelection]);
 
     useEffect(() => {
         if (Object.keys(store.state.rowSelection).length === 0) {
             rangeSelectionAnchorRef.current = null;
-            singleSelectOnlyRowIdRef.current = null;
-        } else if (singleSelectOnlyRowIdRef.current && !store.state.rowSelection[singleSelectOnlyRowIdRef.current]) {
-            singleSelectOnlyRowIdRef.current = null;
         }
-        // The selection can also come from the initial state or from the store
-        const singleSelectOnlyRow = table
-            .getCoreRowModel()
-            .rows.find((row) => row.getIsSelected() && !row.getCanMultiSelect());
-        if (singleSelectOnlyRow) {
-            singleSelectOnlyRowIdRef.current = singleSelectOnlyRow.id;
-        }
-    }, [store.state.rowSelection, data]);
+    }, [store.state.rowSelection]);
 
     const markPressAsInside = useCallback((event: SyntheticEvent) => {
         insidePressRef.current = event.nativeEvent;
@@ -149,12 +137,8 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
         return () => document.removeEventListener('keydown', clearRowSelection, true);
     }, [clearSelection, store.rowSelectionEnabled, store.rowSelectionForced]);
 
-    const hasSingleSelectOnlySelection = () =>
-        !!singleSelectOnlyRowIdRef.current ||
-        table.getCoreRowModel().rows.some((row) => row.getIsSelected() && !row.getCanMultiSelect());
-
     const selectRowRange = (row: Row<T>) => {
-        const clearCurrentSelection = hasSingleSelectOnlySelection();
+        const clearCurrentSelection = hasSingleSelectOnlySelection(store, table);
         const rangeSelection = getRangeSelection<T, Row<T>>({
             row,
             rows: table.getRowModel().rows,
@@ -164,7 +148,6 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
         store.setRowSelection((currentSelection) =>
             selectRange<T, Row<T>>(clearCurrentSelection ? {} : currentSelection, rangeSelection.rows),
         );
-        singleSelectOnlyRowIdRef.current = null;
         rangeSelectionAnchorRef.current = rangeSelection.nextAnchorId;
     };
 
@@ -178,15 +161,13 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
                 if (!store.rowSelectionForced || !rowWasSelected) {
                     const rowCanMultiSelect = row.getCanMultiSelect();
                     const replaceSingleSelectOnlyRow =
-                        !rowWasSelected && rowCanMultiSelect && hasSingleSelectOnlySelection();
+                        !rowWasSelected && rowCanMultiSelect && hasSingleSelectOnlySelection(store, table);
 
                     if (replaceSingleSelectOnlyRow) {
                         store.setRowSelection({[row.id]: row.original});
                     } else {
                         row.toggleSelected();
                     }
-
-                    singleSelectOnlyRowIdRef.current = !rowWasSelected && !rowCanMultiSelect ? row.id : null;
                 }
                 rangeSelectionAnchorRef.current = row.id;
             }
@@ -194,7 +175,7 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
     };
 
     const handlePageSelection = (rows: Row<T>[], selected: boolean) => {
-        const clearCurrentSelection = selected && hasSingleSelectOnlySelection();
+        const clearCurrentSelection = selected && hasSingleSelectOnlySelection(store, table);
 
         store.setRowSelection((currentSelection) => {
             const nextSelection = {...(clearCurrentSelection ? {} : currentSelection)};
@@ -209,21 +190,10 @@ export const useTableSelection = <T>({additionalRootNodes, data, table, store}: 
 
             return nextSelection;
         });
-
-        if (selected) {
-            singleSelectOnlyRowIdRef.current = null;
-        }
     };
-
-    const bulkSelectionActive = hasActiveBulkSelection(
-        store,
-        table.getCoreRowModel().rowsById,
-        singleSelectOnlyRowIdRef.current,
-    );
 
     return {
         containerRef,
-        bulkSelectionActive,
         rangeSelectionAnchorRef,
         handleRowSelection,
         handlePageSelection,

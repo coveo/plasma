@@ -1,5 +1,5 @@
 import {getDefaultZIndex} from '@mantine/core';
-import {useEffect, useState} from 'react';
+import {type RefObject, useEffect, useState} from 'react';
 
 import {useTableContext} from '../TableContext.js';
 
@@ -61,8 +61,8 @@ const getDialogOffset = (container: HTMLElement, footer: HTMLElement | null, dia
     return scrollBottom - Math.min(limit, footerRect.top);
 };
 
-export const useBulkActionsPlacement = (opened: boolean) => {
-    const {containerRef, footerRef} = useTableContext();
+export const useBulkActionsPlacement = (opened: boolean, tableContainerRef: RefObject<HTMLDivElement | null>) => {
+    const {containerRef} = useTableContext();
     const [{tableVisible, insideDialog, bottom}, setPlacement] = useState<Placement>({
         tableVisible: false,
         insideDialog: false,
@@ -76,13 +76,13 @@ export const useBulkActionsPlacement = (opened: boolean) => {
             return undefined;
         }
         const dialog = container.closest<HTMLElement>('[aria-modal="true"]');
+        const getFooter = () => tableContainerRef.current?.querySelector<HTMLElement>(':scope > table + *') ?? null;
         const update = () => {
+            const footer = getFooter();
             const next: Placement = {
                 tableVisible: isVisible(container),
                 insideDialog: !!dialog,
-                bottom: dialog
-                    ? getDialogOffset(container, footerRef.current, dialog)
-                    : getViewportOffset(footerRef.current),
+                bottom: dialog ? getDialogOffset(container, footer, dialog) : getViewportOffset(footer),
             };
             setPlacement((current) =>
                 current.tableVisible === next.tableVisible &&
@@ -99,7 +99,7 @@ export const useBulkActionsPlacement = (opened: boolean) => {
         window.addEventListener('resize', update);
         // Also called when an ancestor of the table is hidden or displayed
         const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
-        [container, footerRef.current, dialog].forEach((element) => element && observer?.observe(element));
+        [container, getFooter(), dialog].forEach((element) => element && observer?.observe(element));
 
         return () => {
             window.removeEventListener('scroll', update, {capture: true});

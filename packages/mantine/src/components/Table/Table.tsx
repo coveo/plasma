@@ -85,7 +85,7 @@ import {
 import classes from './Table.module.css';
 import {type TableLayout, type TableProps} from './Table.types.js';
 import {TableProvider} from './TableContext.js';
-import {areSelectionCheckboxesVisible} from './tableSelectionUtils.js';
+import {areSelectionCheckboxesVisible, hasActiveBulkSelection} from './tableSelectionUtils.js';
 import {useTableSelection} from './use-table-selection.js';
 
 export type TableStylesNames =
@@ -241,22 +241,18 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
         ...options,
     });
 
-    const {
-        containerRef,
-        bulkSelectionActive,
-        rangeSelectionAnchorRef,
-        handleRowSelection,
-        handlePageSelection,
-        markPressAsInside,
-    } = useTableSelection({
-        additionalRootNodes,
-        data,
-        table,
-        store,
-    });
+    const {containerRef, rangeSelectionAnchorRef, handleRowSelection, handlePageSelection, markPressAsInside} =
+        useTableSelection({
+            additionalRootNodes,
+            data,
+            table,
+            store,
+        });
     const mergedRef = useMergedRef(containerRef, ref);
-    const footerRef = useRef<HTMLDivElement>(null);
+    const tableContainerRef = useRef<HTMLDivElement>(null);
     const [toolbarHeight, setToolbarHeight] = useState(0);
+
+    const bulkSelectionActive = hasActiveBulkSelection(store, table);
 
     if (!data) {
         return (
@@ -283,8 +279,6 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     layouts,
                     containerRef,
                     selectionCheckboxesVisible,
-                    bulkSelectionActive,
-                    footerRef,
                     rangeSelectionAnchorRef,
                     handleRowSelection,
                     handlePageSelection,
@@ -299,7 +293,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                     ) : (
                         <>
                             {toolbar}
-                            <Box {...getStyles('tableContainer')}>
+                            <Box ref={tableContainerRef} {...getStyles('tableContainer')}>
                                 <Box
                                     component="table"
                                     {...getStyles('table')}
@@ -343,7 +337,7 @@ export const Table = <T,>(props: TableProps<T> & {ref?: ForwardedRef<HTMLDivElem
                         </>
                     )}
                 </Layout>
-                <TableBulkActions />
+                <TableBulkActions active={bulkSelectionActive} tableContainerRef={tableContainerRef} />
             </TableProvider>
         </Box>
     );

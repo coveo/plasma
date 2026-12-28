@@ -175,6 +175,28 @@ describe('Table bulk actions', () => {
         expect(queryBar()).not.toBeInTheDocument();
     });
 
+    it('stays hidden when a preselected row that only supports single selection was never displayed', async () => {
+        const user = userEvent.setup();
+        render(
+            <Fixture
+                storeOptions={{
+                    enableMultiRowSelection: ({original}) => original.name !== 'fruit',
+                    initialState: {
+                        totalEntries: 4,
+                        pagination: {page: 1, perPage: 2},
+                        rowSelection: {fruit: {name: 'fruit'}},
+                    },
+                }}
+            />,
+        );
+        expect(screen.getByText('bread')).toBeVisible();
+        expect(queryBar()).not.toBeInTheDocument();
+
+        await user.click(screen.getByText('bread'));
+
+        expect(getBar().getByText('1 selected')).toBeVisible();
+    });
+
     it('never asks for the actions of an empty selection', async () => {
         const user = userEvent.setup();
         const getRowActions = vi.fn((rows: RowData[]): TableAction[] => [

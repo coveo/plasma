@@ -205,6 +205,7 @@ When `enableMultiRowSelection` is set, selecting rows opens an `ActionBar` at th
 - Triggering an action does not change the selection. After an action that removes the rows, you MUST call `store.clearRowSelection()`, because `Table` cannot tell a removed row from a row on another page.
 - Bulk actions of a server-paginated table receive the rows as they were when their page was last displayed.
 - Rows rejected by the `enableMultiRowSelection` predicate never open the bar.
+- The `enableRowSelection` and `enableMultiRowSelection` predicates are also called with the selected rows of the other pages. They MUST only rely on the `id` and `original` of the row, because its `index` is unknown there. Rows preselected with `initialState.rowSelection` MUST contain the fields the predicates read.
 - In a `Modal` or a `Drawer`, the bar is at the end of the table instead, and sticks to the bottom of the dialog while users scroll.
 - The bar is hidden while the table is, for example in the panel of an inactive tab.
 - A page SHOULD NOT show several tables with multi-row selection at once, because their bars would cover each other.

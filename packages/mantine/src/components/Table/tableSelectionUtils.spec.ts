@@ -1,3 +1,5 @@
+import {createTable, getCoreRowModel} from '@tanstack/table-core';
+
 import {
     areSelectionCheckboxesVisible,
     getRangeSelection,
@@ -6,6 +8,7 @@ import {
     preventRangeSelectionTextSelection,
     selectRange,
 } from './tableSelectionUtils.js';
+import {type EnableMultiRowSelection} from './use-table.js';
 
 describe('tableSelectionUtils', () => {
     const makeRow = (id: string, canSelect = true, canMultiSelect = true, isSelected = false) => ({
@@ -45,45 +48,65 @@ describe('tableSelectionUtils', () => {
     });
 
     describe('hasActiveBulkSelection', () => {
-        const isActive = (
-            row: ReturnType<typeof makeRow> | null,
-            storeOverrides: Record<string, unknown> = {},
-            singleSelectOnlyRowId: string | null = null,
-        ) =>
-            hasActiveBulkSelection(
-                makeStore({state: {rowSelection: {'1': {id: '1'}}}, ...storeOverrides}) as never,
-                (row ? {[row.id]: row} : {}) as never,
-                singleSelectOnlyRowId,
+        const isActive = ({
+            data = [{id: '1'}],
+            selection = {'1': {id: '1'}},
+            enableMultiRowSelection = true,
+            storeOverrides = {},
+        }: {
+            data?: Array<{id: string}>;
+            selection?: Record<string, {id: string}>;
+            enableMultiRowSelection?: EnableMultiRowSelection<{id: string}>;
+            storeOverrides?: Record<string, unknown>;
+        } = {}) => {
+            const table = createTable<{id: string}>({
+                data,
+                columns: [],
+                getRowId: ({id}) => id,
+                getCoreRowModel: getCoreRowModel(),
+                enableRowSelection: false, // as when the table is loading
+                enableMultiRowSelection,
+                state: {},
+                onStateChange: vi.fn(),
+                renderFallbackValue: null,
+            });
+            return hasActiveBulkSelection(
+                {
+                    multiRowSelectionEnabled: enableMultiRowSelection,
+                    rowSelectionEnabled: true,
+                    state: {rowSelection: selection},
+                    ...storeOverrides,
+                },
+                table,
             );
+        };
 
         it('returns false when no row is selected', () => {
-            expect(isActive(makeRow('1'), {state: {rowSelection: {}}})).toBe(false);
+            expect(isActive({selection: {}})).toBe(false);
         });
 
-        it('returns true when a selected row is bulk-eligible', () => {
-            expect(isActive(makeRow('1'))).toBe(true);
-        });
-
-        it('returns true when a bulk-eligible row is selected while the table is loading', () => {
-            expect(isActive(makeRow('1', false))).toBe(true);
+        it('returns true when a selected row is bulk-eligible, even while the table is loading', () => {
+            expect(isActive()).toBe(true);
         });
 
         it('returns false when the only selected row cannot be multi-selected', () => {
-            expect(isActive(makeRow('1', true, false))).toBe(false);
+            expect(isActive({enableMultiRowSelection: ({id}) => id !== '1'})).toBe(false);
         });
 
         it('returns false when the only selected row cannot be selected', () => {
-            expect(isActive(makeRow('1'), {rowSelectionEnabled: () => false})).toBe(false);
+            expect(isActive({storeOverrides: {rowSelectionEnabled: () => false}})).toBe(false);
         });
 
         it('returns false when row selection or multi-row selection is disabled', () => {
-            expect(isActive(makeRow('1'), {rowSelectionEnabled: false})).toBe(false);
-            expect(isActive(makeRow('1'), {multiRowSelectionEnabled: false})).toBe(false);
+            expect(isActive({storeOverrides: {rowSelectionEnabled: false}})).toBe(false);
+            expect(isActive({enableMultiRowSelection: false})).toBe(false);
         });
 
-        it('returns true when the selected row is on another page, unless it is single-select only', () => {
-            expect(isActive(null)).toBe(true);
-            expect(isActive(null, {}, '1')).toBe(false);
+        it('applies the multi-row selection predicate to the selected rows of the other pages', () => {
+            const enableMultiRowSelection = ({original}: {original: {id: string}}) => original.id !== '1';
+
+            expect(isActive({data: [], enableMultiRowSelection})).toBe(false);
+            expect(isActive({data: [], selection: {'2': {id: '2'}}, enableMultiRowSelection})).toBe(true);
         });
     });
 
