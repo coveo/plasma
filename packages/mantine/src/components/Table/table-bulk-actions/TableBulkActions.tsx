@@ -5,7 +5,7 @@ import {ActionBar} from '../../ActionBar/ActionBar.js';
 import {Button} from '../../Button/Button.js';
 import {Menu} from '../../Menu/Menu.js';
 import {TableActionProvider} from '../table-actions/TableActionContext.js';
-import {PRIMARY_GROUP, TableActionsList} from '../table-actions/TableActionsList.js';
+import {DESTRUCTIVE_GROUP, PRIMARY_GROUP, TableActionsList} from '../table-actions/TableActionsList.js';
 import {type TableAction} from '../Table.types.js';
 import {useTableContext} from '../TableContext.js';
 import {isRowBulkSelectable} from '../tableSelectionUtils.js';
@@ -39,7 +39,7 @@ export interface TableBulkActionsProps extends CompoundStylesApiProps<TableBulkA
      */
     unselectAllLabel?: string;
     /**
-     * Accessible name and tooltip of the button opening the menu of the non primary actions
+     * Accessible name and tooltip of the button opening the menu of the actions that are not buttons
      *
      * @default 'More actions'
      */
@@ -61,11 +61,13 @@ const defaultProps = {
     moreActionsLabel: 'More actions',
 } satisfies Partial<TableBulkActionsProps>;
 
+const BUTTON_GROUPS = [PRIMARY_GROUP, DESTRUCTIVE_GROUP];
+
 /**
- * A sub menu only works inside a menu, so it can't be a button of the bar, even in the primary group
+ * A sub menu only works inside a menu, so it can't be a button of the bar, even in the primary or destructive group
  */
 const isButtonAction = ({group, component}: TableAction): boolean =>
-    group === PRIMARY_GROUP && !(isValidElement(component) && component.type === Menu.Sub);
+    BUTTON_GROUPS.includes(group) && !(isValidElement(component) && component.type === Menu.Sub);
 
 /**
  * Bar showing the size of the selection and the actions that apply to all of it.
@@ -141,12 +143,15 @@ interface SelectedRowsActionsProps {
 const SelectedRowsActions = ({selectedRows, moreActionsLabel}: SelectedRowsActionsProps) => {
     const {getRowActions} = useTableContext();
     const actions = getRowActions(selectedRows);
+    const buttonActions = actions.filter(isButtonAction);
 
     return (
         <>
-            <TableActionProvider value={{primary: true}}>
-                {actions.filter(isButtonAction).map(({component}) => component)}
-            </TableActionProvider>
+            {BUTTON_GROUPS.map((name) => (
+                <TableActionProvider key={name} value={{asButton: true, destructive: name === DESTRUCTIVE_GROUP}}>
+                    {buttonActions.filter(({group}) => group === name).map(({component}) => component)}
+                </TableActionProvider>
+            ))}
             <TableActionsList
                 actions={actions.filter((action) => !isButtonAction(action))}
                 label={moreActionsLabel}

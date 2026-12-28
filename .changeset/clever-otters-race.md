@@ -8,7 +8,7 @@ Move `Table` row actions from the toolbar to a menu on each row
 
 When `getRowActions` is set, `Table` now shows a "•••" button at the end of each row, or in the top right corner of each card in the cards layout. The button opens the actions of that row in a menu, without changing the selection. `Table.ActionsColumn` is added for you, unless it is already in your `columns`. The button is hidden on rows where no action renders.
 
-The menu shows each `group` with its name as a label, `$$primary` first. A group starting with `$$`, such as `$$danger`, has no label. Set `color="red"` on the `Table.ActionItem` of a destructive action, and pass a `Menu.Sub` as the `component` to add a sub menu.
+The menu shows each `group` with its name as a label, `$$primary` first and the new `$$destructive` last, in red. A group starting with `$$`, such as `$$openIn`, has no label. Pass a `Menu.Sub` as the `component` to add a sub menu.
 
 `Table.Toolbar` no longer shows the actions of the selected rows, and its `showActions` prop is removed. `getRowActions` is now called with a single row for the menu of that row. The `headerActionsRoot` and `headerActionsGroup` styles names are removed.
 
@@ -31,7 +31,7 @@ Remove the `showActions` prop from `Table.Toolbar`. You can remove `Table.Action
  </Table>
 ```
 
-Review the groups of your actions, because their names are now visible to users, and mark destructive actions in red. When only one row can be selected, read it from the first item of the array.
+Review the groups of your actions, because their names are now visible to users, and move destructive actions to the `$$destructive` group. When only one row can be selected, read it from the first item of the array.
 
 ```diff
 -getRowActions={(selected) => [
@@ -39,7 +39,7 @@ Review the groups of your actions, because their names are now visible to users,
 -    {group: 'secondary', component: <Table.ActionItem key="delete">Delete</Table.ActionItem>},
 +getRowActions={([source]) => [
 +    {group: '$$primary', component: <Table.ActionItem key="edit">Edit {source.name}</Table.ActionItem>},
-+    {group: '$$danger', component: <Table.ActionItem key="delete" color="red">Delete</Table.ActionItem>},
++    {group: '$$destructive', component: <Table.ActionItem key="delete">Delete</Table.ActionItem>},
  ]}
 ```
 
@@ -51,12 +51,12 @@ Stop reading the selection in the dialogs opened by an action. Using the menu do
 
  <Table
 -    getRowActions={() => [
--        {group: '$$danger', component: <Table.ActionItem key="delete" onClick={open}>Delete</Table.ActionItem>},
+-        {group: '$$destructive', component: <Table.ActionItem key="delete" onClick={open}>Delete</Table.ActionItem>},
 +    getRowActions={([source]) => [
 +        {
-+            group: '$$danger',
++            group: '$$destructive',
 +            component: (
-+                <Table.ActionItem key="delete" color="red" onClick={() => setSourceToDelete(source)}>
++                <Table.ActionItem key="delete" onClick={() => setSourceToDelete(source)}>
 +                    Delete
 +                </Table.ActionItem>
 +            ),

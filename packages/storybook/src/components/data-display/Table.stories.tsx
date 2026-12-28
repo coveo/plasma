@@ -157,10 +157,9 @@ const getRowActions = (people: Person[]): TableAction[] => {
             ),
         },
         {
-            // A button in the bulk actions bar, the last item in the menu of a row
-            group: isSingle ? '$$danger' : '$$primary',
+            group: '$$destructive',
             component: (
-                <Table.ActionItem key="delete" color="red" onClick={notify('Delete')}>
+                <Table.ActionItem key="delete" onClick={notify('Delete')}>
                     Delete
                 </Table.ActionItem>
             ),

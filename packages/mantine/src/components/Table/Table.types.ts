@@ -152,10 +152,11 @@ export interface TableAction {
     /**
      * Group to which the action belongs
      * `$$primary` is reserved for primary actions, displayed first in the menu of a row and as buttons in the bulk actions bar.
+     * `$$destructive` is reserved for destructive actions, displayed in red: last in the menu of a row, and as buttons after the primary ones in the bulk actions bar.
      * Any other string creates a group labelled with that string.
-     * Start the string with `$$` (for example `$$danger`) to create a group without a label.
+     * Start the string with `$$` (for example `$$openIn`) to create a group without a label.
      */
-    group: '$$primary' | (string & {});
+    group: '$$primary' | '$$destructive' | (string & {});
     /**
      * Component to render, either a `Table.ActionItem` or a `Menu.Sub` containing them
      */

@@ -8,7 +8,7 @@ Show `Table` bulk actions in an `ActionBar`
 
 When `enableMultiRowSelection` is set, selecting rows opens a bar at the bottom of the viewport, in every layout. It shows the number of selected rows, a "Select all" button for the current page, the actions of the selected rows, and a button that clears the selection. It stays open across pages and while the table is loading. In a `Modal` or a `Drawer`, the bar is at the end of the table.
 
-`getRowActions` provides the actions of the bar: it is called with every selected row, on top of the calls with a single row for the menu of each row. The `$$primary` actions are buttons, and the others are in a "•••" menu.
+`getRowActions` provides the actions of the bar: it is called with every selected row, on top of the calls with a single row for the menu of each row. The `$$primary` and `$$destructive` actions are buttons, and the others are in a "•••" menu.
 
 The "n selected" button is removed from `Table.Toolbar`, with its `unselectAllLabel` and `selectedCountLabel` props. The `bulkActionsRoot` and `bulkActionsCount` styles names target the bar.
 
@@ -34,7 +34,7 @@ Remove `unselectAllLabel` and `selectedCountLabel` from `Table.Toolbar`. To chan
  });
 ```
 
-In tables with multi-row selection, make `getRowActions` support several rows. Leave out the actions that only support one row, and use `$$primary` for the ones to show as buttons in the bar.
+In tables with multi-row selection, make `getRowActions` support several rows. Leave out the actions that only support one row, and use `$$primary` or `$$destructive` for the ones to show as buttons in the bar.
 
 ```diff
 -getRowActions={([source]) => [
@@ -44,11 +44,10 @@ In tables with multi-row selection, make `getRowActions` support several rows. L
 +        ? [{group: '$$primary', component: <Table.ActionItem key="edit" onClick={() => edit(sources[0])}>Edit</Table.ActionItem>}]
 +        : []),
      {
--        group: '$$danger',
-+        group: sources.length === 1 ? '$$danger' : '$$primary',
+         group: '$$destructive',
          component: (
--            <Table.ActionItem key="delete" color="red" onClick={() => setSourceToDelete(source)}>
-+            <Table.ActionItem key="delete" color="red" onClick={() => setSourcesToDelete(sources)}>
+-            <Table.ActionItem key="delete" onClick={() => setSourceToDelete(source)}>
++            <Table.ActionItem key="delete" onClick={() => setSourcesToDelete(sources)}>
                  Delete
              </Table.ActionItem>
          ),

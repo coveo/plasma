@@ -231,7 +231,7 @@ describe('Table row actions', () => {
                     {group: 'Prepare', component: <Table.ActionItem key="peel">Peel</Table.ActionItem>},
                     {group: '$$primary', component: <Table.ActionItem key="eat">Eat</Table.ActionItem>},
                     {
-                        group: '$$danger',
+                        group: '$$waste',
                         component: (
                             <Table.ActionItem key="trash" color="red">
                                 Throw away
@@ -251,6 +251,30 @@ describe('Table row actions', () => {
             'Eat',
             'Peel',
             'Chop',
+            'Throw away',
+        ]);
+    });
+
+    it('puts the destructive actions last, without a label', async () => {
+        const user = userEvent.setup();
+        render(
+            <Fixture
+                data={[{name: 'fruit'}]}
+                getRowActions={() => [
+                    {group: '$$destructive', component: <Table.ActionItem key="trash">Throw away</Table.ActionItem>},
+                    {group: 'Prepare', component: <Table.ActionItem key="peel">Peel</Table.ActionItem>},
+                    {group: '$$primary', component: <Table.ActionItem key="eat">Eat</Table.ActionItem>},
+                ]}
+            />,
+        );
+
+        await user.click(screen.getByRole('button', {name: 'Actions'}));
+
+        expect(await screen.findByText('Prepare')).toBeVisible();
+        expect(screen.queryByText(/\$\$/)).not.toBeInTheDocument();
+        expect(screen.getAllByRole('menuitem').map(({textContent}) => textContent)).toEqual([
+            'Eat',
+            'Peel',
             'Throw away',
         ]);
     });

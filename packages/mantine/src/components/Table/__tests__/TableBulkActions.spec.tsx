@@ -221,6 +221,36 @@ describe('Table bulk actions', () => {
         expect(getBar().queryByRole('button', {name: 'More actions'})).not.toBeInTheDocument();
     });
 
+    it('shows the destructive actions as buttons, after the primary ones', async () => {
+        const user = userEvent.setup();
+        const onDelete = vi.fn();
+        render(
+            <Fixture
+                getRowActions={(rows) => [
+                    {
+                        group: '$$destructive',
+                        component: (
+                            <Table.ActionItem key="delete" onClick={() => onDelete(rows)}>
+                                Delete
+                            </Table.ActionItem>
+                        ),
+                    },
+                    {group: 'Files', component: <Table.ActionItem key="export">Export</Table.ActionItem>},
+                    {group: '$$primary', component: <Table.ActionItem key="rescan">Rescan</Table.ActionItem>},
+                ]}
+            />,
+        );
+        await user.click(screen.getByText('fruit'));
+        await user.click(screen.getByText('vegetable'));
+
+        const rescanButton = getBar().getByRole('button', {name: 'Rescan'});
+        const deleteButton = getBar().getByRole('button', {name: 'Delete'});
+        expect(rescanButton.compareDocumentPosition(deleteButton)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+
+        await user.click(deleteButton);
+        expect(onDelete).toHaveBeenCalledExactlyOnceWith(pages[0]);
+    });
+
     it('puts a primary sub menu in the overflow menu', async () => {
         const user = userEvent.setup();
         render(

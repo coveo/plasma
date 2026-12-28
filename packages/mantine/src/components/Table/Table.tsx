@@ -364,7 +364,7 @@ Table.ActionsColumn = TableActionsColumn;
 Table.Cell = TableCell;
 /**
  * An action of a row or of the selected rows.
- * It is displayed as an item of the row actions menu, or as a button of the bulk actions bar when its group is `$$primary`.
+ * It is displayed as an item of the row actions menu, or as a button of the bulk actions bar when its group is `$$primary` or `$$destructive`.
  */
 Table.ActionItem = TableActionItem;
 /**

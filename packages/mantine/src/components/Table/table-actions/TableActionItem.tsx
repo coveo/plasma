@@ -35,7 +35,7 @@ const defaultProps = {} satisfies Partial<TableActionItemProps>;
 export const TableActionItem = polymorphicFactory<TableActionItemFactory>((allProps) => {
     const {ref, component, ...restProps} = allProps as typeof allProps & {component?: ElementType};
     const {getStyles} = useTableContext();
-    const {primary} = useTableActionContext();
+    const {asButton, destructive} = useTableActionContext();
     const {
         classNames,
         className,
@@ -43,11 +43,12 @@ export const TableActionItem = polymorphicFactory<TableActionItemFactory>((allPr
         styles,
         vars: _vars,
         children,
+        color = destructive ? 'red' : undefined,
         ...others
     } = useProps('PlasmaTableActionItem', defaultProps, restProps);
 
-    if (primary) {
-        const {color, closeMenuOnClick: _closeMenuOnClick, ...buttonProps} = others;
+    if (asButton) {
+        const {closeMenuOnClick: _closeMenuOnClick, ...buttonProps} = others;
         const ActionButton = color === 'red' ? Button.DestructiveTertiary : Button.Tertiary;
         return (
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -67,6 +68,7 @@ export const TableActionItem = polymorphicFactory<TableActionItemFactory>((allPr
         <Menu.Item
             component={component as any}
             ref={ref}
+            color={color}
             {...others}
             {...getStyles('actionItemRoot', {className, style, classNames, styles})}
         >

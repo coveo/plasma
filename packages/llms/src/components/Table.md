@@ -38,7 +38,7 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Leave out of the bar the actions that only make sense for one row, such as **Edit**, when several rows are selected.
 - Clear the selection after a bulk action that removes the rows.
 - Order the row actions from most to least used, and group related ones when the menu holds more than a few.
-- Put a destructive action last, in its own group, with `color="red"`. Ask for confirmation in a dialog when users cannot undo it.
+- Put a destructive action in the `$$destructive` group: it is red, last in the menu of a row, and a button in the bar. Ask for confirmation in a dialog when users cannot undo it.
 - Hide the actions a user doesn't have the privilege for. A row without any action doesn't show the menu button.
 - Place filters inside `Table.Toolbar`. The text filter always sits on the left, and the other controls sit on the right in the order you add them. Use `Facet` or the table filter sub-components when users need to narrow data.
 - Place `Table.ResultsRange`, `Table.LastUpdated`, `Table.Pagination`, and `Table.PerPage` inside `Table.Footer`. The footer shows the range and last update on the left, pagination in the center, and per page on the right, and stays pinned to the bottom of the scroll area.
@@ -131,10 +131,10 @@ When `getRowActions` is set, `Table` adds a `•••` button that opens the ac
 
 Each `TableAction` has two fields:
 
-**`group`** `string` · required: Group of the action. Actions with the same `group` are displayed together, and groups are separated by a divider. The string is displayed as the group label when the menu has more than one group. Groups starting with `$$` have no label. `$$primary` is reserved for the primary actions: they are displayed first in the menu of a row, and as buttons in the bulk actions bar. Other groups follow in the order given.
+**`group`** `string` · required: Group of the action. Actions with the same `group` are displayed together, and groups are separated by a divider. The string is displayed as the group label when the menu has more than one group. Groups starting with `$$` have no label. `$$primary` is reserved for the primary actions: they are displayed first in the menu of a row, and as buttons in the bulk actions bar. `$$destructive` is reserved for the destructive actions: they are displayed in red, last in the menu of a row, and as buttons after the primary ones in the bulk actions bar. Other groups are displayed between the two, in the order given.
 **`component`** `ReactNode` · required: A `Table.ActionItem`, or a `Menu.Sub` containing `Table.ActionItem` elements. It MUST have a `key`.
 
-- `Table.ActionItem` accepts the props of `Menu.Item`, such as `leftSection`, `disabled` and `disabledTooltip`. Destructive actions MUST use `color="red"`.
+- `Table.ActionItem` accepts the props of `Menu.Item`, such as `leftSection`, `disabled` and `disabledTooltip`. Destructive actions MUST be in the `$$destructive` group. The `color` prop replaces the color of the group.
 - `Menu.Sub` MUST set `floatingStrategy="fixed"`, because a long menu scrolls and would clip the sub menu.
 - An action component MAY render nothing. The `•••` button is hidden when no action renders.
 - Every action MUST render a `Table.ActionItem` or a `Menu.Sub`. The `•••` button stays hidden when a row only has other elements, such as a `Button`. Confirmations MUST open in a dialog, not replace the action in the menu.
@@ -177,9 +177,9 @@ Each `TableAction` has two fields:
             ),
         },
         {
-            group: '$$danger',
+            group: '$$destructive',
             component: (
-                <Table.ActionItem key="delete" color="red" onClick={() => confirmDelete(source)}>
+                <Table.ActionItem key="delete" onClick={() => confirmDelete(source)}>
                     Delete
                 </Table.ActionItem>
             ),
@@ -194,13 +194,14 @@ When `enableMultiRowSelection` is set, selecting rows opens an `ActionBar` at th
 
 - the number of selected rows, on all pages
 - **Select all**, which adds every bulk-eligible row of the current page to the selection
-- the `$$primary` actions returned by `getRowActions(selectedRows)`, as buttons. `color="red"` renders a destructive button.
+- the `$$primary` actions returned by `getRowActions(selectedRows)`, as buttons
+- the `$$destructive` actions, as destructive buttons
 - a `•••` menu with the actions of the other groups, hidden when none renders
 - a button that clears the selection, unless `forceSelection` is set
 
 `getRowActions` cannot tell the bar from the menu when a single row is selected: both show the same actions. Use the length of the array to leave out the actions that only support one row, and to choose which ones are buttons.
 
-- A `$$primary` action SHOULD be a `Table.ActionItem`. A `Menu.Sub` given directly as the `component` goes in the `•••` menu instead. A component that wraps a `Menu.Sub` MUST NOT be in the `$$primary` group.
+- A `$$primary` or `$$destructive` action SHOULD be a `Table.ActionItem`. A `Menu.Sub` given directly as the `component` goes in the `•••` menu instead. A component that wraps a `Menu.Sub` MUST NOT be in either group.
 - Triggering an action does not change the selection. After an action that removes the rows, you MUST call `store.clearRowSelection()`, because `Table` cannot tell a removed row from a row on another page.
 - Bulk actions of a server-paginated table receive the rows as they were when their page was last displayed.
 - Rows rejected by the `enableMultiRowSelection` predicate never open the bar.
@@ -230,9 +231,9 @@ const [sourcesToDelete, setSourcesToDelete] = useState<Source[]>([]);
             : []),
         {
             // A button in the bar, the last item in the menu of a row
-            group: sources.length === 1 ? '$$danger' : '$$primary',
+            group: '$$destructive',
             component: (
-                <Table.ActionItem key="delete" color="red" onClick={() => setSourcesToDelete(sources)}>
+                <Table.ActionItem key="delete" onClick={() => setSourcesToDelete(sources)}>
                     Delete
                 </Table.ActionItem>
             ),
