@@ -19,9 +19,10 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 
 ## When not to use
 
-- For a progression over time, use a chart.
+- For a progression over time, use a chart from `@mantine/charts`.
 - For editable repeated form items, use `Collection`.
-- For a few simple items that do not need column comparison, use text or cards. A full table is also overkill when the entries are static and known in advance.
+- For a few simple items that do not need column comparison, use text or cards.
+- For a small table whose entries are static and known in advance, use `MantineTable`, Mantine's simple compound table, exported by `@coveord/plasma-mantine`.
 - If the layout would hide the most important information among many columns, rethink which fields to show.
 - Never use a table only to arrange page content.
 

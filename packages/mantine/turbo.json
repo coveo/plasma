@@ -1,0 +1,12 @@
+{
+    "extends": ["//"],
+    "tasks": {
+        "test": {
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/packages/llms/src/components/*.md",
+                "$TURBO_ROOT$/packages/storybook/src/components/**/*.stories.tsx"
+            ]
+        }
+    }
+}

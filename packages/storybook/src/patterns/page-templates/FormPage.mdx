@@ -1,0 +1,107 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Box, Button, Group, Header, InfoToken, Stack, Stepper, StickyFooter} from '@coveord/plasma-mantine';
+import {useState} from 'react';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {EditableCard, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const FormHeader = () => (
+    <Header>
+        <Header.Breadcrumbs>
+            <Header.BreadcrumbAnchor href="#" single fz="xs">
+                Breadcrumb
+            </Header.BreadcrumbAnchor>
+        </Header.Breadcrumbs>
+        <Group gap={6} component="span">
+            Title
+            <InfoToken.Question />
+        </Group>
+    </Header>
+);
+
+export const OneFormDemo = () => (
+    <Wireframe
+        label="Form page: no side navigation, breadcrumb and title, one form, and a footer with Cancel and the primary action."
+        withSideBar={false}
+        footer={
+            <StickyFooter borderTop px="md" py={8}>
+                <Button.Tertiary size="xs">Cancel</Button.Tertiary>
+                <Button.Primary size="xs">Add</Button.Primary>
+            </StickyFooter>
+        }
+    >
+        <Stack gap="sm" px="16%">
+            <FormHeader />
+            <EditableCard values={['55%', '75%', '40%', '65%']} />
+        </Stack>
+    </Wireframe>
+);
+
+export const steps = [
+    ['55%', '75%', '40%', '65%'],
+    ['70%', '45%', '60%', '50%'],
+    ['40%', '65%', '55%', '70%'],
+];
+
+export const StepsDemo = () => {
+    const [active, setActive] = useState(0);
+    const last = active === steps.length - 1;
+    return (
+        <Wireframe
+            label="Form page with steps: no side navigation, breadcrumb and title, a stepper, the current step as a form, and a footer with Cancel, Back from step 2, and Next."
+            withSideBar={false}
+            footer={
+                <StickyFooter borderTop px="md" py={8} justify="space-between">
+                    <Button.Tertiary size="xs" onClick={() => setActive(0)}>
+                        Cancel
+                    </Button.Tertiary>
+                    <Group gap="xs">
+                        {active > 0 && (
+                            <Button.Secondary size="xs" onClick={() => setActive((step) => step - 1)}>
+                                Back
+                            </Button.Secondary>
+                        )}
+                        <Button.Primary size="xs" onClick={() => setActive((step) => (last ? 0 : step + 1))}>
+                            {last ? 'Add' : 'Next'}
+                        </Button.Primary>
+                    </Group>
+                </StickyFooter>
+            }
+        >
+            <Stack gap="sm" px="16%">
+                <FormHeader />
+                <Stepper
+                    active={active}
+                    onStepClick={(step) => step < active && setActive(step)}
+                    size="xs"
+                    iconSize={20}
+                >
+                    {steps.map((values, i) => (
+                        <Stepper.Step key={i} label="Step">
+                            <Box pt="sm">
+                                <EditableCard values={values} />
+                            </Box>
+                        </Stepper.Step>
+                    ))}
+                </Stepper>
+            </Stack>
+        </Wireframe>
+    );
+};
+
+<Meta title="Patterns/Page templates/Form page" id="patterns-form-page" />
+
+# Form page
+
+<PatternIntro of="FormPage" />
+
+<Unstyled>
+    <OneFormDemo />
+    <WireframeCaption>With one form. The side navigation is hidden and the footer is always visible.</WireframeCaption>
+    <StepsDemo />
+    <WireframeCaption>
+        With steps. The footer moves the user backward and forward, Back appears from step 2, and the last step holds
+        the final action.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="FormPage" />

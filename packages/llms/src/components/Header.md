@@ -28,6 +28,7 @@ It can hold breadcrumbs, a description, a documentation link, and right-aligned 
 
 - Use the `primary` variant for page headers and the `secondary` variant for lower-level sections.
 - Place only page-level actions in `Header.Right` and limit them to the most relevant commands. Never fill the header with competing actions.
+- Use `ActionIcon.Tertiary` for every icon-only action in `Header.Right`, so icon actions look the same on every page. Never use `ActionIcon.Secondary` there.
 - Use `Header.Breadcrumbs` to show hierarchy, with a link for each ancestor page. Leave the current page out of the trail; the header title already shows it.
 - With one ancestor, set `single` on `Header.BreadcrumbAnchor` to show the back arrow; it isn't added automatically.
 - Make every breadcrumb item a `Header.BreadcrumbAnchor`. Never use `Header.BreadcrumbText`, which is deprecated.
@@ -76,7 +77,8 @@ These type-only aliases are available for annotations and do not add runtime sta
 ## Usage
 
 ```tsx
-import {Button, Header} from '@coveord/plasma-mantine';
+import {ActionIcon, Button, Header} from '@coveord/plasma-mantine';
+import {IconSettings} from '@coveord/plasma-react-icons';
 
 // One ancestor: a single breadcrumb with a back arrow
 function SourceDetailHeader() {
@@ -102,6 +104,9 @@ function SearchPageHeader() {
             </Header.Breadcrumbs>
             Query dashboard
             <Header.Right>
+                <ActionIcon.Tertiary aria-label="Settings">
+                    <IconSettings />
+                </ActionIcon.Tertiary>
                 <Button.Secondary>Share</Button.Secondary>
                 <Button.Primary>Create report</Button.Primary>
             </Header.Right>

@@ -45,47 +45,6 @@ const preview: Preview = {
         controls: {
             disableSaveFromUI: true,
         },
-        options: {
-            storySort: {
-                // Sections and groups are ordered explicitly; everything else — the
-                // components inside each group — falls back to alphabetical.
-                method: 'alphabetical',
-                order: [
-                    'Get started',
-                    ['Getting Started', 'Using LLMs'],
-                    'Foundations',
-                    ['Colors', 'Typography', 'Spacings', 'Radii', 'Shadows', 'Iconography', 'Variables'],
-                    'Components',
-                    [
-                        // Overview is the section index, so it stays on top. The groups
-                        // below it are alphabetical, as are the components inside them.
-                        'Overview',
-                        'Buttons',
-                        'Combobox',
-                        'Data display',
-                        'Feedback',
-                        'Inputs',
-                        'Layout',
-                        'Navigation',
-                        'Overlays',
-                    ],
-                    'Patterns',
-                    [
-                        'Overview',
-                        // Same order as the pattern artifact: experiences use page templates, which use interaction
-                        // patterns. A group shows up once it has a page.
-                        'Experiences',
-                        'Page templates',
-                        'Interaction patterns',
-                        ['Navigate with links'],
-                    ],
-                    'Content',
-                    ['About Content', 'Audience', 'Voice', 'Writing mechanics', 'Product vocabulary', 'Glossary'],
-                    '*',
-                    'changelogs',
-                ],
-            },
-        },
     },
     decorators: [useColorScheme, withTheme],
 };

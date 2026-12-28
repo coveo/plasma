@@ -27,7 +27,7 @@ The `ScrollArea` keeps a panel, sidebar, list, or log within a stable region whi
 - Always set an explicit height or width, such as `h`, so overflow has a defined boundary. Without it, the area grows with its content and never scrolls.
 - Use `ScrollArea.Autosize` when the region should grow to a maximum before scrolling.
 - Use `type="always"` when users must always see that the content scrolls, such as in long lists or logs.
-- Keep interactive content keyboard reachable and never trap focus.
+- Always keep interactive content keyboard reachable, and never trap focus.
 - Add an appropriate label or landmark, such as an `aria-label`, when the scrolling boundary has a distinct meaning, such as a message thread.
 
 # API reference

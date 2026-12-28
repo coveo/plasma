@@ -1,0 +1,34 @@
+/* Fixed 16px slots: rows with no chevron or no icon keep the space, so the labels stay aligned. */
+.chevron,
+.icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: rem(16px);
+    height: rem(16px);
+}
+
+.chevronIcon {
+    transition: transform var(--coveo-transition-duration) var(--coveo-transition-function);
+
+    &[data-expanded] {
+        transform: rotate(90deg);
+    }
+
+    @mixin rtl {
+        transform: scaleX(-1);
+
+        &[data-expanded] {
+            transform: rotate(90deg);
+        }
+    }
+}
+
+.labelText {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

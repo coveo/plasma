@@ -1,0 +1,16 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../../.storybook/ComponentSpec';
+import * as InputStories from './Input.stories';
+
+<Meta of={InputStories} tags={['!dev']} />
+
+# Input
+
+<ComponentIntro of="Input" />
+
+## Usage
+
+<Canvas of={InputStories.Demo} />
+<Controls of={InputStories.Demo} />
+
+<ComponentGuidelines of="Input" />

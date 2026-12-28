@@ -93,8 +93,8 @@ const deleteItem = async () => {};
     <IconTrash aria-label="Delete" />
 </ActionIcon.DestructivePrimary>;
 
-// Disabled actions MAY explain why they are unavailable.
-<ActionIcon.Primary disabled disabledTooltip="You do not have permission to remove this item">
+// Disabled actions explain why they are unavailable. Hide actions the user doesn't have the privilege for.
+<ActionIcon.Primary disabled disabledTooltip="This item is used by a pipeline. Remove it from the pipeline first.">
     <IconTrash aria-label="Remove" />
 </ActionIcon.Primary>;
 ```

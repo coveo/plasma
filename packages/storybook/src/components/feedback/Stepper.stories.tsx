@@ -76,7 +76,7 @@ export const Default: Story = {
                 <Stepper.Step label={props.thirdStepLabel} description={props.thirdStepDescription}>
                     Step 3 content: Get full access
                 </Stepper.Step>
-                <Stepper.Completed>Completed! Click back button to get to previous step.</Stepper.Completed>
+                <Stepper.Completed>All steps are complete.</Stepper.Completed>
             </Stepper>
         );
     },
@@ -104,14 +104,12 @@ export const WithNavigation: Story = {
                     <Stepper.Step label={props.thirdStepLabel} description={props.thirdStepDescription}>
                         Step 3 content: Get full access
                     </Stepper.Step>
-                    <Stepper.Completed>Completed! Click back button to get to previous step.</Stepper.Completed>
+                    <Stepper.Completed>All steps are complete.</Stepper.Completed>
                 </Stepper>
 
                 <Group justify="center" mt="xl">
-                    <Button variant="default" onClick={() => prevStep(active)}>
-                        Back
-                    </Button>
-                    <Button onClick={() => nextStep(active)}>Next step</Button>
+                    {active > 0 && <Button.Secondary onClick={() => prevStep(active)}>Previous</Button.Secondary>}
+                    {active < 3 && <Button.Primary onClick={() => nextStep(active)}>Next</Button.Primary>}
                 </Group>
             </>
         );

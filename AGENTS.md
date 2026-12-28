@@ -14,20 +14,19 @@ Plasma is Coveo's design system, used in the Coveo Cloud Administration Console.
 
 Packages live in `packages/*` (declared in `pnpm-workspace.yaml`):
 
-| Package                              | Purpose                                                                      |
-| ------------------------------------ | ---------------------------------------------------------------------------- |
-| `@coveord/plasma-mantine`            | Plasma-flavoured Mantine theme and custom components (main library)          |
-| `@coveord/plasma-tokens`             | Design tokens (colors, spacing, typography, …)                               |
-| `@coveord/plasma-react-icons`        | React icon components (`src/generated` is generated — do not edit by hand)   |
-| `@coveord/plasma-storybook`          | Storybook component documentation site                                       |
-| `@coveord/plasma-figma-code-connect` | Figma Code Connect instances                                                 |
-| `@coveord/plasma-llms`               | LLM-friendly component specs (`llms.txt`, `llms-full.txt`, per-component)    |
-| `@coveord/plasma-mcp-server`         | MCP server exposing Plasma docs to AI agents                                 |
-| `@coveord/plasma-style` / `-react`   | **Maintenance mode** — do not add features. Legacy lives on the `v53` branch |
+| Package                            | Purpose                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| `@coveord/plasma-mantine`          | Plasma-flavoured Mantine theme and custom components (main library)          |
+| `@coveord/plasma-tokens`           | Design tokens (colors, spacing, typography, …)                               |
+| `@coveord/plasma-react-icons`      | React icon components (`src/generated` is generated — do not edit by hand)   |
+| `@coveord/plasma-storybook`        | Storybook component documentation site                                       |
+| `@coveord/plasma-llms`             | LLM-friendly component specs (`llms.txt`, `llms-full.txt`, per-component)    |
+| `@coveord/plasma-mcp-server`       | MCP server exposing Plasma docs to AI agents                                 |
+| `@coveord/plasma-style` / `-react` | **Maintenance mode** — do not add features. Legacy lives on the `v53` branch |
 
 ## Tech stack
 
-- **Node.js 26** and **pnpm** (pinned via `packageManager`; install any pnpm and it switches to the pinned version). pnpm is enforced — npm/yarn are blocked by `only-allow`.
+- **Node.js 26** and **pnpm** (pinned via `packageManager`; install any pnpm and it switches to the pinned version). pnpm is enforced — `npm install` is blocked by `engine-strict` (`engines.npm`) and yarn by `packageManager`.
 - **React 19** with the **Mantine** UI library.
 - **TypeScript** (strict).
 - **Vitest** + **React Testing Library** for tests.
@@ -83,6 +82,7 @@ This repo ships agent **skills** in `.claude/skills/` (symlinked from `.agents/s
 
 - **`plasma-component-docs`** — write/update the component specs in `packages/llms/src/components/`, the single source of component guidance. Use when adding a component, changing its guidelines, updating a spec after an API change, or auditing docs.
 - **`storybook-component-docs`** — create or update a component's Storybook page: the MDX shell, the representative story and its controls. The page's text is rendered from the spec, so never write guidance in MDX.
+- **`plasma-pattern-docs`** — add or update a pattern (interaction pattern, page template or experience) in both `packages/llms/src/patterns/` and `packages/storybook/src/patterns/`, including its schematic wireframe demo in the design tokens' colors.
 - **`changesets-author`** — write or edit a changeset that follows the enforced template. Use when adding or editing a `.changeset/*.md` file. Scaffold with `pnpm changeset:new` and check with `pnpm changeset:validate`.
 
 `packages/llms/src/skill.md` is the source for the public Plasma skill served at `https://plasma.coveo.com/plasma-skill.md`. It is intended for agents using Plasma in consumer applications; agents contributing to this repository do not need to install it. Edit the source file, not the generated `packages/llms/dist/plasma-skill.md` or `packages/claude-plugin/skills/plasma/SKILL.md`, when updating the public skill. The plugin copy is committed (plugins are served straight from git): run `pnpm claude-plugin:sync` after editing the source, CI fails when it drifts.
@@ -97,6 +97,10 @@ When you change a component's public API or guidelines:
 2. Update the story and controls if the demo changed (use the `storybook-component-docs` skill).
 3. Run `pnpm component-docs:check`.
 4. Update JSDoc and any affected README.
+
+## Plasma components manifest
+
+`packages/mantine/src/components.json` lists the Plasma components by their exported name: the ones Plasma has its own code for, or a theme entry under their name. Components styled only through a shared theme entry, such as `TextInput` through `Input`, are Mantine components. Every listed component, except parts such as `ModalFooter` (`Modal.Footer`), needs a story and an llms spec in the same PR. See the "Plasma components" section of [CONTRIBUTING.md](CONTRIBUTING.md), and run the `ComponentManifest` test in `packages/mantine` after adding, removing, renaming or restyling a component.
 
 ## Contributing a pull request
 
@@ -118,7 +122,7 @@ Pre-commit hooks (Husky + lint-staged) auto-run oxfmt and stylelint on staged fi
 
 ## Gotchas
 
-- Import from `@coveord/plasma-mantine`, never from Mantine directly, in library/consumer code.
+- In library/consumer code, import everything Plasma exports from `@coveord/plasma-mantine`, not from Mantine directly. Import from a Mantine package only what Plasma does not export, such as charts or the modals manager.
 - Don't edit generated files (e.g., `packages/react-icons/src/generated`, any `dist/`).
 - Don't add features to `@coveord/plasma-style` or `@coveord/plasma-react` — they are in maintenance mode (`v53` branch).
 - Use `workspace:*` for internal dependencies. Add deps in the target package (`packages/{name}`), or `-Dw` for root dev deps. Dependencies are pinned exactly (`saveExact`).

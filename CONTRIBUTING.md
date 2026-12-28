@@ -7,21 +7,20 @@ Thanks for contributing to Plasma, Coveo's design system! This guide walks you t
 ## Prerequisites
 
 - [Node.js 26](https://nodejs.org/) (the version pinned in CI).
-- [pnpm](https://pnpm.io/installation) — the repo enforces pnpm and blocks npm/yarn via `only-allow`. The exact version is pinned in `package.json` (`packageManager`), and pnpm switches to it automatically.
+- [pnpm](https://pnpm.io/installation) — the repo enforces pnpm and blocks `npm install` (`engine-strict` with `engines.npm`) and yarn (`packageManager`). The exact version is pinned in `package.json` (`packageManager`), and pnpm switches to it automatically.
 
 ## Project overview
 
 Plasma is a monorepo managed with **pnpm workspaces** and **Turbo**. Packages live under `packages/*`:
 
-| Package                              | Purpose                                                             |
-| ------------------------------------ | ------------------------------------------------------------------- |
-| `@coveord/plasma-mantine`            | Plasma-flavoured Mantine theme and custom components (main library) |
-| `@coveord/plasma-tokens`             | Design tokens (colors, spacing, typography, …)                      |
-| `@coveord/plasma-react-icons`        | React icon components (`src/generated` is generated)                |
-| `@coveord/plasma-storybook`          | Storybook component documentation site                              |
-| `@coveord/plasma-figma-code-connect` | Figma Code Connect instances                                        |
-| `@coveord/plasma-llms`               | LLM-friendly component specs                                        |
-| `@coveord/plasma-mcp-server`         | MCP server exposing Plasma docs to AI agents                        |
+| Package                       | Purpose                                                             |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `@coveord/plasma-mantine`     | Plasma-flavoured Mantine theme and custom components (main library) |
+| `@coveord/plasma-tokens`      | Design tokens (colors, spacing, typography, …)                      |
+| `@coveord/plasma-react-icons` | React icon components (`src/generated` is generated)                |
+| `@coveord/plasma-storybook`   | Storybook component documentation site                              |
+| `@coveord/plasma-llms`        | LLM-friendly component specs                                        |
+| `@coveord/plasma-mcp-server`  | MCP server exposing Plasma docs to AI agents                        |
 
 `@coveord/plasma-style` and `@coveord/plasma-react` are in **maintenance mode** and live on the [`v53` branch](https://github.com/coveo/plasma/tree/v53). Please don't add features to them here.
 
@@ -80,12 +79,23 @@ Run all tests from the root with `pnpm test`. From within `packages/{name}` you 
 - Add JSDoc to exported functions and components.
 - When a component's public API or guidelines change, update its spec in `packages/llms/src/components/<ComponentName>.md`. Storybook renders the spec's `# Guidelines` section, so never write guidance in the MDX page. See the [internal agent skills](#internal-skills) for the exact workflow.
 
+### Plasma components
+
+`packages/mantine/src/components.json` lists the Plasma components, by the name `@coveord/plasma-mantine` exports them under. It ships as `@coveord/plasma-mantine/components.json`, and tools such as the design usage analyzer use it to tell Plasma components apart from Mantine ones.
+
+A component is a Plasma component when Plasma has its own code for it, or a theme entry under its name, even a single default prop. Everything else is a Mantine component, even when Plasma re-exports it, documents it, or styles it through a shared theme entry, such as `TextInput` through `Input`.
+
+The `ComponentManifest` test in `packages/mantine` checks the list against the package's exports, so run it after adding, removing, renaming or restyling a component. It also checks that every listed component has a Storybook story and an llms spec, added in the same pull request. Parts of a component don't need their own: `ModalFooter` is documented with `Modal`, since it's `Modal.Footer`. Storybook and the llms docs can also cover Mantine components.
+
+Internal helpers that aren't meant for product use, and providers, stay out of the list; the test names them. Adding a component to the manifest, or removing one, changes how consumers' usage is counted: it's a `minor` change.
+
 ### Internal skills
 
 `.claude/skills/` contains agent skills that encode our documentation workflows. It is symlinked from `.agents/skills/`, `.kiro/skills/` and `.github/skills/` so Claude Code, Codex, OpenCode, Kiro and GitHub Copilot load them automatically:
 
 - **`plasma-component-docs`** — write or update the per-component specs in `packages/llms/src/components/`, the single source for Storybook guidelines and LLM docs.
 - **`storybook-component-docs`** — create or update a component's Storybook page shell, story and controls.
+- **`plasma-pattern-docs`** — add or update a pattern in both the LLM docs and Storybook, including its schematic wireframe demo.
 - **`changesets-author`** — write or edit a changeset that follows the template documented below.
 
 `packages/llms/src/skill.md` is the source for the public Plasma skill served at [`https://plasma.coveo.com/plasma-skill.md`](https://plasma.coveo.com/plasma-skill.md). It is intended for agents using Plasma in consumer applications, so contributors do not need to install it. Edit the source file rather than the generated `packages/llms/dist/plasma-skill.md` or `packages/claude-plugin/skills/plasma/SKILL.md`, then run `pnpm claude-plugin:sync` to update the committed plugin copy (CI fails when it drifts).

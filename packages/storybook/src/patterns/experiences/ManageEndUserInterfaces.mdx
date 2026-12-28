@@ -1,0 +1,44 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {DetailFrame, ExperiencePhases, FormFrame, ListFrame} from './ExperiencePhases';
+
+export const PhasesDemo = () => (
+    <ExperiencePhases
+        phases={[
+            {
+                name: '1. Browse',
+                frame: <ListFrame label="Browse: a List page with a title, an Add button, a filter and a table." />,
+                text: 'The user looks through the end-user interfaces that exist and finds the one to work on, or finds that it does not exist yet.',
+            },
+            {
+                name: '2. Create',
+                frame: (
+                    <FormFrame label="Create: a Form page with no side navigation, a breadcrumb and title, one form, and a footer with Cancel and Add." />
+                ),
+                text: 'The user creates the end-user interface, such as a product listing page, a recommendation slot or a search page. It starts with no rules.',
+            },
+            {
+                name: '3. Manage',
+                frame: (
+                    <DetailFrame
+                        label="Manage: a Detail page with a breadcrumb, the end-user interface's name, a Manage menu and an Edit button, and Performance, Rules and Settings tabs."
+                        tabs={['Performance', 'Rules', 'Settings']}
+                    />
+                ),
+                text: 'The user checks how the end-user interface performs, then adds or changes rules to improve what end users get.',
+            },
+        ]}
+    />
+);
+
+<Meta title="Patterns/Experiences/Manage end-user interfaces" id="patterns-manage-end-user-interfaces" />
+
+# Manage end-user interfaces
+
+<PatternIntro of="ManageEndUserInterfaces" />
+
+<Unstyled>
+    <PhasesDemo />
+</Unstyled>
+
+<PatternGuidelines of="ManageEndUserInterfaces" />

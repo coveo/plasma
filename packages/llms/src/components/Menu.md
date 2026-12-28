@@ -22,6 +22,7 @@ It suits overflow actions, row actions, bulk actions, and command groups that ne
 - If the action is primary or used frequently, keep it visible with a `Button` or `ActionIcon`.
 - If users need to compare complex options or enter information, use form controls.
 - If the choices navigate between major sections, use the navigation structure instead.
+- If the dropdown holds controls or details rather than commands, use `Popover`.
 - If hiding the actions would make the workflow hard to discover, keep them visible. Never make a menu the only path to an important action.
 
 ## Best practices
@@ -29,7 +30,9 @@ It suits overflow actions, row actions, bulk actions, and command groups that ne
 - Always give the trigger a clear label or accessible name.
 - Group related actions with `Menu.Label` and `Menu.Divider`. Never mix unrelated commands in one menu without grouping.
 - Keep important and frequent actions visible outside the menu.
-- Explain a disabled item with `disabledTooltip` when its requirement or permission isn't obvious. Skip the tooltip when it wouldn't help users understand the requirement.
+- Hide items the user doesn't have the privilege for. Explain a disabled item with `disabledTooltip`, unless the reason is already visible nearby.
+- Always set `color="red"` on the `Menu.Item` of a destructive action. Never build a separate component for it.
+- When the trigger sits at the right edge of its container, open the menu with `position="bottom-end"`, or `position="top-end"` when it opens upward, so the dropdown lines up with the trigger's right edge.
 - Wrap the items of a long list in a `ScrollArea.Autosize` and add `Menu.Search` above it, outside the scroll area, so the search stays pinned while the list scrolls.
 - Set `floatingStrategy="fixed"` on a `Menu.Sub` placed inside a scroll area. Otherwise the scroll area clips its dropdown and pushes it over the parent menu.
 
@@ -73,7 +76,7 @@ function Example() {
                 <Menu.Item onClick={() => {}}>Archive selected</Menu.Item>
                 <Menu.Item
                     disabled
-                    disabledTooltip="You MUST select at least one record before exporting"
+                    disabledTooltip="Select at least one record before exporting."
                     disabledTooltipProps={{multiline: true, w: 240}}
                 >
                     Export selected

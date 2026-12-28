@@ -1,5 +1,21 @@
 # @coveord/plasma-mcp-server
 
+## 60.4.2
+
+### Patch Changes
+
+- Clarify the Plasma skill for existing apps, charts, font weights and installed versions [#4778](https://github.com/coveo/plasma/pull/4778)
+
+  The Plasma skill now says that its Install and Setup steps apply only when Plasma is not set up in the repo yet, names `@mantine/charts` as the exception to the import rule and `MantineTable` for small static tables, limits font weights to 400 and 500, and tells agents to trust the installed type definitions when the docs describe a newer release. The `Table` and Foundations docs name `@mantine/charts` and `MantineTable`, and state the font weight limit. The `llms.txt` and `llms-full.txt` files carry the same setup condition and charts exception.
+
+  The skill's description now asks agents to load it for every UI change in a project that uses Plasma, however small, such as adding a table or a chart, making text bold or changing a label, so it applies even when the request does not mention Plasma.
+
+## 60.4.1
+
+### Patch Changes
+
+- Add LLM documentation for `Combobox`, `DateTimeRangePicker`, `InlineConfirm`, `Popover` and `Tree` [#4743](https://github.com/coveo/plasma/pull/4743), [#4746](https://github.com/coveo/plasma/pull/4746), [#4747](https://github.com/coveo/plasma/pull/4747), [#4744](https://github.com/coveo/plasma/pull/4744), [#4742](https://github.com/coveo/plasma/pull/4742)
+
 ## 60.4.0
 
 ### Minor Changes

@@ -11,6 +11,7 @@ peerDependencyRules:
     - react-native
 overrides:
   '@babel/traverse': ^7.23.2
+  dompurify: 3.5.1
   nwsapi: 2.2.28
 strictPeerDependencies: false
 saveExact: true
@@ -18,3 +19,6 @@ autoInstallPeers: false
 patchedDependencies:
   '@monaco-editor/react@4.7.0': patches/@monaco-editor__react@4.7.0.patch
   '@testing-library/user-event@14.6.8': patches/@testing-library__user-event@14.6.8.patch
+minimumReleaseAgeExclude:
+  # Renovate security update: vite@8.3.7
+  - vite@8.3.7

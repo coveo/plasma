@@ -29,7 +29,7 @@ It is the building block for tag inputs, multiselect fields, and filter chips in
 - Prefer `MultiSelect` over a hand-built `PillsInput` when users choose values from a known list.
 - Show the remove button only when users can remove the value. Never show it in read-only or display-only contexts.
 - Always connect `onRemove` when `withRemoveButton` is enabled, so the button isn't a no-op.
-- Give keyboard and screen reader users another way to remove a value. The remove button is hidden from assistive technologies and skipped by Tab, so an `aria-label` on it has no effect. `TagsInput` and `MultiSelect` remove the last value on Backspace; a custom `PillsInput` needs the same behavior.
+- Always give keyboard and screen reader users another way to remove a value. The remove button is hidden from assistive technologies and skipped by Tab, so an `aria-label` on it has no effect. `TagsInput` and `MultiSelect` remove the last value on Backspace; a custom `PillsInput` needs the same behavior.
 
 ## Content guidelines
 

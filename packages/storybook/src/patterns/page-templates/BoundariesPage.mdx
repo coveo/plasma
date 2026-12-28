@@ -1,0 +1,45 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Box, Button, Stack, Text} from '@coveord/plasma-mantine';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const BoundariesPageDemo = () => (
+    <Wireframe
+        label="Boundaries page: no navigation, a centered illustration, a title, a short message and one button."
+        withSideBar={false}
+        withTopBar={false}
+        bare
+    >
+        <Stack gap="sm" align="center" justify="center" style={{flex: 1}}>
+            <Box
+                w={72}
+                h={72}
+                bg="var(--mantine-primary-color-light)"
+                style={{borderRadius: '50%', border: '1px solid var(--mantine-primary-color-light-hover)'}}
+            />
+            <Text size="sm" fw={500}>
+                Title
+            </Text>
+            <Stack gap={6} align="center">
+                <Bar w={200} h={6} />
+                <Bar w={140} h={6} />
+            </Stack>
+            <Button.Primary size="xs" mt={4}>
+                Action
+            </Button.Primary>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Boundaries page" id="patterns-boundaries-page" />
+
+# Boundaries page
+
+<PatternIntro of="BoundariesPage" />
+
+<Unstyled>
+    <BoundariesPageDemo />
+    <WireframeCaption>Outside the product shell: a short message and at most one way forward.</WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="BoundariesPage" />

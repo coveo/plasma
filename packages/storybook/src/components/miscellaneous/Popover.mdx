@@ -1,0 +1,16 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../.storybook/ComponentSpec';
+import * as PopoverStories from './Popover.stories';
+
+<Meta of={PopoverStories} tags={['!dev']} />
+
+# Popover
+
+<ComponentIntro of="Popover" />
+
+## Usage
+
+<Canvas of={PopoverStories.Demo} />
+<Controls of={PopoverStories.Demo} />
+
+<ComponentGuidelines of="Popover" />

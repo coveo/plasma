@@ -1,6 +1,6 @@
 // The manager bundle uses the classic JSX runtime, so React has to be in scope explicitly.
 import React from 'react';
-import {Separator, TabButton} from 'storybook/internal/components';
+import {Separator, TabList, useTabsState} from 'storybook/internal/components';
 import {useStorybookApi, useStorybookState} from 'storybook/manager-api';
 
 /**
@@ -23,6 +23,20 @@ export const DocsCanvasTabs = () => {
     const docsId = children.find((id) => index?.[id]?.type === 'docs');
     const canvasId = children.find((id) => index?.[id]?.type === 'story');
 
+    const tabsState = useTabsState({
+        selected: viewMode === 'docs' ? 'docs' : 'canvas',
+        onSelectionChange: (key) => {
+            const target = key === 'docs' ? docsId : canvasId;
+            if (target) {
+                api.selectStory(target);
+            }
+        },
+        tabs: [
+            {id: 'canvas', title: 'Canvas'},
+            {id: 'docs', title: 'Docs'},
+        ],
+    });
+
     // Components only. Foundations pages are story-backed too — Colors binds to a hidden
     // `Overview` story — so having both children is not enough to tell them apart.
     // The prefix is the section's own title, so it has to track whatever the stories are titled.
@@ -35,12 +49,7 @@ export const DocsCanvasTabs = () => {
     // Canvas first: the sidebar entry is the story, so this is the tab you land on.
     return (
         <>
-            <TabButton active={viewMode === 'story'} onClick={() => api.selectStory(canvasId)}>
-                Canvas
-            </TabButton>
-            <TabButton active={viewMode === 'docs'} onClick={() => api.selectStory(docsId)}>
-                Docs
-            </TabButton>
+            <TabList state={tabsState} />
             <Separator />
         </>
     );

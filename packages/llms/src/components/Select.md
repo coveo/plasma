@@ -23,6 +23,7 @@ It supports searchable and clearable experiences while preserving familiar form-
 - When a small, important option set needs to stay visible, use `Radio`.
 - When options need descriptions or stronger comparison, use `RadioCard`.
 - When the value is informational and doesn't need a field affordance, use plain text.
+- When the picker needs a layout or behavior a field cannot express, use `Combobox`.
 
 ## Best practices
 
@@ -49,6 +50,10 @@ Important states include:
 - disabled
 - read-only
 - error, when used inside validation
+
+## Interaction notes
+
+- `Select` MUST have `comboboxProps={{withinPortal: false}}` inside a `Popover.Dropdown`; otherwise a click on an option counts as an outside click and closes the popover.
 
 ## Props
 

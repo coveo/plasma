@@ -7,7 +7,7 @@ description: Plasma design foundations — color, typography, spacing, radii, sh
 
 Plasma's foundations are the design tokens that every component builds on: color, typography, spacing, radii, shadows, and iconography. The `Plasmantine` provider applies them as CSS variables, so you SHOULD reference the tokens (via component props such as `size`, `radius`, `c`, or via the `var(--mantine-*)` CSS variables) instead of hardcoding raw values. This keeps your UI consistent and theme-aware.
 
-Import all components from `@coveord/plasma-mantine`. Do not import from `@mantine/*` directly.
+Import from `@coveord/plasma-mantine` everything it exports. Do not import from `@mantine/*` directly, except what Plasma does not export: charts from `@mantine/charts`, the modals manager from `@mantine/modals`, `CodeHighlight` from `@mantine/code-highlight`, and date utilities such as `DatesProvider` from `@mantine/dates`.
 
 The values of the tokens are defined in `@coveord/plasma-tokens`, which the `Plasmantine` theme is built from. You SHOULD NOT need that package in an application: props and CSS variables cover styling. Import it only when you need a raw value in code, where a CSS variable cannot be used (see [Raw token values](#raw-token-values)).
 
@@ -26,7 +26,7 @@ The theme exposes these palettes, each with 10 shades indexed `0` (lightest) to 
 
 ## Typography
 
-The base font family for headings is `canada-type-gibson, sans-serif`. Font weights use `--coveo-fw-normal` and `--coveo-fw-bold`.
+The base font family for headings is `canada-type-gibson, sans-serif`. Font weights use `--coveo-fw-normal` (400) and `--coveo-fw-bold` (500). You MUST NOT use a heavier font weight, such as 600 or 700. Under `Plasmantine`, `<strong>` and `<b>` render at `--coveo-fw-bold`.
 
 ### Headings
 

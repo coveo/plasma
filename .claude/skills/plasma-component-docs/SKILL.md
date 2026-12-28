@@ -8,7 +8,7 @@ Write or update per-component Markdown specs in `packages/llms/src/components/<N
 - Its `# Guidelines` section is rendered on the component's Storybook Docs page and served to agents.
 - Its `# API reference` section is served to agents only (MCP server, `plasma.coveo.com/llms`, `llms-full.txt`).
 
-Never write guidance in a Storybook MDX page; it would duplicate the spec. See [references/format.md](references/format.md) for the exact format, writing style and annotated example. For the Storybook page itself (stories, demo, controls), use the `storybook-component-docs` skill.
+Never write guidance in a Storybook MDX page; it would duplicate the spec. See [references/format.md](references/format.md) for the exact format, writing style and annotated example. For the Storybook page itself (stories, demo, controls), use the `storybook-component-docs` skill. For a pattern spec in `packages/llms/src/patterns/`, use the `plasma-pattern-docs` skill instead.
 
 ## Workflow
 

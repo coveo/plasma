@@ -1,0 +1,105 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Box, Group, Header, InfoToken, Stack, Text} from '@coveord/plasma-mantine';
+import {IconChevronRight} from '@coveord/plasma-react-icons';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, line, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const FacetGroup = () => (
+    <Stack gap={8}>
+        <Text size="xs" fw={500}>
+            Filter
+        </Text>
+        {['70%', '55%', '80%', '60%'].map((w, i) => (
+            <Group key={i} gap={6} wrap="nowrap">
+                <Box w={10} h={10} style={{flex: 'none', border: `1px solid ${line}`, borderRadius: 2}} />
+                <Bar w={w} h={5} />
+                <Box ml="auto">
+                    <Bar w={14} h={5} c="var(--mantine-color-dimmed)" />
+                </Box>
+            </Group>
+        ))}
+    </Stack>
+);
+
+export const results = [
+    ['30%', '22%', '14%'],
+    ['24%', '26%', '12%'],
+    ['34%', '18%', '15%'],
+    ['22%', '24%', '11%'],
+    ['28%', '20%', '14%'],
+    ['26%', '22%', '12%'],
+    ['32%', '18%', '13%'],
+];
+
+export const BrowsePageDemo = () => (
+    <Wireframe label="Browse page: side navigation, title, filters with counts on the left, and on the right a search box, a sort control, expandable results and pagination.">
+        <Header description={<Bar w={160} h={6} />}>
+            <Group gap={6} component="span">
+                Title
+                <InfoToken.Question />
+            </Group>
+        </Header>
+        <Group gap="md" align="flex-start" wrap="nowrap">
+            <Stack gap="md" w="28%" style={{flex: 'none'}}>
+                <FacetGroup />
+                <FacetGroup />
+            </Stack>
+            <Stack gap="xs" style={{flex: 1, minWidth: 0}}>
+                <Group gap="xs" wrap="nowrap">
+                    <Box h={22} style={{flex: 1, border: `1px solid ${line}`, borderRadius: 4}} />
+                    <Box w={70} h={22} style={{flex: 'none', border: `1px solid ${line}`, borderRadius: 4}} />
+                </Group>
+                <Box style={{border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden'}}>
+                    {results.map((widths, i) => (
+                        <Group
+                            key={i}
+                            gap="5%"
+                            wrap="nowrap"
+                            px="sm"
+                            py={7}
+                            style={{borderTop: i ? `1px solid ${line}` : undefined}}
+                        >
+                            {widths.map((w, j) => (
+                                <Bar key={j} w={w} h={5} />
+                            ))}
+                            <Box ml="auto" c="var(--mantine-color-dimmed)" style={{display: 'flex'}}>
+                                <IconChevronRight size={12} />
+                            </Box>
+                        </Group>
+                    ))}
+                </Box>
+                <Group justify="space-between">
+                    <Bar w={80} h={6} />
+                    <Group gap={4}>
+                        {[1, 2, 3].map((n) => (
+                            <Box
+                                key={n}
+                                w={14}
+                                h={14}
+                                style={{
+                                    border: `1px solid ${n === 1 ? 'var(--mantine-primary-color-filled)' : line}`,
+                                    borderRadius: 3,
+                                }}
+                            />
+                        ))}
+                    </Group>
+                </Group>
+            </Stack>
+        </Group>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Page templates/Browse page" id="patterns-browse-page" />
+
+# Browse page
+
+<PatternIntro of="BrowsePage" />
+
+<Unstyled>
+    <BrowsePageDemo />
+    <WireframeCaption>
+        Filters with counts on the left narrow a very large set of results on the right.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="BrowsePage" />

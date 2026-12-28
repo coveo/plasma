@@ -31,7 +31,7 @@ The `Breadcrumbs` helps users understand their location and return directly to a
   reads **< Product listing** and opens Product listing on the Ranking rules tab. If the item doesn't belong to a
   specific tab, open the parent page's default tab.
 - Link every item to a fixed parent page, never to the browser's previous page with `history.back()`.
-- Omit the current page because the page header already identifies it.
+- Never include the current page. The page header already identifies it.
 - Always use `Anchor` with `inherit` for every item, never a plain `<a>` element, so items get Plasma theming and focus styles and stay keyboard-focusable.
 - Let the component add separators. Never type separator characters between items.
 - Never add an `onClick` handler to the `Breadcrumbs` container. Only the links are clickable.

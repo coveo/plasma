@@ -1,0 +1,16 @@
+import {Canvas, Controls, Meta} from '@storybook/addon-docs/blocks';
+import {ComponentGuidelines, ComponentIntro} from '../../../../.storybook/ComponentSpec';
+import * as DateRangePickerStories from './DateRangePicker.stories';
+
+<Meta of={DateRangePickerStories} tags={['!dev']} />
+
+# DateRangePicker
+
+<ComponentIntro of="DateRangePicker" />
+
+## Usage
+
+<Canvas of={DateRangePickerStories.Demo} />
+<Controls of={DateRangePickerStories.Demo} />
+
+<ComponentGuidelines of="DateRangePicker" />

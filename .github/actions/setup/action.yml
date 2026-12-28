@@ -3,12 +3,12 @@ description: Install Node, pnpm, and dependencies using cache
 runs:
     using: composite
     steps:
-        - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
           with:
               registry-url: 'https://registry.npmjs.org'
               node-version: 26
         # Installs the pnpm version pinned in package.json#packageManager and caches the pnpm store
-        - uses: step-security/action-setup@8beec6731697ff7a074963eaa56f6d8e02e1c399 # v6.1.0
+        - uses: step-security/action-setup@63a18b8579c91d195ffdbd11e1fdf0c2b9700865 # v6.1.1
           with:
               cache: true
         - name: Install dependencies

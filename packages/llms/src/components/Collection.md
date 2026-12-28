@@ -30,7 +30,7 @@ Its column-based layouts organize fields consistently while preserving form stat
 
 - Prefer the column-based pattern for repeated fields with a consistent structure.
 - Give each item a stable identifier, especially when users can reorder items.
-- Provide a valid starting value through `newItem`.
+- Always provide a valid starting value through `newItem`.
 - Pass disabled and read-only states to the fields inside each item.
 - Use `required` when at least one item must remain.
 - Explain why users cannot add another item with `addDisabledTooltip`.
