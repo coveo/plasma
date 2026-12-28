@@ -1,4 +1,3 @@
-import {IconSearch} from '@coveord/plasma-react-icons';
 import {
     Box,
     BoxProps,
@@ -10,15 +9,15 @@ import {
     Group,
     StylesApiProps,
     Text,
-    TextInput,
     Title,
     useCombobox,
     useProps,
 } from '@mantine/core';
 import {useUncontrolled} from '@mantine/hooks';
 import {clsx} from 'clsx';
-import {FunctionComponent, ReactElement, ReactNode, useEffect} from 'react';
+import {FunctionComponent, ReactElement, ReactNode, useEffect, useRef, useState} from 'react';
 import {groupOptions} from '../../utils/groupOptions.js';
+import {SearchInput} from '../SearchInput/SearchInput.js';
 import {DefaultFacetItem} from './DefaultFacetItem.js';
 import classes from './Facet.module.css';
 import {FacetScrollArea} from './FacetScrollArea.js';
@@ -30,7 +29,6 @@ export type FacetStylesNames =
     | 'facetItems'
     | 'facetHeader'
     | 'searchInput'
-    | 'hiddenSearch'
     | 'facetBody'
     | 'facetTitleRow'
     | 'facetTitle'
@@ -88,11 +86,20 @@ export interface FacetProps extends BoxProps, StylesApiProps<FacetFactory> {
      */
     itemCountFormatter?: (value: number) => string;
     /**
-     * Search input placeholder
+     * Search input placeholder, also used as its accessible name
+     *
+     * @default Search
      */
     searchPlaceholder?: string;
     /**
-     * Called when the search query changes
+     * Whether to show a loader in the search input, in place of the clear button
+     *
+     * @default false
+     */
+    searchLoading?: boolean;
+    /**
+     * Called when the search query changes, 300ms after the last keystroke or right away when the user clicks the clear button.
+     * The items are filtered on every keystroke, without waiting for it.
      *
      * @param value the search query
      */
@@ -107,7 +114,7 @@ export interface FacetProps extends BoxProps, StylesApiProps<FacetFactory> {
      */
     filter?: (query: string, item: FacetItem) => boolean;
     /**
-     * Value of the search input
+     * Value of the search input. The input shows what the user types right away, and follows this value when it changes
      */
     query?: string;
     /**
@@ -188,6 +195,7 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
         listComponent: ListComponent,
         itemCountFormatter,
         searchPlaceholder,
+        searchLoading,
         query,
         hideSearch = data.length <= 7,
         onSearch,
@@ -206,12 +214,22 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
         ...others
     } = props;
     const combobox = useCombobox();
-    const [search, handleSearch] = useUncontrolled({
-        value: query,
-        defaultValue: '',
-        finalValue: '',
-        onChange: onSearch,
-    });
+    const [search, setSearch] = useState(query ?? '');
+    const lastQuery = useRef(query);
+
+    const handleSearch = (value: string) => {
+        lastQuery.current = value;
+        onSearch?.(value);
+    };
+
+    useEffect(() => {
+        // When the parent only echoes the last search, the user may already have typed more: keep their text.
+        if (query === undefined || query === lastQuery.current) {
+            return;
+        }
+        lastQuery.current = query;
+        setSearch(query);
+    }, [query]);
 
     const [_selection, handleSelection] = useUncontrolled({
         value: selection,
@@ -275,49 +293,40 @@ export const Facet: FunctionComponent<FacetProps> = factory<FacetFactory>((_prop
     return (
         <Box className={clsx(classes.facet, className)} {...others} ref={ref}>
             <Combobox store={combobox} onOptionSubmit={handleValueSelect}>
-                <Combobox.EventsTarget>
-                    <Box className={classes.facetHeader}>
-                        <Group wrap="nowrap" justify="space-between" className={classes.facetTitleRow}>
-                            {title ? (
-                                <Title order={5} className={classes.facetTitle}>
-                                    {title}
-                                </Title>
-                            ) : null}
-                            {removable ? (
-                                <CloseButton
-                                    onClick={onRemove}
-                                    className={classes.facetRemoveButton}
-                                    aria-label="remove facet"
-                                />
-                            ) : null}
-                        </Group>
+                <Box className={classes.facetHeader}>
+                    <Group wrap="nowrap" justify="space-between" className={classes.facetTitleRow}>
+                        {title ? (
+                            <Title order={5} className={classes.facetTitle}>
+                                {title}
+                            </Title>
+                        ) : null}
+                        {removable ? (
+                            <CloseButton
+                                onClick={onRemove}
+                                className={classes.facetRemoveButton}
+                                aria-label="remove facet"
+                            />
+                        ) : null}
+                    </Group>
 
-                        <TextInput
-                            unstyled={unstyled}
-                            value={search}
-                            onChange={(event) => {
-                                handleSearch(event.currentTarget.value);
-                                combobox.updateSelectedOptionIndex();
-                            }}
-                            placeholder={searchPlaceholder}
-                            aria-hidden={hideSearch}
-                            tabIndex={hideSearch ? -1 : undefined}
-                            className={clsx(classes.facetSearch, {[classes.hiddenSearch]: hideSearch})}
-                            rightSection={
-                                search ? (
-                                    <CloseButton
-                                        aria-label="clear search"
-                                        onClick={() => {
-                                            handleSearch('');
-                                        }}
-                                    />
-                                ) : (
-                                    <IconSearch height={16} />
-                                )
-                            }
-                        />
-                    </Box>
-                </Combobox.EventsTarget>
+                    {hideSearch ? null : (
+                        <Combobox.EventsTarget>
+                            <SearchInput
+                                unstyled={unstyled}
+                                value={search}
+                                onChange={(value) => {
+                                    setSearch(value);
+                                    combobox.updateSelectedOptionIndex();
+                                }}
+                                onSearch={handleSearch}
+                                placeholder={searchPlaceholder}
+                                aria-label={searchPlaceholder}
+                                loading={searchLoading}
+                                className={classes.facetSearch}
+                            />
+                        </Combobox.EventsTarget>
+                    )}
+                </Box>
                 <div className={classes.facetBody}>
                     <Combobox.EventsTarget>
                         <ListComponent

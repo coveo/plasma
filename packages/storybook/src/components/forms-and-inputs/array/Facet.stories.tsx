@@ -44,7 +44,7 @@ export const Demo: Story = {
             {value: 'potato', label: 'Potato', count: faker.number.int({min: 1, max: 1000}), group: 'Vegetables'},
         ],
         initialSelection: ['banana'],
-        searchPlaceholder: 'Search',
+        searchPlaceholder: 'Search by name',
     },
     argTypes: {
         contextualHelp: Args.contextualHelp.type,
@@ -60,6 +60,14 @@ export const Demo: Story = {
             description: 'Limit amount of items showed at a time',
             table: {
                 defaultValue: {summary: 'Infinity'},
+            },
+        },
+        searchLoading: {
+            control: 'boolean',
+            description: 'Shows a loader in the search input, in place of the clear button.',
+            table: {
+                type: {summary: 'boolean'},
+                defaultValue: {summary: 'false'},
             },
         },
         hideSearch: {

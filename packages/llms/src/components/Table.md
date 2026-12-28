@@ -44,7 +44,7 @@ Its store coordinates table state with filters, sorting, pagination, selection, 
 - Distinguish between no available data and no matching results in empty states.
 - Label row actions with clear verbs and state destructive consequences.
 - Use familiar terms for filter labels and values.
-- Make the `Table.Filter` placeholder name the fields users can filter by, such as **Filter by name or email**, instead of the generic **Search by any field**.
+- Start the `Table.Filter` placeholder with **Search by** and name the fields users can search, such as **Search by name or email**, instead of the generic **Search by any field**.
 
 # API reference
 
@@ -121,10 +121,12 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 
 `Table.Toolbar` renders above the table, outside of the `<table>` element (not in its `<thead>`), and stays sticky with the column headers. `Table.Filter` is always rendered on the left, wherever it appears in the children. Every other child (`Table.Predicate`, `Table.DateRangePicker`, custom elements) is rendered on the right, in the order given. The selected-rows count, the row actions of the selection, and the layout switch are also rendered on the right. `Table.Toolbar` renders nothing when it has no content to show.
 
+`Table.Filter` accepts a `loading` prop that shows a loader in place of its clear button. It is independent of the `loading` prop of `Table`. You MAY set it while the results of a server-side filter load.
+
 ```tsx
 <Table store={store} columns={columns} data={data}>
     <Table.Toolbar>
-        <Table.Filter placeholder="Filter by name" />
+        <Table.Filter placeholder="Search by name" />
         <Table.Predicate id="status" data={[...]} label="Status" />
         <Table.DateRangePicker />
     </Table.Toolbar>

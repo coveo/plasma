@@ -372,6 +372,9 @@ export * from './components/RingProgress/RingProgress.js';
 // Scroll Area
 export * from './components/ScrollArea/ScrollArea.js';
 
+// Search Input
+export * from './components/SearchInput/SearchInput.js';
+
 // Segmented Control
 export * from './components/SegmentedControl/SegmentedControl.js';
 

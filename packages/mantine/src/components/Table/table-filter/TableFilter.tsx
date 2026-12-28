@@ -1,20 +1,26 @@
-import {IconSearch, IconX} from '@coveord/plasma-react-icons';
-import {Box, BoxProps, CompoundStylesApiProps, Factory, factory, TextInput, useProps} from '@mantine/core';
-import {useDebouncedValue, useDidUpdate} from '@mantine/hooks';
-import {ChangeEventHandler, MouseEventHandler, useEffect, useState} from 'react';
+import {Box, BoxProps, CompoundStylesApiProps, Factory, factory, useProps} from '@mantine/core';
+import {useDidUpdate} from '@mantine/hooks';
+import {useEffect, useState} from 'react';
 
-import {ActionIcon} from '../../ActionIcon/ActionIcon.js';
+import {SearchInput} from '../../SearchInput/SearchInput.js';
 import {useTableContext} from '../TableContext.js';
 
-export type TableFilterStylesNames = 'filterRoot' | 'filterWrapper' | 'filterEmpty';
+export type TableFilterStylesNames = 'filterRoot' | 'filterWrapper';
 
 export interface TableFilterProps extends BoxProps, CompoundStylesApiProps<TableFilterFactory> {
     /**
-     * The placeholder for the filter input
+     * The placeholder for the filter input, also used as its accessible name
      *
      * @default "Search by any field"
      */
     placeholder?: string;
+    /**
+     * Whether to show a loader in the filter input, in place of the clear button.
+     * It is independent of the `loading` prop of the `Table`.
+     *
+     * @default false
+     */
+    loading?: boolean;
 }
 
 export type TableFilterFactory = Factory<{
@@ -30,52 +36,42 @@ const defaultProps = {
 
 export const TableFilter = factory<TableFilterFactory>((props) => {
     const {store, getStyles} = useTableContext();
-    const {placeholder, classNames, className, styles, style, vars, ref, ...others} = useProps(
+    const {placeholder, loading, classNames, className, styles, style, vars, ref, ...others} = useProps(
         'PlasmaTableFilter',
         defaultProps,
         props,
     );
     const [filter, setFilter] = useState(store.state.globalFilter);
-    const [debounced, cancel] = useDebouncedValue(filter, 300);
 
-    useDidUpdate(() => {
-        store.setGlobalFilter(debounced);
-        store.setPagination({page: 0, perPage: store.state.pagination.perPage});
+    const goToFirstPage = () =>
+        store.setPagination((pagination) => (pagination.page === 0 ? pagination : {...pagination, page: 0}));
 
-        return cancel;
-    }, [debounced]);
-
-    const handleChange: ChangeEventHandler<HTMLInputElement> = (event) => {
-        const {value} = event.currentTarget;
-        setFilter(value);
-    };
-
-    const handleClear: MouseEventHandler<HTMLButtonElement> = () => {
-        setFilter('');
+    const handleSearch = (value: string) => {
+        if (value === store.state.globalFilter) {
+            return;
+        }
+        store.setGlobalFilter(value);
+        goToFirstPage();
     };
 
     useEffect(() => {
         setFilter(store.state.globalFilter);
     }, [store.state.globalFilter]);
 
+    // Covers the changes made outside of this input, such as `store.clearFilters()`.
+    useDidUpdate(goToFirstPage, [store.state.globalFilter]);
+
     const stylesApiProps = {classNames, styles};
     return (
         <Box ref={ref} {...getStyles('filterRoot', {className, style, ...stylesApiProps})} {...others}>
-            <TextInput
+            <SearchInput
                 {...getStyles('filterWrapper', stylesApiProps)}
+                aria-label={placeholder}
                 placeholder={placeholder}
-                autoComplete="off"
-                rightSection={
-                    filter ? (
-                        <ActionIcon.Quaternary onClick={handleClear}>
-                            <IconX aria-label="clear" size={16} />
-                        </ActionIcon.Quaternary>
-                    ) : (
-                        <IconSearch size={16} {...getStyles('filterEmpty', stylesApiProps)} />
-                    )
-                }
+                loading={loading}
                 value={filter}
-                onChange={handleChange}
+                onChange={setFilter}
+                onSearch={handleSearch}
             />
         </Box>
     );

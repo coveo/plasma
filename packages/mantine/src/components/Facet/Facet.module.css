@@ -49,10 +49,6 @@
     padding: var(--mantine-spacing-xs);
 }
 
-.hiddenSearch {
-    display: none !important;
-}
-
 .facetBody {
     flex: 1;
 }
@@ -76,7 +72,6 @@
 }
 
 .facetSearch {
-    display: block;
     margin-top: var(--mantine-spacing-sm);
 }
 
