@@ -27,7 +27,7 @@ The `SliderInput` combines Plasma's `Slider` with an input label, description, a
 - Provide a concise `inputLabel` that names the value being changed.
 - Use `description` for guidance that applies before interaction.
 - Use `error` for actionable validation feedback.
-- Provide `thumbLabel` so assistive technology can identify the control.
+- Always set `thumbLabel`, usually to the same text as `inputLabel`. The visible label isn't linked to the slider, so without `thumbLabel` the control has no accessible name.
 
 ## Content guidelines
 
@@ -37,9 +37,14 @@ The `SliderInput` combines Plasma's `Slider` with an input label, description, a
 
 # API reference
 
+## Interaction notes
+
+- `inputLabel` is the field label. `label` keeps its `Slider` meaning: it formats the value shown above the thumb.
+- `withAsterisk` adds the required asterisk to `inputLabel`. `SliderInput` has no `required` prop.
+
 ## Props
 
-> Extends: `MantineSliderProps` and selected `InputWrapperProps` (`description`, `error`, and `withAsterisk`). Only Plasma-specific props are listed below; refer to Mantine documentation for inherited props.
+> Extends: Mantine's `SliderProps` and selected `InputWrapperProps` (`description`, `error`, and `withAsterisk`). Only Plasma-specific props are listed below; refer to Mantine documentation for inherited props.
 
 **`inputLabel`** `ReactNode` · optional · default: `undefined` — Label displayed above the slider.
 

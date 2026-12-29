@@ -29,6 +29,7 @@ Use `Chip.Group` to manage related chips as one single-select or multi-select ch
 - Group related choices with `Chip.Group`, and never mix unrelated choices in one group.
 - Make the single-select or multi-select behavior clear from the surrounding context.
 - Avoid chip sets that wrap across many lines or compete with primary actions.
+- Never set `variant`. Plasma has one chip appearance.
 
 ## Content guidelines
 
@@ -38,18 +39,26 @@ Use `Chip.Group` to manage related chips as one single-select or multi-select ch
 
 # API reference
 
+## Variants
+
+`size` is `sm` by default, 28 px high. `xs` is 24 px high. The Plasma theme tunes only these two sizes.
+
 ## States
 
-Important states include:
+- **Selected**: light primary background with a check icon before the label.
+- **Unselected**: white background with a border.
+- **Disabled**: gray background with no border.
 
-- selected
-- unselected
-- disabled
-- grouped single-selection or multiple-selection
+## Interaction notes
+
+- `Chip.Group` is single-select by default: chips behave as radio buttons and the value is a string. Selecting the selected chip again does not clear it.
+- With `multiple`, chips behave as checkboxes and the value is a string array.
+- `Chip.Group` renders no element, so chips placed directly in it stack vertically. Wrap them in a layout component such as `Group`.
+- Outside a group, control a chip with `checked` and `onChange`, or set `defaultChecked`.
 
 ## Props
 
-_No additional props beyond the Mantine base component. The `variant` prop is stripped and has no effect._
+_No additional props beyond the Mantine base component._
 
 ## Sub-components
 
@@ -60,14 +69,16 @@ Plasma provides pre-configured sub-components as convenience wrappers. You SHOUL
 ## Usage
 
 ```tsx
-import {Chip} from '@coveord/plasma-mantine';
+import {Chip, Group} from '@coveord/plasma-mantine';
 
 function Example() {
     return (
         <Chip.Group multiple defaultValue={['react']}>
-            <Chip value="react">React</Chip>
-            <Chip value="vue">Vue</Chip>
-            <Chip value="angular">Angular</Chip>
+            <Group>
+                <Chip value="react">React</Chip>
+                <Chip value="vue">Vue</Chip>
+                <Chip value="angular">Angular</Chip>
+            </Group>
         </Chip.Group>
     );
 }

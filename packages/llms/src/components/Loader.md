@@ -22,12 +22,13 @@ Use it for inline, section-level, or page-level loading states.
 - When completion can be measured, use `Progress`.
 - When the shape of incoming content is known, use `Skeleton`.
 - Inside a button, use the `Button` loading state. Never place a `Loader` inside a `Button`.
-- Avoid showing a loader for near-instant operations, under about 300 ms, that would make it flash. Consider a debounce or a minimum display duration.
+- Avoid showing a loader for near-instant operations, where it would only flash. Consider a debounce or a minimum display duration.
 
 ## Best practices
 
 - Use a size that fits the surrounding interface: `sm` for compact interfaces such as table cells or small panels, `md` for sections, and `lg` for full-page or prominent loading states.
 - Center section-level loaders within their container.
+- Never set `type`. Plasma uses one spinner, the `circle`.
 - Always add `aria-busy="true"` to the loading region or provide an accessible live announcement. The `Loader` itself isn't announced to screen readers.
 - Replace the loader with an error state if the operation fails. Never leave it visible indefinitely.
 - Remove the loader as soon as the operation finishes.
@@ -46,11 +47,11 @@ _No additional props beyond the Mantine base component._
 
 Key props relevant to Plasma usage patterns:
 
-**`size`** `'sm' | 'md' | 'lg' | number` · optional · default: `'md'` — Controls the diameter of the spinner.
+**`size`** `'xs' | 'sm' | 'md' | 'lg' | 'xl' | number` · optional · default: `'md'` — Controls the diameter of the spinner: `sm` is 22 px, `md` 36 px and `lg` 44 px.
 
-**`color`** `string` · optional — Mantine color key or CSS color value; defaults to the theme's primary color.
+**`color`** `string` · optional · default: `undefined` — Mantine color key or CSS color value; the theme's primary color when unset.
 
-**`type`** `'circle' | 'oval' | 'bars' | 'dots'` · optional · default: `'circle'` — Visual style of the spinner.
+**`type`** `'circle' | 'oval' | 'bars' | 'dots'` · optional · default: `'circle'` — Visual style of the spinner. MUST NOT be changed from the default.
 
 ## Usage
 
