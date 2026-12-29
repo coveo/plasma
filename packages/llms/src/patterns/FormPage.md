@@ -1,5 +1,6 @@
 ---
 name: Form page
+kind: page-template
 description: Page template for creating an item, or editing one that has no Detail page, with a form on a full page; in one piece or split into steps, and when to use a Live editor page, an Edit page or a routed modal instead.
 ---
 

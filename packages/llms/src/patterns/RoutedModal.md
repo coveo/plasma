@@ -1,5 +1,6 @@
 ---
 name: Routed modal
+kind: interaction
 description: When to open a routed modal, a modal over a page with its own URL, so it can be linked to and the page stays visible behind it, how its URL works, and when to use a full page instead.
 ---
 
