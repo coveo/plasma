@@ -1,0 +1,82 @@
+import {Meta, Unstyled} from '@storybook/addon-docs/blocks';
+import {Alert, Group, Header, InfoToken, Progress, RingProgress, Stack, Text} from '@coveord/plasma-mantine';
+import {PatternGuidelines, PatternIntro} from '../../../.storybook/PatternSpec';
+import {Bar, line, Wireframe, WireframeCaption} from '../Wireframe';
+
+export const limitStates = [
+    {value: 45, label: '45 / 100', color: 'success'},
+    {value: 85, label: '85 / 100', color: 'warning', status: 'Approaching the limit'},
+    {value: 100, label: '30 / 30', color: 'warning', status: 'Limit reached'},
+    {value: 100, percent: 104, label: '104 / 100', color: 'critical', status: 'Limit exceeded'},
+];
+
+export const LimitCard = ({value, percent = value, label, color, status, ring}) => (
+    <Stack gap={6} p="xs" style={{flex: 1, border: `1px solid ${line}`, borderRadius: 6}}>
+        <Bar w="60%" h={6} />
+        {ring ? (
+            <Stack gap={4} align="flex-start">
+                <RingProgress
+                    size={44}
+                    thickness={4}
+                    sections={[{value, color: color}]}
+                    label={
+                        <Text size="9px" ta="center" fw={500}>
+                            {percent}%
+                        </Text>
+                    }
+                />
+                <Text size="xs">{label}</Text>
+            </Stack>
+        ) : (
+            <>
+                <Text size="xs">{label}</Text>
+                <Progress size="sm" value={value} color={color} aria-hidden />
+            </>
+        )}
+        <Text size="xs" c="dimmed" mih={16} lh={1.3}>
+            {status ?? ''}
+        </Text>
+    </Stack>
+);
+
+export const ShowUsageAgainstALimitDemo = () => (
+    <Wireframe label="A page with a critical alert at the top, then four usage cards, as bars and as rings: one under the limit in the success color, one approaching it and one at a full hard limit in the warning color, and one over a soft limit in the critical color. Each card shows its value, and the last three a status text.">
+        <Stack gap="sm" px="6%">
+            <Header>
+                <Group gap={6} component="span">
+                    Title
+                    <InfoToken.Question />
+                </Group>
+            </Header>
+            <Alert.Critical title="Limit exceeded" fz="xs">
+                <Bar w="70%" h={6} />
+            </Alert.Critical>
+            <Group gap="sm" align="stretch" wrap="nowrap">
+                {limitStates.map((state) => (
+                    <LimitCard key={state.label} {...state} />
+                ))}
+            </Group>
+            <Group gap="sm" align="stretch" wrap="nowrap">
+                {limitStates.map((state) => (
+                    <LimitCard key={state.label} {...state} ring />
+                ))}
+            </Group>
+        </Stack>
+    </Wireframe>
+);
+
+<Meta title="Patterns/Interaction patterns/Show usage against a limit" id="patterns-show-usage-against-a-limit" />
+
+# Show usage against a limit
+
+<PatternIntro of="ShowUsageAgainstALimit" />
+
+<Unstyled>
+    <ShowUsageAgainstALimitDemo />
+    <WireframeCaption>
+        The four states as bars and as rings: normal, approaching, reached and exceeded, with the critical alert the
+        page shows once the limit is exceeded.
+    </WireframeCaption>
+</Unstyled>
+
+<PatternGuidelines of="ShowUsageAgainstALimit" />
