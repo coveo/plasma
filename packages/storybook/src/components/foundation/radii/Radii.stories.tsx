@@ -1,4 +1,5 @@
 import {Box, Code, createColumnHelper, Table, useTable} from '@coveord/plasma-mantine';
+import {radius} from '@coveord/plasma-tokens';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {CSSVariableValue} from '../CSSVariableValue.js';
 import {FoundationWrapper} from '../FoundationWrapper.js';
@@ -22,16 +23,7 @@ type RadiusRowData = {
     size: string;
 };
 
-const radiiValues: RadiusRowData[] = [
-    {size: 'default'},
-    {size: 'none'},
-    {size: 'xs'},
-    {size: 'sm'},
-    {size: 'md'},
-    {size: 'lg'},
-    {size: 'xl'},
-    {size: 'xxl'},
-];
+const radiiValues: RadiusRowData[] = ['default', ...Object.keys(radius)].map((size) => ({size}));
 
 const getVariableName = (size: string): string => `--mantine-radius-${size}`;
 
@@ -81,7 +73,7 @@ export const Radii: Story = {
         return (
             <FoundationWrapper
                 title="Radii"
-                description="The Plasma theme defines the following border radius values. Each radius maps to a CSS variable --mantine-radius-{size}."
+                description="The Plasma theme defines the following border radius values. Each radius maps to a CSS variable --mantine-radius-{size}. The values come from the radius export of @coveord/plasma-tokens."
             >
                 <Table<RadiusRowData> store={table} columns={columns} data={radiiValues} getRowId={({size}) => size} />
             </FoundationWrapper>

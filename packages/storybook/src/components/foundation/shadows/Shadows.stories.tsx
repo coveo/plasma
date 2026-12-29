@@ -1,4 +1,5 @@
 import {Box, Code, createColumnHelper, Table, useTable} from '@coveord/plasma-mantine';
+import {shadows as shadowTokens} from '@coveord/plasma-tokens';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {CSSVariableValue} from '../CSSVariableValue.js';
 import {FoundationWrapper} from '../FoundationWrapper.js';
@@ -23,7 +24,7 @@ type ShadowRowData = {
     size: string;
 };
 
-const shadows: ShadowRowData[] = [{size: 'xs'}, {size: 'sm'}, {size: 'md'}, {size: 'lg'}, {size: 'xl'}];
+const shadows: ShadowRowData[] = Object.keys(shadowTokens).map((size) => ({size}));
 
 const getVariableName = (size: string): string => `--mantine-shadow-${size}`;
 
@@ -76,7 +77,7 @@ export const Shadows: Story = {
         return (
             <FoundationWrapper
                 title="Shadows"
-                description="The Plasma theme defines the following shadow values. Each shadow maps to a CSS variable --mantine-shadow-{size}."
+                description="The Plasma theme defines the following shadow values. Each shadow maps to a CSS variable --mantine-shadow-{size}. The values come from the shadows export of @coveord/plasma-tokens."
             >
                 <Table<ShadowRowData>
                     store={table}

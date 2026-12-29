@@ -1,7 +1,6 @@
 import {ColumnDef, createColumnHelper} from '@tanstack/table-core';
-import {act, render, screen, userEvent} from '@test-utils';
+import {render, screen, userEvent, within} from '@test-utils';
 
-import dayjs from 'dayjs';
 import {Table} from '../Table.js';
 import {useTable} from '../use-table.js';
 
@@ -10,130 +9,135 @@ type RowData = {name: string};
 const columnHelper = createColumnHelper<RowData>();
 const columns: Array<ColumnDef<RowData>> = [columnHelper.accessor('name', {enableSorting: false})];
 
+const predicateData = [
+    {value: 'ALL', label: 'All'},
+    {value: 'first', label: 'First'},
+];
+
 describe('Table.Toolbar', () => {
-    it('renders Table.Filter without Grid.Col', () => {
+    it('renders nothing when it has no content', () => {
+        const Fixture = () => {
+            const store = useTable<RowData>();
+            return (
+                <Table store={store} data={[{name: 'fruit'}]} columns={columns}>
+                    <Table.Toolbar data-testid="table-toolbar">{false}</Table.Toolbar>
+                </Table>
+            );
+        };
+        render(<Fixture />);
+
+        expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
+    });
+
+    it('renders when rows are selected and have actions', async () => {
+        const user = userEvent.setup();
+        const Fixture = () => {
+            const store = useTable<RowData>();
+            return (
+                <Table
+                    store={store}
+                    data={[{name: 'fruit'}]}
+                    columns={columns}
+                    getRowActions={() => [
+                        {group: '$$primary', component: <Table.ActionItem key="edit">Edit</Table.ActionItem>},
+                    ]}
+                >
+                    <Table.Toolbar data-testid="table-toolbar" />
+                </Table>
+            );
+        };
+        render(<Fixture />);
+
+        expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
+        await user.click(screen.getByRole('cell', {name: 'fruit'}));
+        expect(screen.getByTestId('table-toolbar')).toBeVisible();
+        expect(screen.getByRole('button', {name: 'Edit'})).toBeVisible();
+    });
+
+    it('renders outside of the table so its controls are not announced as column headers', () => {
         const Fixture = () => {
             const store = useTable<RowData>();
             return (
                 <Table store={store} data={[{name: 'fruit'}]} columns={columns}>
                     <Table.Toolbar>
-                        <Table.Filter placeholder="Search toolbar" />
+                        <Table.Filter placeholder="Search" />
                     </Table.Toolbar>
                 </Table>
             );
         };
+        render(<Fixture />);
 
-        // When rendering a Grid.Col outside a Grid Mantine throws an error
-        expect(() => render(<Fixture />)).not.toThrow();
-
-        expect(screen.getByPlaceholderText('Search toolbar')).toBeVisible();
+        expect(screen.getByPlaceholderText('Search')).toBeVisible();
+        expect(within(screen.getByRole('table')).queryByPlaceholderText('Search')).not.toBeInTheDocument();
+        expect(screen.getAllByRole('columnheader')).toHaveLength(1);
     });
 
-    it('renders Table.Predicate without Grid.Col', () => {
+    it('puts Table.Filter before the other toolbar controls, whatever the children order', async () => {
+        const user = userEvent.setup();
         const Fixture = () => {
             const store = useTable<RowData>({initialState: {predicates: {rank: 'ALL'}}});
             return (
                 <Table store={store} data={[{name: 'fruit'}]} columns={columns}>
                     <Table.Toolbar>
-                        <Table.Predicate
-                            id="rank"
-                            label="Rank"
-                            data={[
-                                {value: 'ALL', label: 'All'},
-                                {value: 'first', label: 'First'},
-                            ]}
-                        />
+                        <Table.Predicate id="rank" label="Rank" data={predicateData} />
+                        <Table.Filter placeholder="Search" />
                     </Table.Toolbar>
                 </Table>
             );
         };
-        // When rendering a Grid.Col outside a Grid Mantine throws an error
-        expect(() => render(<Fixture />)).not.toThrow();
+        render(<Fixture />);
 
-        expect(screen.getByRole('combobox', {name: 'Rank'})).toBeVisible();
+        await user.tab();
+        expect(screen.getByPlaceholderText('Search')).toHaveFocus();
+        await user.tab();
+        expect(screen.getByRole('combobox', {name: 'Rank'})).toHaveFocus();
     });
 
-    it('renders Table.DateRangePicker without Grid.Col', () => {
+    it('keeps the order of the other toolbar controls', async () => {
+        const user = userEvent.setup();
         const Fixture = () => {
-            const store = useTable<RowData>({
-                initialState: {dateRange: [dayjs('2022-01-01').toISOString(), dayjs('2022-01-07').toISOString()]},
-            });
+            const store = useTable<RowData>({initialState: {predicates: {rank: 'ALL', size: 'ALL'}}});
             return (
                 <Table store={store} data={[{name: 'fruit'}]} columns={columns}>
                     <Table.Toolbar>
-                        <Table.DateRangePicker />
+                        <Table.Predicate id="size" label="Size" data={predicateData} />
+                        <Table.Predicate id="rank" label="Rank" data={predicateData} />
                     </Table.Toolbar>
-                </Table>
-            );
-        };
-
-        // When rendering a Grid.Col outside a Grid Mantine throws an error
-        expect(() => render(<Fixture />)).not.toThrow();
-
-        expect(screen.getByRole('button', {name: /jan 1, 2022 - jan 7, 2022/i})).toBeVisible();
-    });
-
-    it('updates the table state when rendering the Filter in the Toolbar', async () => {
-        vi.useFakeTimers();
-        const user = userEvent.setup({advanceTimers: vi.advanceTimersByTime});
-        const Fixture = () => {
-            const store = useTable<RowData>({initialState: {pagination: {pageIndex: 1}, totalEntries: 52}});
-            return (
-                <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                    <Table.Toolbar>
-                        <Table.Filter />
-                    </Table.Toolbar>
-                    <Table.Footer>
-                        <Table.Pagination />
-                    </Table.Footer>
                 </Table>
             );
         };
         render(<Fixture />);
 
-        expect(screen.getByRole('button', {name: '2'})).toBeVisible();
-
-        await user.type(screen.getByRole('textbox'), 'veg');
-        act(() => {
-            vi.advanceTimersByTime(300);
-        });
-
-        expect(screen.getByRole('button', {name: '1', current: 'page'})).toBeVisible();
-        vi.useRealTimers();
+        await user.tab();
+        expect(screen.getByRole('combobox', {name: 'Size'})).toHaveFocus();
+        await user.tab();
+        expect(screen.getByRole('combobox', {name: 'Rank'})).toHaveFocus();
     });
 
-    it('updates the table state when rendering the Predicate in the Toolbar', async () => {
-        if (!HTMLElement.prototype.scrollIntoView) {
-            HTMLElement.prototype.scrollIntoView = () => {
-                vi.fn();
-            };
-        }
+    it('renders the toolbar controls alongside the selected rows count and actions', async () => {
         const user = userEvent.setup();
         const Fixture = () => {
-            const store = useTable<RowData>({initialState: {pagination: {pageIndex: 1}, totalEntries: 52}});
+            const store = useTable<RowData>({enableMultiRowSelection: true});
             return (
-                <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
+                <Table
+                    store={store}
+                    data={[{name: 'fruit'}, {name: 'vegetable'}]}
+                    columns={columns}
+                    getRowActions={() => [
+                        {group: '$$primary', component: <Table.ActionItem key="edit">Edit</Table.ActionItem>},
+                    ]}
+                >
                     <Table.Toolbar>
-                        <Table.Predicate
-                            id="rank"
-                            label="Rank"
-                            data={[
-                                {value: 'first', label: 'First'},
-                                {value: 'second', label: 'Second'},
-                            ]}
-                        />
+                        <Table.Filter placeholder="Search" />
                     </Table.Toolbar>
-                    <Table.Footer>
-                        <Table.Pagination />
-                    </Table.Footer>
                 </Table>
             );
         };
         render(<Fixture />);
 
-        expect(screen.getByRole('button', {name: '2'})).toBeVisible();
-        await user.click(screen.getByRole('combobox', {name: 'Rank'}));
-        await user.click(screen.getByRole('option', {name: 'First'}));
-        expect(screen.getByRole('button', {name: '1', current: 'page'})).toBeVisible();
+        await user.click(screen.getByRole('cell', {name: 'fruit'}));
+
+        expect(screen.getByPlaceholderText('Search')).toBeVisible();
+        expect(screen.getByRole('button', {name: 'Edit'})).toBeVisible();
     });
 });

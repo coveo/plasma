@@ -35,8 +35,20 @@ export interface TableLayout {
      */
     Body: <TData>(props: TableLayoutProps<TData>) => ReactElement;
 }
+/**
+ * Row density of the table.
+ *
+ * @default 'normal'
+ */
+export type TableDensity = 'compact' | 'normal' | 'large';
 
 export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableFactory> {
+    /**
+     * Row density of the table
+     *
+     * @default 'normal'
+     */
+    density?: TableDensity;
     store: TableStore<TData>;
     /**
      * Data to display in the table. Use `null` when the table is initially loading.
@@ -99,13 +111,13 @@ export interface TableProps<TData> extends BoxProps, StylesApiProps<PlasmaTableF
      */
     loading?: boolean;
     /**
-     * Children to display in the table. They need to be wrap in either `Table.Header` or `Table.Footer`
+     * Children to display in the table. They need to be wrap in either `Table.Toolbar` or `Table.Footer`
      *
      * @example
      * <Table ...>
-     *     <Table.Header>
+     *     <Table.Toolbar>
      *         <div>Hello</div>
-     *     </Table.Header>
+     *     </Table.Toolbar>
      * </Table>
      */
     children?: ReactNode;
@@ -140,10 +152,9 @@ export interface TableAction {
     /**
      * Group to which the action belongs
      * $$primary is reserved for primary actions
-     * $$confirmPrompt is reserved for InlineConfirm.Prompt, it will hide other actions when prompt is opened
      * other string will be considered secondary custom group
      */
-    group: '$$primary' | '$$confirmPrompt' | (string & {});
+    group: '$$primary' | (string & {});
     /**
      * Component to render, should be either `Table.PrimaryAction` or `Table.SecondaryAction`
      */

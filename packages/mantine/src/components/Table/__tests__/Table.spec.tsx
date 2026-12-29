@@ -6,6 +6,7 @@ import {useState} from 'react';
 import {Modal} from '../../Modal/Modal.js';
 import {Table} from '../Table.js';
 import {TableLayout} from '../Table.types.js';
+import {useTableContext} from '../TableContext.js';
 import {useTable} from '../use-table.js';
 
 type RowData = {id: string; firstName: string; lastName?: string};
@@ -21,13 +22,12 @@ const EmptyState = (props: {isFiltered: boolean}) =>
 
 describe('Table', () => {
     describe('when it is vacant', () => {
-        it('hides the toolbar, footer, and header if the table is not filtered', () => {
+        it('hides the footer and toolbar if the table is not filtered', () => {
             const Fixture = () => {
                 const store = useTable<RowData>({initialState: {totalEntries: 0}});
                 return (
                     <Table data={[]} store={store} columns={columns}>
                         <Table.Toolbar data-testid="table-toolbar">toolbar</Table.Toolbar>
-                        <Table.Header data-testid="table-header">header</Table.Header>
                         <Table.Footer data-testid="table-footer">footer</Table.Footer>
                         <Table.NoData>
                             <EmptyState isFiltered={store.isFiltered} />
@@ -38,7 +38,6 @@ describe('Table', () => {
             render(<Fixture />);
 
             expect(screen.queryByTestId('table-toolbar')).not.toBeInTheDocument();
-            expect(screen.queryByTestId('table-header')).not.toBeInTheDocument();
             expect(screen.queryByTestId('table-footer')).not.toBeInTheDocument();
             expect(screen.getByTestId('empty-state')).toBeVisible();
         });
@@ -48,7 +47,7 @@ describe('Table', () => {
                 const store = useTable<RowData>({initialState: {globalFilter: 'something'}});
                 return (
                     <Table store={store} data={[]} columns={columns}>
-                        <Table.Header data-testid="table-header">header</Table.Header>
+                        <Table.Toolbar data-testid="table-toolbar">toolbar</Table.Toolbar>
                         <Table.NoData>
                             <EmptyState isFiltered={store.isFiltered} />
                         </Table.NoData>
@@ -62,13 +61,12 @@ describe('Table', () => {
             expect(screen.getByTestId('filtered-empty-state')).toBeVisible();
         });
 
-        it('does not hide the toolbar, footer, and header if the table is filtered', () => {
+        it('does not hide the footer and toolbar if the table is filtered', () => {
             const Fixture = () => {
                 const store = useTable<RowData>({initialState: {globalFilter: 'something'}});
                 return (
                     <Table store={store} data={[]} columns={columns}>
                         <Table.Toolbar data-testid="table-toolbar">toolbar</Table.Toolbar>
-                        <Table.Header data-testid="table-header">header</Table.Header>
                         <Table.Footer data-testid="table-footer">footer</Table.Footer>
                         <Table.NoData>
                             <EmptyState isFiltered={store.isFiltered} />
@@ -79,10 +77,56 @@ describe('Table', () => {
             render(<Fixture />);
 
             expect(screen.getByTestId('table-toolbar')).toBeVisible();
-            expect(screen.getByTestId('table-header')).toBeVisible();
             expect(screen.getByTestId('table-footer')).toBeVisible();
             expect(screen.getByTestId('filtered-empty-state')).toBeVisible();
             expect(screen.queryByTestId('empty-state')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('density', () => {
+        it('uses the normal density by default', () => {
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table store={store} data={[{id: '1', firstName: 'Ash'}]} columns={columns} data-testid="root" />
+                );
+            };
+            render(<Fixture />);
+            expect(screen.getByTestId('root')).toHaveAttribute('data-density', 'normal');
+        });
+
+        it.each(['compact', 'normal', 'large'] as const)('exposes the %s density on the table root', (density) => {
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table
+                        store={store}
+                        density={density}
+                        data={[{id: '1', firstName: 'Ash'}]}
+                        columns={columns}
+                        data-testid="root"
+                    />
+                );
+            };
+            render(<Fixture />);
+            expect(screen.getByTestId('root')).toHaveAttribute('data-density', density);
+        });
+
+        it('shares its density with the cells it renders', () => {
+            const DensityProbe = () => <span>density: {useTableContext().density}</span>;
+            const Fixture = () => {
+                const store = useTable<RowData>();
+                return (
+                    <Table
+                        store={store}
+                        density="compact"
+                        data={[{id: '1', firstName: 'Ash'}]}
+                        columns={[columnHelper.display({id: 'probe', cell: () => <DensityProbe />})]}
+                    />
+                );
+            };
+            render(<Fixture />);
+            expect(screen.getByText('density: compact')).toBeVisible();
         });
     });
 
@@ -120,9 +164,9 @@ describe('Table', () => {
                 const store = useTable<RowData>({initialState: {globalFilter: 'something'}});
                 return (
                     <Table store={store} loading data={[]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Filter data-testid="table-filter" />
-                        </Table.Header>
+                        </Table.Toolbar>
                         <Table.NoData>
                             <EmptyState isFiltered={store.isFiltered} />
                         </Table.NoData>
@@ -139,9 +183,9 @@ describe('Table', () => {
                 const store = useTable<RowData>();
                 return (
                     <Table store={store} loading data={[]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Filter data-testid="table-filter" />
-                        </Table.Header>
+                        </Table.Toolbar>
                         <Table.NoData>
                             <EmptyState isFiltered={store.isFiltered} />
                         </Table.NoData>
@@ -364,7 +408,7 @@ describe('Table', () => {
                         columns={columns}
                         layouts={layouts}
                     >
-                        <Table.Header data-testid="table-header" />
+                        <Table.Toolbar data-testid="table-toolbar" />
                     </Table>
                 );
             };
@@ -397,7 +441,7 @@ describe('Table', () => {
                         columns={columns}
                         layouts={layouts}
                     >
-                        <Table.Header data-testid="table-header" />
+                        <Table.Toolbar data-testid="table-toolbar" />
                     </Table>
                 );
             };
@@ -503,7 +547,7 @@ describe('Table', () => {
             expect(screen.getByRole('row', {name: /patate king/i, selected: true})).toBeInTheDocument();
         });
 
-        it('unselects all the selected rows when clicking on the the unselect button from the table header', async () => {
+        it('unselects all the selected rows when clicking on the the unselect button from the table toolbar', async () => {
             const user = userEvent.setup();
             const Fixture = () => {
                 const store = useTable<RowData>({enableMultiRowSelection: true});
@@ -517,7 +561,7 @@ describe('Table', () => {
                         ]}
                         columns={columns}
                     >
-                        <Table.Header />
+                        <Table.Toolbar />
                     </Table>
                 );
             };
@@ -570,7 +614,7 @@ describe('Table', () => {
                         ]}
                         columns={columns}
                     >
-                        <Table.Header />
+                        <Table.Toolbar />
                     </Table>
                 );
             };

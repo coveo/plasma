@@ -33,6 +33,8 @@ It suits overflow actions, row actions, bulk actions, and command groups that ne
 - Hide items the user doesn't have the privilege for. Explain a disabled item with `disabledTooltip`, unless the reason is already visible nearby.
 - Always set `color="red"` on the `Menu.Item` of a destructive action. Never build a separate component for it.
 - When the trigger sits at the right edge of its container, open the menu with `position="bottom-end"`, or `position="top-end"` when it opens upward, so the dropdown lines up with the trigger's right edge.
+- Wrap the items of a long list in a `ScrollArea.Autosize` and add `Menu.Search` above it, outside the scroll area, so the search stays pinned while the list scrolls.
+- Set `floatingStrategy="fixed"` on a `Menu.Sub` placed inside a scroll area. Otherwise the scroll area clips its dropdown and pushes it over the parent menu.
 
 ## Content guidelines
 
@@ -48,7 +50,7 @@ _No additional props beyond the Mantine base component._
 
 ## Sub-components
 
-Plasma overrides `Menu.Item` transparently to add disabled tooltip support. All other sub-components are standard Mantine.
+Plasma overrides `Menu.Item` transparently to add disabled tooltip support. All other sub-components are standard Mantine (`Menu.Label`, `Menu.Divider`, `Menu.Sub`, `Menu.Search`), styled by the Plasma theme: uppercase group labels, 8px item and dropdown padding, and `color="red"` for destructive items.
 
 - `Menu.Item` — extends Mantine's `Menu.Item` with `disabledTooltip` and `disabledTooltipProps`
 

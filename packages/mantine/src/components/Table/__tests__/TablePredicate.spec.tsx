@@ -22,7 +22,7 @@ describe('Table.Predicate', () => {
             const store = useTable<RowData>({initialState: {pagination: {page: 1}, totalEntries: 52}});
             return (
                 <Table store={store} data={data} columns={columns}>
-                    <Table.Header>
+                    <Table.Toolbar>
                         <Table.Predicate
                             id="rank"
                             label="Rank"
@@ -31,7 +31,7 @@ describe('Table.Predicate', () => {
                                 {value: 'second', label: 'Second'},
                             ]}
                         />
-                    </Table.Header>
+                    </Table.Toolbar>
                     <Table.Footer>
                         <Table.PerPage />
                         <Table.Pagination />
@@ -61,7 +61,7 @@ describe('Table.Predicate', () => {
                 });
                 return (
                     <Table store={store} data={data} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Predicate
                                 id="rank"
                                 label="Rank"
@@ -71,7 +71,7 @@ describe('Table.Predicate', () => {
                                     {value: 'second', label: 'Second'},
                                 ]}
                             />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };
@@ -91,7 +91,7 @@ describe('Table.Predicate', () => {
                 });
                 return (
                     <Table store={store} data={data} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Predicate
                                 id="rank"
                                 label="Rank"
@@ -101,7 +101,7 @@ describe('Table.Predicate', () => {
                                     {value: 'second', label: 'Second'},
                                 ]}
                             />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };

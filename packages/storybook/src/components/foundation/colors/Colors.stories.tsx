@@ -1,12 +1,10 @@
-import type {PlasmaColors} from '@coveord/plasma-mantine';
+import type {ColorName} from '@coveord/plasma-tokens';
 import {getContrastColor, Group, Stack, Text, Tooltip, UnstyledButton, useMantineTheme} from '@mantine/core';
 import {useClipboard} from '@mantine/hooks';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {useState} from 'react';
 import {FoundationWrapper} from '../FoundationWrapper.js';
 import classes from './Colors.module.css';
-
-type ColorName = keyof typeof PlasmaColors;
 
 const colorSections = [
     {
@@ -120,7 +118,7 @@ export const Overview: Story = {
     render: () => (
         <FoundationWrapper
             title="Colors"
-            description="The Plasma theme defines semantic and palette color tokens used across components and states."
+            description="The Plasma theme defines semantic and palette color tokens used across components and states. The values come from the colors export of @coveord/plasma-tokens."
         >
             {colorSections.map(({title, colors}) => (
                 <section key={title} className={classes.section}>

@@ -11,9 +11,7 @@
     },
     "files": [
         "dist",
-        "icons",
-        "scss",
-        "css"
+        "icons"
     ],
     "type": "module",
     "sideEffects": [],
@@ -22,9 +20,6 @@
             "types": "./dist/index.d.ts",
             "import": "./dist/index.js"
         },
-        "./scss": "./scss/index.scss",
-        "./scss/*": "./scss/*",
-        "./css/*": "./css/*",
         "./icons/*": "./icons/*",
         "./package.json": "./package.json"
     },

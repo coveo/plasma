@@ -21,9 +21,9 @@ describe('Table.Filter', () => {
             const store = useTable<RowData>();
             return (
                 <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                    <Table.Header>
+                    <Table.Toolbar>
                         <Table.Filter placeholder="hello fruits" />
-                    </Table.Header>
+                    </Table.Toolbar>
                 </Table>
             );
         };
@@ -38,9 +38,9 @@ describe('Table.Filter', () => {
             const store = useTable<RowData>({initialState: {pagination: {page: 1}, totalEntries: 52}});
             return (
                 <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                    <Table.Header>
+                    <Table.Toolbar>
                         <Table.Filter />
-                    </Table.Header>
+                    </Table.Toolbar>
                     <Table.Footer>
                         <Table.Pagination />
                     </Table.Footer>
@@ -68,9 +68,9 @@ describe('Table.Filter', () => {
             const store = useTable<RowData>({initialState: {globalFilter: 'foo'}});
             return (
                 <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                    <Table.Header>
+                    <Table.Toolbar>
                         <Table.Filter placeholder="hello fruits" />
-                    </Table.Header>
+                    </Table.Toolbar>
                 </Table>
             );
         };
@@ -87,9 +87,9 @@ describe('Table.Filter', () => {
                 const store = useTable<RowData>({enableMultiRowSelection: true});
                 return (
                     <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Filter />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };
@@ -114,9 +114,9 @@ describe('Table.Filter', () => {
                 const store = useTable<RowData>({initialState: {globalFilter: ''}, syncWithUrl: true});
                 return (
                     <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Filter />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };
@@ -135,9 +135,9 @@ describe('Table.Filter', () => {
                 const store = useTable<RowData>({initialState: {globalFilter: ''}, syncWithUrl: true});
                 return (
                     <Table store={store} data={[{name: 'fruit'}, {name: 'vegetable'}]} columns={columns}>
-                        <Table.Header>
+                        <Table.Toolbar>
                             <Table.Filter />
-                        </Table.Header>
+                        </Table.Toolbar>
                     </Table>
                 );
             };

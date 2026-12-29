@@ -1,4 +1,5 @@
 import {createColumnHelper, Table, useTable, type ColumnDef, Stack, Text, Header} from '@coveord/plasma-mantine';
+import {fontFamily, headings as headingTokens} from '@coveord/plasma-tokens';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {FoundationWrapper} from '../FoundationWrapper.js';
 
@@ -24,44 +25,12 @@ type HeadingRowData = {
     fontWeight: string;
 };
 
-const headings: HeadingRowData[] = [
-    {
-        name: 'h1',
-        fontSize: '--mantine-h1-font-size',
-        lineHeight: '--mantine-h1-line-height',
-        fontWeight: '--coveo-fw-bold',
-    },
-    {
-        name: 'h2',
-        fontSize: '--mantine-h2-font-size',
-        lineHeight: '--mantine-h2-line-height',
-        fontWeight: '--coveo-fw-normal',
-    },
-    {
-        name: 'h3',
-        fontSize: '--mantine-h3-font-size',
-        lineHeight: '--mantine-h3-line-height',
-        fontWeight: '--coveo-fw-bold',
-    },
-    {
-        name: 'h4',
-        fontSize: '--mantine-h4-font-size',
-        lineHeight: '--mantine-h4-line-height',
-        fontWeight: '--coveo-fw-bold',
-    },
-    {
-        name: 'h5',
-        fontSize: '--mantine-h5-font-size',
-        lineHeight: '--mantine-h5-line-height',
-        fontWeight: '--coveo-fw-bold',
-    },
-    {
-        name: 'h6',
-        fontSize: '--mantine-h6-font-size',
-        lineHeight: '--mantine-h6-line-height',
-        fontWeight: '--coveo-fw-bold',
-    },
-];
+const headings: HeadingRowData[] = Object.entries(headingTokens).map(([name, {fontWeight}]) => ({
+    name,
+    fontSize: `--mantine-${name}-font-size`,
+    lineHeight: `--mantine-${name}-line-height`,
+    fontWeight: `--coveo-fw-${fontWeight}`,
+}));
 
 const headingColumnHelper = createColumnHelper<HeadingRowData>();
 const headingColumns = [
@@ -110,7 +79,7 @@ const headingColumns = [
                     fontSize: `var(${row.original.fontSize})`,
                     lineHeight: `var(${row.original.lineHeight})`,
                     fontWeight: `var(${row.original.fontWeight})`,
-                    fontFamily: 'canada-type-gibson, sans-serif',
+                    fontFamily,
                     minWidth: 190,
                 }}
             >
@@ -234,13 +203,13 @@ export const Typography: Story = {
         return (
             <FoundationWrapper
                 title="Typography"
-                description="Typography tokens include font sizes and heading presets used across Plasma components."
+                description="Typography tokens include font sizes and heading presets used across Plasma components. The values come from the typography exports of @coveord/plasma-tokens."
             >
                 <Stack gap="xl">
                     <Stack>
                         <Header
                             variant="secondary"
-                            description="The Plasma theme defines the following heading sizes. The font family for all headings is canada-type-gibson, sans-serif."
+                            description={`The Plasma theme defines the following heading sizes. The font family for all headings is ${fontFamily}.`}
                         >
                             Headings
                         </Header>

@@ -110,10 +110,10 @@ const PlasmaIconsTable = () => {
                 getPaginationRowModel: getPaginationRowModel(),
             }}
         >
-            <Table.Header>
+            <Table.Toolbar>
                 <Table.Filter placeholder="Search icons..." />
                 <Table.Predicate id="variant" label="Size" data={variantSizes.map((s) => ({value: s, label: s}))} />
-            </Table.Header>
+            </Table.Toolbar>
             <Table.NoData>
                 <BlankSlate withBorder={false}>
                     <Title order={4}>No icons match "{table.state.globalFilter}"</Title>
@@ -184,9 +184,9 @@ const TablerIconsTable = () => {
                 getPaginationRowModel: getPaginationRowModel(),
             }}
         >
-            <Table.Header>
+            <Table.Toolbar>
                 <Table.Filter placeholder="Search icons..." />
-            </Table.Header>
+            </Table.Toolbar>
             <Table.NoData>
                 <BlankSlate withBorder={false}>
                     <Title order={4}>No icons match "{table.state.globalFilter}"</Title>

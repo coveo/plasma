@@ -1,6 +1,5 @@
 import {
     Avatar,
-    Box,
     Center,
     createColumnHelper,
     DateRangePickerPreset,
@@ -32,7 +31,6 @@ faker.setDefaultRefDate(SEEDED_DATE);
 type StoryArgs = TableProps<Person> & {
     withFilter: boolean;
     withPredicateFilter: boolean;
-    controlPlacement: 'header' | 'toolbar';
     withPagination: boolean;
     withSorting: boolean;
     withDateRangePicker: boolean;
@@ -44,6 +42,7 @@ type StoryArgs = TableProps<Person> & {
     enableMultiRowSelection: boolean;
     withSingleSelectRows: boolean;
     withLastUpdated: boolean;
+    withResultsRange: boolean;
     withCollapsibleRows: boolean;
     collapsibleBehavior: 'collapse' | 'accordion';
 };
@@ -52,9 +51,9 @@ const meta: Meta<StoryArgs> = {
     title: 'Components/Data display/Table',
     id: 'Table',
     component: Table,
-    parameters: {
-        layout: 'fullscreen',
-    },
+    // parameters: {
+    //     layout: 'fullscreen',
+    // },
 };
 export default meta;
 type Story = StoryObj<StoryArgs>;
@@ -104,10 +103,10 @@ const datePickerPresets: Record<string, DateRangePickerPreset> = {
 export const Demo: Story = {
     name: 'Table',
     args: {
+        density: 'normal',
         loading: false,
         withFilter: false,
         withPredicateFilter: false,
-        controlPlacement: 'header',
         withPagination: false,
         withSorting: false,
         withDateRangePicker: false,
@@ -119,10 +118,20 @@ export const Demo: Story = {
         enableMultiRowSelection: false,
         withSingleSelectRows: false,
         withLastUpdated: false,
+        withResultsRange: false,
         withCollapsibleRows: false,
         collapsibleBehavior: 'collapse',
     },
     argTypes: {
+        density: {
+            control: 'radio',
+            options: ['compact', 'normal', 'large'],
+            description: 'Sets the row density',
+            table: {
+                type: {summary: "'compact' | 'normal' | 'large'"},
+                defaultValue: {summary: "'normal'"},
+            },
+        },
         loading: {
             control: 'boolean',
             description: 'Shows loading placeholders and prevents row selection.',
@@ -137,15 +146,6 @@ export const Demo: Story = {
             control: 'boolean',
             description: 'Adds an age predicate filter to this example.',
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
-        },
-        controlPlacement: {
-            control: 'radio',
-            options: ['header', 'toolbar'],
-            description: 'Places the example filters in the table header or in a toolbar.',
-            table: {
-                type: {summary: "'header' | 'toolbar'"},
-                defaultValue: {summary: "'header'"},
-            },
         },
         withPagination: {
             control: 'boolean',
@@ -188,6 +188,11 @@ export const Demo: Story = {
             description: 'Shows when the table data was last updated in this example.',
             table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
         },
+        withResultsRange: {
+            control: 'boolean',
+            description: 'Shows the range of displayed rows in this example.',
+            table: {type: {summary: 'boolean'}, defaultValue: {summary: 'false'}},
+        },
         withCollapsibleRows: {
             control: 'boolean',
             description: 'Adds expandable details to each row in this example.',
@@ -211,10 +216,10 @@ export const Demo: Story = {
         },
     },
     render: ({
+        density,
         loading,
         withFilter,
         withPredicateFilter,
-        controlPlacement,
         withPagination,
         withSorting,
         withDateRangePicker,
@@ -226,6 +231,7 @@ export const Demo: Story = {
         enableMultiRowSelection,
         withSingleSelectRows,
         withLastUpdated,
+        withResultsRange,
         withCollapsibleRows,
         collapsibleBehavior,
     }) => {
@@ -239,12 +245,12 @@ export const Demo: Story = {
                 columnHelper.accessor('lastName', {
                     header: 'Last name',
                     enableSorting: withSorting,
-                    cell: ({getValue}) => <Table.Cell lineClamp={2}>{getValue()}</Table.Cell>,
+                    cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('bio', {
-                    header: 'Bio (wrap)',
+                    header: 'Bio',
                     size: 200,
-                    cell: ({getValue}) => <Table.Cell wrap>{getValue()}</Table.Cell>,
+                    cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('age', {
                     header: 'Age',
@@ -252,11 +258,11 @@ export const Demo: Story = {
                     cell: ({getValue}) => <Table.Cell>{getValue()}</Table.Cell>,
                 }),
                 columnHelper.accessor('lastActivity', {
-                    header: 'Activity (expandable)',
+                    header: 'Activity',
                     enableSorting: withSorting,
                     size: 200,
                     cell: ({row}) => (
-                        <Table.Cell expandable lineClamp={2}>
+                        <Table.Cell expandable>
                             {row.original.bio}, {dayjs(row.original.lastActivity).format('LLL')}
                         </Table.Cell>
                     ),
@@ -294,6 +300,7 @@ export const Demo: Story = {
         );
         return (
             <Table<Person>
+                density={density}
                 options={options}
                 columns={columns}
                 data={filteredData}
@@ -357,60 +364,32 @@ export const Demo: Story = {
                         : undefined
                 }
             >
-                {controlPlacement === 'toolbar' && (
-                    <Table.Toolbar renderRoot={(props) => <Group w="100%" mb="xl" {...props} />}>
-                        {withPredicateFilter && (
-                            <Table.Predicate
-                                id="age"
-                                label="Age group"
-                                data={[
-                                    {value: 'ANY', label: 'Any'},
-                                    {value: 'below20', label: 'Below 20'},
-                                    {value: 'between20to60', label: '20 to 60'},
-                                    {value: 'above60', label: 'Above 60'},
-                                ]}
-                            />
-                        )}
-                        {withDateRangePicker && (
-                            <Table.DateRangePicker
-                                startProps={{}}
-                                endProps={{}}
-                                rangeCalendarProps={{maxDate: dayjs().endOf('day').toDate()}}
-                                presets={datePickerPresets}
-                            />
-                        )}
-                        <Box flex={1} />
-                        {withFilter && <Table.Filter placeholder="Filter by name, bio, or age" />}
-                    </Table.Toolbar>
-                )}
-                {controlPlacement === 'header' && (
-                    <Table.Header>
-                        {withFilter && <Table.Filter placeholder="Filter by name, bio, or age" />}
-                        {withDateRangePicker && (
-                            <Table.DateRangePicker
-                                startProps={{}}
-                                endProps={{}}
-                                rangeCalendarProps={{maxDate: dayjs(SEEDED_DATE).endOf('day').toDate()}}
-                                presets={datePickerPresets}
-                            />
-                        )}
-                        {withPredicateFilter && (
-                            <Table.Predicate
-                                id="age"
-                                label="Age group"
-                                data={[
-                                    {
-                                        value: 'ANY',
-                                        label: 'Any',
-                                    },
-                                    {value: 'below20', label: 'Below 20'},
-                                    {value: 'between20to60', label: '20 to 60'},
-                                    {value: 'above60', label: 'Above 60'},
-                                ]}
-                            />
-                        )}
-                    </Table.Header>
-                )}
+                <Table.Toolbar>
+                    {withFilter && <Table.Filter placeholder="Filter by name, bio, or age" />}
+                    {withPredicateFilter && (
+                        <Table.Predicate
+                            id="age"
+                            label="Age group"
+                            data={[
+                                {
+                                    value: 'ANY',
+                                    label: 'Any',
+                                },
+                                {value: 'below20', label: 'Below 20'},
+                                {value: 'between20to60', label: '20 to 60'},
+                                {value: 'above60', label: 'Above 60'},
+                            ]}
+                        />
+                    )}
+                    {withDateRangePicker && (
+                        <Table.DateRangePicker
+                            startProps={{}}
+                            endProps={{}}
+                            rangeCalendarProps={{maxDate: dayjs(SEEDED_DATE).endOf('day').toDate()}}
+                            presets={datePickerPresets}
+                        />
+                    )}
+                </Table.Toolbar>
                 <Table.NoData>
                     {table.isFiltered ? (
                         <Center p="xl">No results match the current filter</Center>
@@ -425,6 +404,7 @@ export const Demo: Story = {
                             <Table.Pagination />
                         </>
                     )}
+                    {withResultsRange && <Table.ResultsRange />}
                     {withLastUpdated && <Table.LastUpdated />}
                 </Table.Footer>
             </Table>

@@ -4,6 +4,12 @@
             "name": "Accordion"
         },
         {
+            "name": "ActionBar"
+        },
+        {
+            "name": "ActionBarCloseButton"
+        },
+        {
             "name": "ActionIcon"
         },
         {
@@ -119,9 +125,6 @@
         },
         {
             "name": "InfoToken"
-        },
-        {
-            "name": "InlineConfirm"
         },
         {
             "name": "Input"

@@ -18,7 +18,7 @@ const packagesDir = resolve(import.meta.dirname, '../../..');
  * Components Plasma changes that stay out of the manifest (see CONTRIBUTING.md): internal helpers that aren't meant for
  * product use, and providers, which render no UI of their own.
  */
-const NOT_LISTED = new Set(['CheckboxIcon', 'CircleLoader', 'InlineConfirmProvider', 'Plasmantine']);
+const NOT_LISTED = new Set(['CheckboxIcon', 'CircleLoader', 'Plasmantine']);
 
 /** Listed components documented in the story and spec of another one, because they aren't one of its static parts. */
 const DOCUMENTED_WITH: Record<string, string> = {
