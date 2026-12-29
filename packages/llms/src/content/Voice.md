@@ -99,27 +99,15 @@ Example: "You're about to delete "pipeline-123". This action can't be undone."
 
 **Completed setups · upgrades**
 User's state: Pleased, encouraged
-Tone: Slightly enthusiastic — one exclamation mark maximum
-Example: "Success! Your query pipeline "pipeline-123" has been saved."
+Tone: Neutral and specific — state what's now possible, with no exclamation marks
+Example: "Your query pipeline "pipeline-123" has been saved."
 
-### When enthusiasm is appropriate
+### Errors and failures
 
-Use a single exclamation mark only in genuinely positive, celebratory moments. Never use more than one per context.
+Tell users what to do next rather than what went wrong. Avoid the words "error" and "failed" when a more specific word works.
 
-**Appropriate UI contexts:**
+Do: The source wasn't saved. Try again.
 
-- A source finishes rebuilding successfully after a long operation
-- A user completes onboarding or initial setup
-- A new feature or integration is enabled for the first time
-- A query pipeline is created or saved
-- A user upgrades their plan or unlocks a new capability
-- A bulk action completes with no errors
-
-**Never use enthusiasm for:**
-
-- Errors, warnings, or failures of any kind
-- Neutral confirmations (deletions, disabling features)
-- Empty states
-- Instructional or CTA copy (button labels, tooltips, help text)
+Don't: Error! The save failed.
 
 > **Note:** These voice qualities are principles — apply judgment when applying them. For concrete mechanical rules (capitalization, punctuation, word limits), follow WritingMechanics.md exactly.

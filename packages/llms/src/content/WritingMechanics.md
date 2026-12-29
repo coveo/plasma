@@ -34,7 +34,7 @@ Don't:
 
 Always use the official original spelling, capitalization, and formatting for third-party names.
 
-Universal acronyms and abbreviations: a.m., etc., mL, Aug
+Universal acronyms and abbreviations: AM, etc., mL, Aug
 
 Industry-wide terminology: SaaS, WiFi, A/B test
 
@@ -132,16 +132,13 @@ Don't: Email: [input field]
 
 ### Exclamation marks
 
-- Use at most one per context (one page, modal, or notification).
-- Only use for positive moments where enthusiasm is warranted.
-- Never use for errors, warnings, neutral states, or any context where the user could be frustrated or confused.
-- Never use in instructional or CTA copy.
+Do not use exclamation marks, including in success messages.
 
 **Example of copy text:**
 
-Do: Success! Your query pipeline has been created.
+Do: Your query pipeline has been created.
 
-Don't: An error occurred!
+Don't: Success! Your query pipeline has been created.
 
 ### Apostrophes
 
@@ -172,6 +169,95 @@ Only use an ellipsis to indicate a process in progress or that content is trunca
 Do: Loading...
 
 Don't: You can configure this later...
+
+## Dates, times, and numbers
+
+### Dates
+
+- Write dates as Month Day, Year. All-numeric dates read differently across regions.
+- Always include the year, except in relative timestamps for dates in the current year.
+- Do not use ordinal suffixes (st, nd, rd, th).
+- Abbreviate months to three letters only where space is tight, such as table cells and date inputs.
+- Include the day of the week only when it matters, such as in a schedule. Abbreviate it only when the month is abbreviated.
+
+**Examples of copy text:**
+
+Do:
+
+- January 8, 2026
+- Jan 8, 2026
+- Thursday, January 8, 2026
+
+Don't:
+
+- 01/08/2026
+- January 8th, 2026
+- Thu, January 8, 2026
+
+### Times
+
+- Use the 12-hour clock with AM or PM, in capitals and preceded by a space. Use the 24-hour clock only in technical contexts that require it, such as cron schedules and logs.
+- Always show the minutes, even on the hour.
+
+**Example of copy text:**
+
+Do: 3:00 PM
+
+Don't: 3 PM, 3:00pm, 3:00 p.m.
+
+### Date and time together
+
+- Put the date first, then a comma, then the time. Do not join them with "at".
+- Add the time zone only when users coordinate across regions, such as when scheduling.
+
+**Examples of copy text:**
+
+Do: February 16, 2026, 4:00 AM ET - New York
+
+Don't: February 16, 2026 at 4:00 AM EST
+
+### Ranges
+
+Use an en dash (–) with a space on each side. Write the month and year only once unless the range spans two months or two years.
+
+**Examples of copy text:**
+
+- Feb 2 – 6, 2026
+- Feb 7 – Mar 8, 2026
+- Dec 28, 2025 – Jan 5, 2026
+- 9:00 AM – 5:00 PM
+
+### Relative time
+
+Use relative time for events in the last 24 hours, then switch to the date. Use the full date and time instead when precision matters, such as in logs and charts.
+
+| Time since the event | Display        |
+| -------------------- | -------------- |
+| Under a minute       | Just now       |
+| 1 to 59 minutes      | 12 minutes ago |
+| 1 to 24 hours        | 3 hours ago    |
+| Earlier this year    | Mar 9          |
+| Before this year     | Mar 9, 2025    |
+
+### Time zones
+
+- Do not show UTC offsets or technical identifiers such as America/New_York.
+- Name the zone without standard or daylight time, so the label stays correct all year: Eastern Time, not Eastern Standard Time.
+- Follow the zone with a city, separated by a hyphen with a space on each side.
+- Where space is tight, abbreviate the zone in capitals.
+
+| Standard                 | Compact        |
+| ------------------------ | -------------- |
+| Pacific Time - Vancouver | PT - Vancouver |
+| Eastern Time - New York  | ET - New York  |
+| Mountain Time - Denver   | MT - Denver    |
+
+### Numbers and currency
+
+- Use digits, not words: 5, not five.
+- Separate thousands with a comma: 1,000 and 1,000,000.
+- Where space is tight, such as in charts and dashboards, shorten large numbers with K, M, or B: 1K, 2.5M, 1B.
+- Always show the currency symbol with an amount: $25, €50.00.
 
 ## Grammar
 
