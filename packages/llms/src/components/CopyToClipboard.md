@@ -31,6 +31,9 @@ When one item has several values worth copying, such as a source's name and ID i
 ## Best practices
 
 - Place the action right after the value it copies: next to text, inside a table cell, or in the `rightSection` of a read-only input.
+- In read-only content, such as a `DataList`, a `Table` cell, or a paragraph, place it next to plain text. In a form, where the value sits among other fields, use a read-only `TextInput` with the action in its `rightSection`.
+- For a labeled value, such as a property on a detail page, use a `DataList` and place the `CopyToClipboard` in the `DataList.ItemValue`, right after the text.
+- Keep the action right after the value even when the value wraps onto several lines. Don't push it to the far edge of the container, where it reads as an action on the whole row.
 - Always make the copied value clear through its label or nearby context. Never copy hidden or ambiguous values.
 - Avoid placing several ambiguous copy actions close together; users can't tell them apart by the icon alone. Group them in a `CopyToClipboard.Menu` instead.
 - Keep the menu's default `bottom-start` position and 220px width. Other positions and widths aren't part of the Plasma design.
@@ -108,6 +111,30 @@ export function SourceId({id}: {id: string}) {
             <Text>{id}</Text>
             <CopyToClipboard value={id} tooltipLabelCopied="Source ID copied" />
         </Group>
+    );
+}
+```
+
+For a labeled value, such as a property on a detail page, place it after the text in a `DataList.ItemValue`.
+
+```tsx
+import {CopyToClipboard, DataList, Group, Text} from '@coveord/plasma-mantine';
+
+export function ServerSummary({endpoint}: {endpoint: string}) {
+    return (
+        <DataList orientation="vertical">
+            <DataList.Item>
+                <DataList.ItemLabel>Endpoint</DataList.ItemLabel>
+                <DataList.ItemValue>
+                    <Group gap="xs" wrap="nowrap">
+                        <Text inherit style={{overflowWrap: 'anywhere'}}>
+                            {endpoint}
+                        </Text>
+                        <CopyToClipboard value={endpoint} tooltipLabelCopied="Endpoint copied" />
+                    </Group>
+                </DataList.ItemValue>
+            </DataList.Item>
+        </DataList>
     );
 }
 ```
